@@ -172,11 +172,15 @@
     padding:14px 15px; box-shadow:0 1px 2px rgba(15,23,42,.04);
   }
   .card.card-must { border-left:4px solid #dc2626; }
+  .card.card-hidden {
+    opacity:0.6; background:#f8fafc; border-style:dashed; border-color:#cbd5e1;
+  }
   .card-top { display:flex; flex-wrap:wrap; gap:5px; align-items:center; margin-bottom:7px; }
   .badge { padding:2px 7px; border-radius:6px; font-weight:700; font-size:11px; }
   .b-imp-must { background:#fee2e2; color:#b91c1c; border:1px solid #fecaca; }
   .b-imp-ref { background:#fef3c7; color:#92400e; border:1px solid #fde68a; }
   .b-imp-low { background:#f1f5f9; color:#64748b; border:1px solid #e2e8f0; }
+  .b-hidden { background:#fee2e2; color:#991b1b; border:1px solid #fecaca; }
   .b-ind { background:#e0e7ff; color:#3730a3; }
   .b-dom { background:#e2efda; color:#2b542c; }
   .b-ga { background:#ddebf7; color:#1f4e78; }
@@ -189,6 +193,7 @@
     margin-left:auto; background:none; border:none; font-size:18px; line-height:1;
     cursor:pointer; padding:2px 4px; color:#f59e0b;
   }
+  .bm-btn.off { color:#94a3b8; }
   .bm-btn:hover { transform:scale(1.12); }
   .meta { font-size:11.5px; color:var(--muted); margin-bottom:6px; }
   .title { font-size:15px; font-weight:700; margin:0 0 6px; line-height:1.45; color:#0f172a; }
@@ -205,6 +210,11 @@
   }
   .ai-summary-text {
     margin:0; font-size:13.2px; color:#1e293b; line-height:1.68; word-break:keep-all;
+  }
+  .ai-impact-line {
+    margin-top:8px; padding:7px 10px; border-radius:7px;
+    background:#fffbeb; border:1px solid #fde68a; color:#92400e;
+    font-size:12.5px; line-height:1.55; word-break:keep-all;
   }
   .orig-excerpt {
     font-size:12px; color:#64748b; line-height:1.45; margin-bottom:10px;
@@ -235,8 +245,14 @@
     background:#0f172a; color:#fff; padding:10px 16px; border-radius:999px;
     font-size:12.5px; font-weight:700; box-shadow:0 6px 20px rgba(15,23,42,.25);
     opacity:0; pointer-events:none; transition:opacity .2s; z-index:100;
+    display:inline-flex; align-items:center; gap:10px; max-width:92vw;
   }
-  .toast.show { opacity:1; }
+  .toast.show { opacity:1; pointer-events:auto; }
+  .toast-undo {
+    background:#f59e0b; color:#0f172a; border:none; border-radius:999px;
+    padding:3px 10px; font-size:11.5px; font-weight:800; cursor:pointer; white-space:nowrap;
+  }
+  .toast-undo:hover { background:#fbbf24; }
 
   @media (min-width: 768px) {
     .actions { display:flex; }
@@ -298,6 +314,22 @@
 
   <!-- 발행된 주간호 배너 -->
   <section class="edition-banner" id="editionBanner" style="display:none;"></section>
+
+  <!-- [모드 1] 발행된 주간호 사후 숨김(북마크 해제) 수정본 저장 박스 -->
+  <section class="publish-box" id="publishedEditBox" style="display:none;">
+    <div class="publish-head" style="margin-bottom:4px;">
+      <div class="publish-title" id="publishedEditTitle">🧹 숨김(북마크 해제)된 기사 0건</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="btn-action btn-publish" id="btnSaveEditedWeeklyJson" type="button">💾 수정본 JSON 저장</button>
+        <button class="btn-action btn-outline" id="btnToggleShowHidden" type="button">👁️ 숨긴 기사 보기</button>
+        <button class="btn-action btn-outline" id="btnRestoreAllHidden" type="button">↩️ 숨김 전체 복구</button>
+      </div>
+    </div>
+    <div class="publish-hint">
+      <b>사후 반영 방법:</b> 카드 우측 상단 <b>★</b>을 끄면 이 주간호에서 숨김 처리되고 <b>일간 뉴스 북마크도 함께 해제</b>됩니다.
+      정리 후 <b>[💾 수정본 JSON 저장]</b> → PC에서 <code>실행_주간뉴스발행.bat</code>을 실행하면 모든 기기·팀원 화면과 이메일 HTML에도 반영됩니다.
+    </div>
+  </section>
 
   <!-- [모드 2] 내 북마크 기간 선택 컨트롤 -->
   <section class="panel" id="localPanel" style="display:none;">
@@ -364,6 +396,7 @@
 
 <script>
 const BM_KEY = 'trade_news_bookmarks_v1';
+const HIDDEN_KEY = 'weekly_hidden_items_v1';
 const MAIN_TABS = ['국내산업뉴스', '국내통상뉴스', '해외통상뉴스', '조사기관 공고', '싱크탱크'];
 const IMP_ORDER = { '상': 0, '중': 1, '하': 2 };
 
@@ -377,6 +410,8 @@ let localItems = [];
 
 let publishedWeeks = [];      // metadata from ./data/weekly/weeks.json
 let currentEdition = null;    // loaded weekly edition object
+let hiddenByWeek = {};        // { [week_id]: [itemKey, ...] }
+let showHiddenPublished = false;
 
 let selTab = 'ALL';
 let query = '';
@@ -394,6 +429,123 @@ function loadBookmarks() {
 function saveBookmarks() {
   localStorage.setItem(BM_KEY, JSON.stringify([...bookmarks]));
 }
+function loadHiddenMap() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(HIDDEN_KEY) || '{}');
+    hiddenByWeek = (raw && typeof raw === 'object' && !Array.isArray(raw)) ? raw : {};
+  } catch (e) {
+    hiddenByWeek = {};
+  }
+}
+function saveHiddenMap() {
+  localStorage.setItem(HIDDEN_KEY, JSON.stringify(hiddenByWeek));
+}
+function itemKey(it) {
+  return String((it && (it.url || it.title)) || '');
+}
+function getCurrentWeekId() {
+  return currentEdition ? String(currentEdition.week_id || '') : '';
+}
+function getHiddenSetForCurrentEdition() {
+  const wid = getCurrentWeekId();
+  if (!wid || !currentEdition || !Array.isArray(currentEdition.items)) return new Set();
+  const rawList = Array.isArray(hiddenByWeek[wid]) ? hiddenByWeek[wid] : [];
+  if (!rawList.length) return new Set();
+  const validKeys = new Set(currentEdition.items.map(itemKey).filter(Boolean));
+  const active = rawList.filter(k => validKeys.has(k));
+  if (active.length !== rawList.length) {
+    if (active.length) hiddenByWeek[wid] = active;
+    else delete hiddenByWeek[wid];
+    saveHiddenMap();
+  }
+  return new Set(active);
+}
+function getPublishedVisibleItems() {
+  if (!currentEdition || !Array.isArray(currentEdition.items)) return [];
+  const hiddenSet = getHiddenSetForCurrentEdition();
+  if (!hiddenSet.size) return currentEdition.items;
+  return currentEdition.items.filter(it => !hiddenSet.has(itemKey(it)));
+}
+function getPublishedHiddenItems() {
+  if (!currentEdition || !Array.isArray(currentEdition.items)) return [];
+  const hiddenSet = getHiddenSetForCurrentEdition();
+  if (!hiddenSet.size) return [];
+  return currentEdition.items.filter(it => hiddenSet.has(itemKey(it)));
+}
+function syncLocalItemsFromCache() {
+  if (!availableDates.length) return;
+  const targetDates = availableDates.filter(d => d >= localStartDate && d <= localEndDate);
+  const seen = new Set();
+  const picked = [];
+  for (const d of targetDates) {
+    const obj = dailyCache.get(d);
+    const items = (obj && Array.isArray(obj.items)) ? obj.items : [];
+    for (const it of items) {
+      const k = itemKey(it);
+      if (!k || !bookmarks.has(k) || seen.has(k)) continue;
+      seen.add(k);
+      picked.push({ ...it, crawl_date: d });
+    }
+  }
+  localItems = picked;
+  document.getElementById('localCountBadge').textContent = String(localItems.length);
+}
+function hidePublishedItem(k) {
+  const wid = getCurrentWeekId();
+  if (!wid || !k) return;
+  loadHiddenMap();
+  loadBookmarks();
+  const set = new Set(Array.isArray(hiddenByWeek[wid]) ? hiddenByWeek[wid] : []);
+  set.add(k);
+  hiddenByWeek[wid] = [...set];
+  saveHiddenMap();
+
+  const wasBookmarked = bookmarks.has(k);
+  if (wasBookmarked) {
+    bookmarks.delete(k);
+    saveBookmarks();
+    syncLocalItemsFromCache();
+  }
+  render();
+  showToast('주간호에서 숨김 처리되었습니다. (일간 북마크도 해제)', () => {
+    restorePublishedItem(k, true);
+  });
+}
+function restorePublishedItem(k, restoreBookmark = true) {
+  const wid = getCurrentWeekId();
+  if (!wid || !k) return;
+  loadHiddenMap();
+  loadBookmarks();
+  const list = Array.isArray(hiddenByWeek[wid]) ? hiddenByWeek[wid].filter(x => x !== k) : [];
+  if (list.length) hiddenByWeek[wid] = list;
+  else delete hiddenByWeek[wid];
+  saveHiddenMap();
+
+  if (restoreBookmark) {
+    bookmarks.add(k);
+    saveBookmarks();
+    syncLocalItemsFromCache();
+  }
+  if (!getHiddenSetForCurrentEdition().size) {
+    showHiddenPublished = false;
+  }
+  render();
+  showToast('숨김이 해제되고 북마크가 복구되었습니다.');
+}
+function restoreAllHiddenForCurrentEdition() {
+  const wid = getCurrentWeekId();
+  const hiddenSet = getHiddenSetForCurrentEdition();
+  if (!wid || !hiddenSet.size) return;
+  loadBookmarks();
+  hiddenSet.forEach(k => bookmarks.add(k));
+  saveBookmarks();
+  delete hiddenByWeek[wid];
+  saveHiddenMap();
+  showHiddenPublished = false;
+  syncLocalItemsFromCache();
+  render();
+  showToast(`숨긴 기사 ${hiddenSet.size}건과 일간 북마크를 모두 복구했습니다.`);
+}
 
 function esc(s) {
   return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -408,12 +560,27 @@ function normImp(v) {
   if (['하', '단순', '낮음', 'low', 'noise', '무관', '3'].includes(s)) return '하';
   return '중';
 }
-function showToast(msg) {
+function showToast(msg, undoFn = null) {
   const el = document.getElementById('toast');
-  el.textContent = msg;
+  el.innerHTML = '';
+  const span = document.createElement('span');
+  span.textContent = msg;
+  el.appendChild(span);
+  if (typeof undoFn === 'function') {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'toast-undo';
+    btn.textContent = '되돌리기';
+    btn.onclick = () => {
+      el.classList.remove('show');
+      clearTimeout(showToast._t);
+      undoFn();
+    };
+    el.appendChild(btn);
+  }
   el.classList.add('show');
   clearTimeout(showToast._t);
-  showToast._t = setTimeout(() => el.classList.remove('show'), 2600);
+  showToast._t = setTimeout(() => el.classList.remove('show'), undoFn ? 4500 : 2600);
 }
 
 async function fetchJson(url) {
@@ -587,6 +754,7 @@ async function loadPublishedWeeks() {
 }
 
 async function loadEditionById(weekId) {
+  showHiddenPublished = false;
   const meta = publishedWeeks.find(w => w.week_id === weekId);
   if (!meta) {
     currentEdition = null;
@@ -605,7 +773,7 @@ async function loadEditionById(weekId) {
 
 function getActiveItems() {
   if (activeMode === 'local') return localItems;
-  return (currentEdition && Array.isArray(currentEdition.items)) ? currentEdition.items : [];
+  return getPublishedVisibleItems();
 }
 
 function setMode(mode) {
@@ -621,20 +789,37 @@ function setMode(mode) {
 
 function renderEditionBanner() {
   const banner = document.getElementById('editionBanner');
+  const editBox = document.getElementById('publishedEditBox');
   if (activeMode !== 'published' || !currentEdition) {
     banner.style.display = 'none';
+    editBox.style.display = 'none';
     return;
   }
   banner.style.display = 'block';
+  const visibleItems = getPublishedVisibleItems();
+  const hiddenItems = getPublishedHiddenItems();
   const period = `${fmtDate(currentEdition.start_date)} ~ ${fmtDate(currentEdition.end_date)}`;
   const pubAt = currentEdition.published_at ? ` · 발행: ${currentEdition.published_at}` : '';
+  const hiddenNote = hiddenItems.length ? ` (숨김 ${hiddenItems.length}건 제외)` : '';
   const noteHtml = currentEdition.editor_note
     ? `<div class="edition-note">📝 ${esc(currentEdition.editor_note)}</div>`
     : '';
   banner.innerHTML = `
     <h2>📌 ${esc(currentEdition.title || ('주간 핵심 뉴스 (' + period + ')'))}</h2>
-    <div class="edition-meta">수집 기간: ${esc(period)} · 총 ${(currentEdition.items || []).length}건${esc(pubAt)}</div>
+    <div class="edition-meta">수집 기간: ${esc(period)} · 총 ${visibleItems.length}건${esc(hiddenNote)}${esc(pubAt)}</div>
     ${noteHtml}`;
+
+  if (hiddenItems.length > 0) {
+    editBox.style.display = 'block';
+    document.getElementById('publishedEditTitle').textContent =
+      `🧹 숨김(북마크 해제)된 기사 ${hiddenItems.length}건 · 남는 기사 ${visibleItems.length}건`;
+    document.getElementById('btnSaveEditedWeeklyJson').textContent =
+      `💾 수정본 JSON 저장 (${visibleItems.length}건)`;
+    document.getElementById('btnToggleShowHidden').textContent =
+      showHiddenPublished ? `🙈 숨긴 기사 접기` : `👁️ 숨긴 기사 보기 (${hiddenItems.length}건)`;
+  } else {
+    editBox.style.display = 'none';
+  }
 }
 
 function render() {
@@ -678,8 +863,12 @@ function render() {
   });
 
   // Filter & Sort
+  const hiddenSet = activeMode === 'published' ? getHiddenSetForCurrentEdition() : new Set();
+  const displayPool = (activeMode === 'published' && showHiddenPublished && currentEdition && Array.isArray(currentEdition.items))
+    ? currentEdition.items
+    : allItems;
   const q = query.trim().toLowerCase();
-  const filtered = allItems.filter(d => {
+  const filtered = displayPool.filter(d => {
     if (selTab !== 'ALL' && d.tab !== selTab) return false;
     if (q) {
       const hay = `${d.title||''} ${d.orig_title||''} ${d.ai_summary||''} ${d.summary||''} ${d.outlet||''} ${(d.keywords||[]).join(' ')} ${d.category||''}`.toLowerCase();
@@ -687,6 +876,9 @@ function render() {
     }
     return true;
   }).sort((a, b) => {
+    const ha = hiddenSet.has(itemKey(a)) ? 1 : 0;
+    const hb = hiddenSet.has(itemKey(b)) ? 1 : 0;
+    if (ha !== hb) return ha - hb;
     if (sortBy === 'date_desc') return String(b.date || b.crawl_date || '').localeCompare(String(a.date || a.crawl_date || ''));
     if (sortBy === 'date_asc') return String(a.date || a.crawl_date || '').localeCompare(String(b.date || b.crawl_date || ''));
     const ta = MAIN_TABS.indexOf(a.tab), tb = MAIN_TABS.indexOf(b.tab);
@@ -694,7 +886,10 @@ function render() {
     return (ta === -1 ? 99 : ta) - (tb === -1 ? 99 : tb) || ia - ib || String(b.date || '').localeCompare(String(a.date || ''));
   });
 
-  document.getElementById('countInfo').textContent = `표시 ${filtered.length}건 / 전체 ${allItems.length}건`;
+  const hiddenInView = activeMode === 'published' ? hiddenSet.size : 0;
+  document.getElementById('countInfo').textContent = hiddenInView > 0
+    ? `표시 ${filtered.length}건 / 활성 ${allItems.length}건 (숨김 ${hiddenInView}건)`
+    : `표시 ${filtered.length}건 / 전체 ${allItems.length}건`;
 
   const cardsEl = document.getElementById('cards');
   if (!filtered.length) {
@@ -704,6 +899,12 @@ function render() {
           아직 GitHub에 발행된 주간호가 없습니다.<br/>
           <b>[⭐ 내 북마크 모음 (실시간)]</b> 탭에서 일주일간 북마크한 기사를 확인한 뒤<br/>
           <b>[💾 주간 확정 JSON 저장]</b> → <code>실행_주간뉴스발행.bat</code>을 실행하면 여기에 표시됩니다.
+        </div>`;
+    } else if (activeMode === 'published' && hiddenInView > 0 && !allItems.length) {
+      cardsEl.innerHTML = `
+        <div class="empty-box">
+          현재 주간호의 모든 기사가 숨김 처리되었습니다.<br/>
+          상단의 <b>[👁️ 숨긴 기사 보기]</b> 또는 <b>[↩️ 숨김 전체 복구]</b> 버튼으로 복구할 수 있습니다.
         </div>`;
     } else if (activeMode === 'local' && !allItems.length) {
       cardsEl.innerHTML = `
@@ -721,32 +922,51 @@ function render() {
     const imp = normImp(d.importance);
     const impBadgeCls = imp === '상' ? 'b-imp-must' : (imp === '하' ? 'b-imp-low' : 'b-imp-ref');
     const impBadgeLbl = imp === '상' ? '🔴 상' : (imp === '하' ? '⚪ 하' : '🟡 중');
-    const cardCls = imp === '상' ? 'card card-must' : 'card';
+    const bmKey = itemKey(d);
+    const isHidden = activeMode === 'published' && hiddenSet.has(bmKey);
+    const cardCls = `${imp === '상' ? 'card card-must' : 'card'}${isHidden ? ' card-hidden' : ''}`;
     const tabCls = d.tab === '국내산업뉴스' ? 'b-ind'
       : (d.tab === '국내통상뉴스' ? 'b-dom'
       : (d.tab === '해외통상뉴스' ? 'b-ga'
       : (d.tab === '조사기관 공고' ? 'b-tr' : 'b-tt')));
     const kwBadges = (d.keywords || []).map(k => `<span class="badge b-kw">${esc(k)}</span>`).join('');
     const dayBadge = d.crawl_date ? `<span class="badge b-day">📅 ${esc(fmtDate(d.crawl_date))}</span>` : '';
-    const bmKey = d.url || d.title;
+    const hiddenBadge = isHidden ? `<span class="badge b-hidden">🙈 숨김됨</span>` : '';
     const bmBtnHtml = activeMode === 'local'
       ? `<button class="bm-btn" data-bm="${esc(bmKey)}" title="북마크 해제" aria-label="북마크 해제">★</button>`
-      : '';
+      : (isHidden
+        ? `<button class="bm-btn off" data-bm="${esc(bmKey)}" data-hidden="1" title="숨김 해제 및 일간 북마크 복구" aria-label="숨김 해제">☆</button>`
+        : `<button class="bm-btn" data-bm="${esc(bmKey)}" data-hidden="0" title="북마크 해제 및 주간호에서 숨기기" aria-label="북마크 해제 및 숨기기">★</button>`);
     const aiText = String(d.ai_summary || '').trim();
     let summaryHtml = '';
     if (aiText) {
-      const sents = aiText.split(/\r?\n+/).map(s => s.trim()).filter(Boolean);
-      const paragraph = sents.join(' ');
+      const allLines = aiText.split(/\r?\n+/).map(s => s.trim()).filter(Boolean);
+      const impactLines = allLines.filter(s => s.startsWith('📌') || s.startsWith('한국기업'));
+      const mainLines = allLines.filter(s => !impactLines.includes(s));
+      const paragraph = mainLines.join(' ');
+      let impactHtml = '';
+      if (impactLines.length) {
+        const rawImp = impactLines[impactLines.length - 1].replace(/^📌\s*/, '').trim();
+        const colonIdx = rawImp.indexOf(':');
+        if (colonIdx > 0) {
+          const lbl = rawImp.slice(0, colonIdx).trim();
+          const val = rawImp.slice(colonIdx + 1).trim();
+          impactHtml = `<div class="ai-impact-line">📌 <b>${esc(lbl)}:</b> ${esc(val)}</div>`;
+        } else {
+          impactHtml = `<div class="ai-impact-line">📌 <b>한국기업·포스코 그룹 영향:</b> ${esc(rawImp)}</div>`;
+        }
+      }
       const excerptHtml = d.summary
         ? `<details class="orig-excerpt"><summary>원문 발췌 보기</summary><div style="margin-top:4px;">${esc(d.summary)}</div></details>`
         : '';
       summaryHtml = `
         <div class="ai-summary-box">
           <div class="ai-summary-head">
-            <span>✨ Gemini 3문장 기사 요약</span>
+            <span>✨ Gemini 5문장 기사 요약</span>
             <span style="opacity:.8;">${paragraph.length}자</span>
           </div>
           <p class="ai-summary-text">${esc(paragraph)}</p>
+          ${impactHtml}
         </div>
         ${excerptHtml}`;
     } else if (d.summary) {
@@ -755,6 +975,7 @@ function render() {
     return `
       <article class="${cardCls}">
         <div class="card-top">
+          ${hiddenBadge}
           <span class="badge ${impBadgeCls}">${impBadgeLbl}</span>
           <span class="badge ${tabCls}">${esc(d.tab || '뉴스')}</span>
           ${d.category ? `<span class="badge b-cat">${esc(d.category)}</span>` : ''}
@@ -774,19 +995,31 @@ function render() {
       </article>`;
   }).join('');
 
-  if (activeMode === 'local') {
-    cardsEl.querySelectorAll('.bm-btn').forEach(btn => {
-      btn.onclick = () => {
-        const k = btn.dataset.bm;
+  cardsEl.querySelectorAll('.bm-btn').forEach(btn => {
+    btn.onclick = () => {
+      const k = btn.dataset.bm;
+      if (activeMode === 'local') {
         bookmarks.delete(k);
         saveBookmarks();
-        localItems = localItems.filter(it => (it.url || it.title) !== k);
+        localItems = localItems.filter(it => itemKey(it) !== k);
         document.getElementById('localCountBadge').textContent = String(localItems.length);
-        showToast('북마크가 해제되었습니다.');
         render();
-      };
-    });
-  }
+        showToast('북마크가 해제되었습니다.', () => {
+          bookmarks.add(k);
+          saveBookmarks();
+          syncLocalItemsFromCache();
+          render();
+          showToast('북마크가 복구되었습니다.');
+        });
+      } else {
+        if (btn.dataset.hidden === '1') {
+          restorePublishedItem(k, true);
+        } else {
+          hidePublishedItem(k);
+        }
+      }
+    };
+  });
 }
 
 function buildWeeklyPayload() {
@@ -827,6 +1060,38 @@ function downloadWeeklyJson() {
   showToast(`${filename} 저장 완료! 실행_주간뉴스발행.bat을 실행해 주세요.`);
 }
 
+function downloadEditedWeeklyJson() {
+  if (!currentEdition) {
+    showToast('저장할 발행 주간호가 없습니다.');
+    return;
+  }
+  const visibleItems = getPublishedVisibleItems();
+  if (!visibleItems.length) {
+    showToast('남아 있는 기사가 0건입니다. 최소 1건 이상 남겨 주세요.');
+    return;
+  }
+  const now = new Date();
+  const pubAt = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')} KST`;
+  const weekId = getCurrentWeekId() || `${currentEdition.start_date || ''}_${currentEdition.end_date || ''}`;
+  const payload = {
+    ...currentEdition,
+    week_id: weekId,
+    published_at: pubAt,
+    count: visibleItems.length,
+    items: visibleItems,
+  };
+  const filename = `weekly_${weekId}.json`;
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  showToast(`수정본 ${filename} (${visibleItems.length}건) 저장 완료! 실행_주간뉴스발행.bat을 실행해 주세요.`);
+}
+
 function exportExcel(items, label) {
   if (!items.length) { showToast('내보낼 기사가 없습니다.'); return; }
   if (typeof XLSX === 'undefined') { showToast('엑셀 라이브러리 로드 실패'); return; }
@@ -840,7 +1105,7 @@ function exportExcel(items, label) {
     '언론사/기관': d.outlet || '',
     '발행일시': d.date || '',
     '기사제목': d.title || '',
-    'AI 3문장 요약': String(d.ai_summary || '').replace(/\r?\n+/g, ' '),
+    'AI 5문장 요약': String(d.ai_summary || '').replace(/\r?\n+/g, ' '),
     '요약': d.summary || '',
     '원문 링크': d.url || '',
   }));
@@ -939,13 +1204,20 @@ document.getElementById('btnDownloadWeeklyJson').onclick = downloadWeeklyJson;
 document.getElementById('btnExportExcelLocal').onclick = () => exportExcel(localItems, `${localStartDate}_${localEndDate}`);
 document.getElementById('btnCopyMdLocal').onclick = () => copyMarkdown(localItems, document.getElementById('pubTitleInput').value.trim());
 
+document.getElementById('btnSaveEditedWeeklyJson').onclick = downloadEditedWeeklyJson;
+document.getElementById('btnToggleShowHidden').onclick = () => {
+  showHiddenPublished = !showHiddenPublished;
+  render();
+};
+document.getElementById('btnRestoreAllHidden').onclick = restoreAllHiddenForCurrentEdition;
+
 document.getElementById('btnExportExcelPub').onclick = () => {
   if (!currentEdition) return showToast('발행된 주간호가 없습니다.');
-  exportExcel(currentEdition.items || [], currentEdition.week_id);
+  exportExcel(getPublishedVisibleItems(), currentEdition.week_id);
 };
 document.getElementById('btnCopyMdPub').onclick = () => {
   if (!currentEdition) return showToast('발행된 주간호가 없습니다.');
-  copyMarkdown(currentEdition.items || [], currentEdition.title);
+  copyMarkdown(getPublishedVisibleItems(), currentEdition.title);
 };
 document.getElementById('btnCopyShareLink').onclick = async () => {
   if (!currentEdition) return showToast('공유할 주간호가 없습니다.');
@@ -964,6 +1236,7 @@ document.getElementById('sortSelect').onchange = e => { sortBy = e.target.value;
 
 // Init
 (async function init() {
+  loadHiddenMap();
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
   }
