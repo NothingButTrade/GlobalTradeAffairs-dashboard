@@ -372,7 +372,7 @@
           <span>연도</span>
           <select id="yearSelect"></select>
         </div>
-        <a class="nav-btn" href="./uk-cbam.html">🇬🇧 UK CBAM (준비 중)</a>
+        <a class="nav-btn" href="./uk-cbam.html">🇬🇧 UK CBAM (UKA)</a>
       </div>
     </div>
   </header>
@@ -597,19 +597,9 @@
       document.getElementById('updatedMeta').textContent = `업데이트: ${rawData.generatedAt}`;
 
       const isProv = k.currentCbamStatus === '잠정';
+      const prevTitle = yd.ruleType === 'quarterly' ? '이전 분기 EU CBAM 인증서 가격' : '이전 주 EU CBAM 인증서 가격';
+      const hasPrev = k.prevCbamPrice !== null && k.prevCbamPrice !== undefined;
       document.getElementById('kpiGrid').innerHTML = `
-        <div class="kpi-card accent-blue">
-          <div class="kpi-label">
-            <span>최신 EUA 경매가격</span>
-            <span class="badge badge-region-${k.latestEuaRegion}">${k.latestEuaRegion}</span>
-          </div>
-          <div class="kpi-value">${fmtEur(k.latestEuaPrice)}</div>
-          <div class="kpi-sub">
-            <span>${k.latestEuaDate}</span>
-            <span>직전 대비 ${fmtDiff(k.latestEuaDiff, null)}</span>
-          </div>
-        </div>
-
         <div class="kpi-card ${isProv ? 'accent-amber' : 'accent-emerald'}">
           <div class="kpi-label">
             <span>현재 EU CBAM 인증서 가격</span>
@@ -622,14 +612,15 @@
           </div>
         </div>
 
-        <div class="kpi-card accent-emerald">
+        <div class="kpi-card accent-blue">
           <div class="kpi-label">
-            <span>${yd.year}년 연간 가중평균</span>
-            <span class="badge badge-confirmed">누적</span>
+            <span>${prevTitle}</span>
+            <span class="badge badge-confirmed">${hasPrev ? k.prevCbamLabel : '-'}</span>
           </div>
-          <div class="kpi-value">${fmtEur(k.annualWeightedAvg)}</div>
+          <div class="kpi-value">${fmtEur(k.prevCbamPrice)}</div>
           <div class="kpi-sub">
-            <span>${yd.year}년 전체 경매 가중평균</span>
+            <span>${hasPrev ? k.prevCbamRange : '이전 기간 데이터 없음'}</span>
+            ${hasPrev ? `<span>직전 대비 ${fmtDiff(k.prevCbamDiff, null)}</span>` : ''}
           </div>
         </div>
 
@@ -641,6 +632,17 @@
           <div class="kpi-value" style="font-size:22px;">${fmtEur(k.yearMinPrice)} ~ ${fmtEur(k.yearMaxPrice)}</div>
           <div class="kpi-sub">
             <span>최저 ${k.yearMinDate.slice(5)} · 최고 ${k.yearMaxDate.slice(5)}</span>
+          </div>
+        </div>
+
+        <div class="kpi-card accent-emerald">
+          <div class="kpi-label">
+            <span>${yd.year}년 연간 가중평균</span>
+            <span class="badge badge-confirmed">누적</span>
+          </div>
+          <div class="kpi-value">${fmtEur(k.annualWeightedAvg)}</div>
+          <div class="kpi-sub">
+            <span>최신 EUA ${fmtEur(k.latestEuaPrice)} (${k.latestEuaDate.slice(5)})</span>
           </div>
         </div>
       `;

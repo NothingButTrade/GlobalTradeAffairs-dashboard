@@ -116,22 +116,8 @@
     }
     .section-box.news-box { border-top: 4px solid var(--news-accent); }
     .section-box.remedy-box { border-top: 4px solid var(--remedy-accent); }
-    .section-box.quota-box { border-top: 4px solid var(--quota-accent); grid-column: 1 / -1; }
-    .quota-box .card-list {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-    .section-box.cbam-box { border-top: 4px solid var(--cbam-accent); grid-column: 1 / -1; }
-    .cbam-box .card-list {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-    @media (max-width: 900px) {
-      .quota-box .card-list,
-      .cbam-box .card-list { grid-template-columns: 1fr; }
-    }
+    .section-box.quota-box { border-top: 4px solid var(--quota-accent); }
+    .section-box.cbam-box { border-top: 4px solid var(--cbam-accent); }
 
     .section-header {
       display: flex;
@@ -483,12 +469,12 @@
             <span class="card-arrow">→</span>
           </a>
 
-          <a class="menu-card placeholder-card" href="./uk-cbam.html">
+          <a class="menu-card" href="./uk-cbam.html">
             <div class="card-left">
               <div class="card-emoji">🇬🇧</div>
               <div class="card-info">
-                <h3>UK CBAM 인증서 (UKA) <span class="pill pill-amber">준비 중</span></h3>
-                <p>UK ETS(UKA) 경매가격 추이 및 영국 CBAM 인증서 가격 트렌드 (추후 구성 예정)</p>
+                <h3>UK CBAM 인증서 (UKA) <span class="pill pill-emerald">사용 가능</span></h3>
+                <p>UK ETS(UKA) Auction Clearing 가격 추이 및 분기별 산술평균 UK CBAM 인증서 가격 트렌드</p>
                 <div class="card-meta" id="ukCbamMeta"></div>
               </div>
             </div>
@@ -601,10 +587,12 @@
         const ukcRes = await fetch('./data/cbam/uk_cbam_meta.json?v=' + Date.now());
         if (ukcRes.ok) {
           const ukc = await ukcRes.json();
-          if (ukc.fileDate) {
+          if (ukc.latestDate) {
             document.getElementById('ukCbamMeta').innerHTML =
-              `<span class="pill">수집 파일 기준: ${ukc.fileDate}</span>` +
-              `<span class="pill pill-amber">화면 구성 예정</span>`;
+              `<span class="pill">최신 경매일: ${ukc.latestDate}</span>` +
+              `<span class="pill pill-blue">UKA £${Number(ukc.latestUkaPrice).toFixed(2)}</span>` +
+              `<span class="pill pill-emerald">CBAM ${ukc.currentCbamLabel} £${Number(ukc.currentCbamPrice).toFixed(2)}</span>`;
+            heroParts.push(`UKA 기준: ${ukc.latestDate}`);
           }
         }
       } catch (e) {}

@@ -1,7 +1,12 @@
 {
-  "status": "placeholder",
+  "status": "active",
   "latestYear": 2026,
+  "latestDate": "2026-12-02",
   "fileDate": "2026-12-05",
-  "sourceFile": "2026_UKA_Auction_20261205.xlsx",
-  "generatedAt": "2026-12-06 16:01:31"
+  "latestUkaPrice": 61.95,
+  "currentCbamPrice": 62.33,
+  "currentCbamLabel": "4Q (잠정)",
+  "currentCbamStatus": "잠정",
+  "ruleType": "quarterly",
+  "generatedAt": "2026-12-06 16:29:42"
 }
