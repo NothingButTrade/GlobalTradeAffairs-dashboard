@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EU CBAM 인증서 대시보드 (EUA)</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#065f46" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --light: #64748b;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'Segoe UI', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #064e3b 55%, #047857 100%);
+      color: #fff;
+      padding: 20px 20px 22px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.2);
+    }
+    .hero-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .hero-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #fff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      transition: background 0.15s;
+    }
+    .nav-btn:hover { background: rgba(255, 255, 255, 0.25); }
+    .hero h1 {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+    .hero-sub {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.84);
+      margin-top: 2px;
+    }
+    .hero-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .ctrl-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+    }
+    .ctrl-pill select {
+      background: #0f172a;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 20px 18px 60px;
+    }
+
+    /* Rule Banner */
+    .rule-banner {
+      background: var(--emerald-soft);
+      border: 1px solid #a7f3d0;
+      border-left: 4px solid var(--emerald);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13px;
+      color: #065f46;
+    }
+    .rule-banner strong { font-weight: 800; }
+    .rule-badge {
+      display: inline-block;
+      background: #059669;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-right: 6px;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 960px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .kpi-grid { grid-template-columns: 1fr; } }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-card.accent-blue { border-top: 3px solid var(--primary); }
+    .kpi-card.accent-emerald { border-top: 3px solid var(--emerald); }
+    .kpi-card.accent-amber { border-top: 3px solid var(--amber); }
+    .kpi-card.accent-slate { border-top: 3px solid #475569; }
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .kpi-value {
+      font-size: 26px;
+      font-weight: 800;
+      margin: 6px 0 4px;
+      letter-spacing: -0.5px;
+      color: var(--text);
+    }
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Cards */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .panel-title h2 {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 800;
+    }
+    .panel-title p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--light);
+    }
+
+    /* Filter pills */
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .filter-btn:hover {
+      border-color: #94a3b8;
+      color: var(--text);
+    }
+    .filter-btn.active {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #fff;
+    }
+
+    /* Chart */
+    .chart-wrap {
+      position: relative;
+      height: 390px;
+      width: 100%;
+    }
+    @media (max-width: 640px) {
+      .chart-wrap { height: 310px; }
+    }
+
+    /* Badges & diffs */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .badge-confirmed { background: #d1fae5; color: #065f46; }
+    .badge-provisional { background: #fef3c7; color: #92400e; }
+    .badge-region { background: #e2e8f0; color: #334155; }
+    .badge-region-EU { background: #dbeafe; color: #1d4ed8; }
+    .badge-region-DE { background: #f3e8ff; color: #6b21a8; }
+    .badge-region-PL { background: #ffe4e6; color: #be123c; }
+
+    .diff-up { color: #dc2626; font-weight: 700; }
+    .diff-down { color: #2563eb; font-weight: 700; }
+    .diff-flat { color: var(--light); font-weight: 600; }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .table-wrap.scrollable {
+      max-height: 460px;
+      overflow-y: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    thead th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: #f8fafc;
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 12px;
+      text-align: left;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    tbody td {
+      padding: 10px 14px;
+      border-bottom: 1px solid #f1f5f9;
+      white-space: nowrap;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: #f8fafc; }
+    tbody tr.clickable-row { cursor: pointer; }
+    tbody tr.selected-row { background: #ecfdf5; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .price-strong { font-weight: 800; color: var(--text); }
+    .cbam-strong { font-weight: 800; color: #047857; }
+    .cbam-prov { font-weight: 800; color: #b45309; }
+
+    .table-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .table-select {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 12px;
+      color: var(--light);
+    }
+    .error-box {
+      background: var(--red-soft);
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      padding: 16px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-left">
+        <a class="nav-btn" href="./index.html">🏠 홈</a>
+        <div>
+          <h1>🇪🇺 EU CBAM 인증서 대시보드 (EUA)</h1>
+          <div class="hero-sub" id="heroSub">데이터 불러오는 중...</div>
+        </div>
+      </div>
+      <div class="hero-controls">
+        <div class="ctrl-pill">
+          <span>연도</span>
+          <select id="yearSelect"></select>
+        </div>
+        <a class="nav-btn" href="./uk-cbam.html">🇬🇧 UK CBAM (준비 중)</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="mainContainer">
+    <div class="rule-banner" id="ruleBanner">
+      <div>
+        <span class="rule-badge" id="ruleBadge">산정 기준</span>
+        <span id="ruleText">산정 기준 로딩 중...</span>
+      </div>
+      <div id="updatedMeta" style="font-size:12px; opacity:0.85;"></div>
+    </div>
+
+    <!-- KPI Cards -->
+    <section class="kpi-grid" id="kpiGrid"></section>
+
+    <!-- Main Chart -->
+    <section class="panel">
+      <div class="panel-header">
+        <div class="panel-title">
+          <h2 id="chartTitle">📈 EUA Auction Clearing 가격 및 EU CBAM 인증서 가격 추이</h2>
+          <p id="chartSub">단위: EUR / tCO₂ · 분기 버튼을 선택해 특정 기간을 확대할 수 있습니다.</p>
+        </div>
+        <div class="filter-group" id="quarterFilterGroup"></div>
+      </div>
+      <div class="chart-wrap">
+        <canvas id="cbamChart"></canvas>
+      </div>
+    </section>
+
+    <!-- Period Summary Table -->
+    <section class="panel">
+      <div class="panel-header">
+        <div class="panel-title">
+          <h2 id="periodTableTitle">📊 분기별 EU CBAM 인증서 가격 요약</h2>
+          <p id="periodTableSub">행을 클릭하면 해당 기간의 차트와 하단 경매 이력이 필터링됩니다.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>구분</th>
+              <th>적용 기간</th>
+              <th class="num">EU CBAM 인증서 가격</th>
+              <th class="num">직전 대비</th>
+              <th class="num">EUA 최저가</th>
+              <th class="num">EUA 최고가</th>
+              <th>상태 · 산정 기준</th>
+            </tr>
+          </thead>
+          <tbody id="periodTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Auction Price History Table -->
+    <section class="panel">
+      <div class="panel-header">
+        <div class="panel-title">
+          <h2>📋 EUA Auction Clearing 가격 이력</h2>
+          <p id="detailCountText">경매일별 EUA 경매가격과 적용 EU CBAM 인증서 가격 비교</p>
+        </div>
+        <div class="table-controls">
+          <select class="table-select" id="regionFilter">
+            <option value="ALL">지역: 전체</option>
+            <option value="EU">EU</option>
+            <option value="DE">DE</option>
+            <option value="PL">PL</option>
+          </select>
+          <select class="table-select" id="sortOrder">
+            <option value="desc">최신순</option>
+            <option value="asc">과거순</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-wrap scrollable">
+        <table>
+          <thead>
+            <tr>
+              <th>경매일</th>
+              <th>구분</th>
+              <th>지역</th>
+              <th class="num">EUA Auction Clearing 가격</th>
+              <th class="num">EU CBAM 인증서 가격</th>
+              <th class="num">차이 (EUA - CBAM)</th>
+            </tr>
+          </thead>
+          <tbody id="detailTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      데이터 출처: EEX EUA Primary Market Auction · EU CBAM 인증서 가격은 경매가격·물량 가중평균 기준으로 자동 산출됩니다.
+    </div>
+  </main>
+
+  <script>
+    let rawData = null;
+    let activeYear = null;
+    let activeQuarter = 'ALL';
+    let activeRegion = 'ALL';
+    let sortOrder = 'desc';
+    let chartInstance = null;
+
+    const fmtEur = v => (v === null || v === undefined ? '-' : `€${Number(v).toFixed(2)}`);
+
+    function fmtDiff(diff, pct) {
+      if (diff === null || diff === undefined) return '<span class="diff-flat">-</span>';
+      const sign = diff > 0 ? '+' : '';
+      const cls = diff > 0 ? 'diff-up' : (diff < 0 ? 'diff-down' : 'diff-flat');
+      const pctStr = (pct !== null && pct !== undefined) ? ` (${sign}${pct.toFixed(2)}%)` : '';
+      return `<span class="${cls}">${sign}€${diff.toFixed(2)}${pctStr}</span>`;
+    }
+
+    function fmtSpread(val) {
+      if (val === null || val === undefined) return '<span class="diff-flat">-</span>';
+      const sign = val > 0 ? '+' : '';
+      const cls = val > 0 ? 'diff-up' : (val < 0 ? 'diff-down' : 'diff-flat');
+      return `<span class="${cls}">${sign}€${val.toFixed(2)}</span>`;
+    }
+
+    // 차트 내 분기 구분선 및 분기 CBAM 가격 라벨 플러그인
+    const quarterOverlayPlugin = {
+      id: 'quarterOverlay',
+      afterDatasetsDraw(chart) {
+        const meta = chart.options.plugins.quarterOverlay;
+        if (!meta || meta.ruleType !== 'quarterly' || !meta.segments || !meta.segments.length) return;
+
+        const { ctx, chartArea: { top, bottom }, scales: { x, y } } = chart;
+        ctx.save();
+
+        meta.segments.forEach((seg, idx) => {
+          const xStart = x.getPixelForValue(seg.startIdx);
+          const xEnd = x.getPixelForValue(seg.endIdx);
+          const yVal = y.getPixelForValue(seg.cbamPrice);
+
+          // 분기 시작 세로 구분선 (첫 구간 제외)
+          if (idx > 0) {
+            ctx.beginPath();
+            ctx.setLineDash([4, 4]);
+            ctx.strokeStyle = 'rgba(148, 163, 184, 0.55)';
+            ctx.lineWidth = 1;
+            ctx.moveTo(xStart, top);
+            ctx.lineTo(xStart, bottom);
+            ctx.stroke();
+            ctx.setLineDash([]);
+          }
+
+          // 구간 중앙에 CBAM 가격 배지 표시
+          const midX = (xStart + xEnd) / 2;
+          const isProv = seg.status === '잠정';
+          const text = `${seg.label} €${seg.cbamPrice.toFixed(2)}`;
+          ctx.font = '700 11px "Malgun Gothic", "Segoe UI", sans-serif';
+          const textW = ctx.measureText(text).width;
+          const padX = 7;
+          const boxW = textW + padX * 2;
+          const boxH = 20;
+          const boxX = Math.max(chart.chartArea.left + 4, Math.min(midX - boxW / 2, chart.chartArea.right - boxW - 4));
+          const boxY = Math.max(top + 4, yVal - boxH - 8);
+
+          ctx.fillStyle = isProv ? 'rgba(254, 243, 199, 0.95)' : 'rgba(209, 250, 229, 0.95)';
+          ctx.strokeStyle = isProv ? '#d97706' : '#059669';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.roundRect(boxX, boxY, boxW, boxH, 6);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = isProv ? '#92400e' : '#065f46';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(text, boxX + boxW / 2, boxY + boxH / 2 + 0.5);
+        });
+
+        ctx.restore();
+      }
+    };
+
+    function getYearData() {
+      return rawData.years[activeYear];
+    }
+
+    function renderYearSelect() {
+      const sel = document.getElementById('yearSelect');
+      sel.innerHTML = rawData.availableYears
+        .map(y => `<option value="${y}" ${y === activeYear ? 'selected' : ''}>${y}년</option>`)
+        .join('');
+    }
+
+    function renderQuarterButtons() {
+      const yd = getYearData();
+      const quartersPresent = [...new Set(yd.series.map(s => s.quarter))].sort((a, b) => a - b);
+      const grp = document.getElementById('quarterFilterGroup');
+      const items = [{ val: 'ALL', label: `전체 (${yd.year})` }]
+        .concat(quartersPresent.map(q => ({ val: String(q), label: `${q}Q` })));
+
+      grp.innerHTML = items.map(it =>
+        `<button class="filter-btn ${activeQuarter === it.val ? 'active' : ''}" data-q="${it.val}">${it.label}</button>`
+      ).join('');
+
+      grp.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeQuarter = btn.dataset.q;
+          renderQuarterButtons();
+          renderChart();
+          renderPeriodTable();
+          renderDetailTable();
+        });
+      });
+    }
+
+    function renderHeaderAndKpi() {
+      const yd = getYearData();
+      const k = yd.kpi;
+
+      document.getElementById('heroSub').textContent =
+        `${yd.ruleLabel} · 최신 경매일 ${yd.latestDate} (파일 기준 ${yd.fileDate})`;
+      document.getElementById('ruleBadge').textContent = yd.ruleLabel;
+      document.getElementById('ruleText').textContent = yd.ruleDescription;
+      document.getElementById('updatedMeta').textContent = `업데이트: ${rawData.generatedAt}`;
+
+      const isProv = k.currentCbamStatus === '잠정';
+      document.getElementById('kpiGrid').innerHTML = `
+        <div class="kpi-card accent-blue">
+          <div class="kpi-label">
+            <span>최신 EUA 경매가격</span>
+            <span class="badge badge-region-${k.latestEuaRegion}">${k.latestEuaRegion}</span>
+          </div>
+          <div class="kpi-value">${fmtEur(k.latestEuaPrice)}</div>
+          <div class="kpi-sub">
+            <span>${k.latestEuaDate}</span>
+            <span>직전 대비 ${fmtDiff(k.latestEuaDiff, null)}</span>
+          </div>
+        </div>
+
+        <div class="kpi-card ${isProv ? 'accent-amber' : 'accent-emerald'}">
+          <div class="kpi-label">
+            <span>현재 EU CBAM 인증서 가격</span>
+            <span class="badge ${isProv ? 'badge-provisional' : 'badge-confirmed'}">${k.currentCbamLabel}</span>
+          </div>
+          <div class="kpi-value">${fmtEur(k.currentCbamPrice)}</div>
+          <div class="kpi-sub">
+            <span>${k.currentCbamRange}</span>
+            <span>직전 대비 ${fmtDiff(k.currentCbamDiff, null)}</span>
+          </div>
+        </div>
+
+        <div class="kpi-card accent-emerald">
+          <div class="kpi-label">
+            <span>${yd.year}년 연간 가중평균</span>
+            <span class="badge badge-confirmed">누적</span>
+          </div>
+          <div class="kpi-value">${fmtEur(k.annualWeightedAvg)}</div>
+          <div class="kpi-sub">
+            <span>${yd.year}년 전체 경매 가중평균</span>
+          </div>
+        </div>
+
+        <div class="kpi-card accent-slate">
+          <div class="kpi-label">
+            <span>${yd.year}년 EUA 최저 ~ 최고</span>
+            <span class="badge badge-region">Range</span>
+          </div>
+          <div class="kpi-value" style="font-size:22px;">${fmtEur(k.yearMinPrice)} ~ ${fmtEur(k.yearMaxPrice)}</div>
+          <div class="kpi-sub">
+            <span>최저 ${k.yearMinDate.slice(5)} · 최고 ${k.yearMaxDate.slice(5)}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function getFilteredSeries() {
+      const yd = getYearData();
+      if (activeQuarter === 'ALL') return yd.series;
+      return yd.series.filter(s => String(s.quarter) === activeQuarter);
+    }
+
+    function renderChart() {
+      const yd = getYearData();
+      const series = getFilteredSeries();
+      const labels = series.map(s => s.date);
+      const euaValues = series.map(s => s.euaPrice);
+
+      // 확정 CBAM vs 잠정 CBAM 분리 (마지막 진행 중 분기를 점선/주황으로 명확히 구분)
+      const confirmedCbam = series.map(s => (s.cbamStatus === '잠정' ? null : s.cbamPrice));
+      const provisionalCbam = series.map(s => (s.cbamStatus === '잠정' ? s.cbamPrice : null));
+      const hasProvisional = provisionalCbam.some(v => v !== null);
+
+      // 분기별 오버레이 세그먼트 계산
+      const segments = [];
+      if (yd.ruleType === 'quarterly') {
+        const byQ = new Map();
+        series.forEach((s, idx) => {
+          if (!byQ.has(s.quarter)) {
+            byQ.set(s.quarter, {
+              quarter: s.quarter,
+              label: s.cbamStatus === '잠정' ? `${s.quarter}Q 잠정` : `${s.quarter}Q`,
+              cbamPrice: s.cbamPrice,
+              status: s.cbamStatus,
+              startIdx: idx,
+              endIdx: idx
+            });
+          } else {
+            byQ.get(s.quarter).endIdx = idx;
+          }
+        });
+        byQ.forEach(v => segments.push(v));
+      }
+
+      const datasets = [
+        {
+          label: 'EUA Auction Clearing 가격 (€)',
+          data: euaValues,
+          borderColor: '#2563eb',
+          backgroundColor: 'rgba(37, 99, 235, 0.08)',
+          borderWidth: 2,
+          fill: true,
+          tension: 0.15,
+          pointRadius: series.length > 70 ? 0 : 2.5,
+          pointHoverRadius: 5,
+          pointBackgroundColor: '#2563eb',
+          order: 3
+        },
+        {
+          label: yd.ruleType === 'quarterly' ? 'EU CBAM 인증서 가격 (분기 확정)' : 'EU CBAM 인증서 가격 (전주 가중평균)',
+          data: confirmedCbam,
+          borderColor: '#059669',
+          backgroundColor: 'transparent',
+          borderWidth: 3,
+          stepped: 'before',
+          pointRadius: 0,
+          pointHoverRadius: 4,
+          spanGaps: false,
+          order: 1
+        }
+      ];
+
+      if (hasProvisional) {
+        datasets.push({
+          label: 'EU CBAM 인증서 가격 (마지막 분기 잠정·지난주까지)',
+          data: provisionalCbam,
+          borderColor: '#d97706',
+          backgroundColor: 'transparent',
+          borderWidth: 3,
+          borderDash: [7, 4],
+          stepped: 'before',
+          pointRadius: 0,
+          pointHoverRadius: 4,
+          spanGaps: false,
+          order: 2
+        });
+      }
+
+      const ctx = document.getElementById('cbamChart').getContext('2d');
+      if (chartInstance) chartInstance.destroy();
+
+      chartInstance = new Chart(ctx, {
+        type: 'line',
+        data: { labels, datasets },
+        plugins: [quarterOverlayPlugin],
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            quarterOverlay: { ruleType: yd.ruleType, segments },
+            legend: {
+              position: 'top',
+              align: 'start',
+              labels: {
+                usePointStyle: true,
+                boxWidth: 10,
+                padding: 16,
+                font: { size: 12, weight: 'bold' }
+              }
+            },
+            tooltip: {
+              backgroundColor: 'rgba(15, 23, 42, 0.92)',
+              padding: 12,
+              titleFont: { size: 12.5, weight: 'bold' },
+              bodyFont: { size: 12 },
+              callbacks: {
+                title(items) {
+                  const idx = items[0].dataIndex;
+                  const row = series[idx];
+                  return `${row.date} (${row.periodLabel} · ${row.region})`;
+                },
+                label(item) {
+                  if (item.raw === null || item.raw === undefined) return null;
+                  return ` ${item.dataset.label}: €${Number(item.raw).toFixed(2)}`;
+                },
+                afterBody(items) {
+                  const idx = items[0].dataIndex;
+                  const row = series[idx];
+                  if (row.spread === null || row.spread === undefined) return '';
+                  const sign = row.spread > 0 ? '+' : '';
+                  return `\n 차이 (EUA - CBAM): ${sign}€${row.spread.toFixed(2)}`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: {
+                maxTicksLimit: 12,
+                color: '#64748b',
+                font: { size: 11 },
+                callback(val) {
+                  const d = this.getLabelForValue(val);
+                  return d ? d.slice(5) : '';
+                }
+              }
+            },
+            y: {
+              grid: { color: '#f1f5f9' },
+              ticks: {
+                color: '#64748b',
+                font: { size: 11.5 },
+                callback: v => `€${v}`
+              },
+              grace: '8%'
+            }
+          }
+        }
+      });
+    }
+
+    function renderPeriodTable() {
+      const yd = getYearData();
+      const isQ = yd.ruleType === 'quarterly';
+      document.getElementById('periodTableTitle').textContent =
+        isQ ? `📊 ${yd.year}년 분기별 EU CBAM 인증서 가격 요약` : `📊 ${yd.year}년 주차별 EU CBAM 인증서 가격 요약`;
+      document.getElementById('periodTableSub').textContent =
+        isQ
+          ? '분기별 EUA 경매가격·물량 가중평균 결과입니다. 행을 클릭하면 해당 분기로 필터링됩니다.'
+          : '전주(월~일) EUA 경매 가중평균이 금주 EU CBAM 인증서 가격으로 적용됩니다.';
+
+      const rows = isQ ? yd.periods : [...yd.periods].reverse();
+      const tbody = document.getElementById('periodTableBody');
+      tbody.innerHTML = rows.map(p => {
+        const isProv = p.status === '잠정';
+        const isSelected = isQ && activeQuarter === String(p.quarter);
+        return `
+          <tr class="${isQ ? 'clickable-row' : ''} ${isSelected ? 'selected-row' : ''}" data-q="${p.quarter}">
+            <td><strong>${p.label}</strong></td>
+            <td>${p.periodRange}</td>
+            <td class="num ${isProv ? 'cbam-prov' : 'cbam-strong'}">${fmtEur(p.cbamPrice)}</td>
+            <td class="num">${fmtDiff(p.prevDiff, p.prevDiffPct)}</td>
+            <td class="num">${fmtEur(p.minPrice)}</td>
+            <td class="num">${fmtEur(p.maxPrice)}</td>
+            <td>
+              <span class="badge ${isProv ? 'badge-provisional' : 'badge-confirmed'}">${p.status}</span>
+              <span style="color:var(--muted); font-size:12px; margin-left:6px;">${p.note}</span>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      if (isQ) {
+        tbody.querySelectorAll('tr.clickable-row').forEach(tr => {
+          tr.addEventListener('click', () => {
+            const q = tr.dataset.q;
+            activeQuarter = (activeQuarter === q) ? 'ALL' : q;
+            renderQuarterButtons();
+            renderChart();
+            renderPeriodTable();
+            renderDetailTable();
+          });
+        });
+      }
+    }
+
+    function renderDetailTable() {
+      let rows = getFilteredSeries();
+      if (activeRegion !== 'ALL') {
+        rows = rows.filter(r => r.region === activeRegion);
+      }
+      const sorted = sortOrder === 'desc' ? [...rows].reverse() : [...rows];
+
+      document.getElementById('detailCountText').textContent =
+        `조회 건수: ${sorted.length}건 · 경매일별 EUA 경매가격과 적용 EU CBAM 인증서 가격 비교`;
+
+      const tbody = document.getElementById('detailTableBody');
+      tbody.innerHTML = sorted.map(r => {
+        const isProv = r.cbamStatus === '잠정';
+        const regCls = ['EU', 'DE', 'PL'].includes(r.region) ? `badge-region-${r.region}` : 'badge-region';
+        return `
+          <tr>
+            <td><strong>${r.date}</strong></td>
+            <td>${r.periodLabel}${isProv ? ' <span class="badge badge-provisional">잠정</span>' : ''}</td>
+            <td><span class="badge ${regCls}">${r.region}</span></td>
+            <td class="num price-strong">${fmtEur(r.euaPrice)}</td>
+            <td class="num ${isProv ? 'cbam-prov' : 'cbam-strong'}">${fmtEur(r.cbamPrice)}</td>
+            <td class="num">${fmtSpread(r.spread)}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderAll() {
+      renderYearSelect();
+      renderHeaderAndKpi();
+      renderQuarterButtons();
+      renderChart();
+      renderPeriodTable();
+      renderDetailTable();
+    }
+
+    document.getElementById('yearSelect').addEventListener('change', e => {
+      activeYear = e.target.value;
+      activeQuarter = 'ALL';
+      renderAll();
+    });
+    document.getElementById('regionFilter').addEventListener('change', e => {
+      activeRegion = e.target.value;
+      renderDetailTable();
+    });
+    document.getElementById('sortOrder').addEventListener('change', e => {
+      sortOrder = e.target.value;
+      renderDetailTable();
+    });
+
+    async function init() {
+      try {
+        const res = await fetch('./data/cbam/eu_cbam_dashboard.json?v=' + Date.now());
+        if (!res.ok) throw new Error('CBAM 데이터 파일을 불러올 수 없습니다.');
+        rawData = await res.json();
+        activeYear = rawData.defaultYear || rawData.availableYears[0];
+        renderAll();
+      } catch (err) {
+        document.getElementById('mainContainer').innerHTML =
+          `<div class="error-box">⚠️ ${err.message}<br/>7. EUA scrapper의 <code>build_cbam_pwa.py</code>를 먼저 실행해 데이터를 생성해 주세요.</div>`;
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>

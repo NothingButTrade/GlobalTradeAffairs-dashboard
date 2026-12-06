@@ -24,6 +24,8 @@
       --remedy-soft: #f0fdfa;
       --quota-accent: #4f46e5;
       --quota-soft: #eef2ff;
+      --cbam-accent: #059669;
+      --cbam-soft: #ecfdf5;
       --radius: 16px;
       --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
       --shadow-hover: 0 10px 26px rgba(15, 23, 42, 0.12);
@@ -120,8 +122,15 @@
       grid-template-columns: 1fr 1fr;
       gap: 14px;
     }
+    .section-box.cbam-box { border-top: 4px solid var(--cbam-accent); grid-column: 1 / -1; }
+    .cbam-box .card-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
     @media (max-width: 900px) {
-      .quota-box .card-list { grid-template-columns: 1fr; }
+      .quota-box .card-list,
+      .cbam-box .card-list { grid-template-columns: 1fr; }
     }
 
     .section-header {
@@ -150,6 +159,7 @@
     .news-box .section-icon { background: var(--news-soft); }
     .remedy-box .section-icon { background: var(--remedy-soft); }
     .quota-box .section-icon { background: var(--quota-soft); }
+    .cbam-box .section-icon { background: var(--cbam-soft); }
 
     .section-title h2 {
       margin: 0;
@@ -193,6 +203,9 @@
     }
     .quota-box .menu-card:hover {
       border-color: #a5b4fc;
+    }
+    .cbam-box .menu-card:hover {
+      border-color: #6ee7b7;
     }
     .menu-card.placeholder-card {
       background: #fafafa;
@@ -251,6 +264,7 @@
     .pill-blue { background: #dbeafe; color: #1d4ed8; }
     .pill-teal { background: #ccfbf1; color: #0f766e; }
     .pill-indigo { background: #e0e7ff; color: #4338ca; }
+    .pill-emerald { background: #d1fae5; color: #065f46; }
     .pill-amber { background: #fef3c7; color: #92400e; }
 
     .card-arrow {
@@ -269,6 +283,9 @@
     }
     .quota-box .menu-card:hover .card-arrow {
       color: var(--quota-accent);
+    }
+    .cbam-box .menu-card:hover .card-arrow {
+      color: var(--cbam-accent);
     }
 
     .footer-note {
@@ -440,6 +457,45 @@
           </a>
         </div>
       </section>
+
+      <!-- 4. CBAM 인증서 대시보드 -->
+      <section class="section-box cbam-box">
+        <div class="section-header">
+          <div class="section-title">
+            <div class="section-icon">🌿</div>
+            <div>
+              <h2>CBAM 인증서 대시보드</h2>
+              <span>EU(EUA) · UK(UKA) 배출권 경매가격 및 CBAM 인증서 가격 트렌드</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-list">
+          <a class="menu-card" href="./eu-cbam.html">
+            <div class="card-left">
+              <div class="card-emoji">🇪🇺</div>
+              <div class="card-info">
+                <h3>EU CBAM 인증서 (EUA) <span class="pill pill-emerald">사용 가능</span></h3>
+                <p>EUA Auction Clearing 가격 추이 및 분기별(2026)·주간별(2027~) 가중평균 EU CBAM 인증서 가격 트렌드</p>
+                <div class="card-meta" id="euCbamMeta"></div>
+              </div>
+            </div>
+            <span class="card-arrow">→</span>
+          </a>
+
+          <a class="menu-card placeholder-card" href="./uk-cbam.html">
+            <div class="card-left">
+              <div class="card-emoji">🇬🇧</div>
+              <div class="card-info">
+                <h3>UK CBAM 인증서 (UKA) <span class="pill pill-amber">준비 중</span></h3>
+                <p>UK ETS(UKA) 경매가격 추이 및 영국 CBAM 인증서 가격 트렌드 (추후 구성 예정)</p>
+                <div class="card-meta" id="ukCbamMeta"></div>
+              </div>
+            </div>
+            <span class="card-arrow">→</span>
+          </a>
+        </div>
+      </section>
     </div>
 
     <div class="footer-note">
@@ -526,6 +582,30 @@
             `<span class="pill pill-indigo">${u.activeQuarter} ${u.currRate}% (누적 ${u.cumRate}%)</span>` +
             `<span class="pill pill-amber">🔴 소진완료 ${u.exhaustedCount}건</span>`;
           heroParts.push(`UK TRQ 기준: ${u.latestDate}`);
+        }
+      } catch (e) {}
+
+      try {
+        const cRes = await fetch('./data/cbam/eu_cbam_meta.json?v=' + Date.now());
+        if (cRes.ok) {
+          const c = await cRes.json();
+          document.getElementById('euCbamMeta').innerHTML =
+            `<span class="pill">최신 경매일: ${c.latestDate}</span>` +
+            `<span class="pill pill-blue">EUA €${Number(c.latestEuaPrice).toFixed(2)}</span>` +
+            `<span class="pill pill-emerald">CBAM ${c.currentCbamLabel} €${Number(c.currentCbamPrice).toFixed(2)}</span>`;
+          heroParts.push(`EUA 기준: ${c.latestDate}`);
+        }
+      } catch (e) {}
+
+      try {
+        const ukcRes = await fetch('./data/cbam/uk_cbam_meta.json?v=' + Date.now());
+        if (ukcRes.ok) {
+          const ukc = await ukcRes.json();
+          if (ukc.fileDate) {
+            document.getElementById('ukCbamMeta').innerHTML =
+              `<span class="pill">수집 파일 기준: ${ukc.fileDate}</span>` +
+              `<span class="pill pill-amber">화면 구성 예정</span>`;
+          }
         }
       } catch (e) {}
 
