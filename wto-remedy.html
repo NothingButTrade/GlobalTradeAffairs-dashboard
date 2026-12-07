@@ -425,10 +425,10 @@
       dominant-baseline: middle;
       font-weight: 600;
     }
-    #wtoWorldMap .lbl.sel-green { fill: #064e3b; font-weight: 800; }
-    #wtoWorldMap .lbl.sel-blue { fill: #0b1b33; font-weight: 800; }
-    #wtoWorldMap .lbl.cp-blue { fill: #1d4e89; }
-    #wtoWorldMap .lbl.cp-green { fill: #166534; }
+    #wtoWorldMap .lbl.sel-gray { fill: #1e293b; font-weight: 800; }
+    #wtoWorldMap .lbl.sel-navy { fill: #0a224a; font-weight: 800; }
+    #wtoWorldMap .lbl.cp-navy { fill: #153b75; }
+    #wtoWorldMap .lbl.cp-gray { fill: #334155; }
     .map-zoom {
       position: absolute;
       right: 10px;
@@ -982,7 +982,7 @@
         <div class="card-header">
           <div>
             <h2 class="card-title">🌍 국가별 규제 현황</h2>
-            <p class="card-subtitle">제소국은 녹색 계열, 피소국은 남색 계열로 표시됩니다. 국가를 클릭하면 상대국이 반대 계열 색상으로 강조되며 하단 상세 테이블이 자동 필터링됩니다.</p>
+            <p class="card-subtitle">제소국은 회색 계열, 피소국은 진한 남색 계열로 표시됩니다. 국가를 클릭하면 상대국이 반대 계열 색상으로 강조되며 하단 상세 테이블이 자동 필터링됩니다.</p>
           </div>
           <div class="sub-tabs">
             <button class="sub-tab active" id="btnRankReporting" onclick="setCountryRankMode('reporting')">제소국 기준</button>
@@ -1528,10 +1528,10 @@
     // ==================== WTO WORLD CHOROPLETH MAP ====================
     const SVGNS = 'http://www.w3.org/2000/svg';
     const MAP_BINS = [1, 2, 5, 10, 20, 50];
-    // 제소국(규제국): 녹색 계열 (옅은 녹색 → 진한 녹색)
-    const MAP_GREEN_COL = ['#E6ECF3', '#DCFCE7', '#A7E9BC', '#64D18C', '#2EB364', '#168544', '#0B532A'];
-    // 피소국(수출국): 남색 계열 (옅은 파랑 → 진한 남색)
-    const MAP_BLUE_COL  = ['#E6ECF3', '#C9DAEC', '#9DBEDD', '#6A9BC9', '#3D75B0', '#1D4E89', '#0F3566'];
+    // 제소국: 중간단계 회색 계열 (옅은 회색 → 중간/진한 회색)
+    const MAP_GRAY_COL = ['#E6ECF3', '#CBD5E1', '#94A3B8', '#64748B', '#475569', '#334155', '#1E293B'];
+    // 피소국: 진한 남색 계열 (옅은 남색 → 진한 남색)
+    const MAP_NAVY_COL = ['#E6ECF3', '#BFDBFE', '#93B4DF', '#5B86BF', '#2B5B9C', '#153B75', '#0A224A'];
     const EU27_ISOS = [
       'AUT','BEL','BGR','HRV','CYP','CZE','DNK','EST','FIN','FRA','DEU','GRC',
       'HUN','IRL','ITA','LVA','LTU','LUX','MLT','NLD','POL','PRT','ROU','SVK','SVN','ESP','SWE'
@@ -1869,7 +1869,7 @@
         const relLabel = isRep
           ? `${esc(wtoMapState.selectedLabel)}이(가) 제소`
           : `${esc(wtoMapState.selectedLabel)}을(를) 제소`;
-        const tipColor = isRep ? '#93c5fd' : '#86efac';
+        const tipColor = isRep ? '#93c5fd' : '#cbd5e1';
         html += `<br><span style="color:${tipColor};">${relLabel}: <b>${wtoMapState.cp[iso]}</b>건</span>`;
       }
 
@@ -1932,9 +1932,9 @@
       wtoMapState.selectedLabel = activeVal || '';
 
       const hasSel = selectedIsos.size > 0;
-      const primaryPal = isRep ? MAP_GREEN_COL : MAP_BLUE_COL;
-      const cpPal = isRep ? MAP_BLUE_COL : MAP_GREEN_COL;
-      const selFill = isRep ? '#168544' : '#0F3566';
+      const primaryPal = isRep ? MAP_GRAY_COL : MAP_NAVY_COL;
+      const cpPal = isRep ? MAP_NAVY_COL : MAP_GRAY_COL;
+      const selFill = isRep ? '#475569' : '#0A224A';
 
       document.querySelectorAll('#wtoWorldMap .c').forEach(p => {
         const iso = p.dataset.iso;
@@ -1962,10 +1962,10 @@
         const iso = t.dataset.iso;
         const isSelLbl = iso === 'EUU' ? (isoOfWtoCountry(activeVal) === 'EUU') : selectedIsos.has(iso);
         const isCpLbl = iso === 'EUU' ? EU27_ISOS.some(e => !!cp[e]) : !!cp[iso];
-        t.classList.toggle('sel-green', isSelLbl && isRep);
-        t.classList.toggle('sel-blue', isSelLbl && !isRep);
-        t.classList.toggle('cp-blue', isCpLbl && !isSelLbl && isRep);
-        t.classList.toggle('cp-green', isCpLbl && !isSelLbl && !isRep);
+        t.classList.toggle('sel-gray', isSelLbl && isRep);
+        t.classList.toggle('sel-navy', isSelLbl && !isRep);
+        t.classList.toggle('cp-navy', isCpLbl && !isSelLbl && isRep);
+        t.classList.toggle('cp-gray', isCpLbl && !isSelLbl && !isRep);
       });
 
       const selBox = document.getElementById('wtoMapSel');

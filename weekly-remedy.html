@@ -151,6 +151,13 @@
   tr:nth-child(even) td { background:#f8fafc; }
   .st-ok { color:#15803d; font-weight:700; }
   .st-warn { color:#b91c1c; font-weight:700; }
+  .period-bar {
+    background:#fff; border:1px solid var(--border); border-radius:12px;
+    padding:10px 14px; margin-bottom:14px;
+    font-size:13px; font-weight:700; color:var(--primary);
+    display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+    box-shadow:0 1px 4px rgba(15,23,42,.05);
+  }
 </style>
 </head>
 <body>
@@ -161,7 +168,6 @@
       <div class="sub">조사개시 · 잠정조치 · 최종판정 전용 | 생성시각: 2026-12-06 20:39 KST | 기준파일: 주간_무역구제_crawling_20261206.xlsx</div>
     </div>
     <div class="topbar-right">
-      <div class="period-pill">📅 수집 기간: 2026-11-29 ~ 2026-12-06 (공고일: 2026-11-30 ~ 2026-12-03)</div>
       <a class="nav-switch-btn" href="./index.html">🏠 홈</a>
       <a class="nav-switch-btn" href="./daily-news.html">📰 일간 뉴스</a>
       <a class="nav-switch-btn" href="./weekly-news.html">⭐ 주간 뉴스</a>
@@ -170,6 +176,7 @@
 </header>
 
 <main class="wrap">
+  <section class="period-bar">📅 <span>수집 기간: 2026-11-29 ~ 2026-12-06 (공고일: 2026-11-30 ~ 2026-12-03)</span></section>
   <section class="kpi-grid" id="kpiGrid"></section>
   <section class="summary-box" id="summaryBox"></section>
 
