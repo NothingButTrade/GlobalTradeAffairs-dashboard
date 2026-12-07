@@ -961,8 +961,8 @@
             <select id="fCategory"><option value="">전체 품목</option></select>
           </div>
           <div class="field">
-            <label for="fYear">연도 (개시/발효)</label>
-            <select id="fYear"><option value="">전체 연도</option></select>
+            <label for="fYear">년도 (개시/발효)</label>
+            <select id="fYear"><option value="">전체 년도</option></select>
           </div>
           <div class="field">
             <label for="fSearch">제품명 / ID 검색</label>
@@ -982,11 +982,11 @@
         <div class="card-header">
           <div>
             <h2 class="card-title">🌍 국가별 규제 현황</h2>
-            <p class="card-subtitle">제소국(규제국)은 녹색 계열, 피소국(대상국)은 남색 계열로 표시됩니다. 국가를 클릭하면 상대국이 반대 계열 색상으로 강조되며 하단 상세 테이블이 자동 필터링됩니다.</p>
+            <p class="card-subtitle">제소국은 녹색 계열, 피소국은 남색 계열로 표시됩니다. 국가를 클릭하면 상대국이 반대 계열 색상으로 강조되며 하단 상세 테이블이 자동 필터링됩니다.</p>
           </div>
           <div class="sub-tabs">
-            <button class="sub-tab active" id="btnRankReporting" onclick="setCountryRankMode('reporting')">제소국(규제국) 기준</button>
-            <button class="sub-tab" id="btnRankExporter" onclick="setCountryRankMode('exporter')">피소국(수출국) 기준</button>
+            <button class="sub-tab active" id="btnRankReporting" onclick="setCountryRankMode('reporting')">제소국 기준</button>
+            <button class="sub-tab" id="btnRankExporter" onclick="setCountryRankMode('exporter')">피소국 기준</button>
           </div>
         </div>
         <div class="map-wrap" id="wtoMapWrap">
@@ -1306,7 +1306,7 @@
       populateSelect(document.getElementById('fReporting'), reportings, '전체 규제국', portalState.reporting);
       populateSelect(document.getElementById('fExporter'), exporters, '전체 대상국', portalState.exporter);
       populateSelect(document.getElementById('fCategory'), categories, '전체 품목 분류', portalState.category);
-      populateSelect(document.getElementById('fYear'), years, '전체 연도', portalState.year);
+      populateSelect(document.getElementById('fYear'), years, '전체 년도', portalState.year);
 
       portalState.page = 1;
       initWtoWorldMap();
@@ -1995,7 +1995,7 @@
         legHtml += `<span class="map-sw-item"><span class="map-sw" style="background:${selFill};border:2px solid #0b1b33;"></span>선택 ${isRep ? '제소국' : '피소국'}</span>`;
         legHtml += `<span class="map-sw-item"><span class="map-sw" style="background:#EDF0F4;"></span>관련 없음</span>`;
       } else {
-        legHtml += `<span class="map-legend-title">${isRep ? '제소국(규제국)' : '피소국(수출국)'} 규제 건수:</span>`;
+        legHtml += `<span class="map-legend-title">${isRep ? '제소국' : '피소국'} 규제 건수:</span>`;
         legHtml += lab.map((l, i) =>
           `<span class="map-sw-item"><span class="map-sw" style="background:${primaryPal[i]}"></span>${l}</span>`
         ).join('');
@@ -2109,7 +2109,7 @@
       if (portalState.reporting) chips.push({ label: `규제국: ${portalState.reporting}`, clear: () => { portalState.reporting = ''; document.getElementById('fReporting').value = ''; applyPortalFilters(); } });
       if (portalState.exporter) chips.push({ label: `대상국: ${portalState.exporter}`, clear: () => { portalState.exporter = ''; document.getElementById('fExporter').value = ''; applyPortalFilters(); } });
       if (portalState.category) chips.push({ label: `품목: ${portalState.category}`, clear: () => { portalState.category = ''; document.getElementById('fCategory').value = ''; applyPortalFilters(); } });
-      if (portalState.year) chips.push({ label: `연도: ${portalState.year}`, clear: () => { portalState.year = ''; document.getElementById('fYear').value = ''; applyPortalFilters(); } });
+      if (portalState.year) chips.push({ label: `년도: ${portalState.year}`, clear: () => { portalState.year = ''; document.getElementById('fYear').value = ''; applyPortalFilters(); } });
       if (portalState.search) chips.push({ label: `검색: "${portalState.search}"`, clear: () => { portalState.search = ''; document.getElementById('fSearch').value = ''; applyPortalFilters(); } });
 
       const el = document.getElementById('portalActiveChips');

@@ -45,6 +45,30 @@
   }
   .excel-open-btn:hover { background:rgba(255,255,255,0.26); }
 
+  /* 일간호 선택 & 엑셀 열기 바 (주간 통상 뉴스 패널과 동일 톤) */
+  .daily-picker-bar {
+    background:#fff; border:1px solid var(--border); border-radius:12px;
+    padding:10px 14px; margin-bottom:12px;
+    box-shadow:0 1px 4px rgba(15,23,42,.05);
+    display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+  }
+  .daily-picker-label {
+    font-size:13px; font-weight:800; color:var(--primary); white-space:nowrap;
+  }
+  .daily-picker-bar .date-select {
+    background:#f8fafc; color:#0f172a; border:1px solid #cbd5e1;
+    border-radius:8px; padding:6px 10px; font-size:13px; font-weight:700;
+    cursor:pointer; outline:none; min-width:140px;
+  }
+  .daily-picker-bar .date-select:focus { border-color:var(--accent); }
+  .daily-excel-btn {
+    background:#fff; color:#1e293b; border:1px solid #cbd5e1;
+    border-radius:8px; padding:6px 11px; font-size:12.5px; font-weight:700;
+    cursor:pointer; display:inline-flex; align-items:center; gap:4px;
+    transition:.15s;
+  }
+  .daily-excel-btn:hover { background:#f1f5f9; border-color:#94a3b8; }
+
   /* Primary 5-Tab Bar (헤더 내부 통합, 한 줄에 5개 탭 모두 표시) */
   .main-tabs {
     background:#fff; border-bottom:2px solid var(--border);
@@ -292,9 +316,6 @@
   <div class="topbar-inner">
     <div class="topbar-row">
       <div class="topbar-left">
-        <select id="dateSelect" class="date-select" aria-label="날짜별 엑셀 선택"></select>
-        <label class="excel-open-btn" for="excelFileInput" title="PC의 다른 일간_dashboard_YYYYMMDD.xlsx 파일 직접 열기">📂 엑셀 열기</label>
-        <input id="excelFileInput" type="file" accept=".xlsx,.xls" style="display:none;" />
         <div class="brand">
           <h1>일간 통상 뉴스</h1>
           <div class="sub" id="subHeader">엑셀 기준: 일간_dashboard_20261207.xlsx (2026-12-07 10:40 KST)</div>
@@ -320,6 +341,14 @@
 
   <!-- 메인 기사 피드 뷰 -->
   <div id="feedView">
+    <!-- 일간호 선택 & 엑셀 열기 컨트롤 -->
+    <section class="daily-picker-bar" aria-label="일간호 선택">
+      <span class="daily-picker-label">📅 일간호 선택</span>
+      <select id="dateSelect" class="date-select" aria-label="날짜별 엑셀 선택"></select>
+      <label class="daily-excel-btn" for="excelFileInput" title="PC의 다른 일간_dashboard_YYYYMMDD.xlsx 파일 직접 열기">📂 엑셀 열기</label>
+      <input id="excelFileInput" type="file" accept=".xlsx,.xls" style="display:none;" />
+    </section>
+
     <!-- 현재 탭 전체 핵심 요약 5문단 -->
     <section class="tab-summary-box" id="tabSummaryBox"></section>
 

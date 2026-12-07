@@ -693,7 +693,7 @@ async function loadLocalStarredItems() {
   // 기본 제목 자동 채우기 (비어있거나 자동 생성 패턴일 때)
   const titleEl = document.getElementById('pubTitleInput');
   if (!titleEl.value.trim() || titleEl.dataset.auto === '1') {
-    titleEl.value = `주간 핵심 뉴스 (${fmtDate(localStartDate)} ~ ${fmtDate(localEndDate)})`;
+    titleEl.value = `주간 뉴스 (${fmtDate(localStartDate)} ~ ${fmtDate(localEndDate)})`;
     titleEl.dataset.auto = '1';
   }
   render();
@@ -812,7 +812,7 @@ function renderEditionBanner() {
     ? `<div class="edition-note">📝 ${esc(currentEdition.editor_note)}</div>`
     : '';
   banner.innerHTML = `
-    <h2>📌 ${esc(currentEdition.title || ('주간 핵심 뉴스 (' + period + ')'))}</h2>
+    <h2>📌 ${esc(currentEdition.title || ('주간 뉴스 (' + period + ')'))}</h2>
     <div class="edition-meta">수집 기간: ${esc(period)} · 총 ${visibleItems.length}건${esc(hiddenNote)}${esc(pubAt)}</div>
     ${noteHtml}`;
 
@@ -1159,7 +1159,7 @@ function buildWeeklyPayload() {
   const start = localStartDate || (availableDates[availableDates.length - 1] || '');
   const end = localEndDate || (availableDates[0] || '');
   const weekId = `${start}_${end}`;
-  const title = document.getElementById('pubTitleInput').value.trim() || `주간 핵심 뉴스 (${fmtDate(start)} ~ ${fmtDate(end)})`;
+  const title = document.getElementById('pubTitleInput').value.trim() || `주간 뉴스 (${fmtDate(start)} ~ ${fmtDate(end)})`;
   const note = document.getElementById('pubNoteInput').value.trim();
   const now = new Date();
   const pubAt = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')} KST`;
@@ -1257,7 +1257,7 @@ async function copyMarkdown(items, title) {
     if (!byTab.has(t)) byTab.set(t, []);
     byTab.get(t).push(it);
   }
-  const lines = [`# ${title || '주간 핵심 뉴스'} (${items.length}건)`, ''];
+  const lines = [`# ${title || '주간 뉴스'} (${items.length}건)`, ''];
   for (const t of [...MAIN_TABS, ...[...byTab.keys()].filter(k => !MAIN_TABS.includes(k))]) {
     const grp = byTab.get(t);
     if (!grp || !grp.length) continue;

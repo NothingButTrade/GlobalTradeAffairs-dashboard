@@ -565,7 +565,7 @@
         </div>
         <div class="hero-meta-row">
           <div class="ctrl-pill">
-            <span>TRQ 연도</span>
+            <span>TRQ 년도</span>
             <strong id="trqYearLabel">-</strong>
           </div>
           <div class="ctrl-pill">
@@ -635,8 +635,8 @@
       <div class="card">
         <div class="card-header">
           <div>
-            <h2 class="card-title">제품군별 당기 소진율 vs TRQ 연도 누적 소진율 비교</h2>
-            <p class="card-desc">TRQ 연도(3Q 시작 ~ 2Q 종료) 기준 · 점선은 당기 시간 경과율(%)을 나타냅니다.</p>
+            <h2 class="card-title">제품군별 당기 소진율 vs TRQ 년도 누적 소진율 비교</h2>
+            <p class="card-desc">TRQ 년도(3Q 시작 ~ 2Q 종료) 기준 · 점선은 당기 시간 경과율(%)을 나타냅니다.</p>
           </div>
           <div class="filter-bar" style="margin:0">
             <button class="chip active" id="ovChartMajorBtn" onclick="setOvChartMode('major')">주요 판재·STS (12개)</button>
@@ -1466,7 +1466,7 @@
         qMatches.push({ label: '누적(3Q~)', rate: r0.cum_rate, used: r0.cum_used, amt: r0.cum_initial });
 
         document.getElementById('lkBarTitle').textContent = `${r0.country} · ${r0.product_label} 분기별 & 누적 비교`;
-        document.getElementById('lkBarDesc').textContent = 'TRQ 연도(3Q~2Q) 분기별 소진율 및 누적 소진율';
+        document.getElementById('lkBarDesc').textContent = 'TRQ 년도(3Q~2Q) 분기별 소진율 및 누적 소진율';
 
         charts.lookupBar = new Chart(document.getElementById('lookupBarChart'), {
           type: 'bar',

@@ -830,8 +830,8 @@
             <select id="cStatus"><option value="">전체 상태</option></select>
           </div>
           <div class="field">
-            <label for="cYear">연도 (최신 공고)</label>
-            <select id="cYear"><option value="">전체 연도</option></select>
+            <label for="cYear">년도 (최신 공고)</label>
+            <select id="cYear"><option value="">전체 년도</option></select>
           </div>
           <div class="field">
             <label for="cSearch">제품명 / Case# / 업체 검색</label>
@@ -990,8 +990,8 @@
             <select id="nStage"><option value="">전체 단계</option></select>
           </div>
           <div class="field">
-            <label for="nYear">연도 (시행/공고)</label>
-            <select id="nYear"><option value="">전체 연도</option></select>
+            <label for="nYear">년도 (시행/공고)</label>
+            <select id="nYear"><option value="">전체 년도</option></select>
           </div>
           <div class="field">
             <label for="nSearch">공고문 / 제품명 / Case# 검색</label>
@@ -1021,8 +1021,8 @@
         <div class="card" style="margin-bottom:0;">
           <div class="card-header">
             <div>
-              <h2 class="card-title">📅 연도별 공고 추이 (최근 12년)</h2>
-              <p class="card-subtitle">연도를 클릭하면 해당 연도 공고만 필터링됩니다.</p>
+              <h2 class="card-title">📅 년도별 공고 추이 (최근 12년)</h2>
+              <p class="card-subtitle">년도를 클릭하면 해당 년도 공고만 필터링됩니다.</p>
             </div>
           </div>
           <div class="bar-list" id="noticeYearChart"></div>
@@ -1225,7 +1225,7 @@
         populateSelect('cTarget', caseState.records.map(r => r.tc), '전체 피소국');
         populateSelect('cCategory', caseState.records.map(r => r.pc), '전체 품목');
         populateSelect('cStatus', caseState.records.map(r => r.ps), '전체 상태');
-        populateSelect('cYear', caseState.records.map(r => r.yr), '전체 연도', true);
+        populateSelect('cYear', caseState.records.map(r => r.yr), '전체 년도', true);
 
         initCaseWorldMap();
         drawCaseMapLabels();
@@ -1256,7 +1256,7 @@
         populateSelect('nTarget', noticeState.records.map(r => r.tc), '전체 피소국');
         populateSelect('nCategory', noticeState.records.map(r => r.pc), '전체 품목');
         populateSelect('nStage', noticeState.records.map(r => r.sg), '전체 단계');
-        populateSelect('nYear', noticeState.records.map(r => r.yr), '전체 연도', true);
+        populateSelect('nYear', noticeState.records.map(r => r.yr), '전체 년도', true);
         noticesLoaded = true;
       })();
       return noticesLoadingPromise;
@@ -2057,7 +2057,7 @@
       if (caseState.target) chips.push({ label: `피소국: ${caseState.target}`, clear: () => { caseState.target = ''; document.getElementById('cTarget').value = ''; applyCaseFilters(); } });
       if (caseState.category) chips.push({ label: `품목: ${shortCat(caseState.category)}`, clear: () => { caseState.category = ''; document.getElementById('cCategory').value = ''; applyCaseFilters(); } });
       if (caseState.status) chips.push({ label: `상태: ${caseState.status}`, clear: () => { caseState.status = ''; document.getElementById('cStatus').value = ''; applyCaseFilters(); } });
-      if (caseState.year) chips.push({ label: `연도: ${caseState.year}`, clear: () => { caseState.year = ''; document.getElementById('cYear').value = ''; applyCaseFilters(); } });
+      if (caseState.year) chips.push({ label: `년도: ${caseState.year}`, clear: () => { caseState.year = ''; document.getElementById('cYear').value = ''; applyCaseFilters(); } });
       if (caseState.search) chips.push({ label: `검색: "${caseState.search}"`, clear: () => { caseState.search = ''; document.getElementById('cSearch').value = ''; applyCaseFilters(); } });
 
       renderChipsEl('caseActiveChips', chips);
@@ -2319,7 +2319,7 @@
       if (noticeState.target) chips.push({ label: `피소국: ${noticeState.target}`, clear: () => { noticeState.target = ''; document.getElementById('nTarget').value = ''; applyNoticeFilters(); } });
       if (noticeState.category) chips.push({ label: `품목: ${shortCat(noticeState.category)}`, clear: () => { noticeState.category = ''; document.getElementById('nCategory').value = ''; applyNoticeFilters(); } });
       if (noticeState.stage) chips.push({ label: `단계: ${noticeState.stage}`, clear: () => { noticeState.stage = ''; document.getElementById('nStage').value = ''; applyNoticeFilters(); } });
-      if (noticeState.year) chips.push({ label: `연도: ${noticeState.year}`, clear: () => { noticeState.year = ''; document.getElementById('nYear').value = ''; applyNoticeFilters(); } });
+      if (noticeState.year) chips.push({ label: `년도: ${noticeState.year}`, clear: () => { noticeState.year = ''; document.getElementById('nYear').value = ''; applyNoticeFilters(); } });
       if (noticeState.search) chips.push({ label: `검색: "${noticeState.search}"`, clear: () => { noticeState.search = ''; document.getElementById('nSearch').value = ''; applyNoticeFilters(); } });
       renderChipsEl('noticeActiveChips', chips);
     }
