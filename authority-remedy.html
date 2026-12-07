@@ -366,10 +366,8 @@
       dominant-baseline: middle;
       font-weight: 600;
     }
-    #caseWorldMap .lbl.sel { fill: #0b1b33; font-weight: 800; }
-    #caseWorldMap .lbl.sel-orange { fill: #7e3b06; font-weight: 800; }
-    #caseWorldMap .lbl.cp-blue { fill: #1d4e89; }
-    #caseWorldMap .lbl.cp-orange { fill: #9a3412; }
+    #caseWorldMap .lbl.sel { fill: #064e3b; font-weight: 800; }
+    #caseWorldMap .lbl.cp { fill: #9a3412; }
     .map-zoom {
       position: absolute;
       right: 10px;
@@ -851,7 +849,7 @@
         <div class="card-header">
           <div>
             <h2 class="card-title">🌍 국가별 규제 현황</h2>
-            <p class="card-subtitle">제소국은 오렌지색 계열, 피소국은 파란색 계열로 표시됩니다. 국가를 클릭하면 상대국이 반대 계열 색상으로 강조되며 하단 상세 목록이 자동 필터링됩니다.</p>
+            <p class="card-subtitle">국가별 규제 건수를 녹색 그라데이션으로 표시합니다. 국가를 클릭하면 상대국이 주황 음영으로 강조되며 하단 상세 목록이 자동 필터링됩니다.</p>
           </div>
           <div class="sub-tabs">
             <button class="sub-tab active" id="btnRankReporting" onclick="setCountryRankMode('reporting')">제소국 기준</button>
@@ -1407,10 +1405,10 @@
     // ==================== WORLD CHOROPLETH MAP ====================
     const SVGNS = 'http://www.w3.org/2000/svg';
     const MAP_BINS = [1, 2, 5, 10, 20, 50];
-    // 제소국: 오렌지색 계열 (옅은 오렌지색 → 진한 오렌지색)
-    const MAP_ORANGE_COL = ['#E6ECF3', '#FCE3C8', '#F9C38E', '#F3A057', '#E07B24', '#B85A0E', '#7E3B06'];
-    // 피소국: 파란색 계열 (옅은 파랑 → 진한 남색)
-    const MAP_BLUE_COL   = ['#E6ECF3', '#C9DAEC', '#9DBEDD', '#6A9BC9', '#3D75B0', '#1D4E89', '#0F3566'];
+    // 기본 지도 쉐이딩: 녹색 계열 (옅은 녹색 → 진한 녹색)
+    const MAP_GREEN_COL  = ['#E6ECF3', '#DCFCE7', '#A7E9BC', '#64D18C', '#2EB364', '#168544', '#0B532A'];
+    // 국가 선택 시 상대국 강조: 오렌지색 계열
+    const MAP_CP_COL     = ['#E6ECF3', '#FCE3C8', '#F9C38E', '#F3A057', '#E07B24', '#B85A0E', '#7E3B06'];
     const EU27_ISOS = [
       'AUT','BEL','BGR','HRV','CYP','CZE','DNK','EST','FIN','FRA','DEU','GRC',
       'HUN','IRL','ITA','LVA','LTU','LUX','MLT','NLD','POL','PRT','ROU','SVK','SVN','ESP','SWE'
@@ -1801,8 +1799,7 @@
         const relLabel = isRep
           ? `${esc(mapState.selectedLabel)}이(가) 제소`
           : `${esc(mapState.selectedLabel)}을(를) 제소`;
-        const tipColor = isRep ? '#93c5fd' : '#fdba74';
-        html += `<br><span style="color:${tipColor};">${relLabel}: <b>${mapState.cp[iso]}</b>건</span>`;
+        html += `<br><span style="color:#fdba74;">${relLabel}: <b>${mapState.cp[iso]}</b>건</span>`;
       }
 
       const rel = mapState.pool.filter(r => {
@@ -1880,9 +1877,9 @@
       mapState.globalCount = globalCount;
 
       const hasSel = selectedIsos.size > 0;
-      const primaryPal = isRep ? MAP_ORANGE_COL : MAP_BLUE_COL;
-      const cpPal = isRep ? MAP_BLUE_COL : MAP_ORANGE_COL;
-      const selFill = isRep ? '#D96B16' : '#0F3566';
+      const primaryPal = MAP_GREEN_COL;
+      const cpPal = MAP_CP_COL;
+      const selFill = '#168544';
 
       document.querySelectorAll('#caseWorldMap .c').forEach(p => {
         const iso = p.dataset.iso;
@@ -1910,10 +1907,8 @@
         const iso = t.dataset.iso;
         const isSelLbl = iso === 'EUU' ? (activeVal === 'EU' || activeVal === 'EU(스페인 제외)') : selectedIsos.has(iso);
         const isCpLbl = iso === 'EUU' ? EU27_ISOS.some(e => !!cp[e]) : !!cp[iso];
-        t.classList.toggle('sel', isSelLbl && !isRep);
-        t.classList.toggle('sel-orange', isSelLbl && isRep);
-        t.classList.toggle('cp-blue', isCpLbl && !isSelLbl && isRep);
-        t.classList.toggle('cp-orange', isCpLbl && !isSelLbl && !isRep);
+        t.classList.toggle('sel', isSelLbl);
+        t.classList.toggle('cp', isCpLbl && !isSelLbl);
       });
 
       // Selected badge inside map
