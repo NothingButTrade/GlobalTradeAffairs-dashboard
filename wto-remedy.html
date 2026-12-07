@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WTO 무역구제 대시보드 (Portal &amp; Semiannual Report)</title>
+  <title>WTO 무역구제 현황 (Portal &amp; Semiannual Report)</title>
   <script src="./data/world_map.js"></script>
   <style>
     :root {
@@ -426,9 +426,9 @@
       font-weight: 600;
     }
     #wtoWorldMap .lbl.sel { fill: #0b1b33; font-weight: 800; }
-    #wtoWorldMap .lbl.sel-red { fill: #7f1d1d; font-weight: 800; }
+    #wtoWorldMap .lbl.sel-orange { fill: #7e3b06; font-weight: 800; }
     #wtoWorldMap .lbl.cp-blue { fill: #1d4e89; }
-    #wtoWorldMap .lbl.cp-red { fill: #991b1b; }
+    #wtoWorldMap .lbl.cp-orange { fill: #9a3412; }
     .map-zoom {
       position: absolute;
       right: 10px;
@@ -892,7 +892,7 @@
     <div class="brand">
       <div class="brand-icon">W</div>
       <div>
-        <h1>WTO 무역구제 대시보드</h1>
+        <h1>WTO 무역구제 현황</h1>
         <p>국가·품목별 규제 현황 개요 및 상세 조회 / Semiannual Report 링크</p>
       </div>
     </div>
@@ -982,7 +982,7 @@
         <div class="card-header">
           <div>
             <h2 class="card-title">🌍 국가별 규제 현황</h2>
-            <p class="card-subtitle">제소국(규제국)은 빨간색 계열, 피소국(대상국)은 파란색 계열로 표시됩니다. 국가를 클릭하면 상대국이 반대 계열 색상으로 강조되며 하단 상세 테이블이 자동 필터링됩니다.</p>
+            <p class="card-subtitle">제소국(규제국)은 오렌지색 계열, 피소국(대상국)은 파란색 계열로 표시됩니다. 국가를 클릭하면 상대국이 반대 계열 색상으로 강조되며 하단 상세 테이블이 자동 필터링됩니다.</p>
           </div>
           <div class="sub-tabs">
             <button class="sub-tab active" id="btnRankReporting" onclick="setCountryRankMode('reporting')">제소국(규제국) 기준</button>
@@ -1528,10 +1528,10 @@
     // ==================== WTO WORLD CHOROPLETH MAP ====================
     const SVGNS = 'http://www.w3.org/2000/svg';
     const MAP_BINS = [1, 2, 5, 10, 20, 50];
-    // 제소국(규제국): 빨간색 계열 (옅은 붉은색 → 진한 붉은색)
-    const MAP_RED_COL  = ['#E6ECF3', '#FDE2E2', '#F9BABA', '#F28B8B', '#E04F4F', '#B91C1C', '#7F1D1D'];
+    // 제소국(규제국): 오렌지색 계열 (옅은 오렌지색 → 진한 오렌지색)
+    const MAP_ORANGE_COL = ['#E6ECF3', '#FCE3C8', '#F9C38E', '#F3A057', '#E07B24', '#B85A0E', '#7E3B06'];
     // 피소국(수출국): 파란색 계열 (옅은 파랑 → 진한 남색)
-    const MAP_BLUE_COL = ['#E6ECF3', '#C9DAEC', '#9DBEDD', '#6A9BC9', '#3D75B0', '#1D4E89', '#0F3566'];
+    const MAP_BLUE_COL   = ['#E6ECF3', '#C9DAEC', '#9DBEDD', '#6A9BC9', '#3D75B0', '#1D4E89', '#0F3566'];
     const EU27_ISOS = [
       'AUT','BEL','BGR','HRV','CYP','CZE','DNK','EST','FIN','FRA','DEU','GRC',
       'HUN','IRL','ITA','LVA','LTU','LUX','MLT','NLD','POL','PRT','ROU','SVK','SVN','ESP','SWE'
@@ -1869,7 +1869,7 @@
         const relLabel = isRep
           ? `${esc(wtoMapState.selectedLabel)}이(가) 제소`
           : `${esc(wtoMapState.selectedLabel)}을(를) 제소`;
-        const tipColor = isRep ? '#93c5fd' : '#fca5a5';
+        const tipColor = isRep ? '#93c5fd' : '#fdba74';
         html += `<br><span style="color:${tipColor};">${relLabel}: <b>${wtoMapState.cp[iso]}</b>건</span>`;
       }
 
@@ -1932,9 +1932,9 @@
       wtoMapState.selectedLabel = activeVal || '';
 
       const hasSel = selectedIsos.size > 0;
-      const primaryPal = isRep ? MAP_RED_COL : MAP_BLUE_COL;
-      const cpPal = isRep ? MAP_BLUE_COL : MAP_RED_COL;
-      const selFill = isRep ? '#DC2626' : '#0F3566';
+      const primaryPal = isRep ? MAP_ORANGE_COL : MAP_BLUE_COL;
+      const cpPal = isRep ? MAP_BLUE_COL : MAP_ORANGE_COL;
+      const selFill = isRep ? '#D96B16' : '#0F3566';
 
       document.querySelectorAll('#wtoWorldMap .c').forEach(p => {
         const iso = p.dataset.iso;
@@ -1963,9 +1963,9 @@
         const isSelLbl = iso === 'EUU' ? (isoOfWtoCountry(activeVal) === 'EUU') : selectedIsos.has(iso);
         const isCpLbl = iso === 'EUU' ? EU27_ISOS.some(e => !!cp[e]) : !!cp[iso];
         t.classList.toggle('sel', isSelLbl && !isRep);
-        t.classList.toggle('sel-red', isSelLbl && isRep);
+        t.classList.toggle('sel-orange', isSelLbl && isRep);
         t.classList.toggle('cp-blue', isCpLbl && !isSelLbl && isRep);
-        t.classList.toggle('cp-red', isCpLbl && !isSelLbl && !isRep);
+        t.classList.toggle('cp-orange', isCpLbl && !isSelLbl && !isRep);
       });
 
       const selBox = document.getElementById('wtoMapSel');

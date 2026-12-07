@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UK CBAM 인증서 대시보드 (UKA)</title>
+  <title>UK CBAM 가격 트랜드</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <meta name="theme-color" content="#065f46" />
@@ -359,18 +359,38 @@
   <header class="hero">
     <div class="hero-inner">
       <div class="hero-left">
-        <a class="nav-btn" href="./index.html">🏠 홈</a>
         <div>
-          <h1>🇬🇧 UK CBAM 인증서 대시보드 (UKA)</h1>
+          <h1 style="display:flex;align-items:center;gap:9px;">
+            <svg viewBox="0 0 60 40" width="28" height="19" style="border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,0.28);flex-shrink:0;" aria-label="영국 국기">
+              <rect width="60" height="40" fill="#012169"/>
+              <path d="M0,0 L60,40 M60,0 L0,40" stroke="#FFFFFF" stroke-width="8"/>
+              <path d="M0,0 L60,40 M60,0 L0,40" stroke="#C8102E" stroke-width="4.5"/>
+              <path d="M30,0 V40 M0,20 H60" stroke="#FFFFFF" stroke-width="12"/>
+              <path d="M30,0 V40 M0,20 H60" stroke="#C8102E" stroke-width="7"/>
+            </svg>
+            <span>UK CBAM 가격 트랜드</span>
+          </h1>
           <div class="hero-sub" id="heroSub">데이터 불러오는 중...</div>
         </div>
       </div>
       <div class="hero-controls">
+        <a class="nav-btn" href="./index.html">🏠 홈</a>
+        <a class="nav-btn" href="./eu-cbam.html" title="EU CBAM 가격 트랜드로 이동">
+          <svg viewBox="0 0 36 24" width="20" height="14" style="border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,0.28);flex-shrink:0;" aria-hidden="true">
+            <rect width="36" height="24" fill="#003399"/>
+            <g fill="#FFCC00">
+              <circle cx="18" cy="4.2" r="1.05"/><circle cx="21.9" cy="5.25" r="1.05"/><circle cx="24.75" cy="8.1" r="1.05"/>
+              <circle cx="25.8" cy="12" r="1.05"/><circle cx="24.75" cy="15.9" r="1.05"/><circle cx="21.9" cy="18.75" r="1.05"/>
+              <circle cx="18" cy="19.8" r="1.05"/><circle cx="14.1" cy="18.75" r="1.05"/><circle cx="11.25" cy="15.9" r="1.05"/>
+              <circle cx="10.2" cy="12" r="1.05"/><circle cx="11.25" cy="8.1" r="1.05"/><circle cx="14.1" cy="5.25" r="1.05"/>
+            </g>
+          </svg>
+          EU CBAM
+        </a>
         <div class="ctrl-pill">
           <span>연도</span>
           <select id="yearSelect"></select>
         </div>
-        <a class="nav-btn" href="./eu-cbam.html">🇪🇺 EU CBAM (EUA)</a>
       </div>
     </div>
   </header>
