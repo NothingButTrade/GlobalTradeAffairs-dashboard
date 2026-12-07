@@ -432,7 +432,7 @@ function buildGeminiUrlClient(title, url, tabName = '') {
   if (!url) return '';
   const shortTitle = String(title || '').trim().slice(0, 120);
   const prompt = (tabName === '조사기관 공고' || tabName === '조사기관공고문')
-    ? `다음 무역구제 조사기관 공고문을 한국어로 분석하여 아래 항목별로 정리해줘 (명시되지 않은 항목은 '명시 없음' 표기): 1) 대상 품목(HS코드 포함) 2) 품목 제외 3) 피소 국가 4) 대상 기간(조사기간/POI) 5) 주요 일정(질의서·예비판정·최종판정 등) 6) 제소자 주장 마진/관세율(덤핑마진·상계관세율) | 공고: ${shortTitle} ${url}`.trim()
+    ? `다음 무역구제 조사기관 공고문을 한국어로 분석하여 아래 항목별로 정리해줘 (명시되지 않은 항목은 '명시 없음' 표기): 1) 대상 품목(HS코드 포함) 2) 품목 제외 3) 피소 국가 4) 대상 기간(조사기간/POI) 5) 주요 일정(질의서·예비판정·최종판정 등) 6) 제소자 주장 마진/관세율(조사개시 시 덤핑마진·상계관세율) 7) 부과 관세율 — 잠정관세율(잠정조치·예비판정) 및 확정관세율(최종판정)(국가별·업체별·기타업체율 구분 표기) | 공고: ${shortTitle} ${url}`.trim()
     : `다음 기사를 한국어로 핵심 3줄 요약하고 국내 기업/통상 시사점을 알려줘: ${shortTitle} ${url}`.trim();
   return `https://www.google.com/search?udm=50&q=${encodeURIComponent(prompt)}`;
 }

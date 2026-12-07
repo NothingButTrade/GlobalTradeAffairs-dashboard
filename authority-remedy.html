@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>21개국 조사기관 무역구제 대시보드 (철강 Master)</title>
+  <title>조사기관 무역구제 대시보드 (철강 Master)</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <meta name="theme-color" content="#163a5f" />
+  <script src="./data/world_map.js"></script>
   <style>
     :root {
       --bg: #f4f6f9;
@@ -319,27 +320,177 @@
     .kpi-sub { font-size: 11px; color: var(--text-light); margin-top: 2px; }
 
     /* Overview Charts Layout */
-    .overview-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-      margin-bottom: 18px;
+    .map-wrap {
+      position: relative;
+      background: #f3f7fb;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
     }
-    @media (max-width: 1024px) {
-      .overview-grid { grid-template-columns: 1fr; }
+    #caseWorldMap {
+      width: 100%;
+      height: auto;
+      max-height: 520px;
+      display: block;
+      cursor: grab;
+      user-select: none;
+    }
+    #caseWorldMap.drag { cursor: grabbing; }
+    #caseWorldMap .c {
+      stroke: #ffffff;
+      stroke-width: 0.55;
+      cursor: pointer;
+      transition: fill 0.15s ease;
+    }
+    #caseWorldMap .c:hover {
+      stroke: #0b1b33;
+      stroke-width: 1.1;
+    }
+    #caseWorldMap .c.sel {
+      stroke: #0b1b33;
+      stroke-width: 2.1;
+    }
+    #caseWorldMap circle.c {
+      stroke: #ffffff;
+      stroke-width: 0.65;
+    }
+    #caseWorldMap .lbl {
+      font-family: 'Malgun Gothic', 'Segoe UI', sans-serif;
+      fill: #1b2a41;
+      paint-order: stroke;
+      stroke: #ffffff;
+      stroke-width: 2.2px;
+      stroke-linejoin: round;
+      pointer-events: none;
+      text-anchor: middle;
+      dominant-baseline: middle;
+      font-weight: 600;
+    }
+    #caseWorldMap .lbl.sel { fill: #0b1b33; font-weight: 800; }
+    #caseWorldMap .lbl.cp { fill: #8a3b00; }
+    .map-zoom {
+      position: absolute;
+      right: 10px;
+      top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      z-index: 4;
+    }
+    .map-zoom button {
+      width: 30px;
+      height: 30px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.94);
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1;
+      color: #1b2a41;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+    .map-zoom button:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .map-tip {
+      position: absolute;
+      pointer-events: none;
+      background: rgba(15, 23, 42, 0.94);
+      color: #ffffff;
+      font-size: 11.5px;
+      padding: 7px 10px;
+      border-radius: 7px;
+      display: none;
+      z-index: 6;
+      line-height: 1.5;
+      max-width: 280px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25);
+    }
+    .map-sel {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 12px;
+      color: var(--text);
+      display: none;
+      max-width: 82%;
+      z-index: 5;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.1);
+    }
+    .map-sel button {
+      border: none;
+      background: transparent;
+      color: var(--primary);
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 12px;
+      padding: 0 0 0 8px;
+    }
+    .map-sel button:hover { text-decoration: underline; }
+    .map-legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      margin-top: 10px;
+      padding: 8px 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+    .map-legend-items {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 12px;
+    }
+    .map-legend-title {
+      font-weight: 700;
+      color: var(--text);
+      margin-right: 2px;
+    }
+    .map-sw-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .map-sw {
+      width: 18px;
+      height: 11px;
+      border-radius: 2px;
+      border: 1px solid #cbd5e1;
+      display: inline-block;
+    }
+    .map-legend-note {
+      font-size: 11px;
+      color: var(--text-light);
     }
 
     /* Interactive Bar Chart */
-    .bar-list { display: flex; flex-direction: column; gap: 7px; }
+    .bar-list { display: flex; flex-direction: column; gap: 8px; }
     .bar-row {
       display: grid;
-      grid-template-columns: 155px 1fr 48px;
+      grid-template-columns: 180px 1fr 92px;
       align-items: center;
-      gap: 10px;
-      padding: 5px 8px;
+      gap: 12px;
+      padding: 6px 10px;
       border-radius: 8px;
       cursor: pointer;
       transition: background 0.14s;
+    }
+    @media (max-width: 640px) {
+      .bar-row { grid-template-columns: 120px 1fr 72px; gap: 8px; }
     }
     .bar-row:hover { background: var(--primary-soft); }
     .bar-row.selected { background: #dbeafe; outline: 1.5px solid var(--primary); }
@@ -352,7 +503,7 @@
       text-overflow: ellipsis;
     }
     .bar-track {
-      height: 18px;
+      height: 20px;
       background: #f1f5f9;
       border-radius: 6px;
       overflow: hidden;
@@ -365,7 +516,8 @@
     .seg-other { background: var(--other-color); }
     .seg-single { background: linear-gradient(90deg, #2563eb, #3b82f6); }
     .seg-teal { background: linear-gradient(90deg, #0d9488, #14b8a6); }
-    .bar-count { font-size: 12.5px; font-weight: 700; text-align: right; color: var(--text-muted); }
+    .bar-count { font-size: 12.5px; font-weight: 700; text-align: right; color: var(--text-muted); white-space: nowrap; }
+    .bar-pct { font-size: 11px; font-weight: 500; color: var(--text-light); margin-left: 3px; }
 
     .legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 11.5px; color: var(--text-muted); }
     .legend-item { display: inline-flex; align-items: center; gap: 5px; }
@@ -617,7 +769,7 @@
     <div class="brand">
       <div class="brand-icon">🏛️</div>
       <div>
-        <h1>21개국 조사기관 무역구제 대시보드</h1>
+        <h1>조사기관 무역구제 대시보드</h1>
         <p>주요 21개국 철강 무역구제 사건·공고·관세율 현황 (WTO 규제현황 매칭)</p>
       </div>
     </div>
@@ -692,38 +844,46 @@
       <!-- KPI Cards -->
       <div class="kpi-grid" id="caseKpis"></div>
 
-      <!-- Overview Charts Row -->
-      <div class="overview-grid">
-        <div class="card" style="margin-bottom:0;">
-          <div class="card-header">
-            <div>
-              <h2 class="card-title">🌍 국가별 규제 현황 (Top 12)</h2>
-              <p class="card-subtitle">항목을 클릭하면 아래 상세 사건 목록이 해당 국가로 자동 필터링됩니다.</p>
-            </div>
-            <div class="sub-tabs">
-              <button class="sub-tab active" id="btnRankReporting" onclick="setCountryRankMode('reporting')">제소국 기준</button>
-              <button class="sub-tab" id="btnRankTarget" onclick="setCountryRankMode('target')">피소국 기준</button>
-            </div>
+      <!-- World Choropleth Map -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">🌍 국가별 규제 현황</h2>
+            <p class="card-subtitle">국가별 규제 건수를 색깔 그라데이션으로 표시합니다. 국가를 클릭하면 상대국이 주황 음영으로 강조되며 하단 상세 목록이 자동 필터링됩니다.</p>
           </div>
-          <div class="legend" style="margin-bottom:10px;">
+          <div class="sub-tabs">
+            <button class="sub-tab active" id="btnRankReporting" onclick="setCountryRankMode('reporting')">제소국 기준</button>
+            <button class="sub-tab" id="btnRankTarget" onclick="setCountryRankMode('target')">피소국 기준</button>
+          </div>
+        </div>
+        <div class="map-wrap" id="caseMapWrap">
+          <svg id="caseWorldMap" xmlns="http://www.w3.org/2000/svg"></svg>
+          <div class="map-zoom">
+            <button type="button" id="caseMapZoomIn" title="확대">+</button>
+            <button type="button" id="caseMapZoomOut" title="축소">−</button>
+            <button type="button" id="caseMapZoomReset" title="전체 보기" style="font-size:12px;">⟲</button>
+          </div>
+          <div class="map-tip" id="caseMapTip"></div>
+          <div class="map-sel" id="caseMapSel"></div>
+        </div>
+        <div class="map-legend-bar" id="caseMapLegend"></div>
+      </div>
+
+      <!-- Product Category Bar Chart -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">📦 품목별 규제 현황 (WTO 품목 체계)</h2>
+            <p class="card-subtitle">품목 막대를 클릭하면 아래 상세 테이블에 해당 철강 품목 사건이 필터링됩니다.</p>
+          </div>
+          <div class="legend">
             <span class="legend-item"><span class="legend-dot seg-ad"></span>AD</span>
             <span class="legend-item"><span class="legend-dot seg-cvd"></span>CVD</span>
             <span class="legend-item"><span class="legend-dot seg-sg"></span>SG</span>
             <span class="legend-item"><span class="legend-dot seg-other"></span>AC / TRQ</span>
           </div>
-          <div class="bar-list" id="caseCountryChart"></div>
         </div>
-
-        <div class="card" style="margin-bottom:0;">
-          <div class="card-header">
-            <div>
-              <h2 class="card-title">📦 품목별 규제 현황 (WTO 품목 체계)</h2>
-              <p class="card-subtitle">품목을 클릭하면 아래 상세 테이블에 해당 철강 품목 사건이 나열됩니다.</p>
-            </div>
-            <span class="hint">클릭하여 상세 조회</span>
-          </div>
-          <div class="bar-list" id="caseProductChart"></div>
-        </div>
+        <div class="bar-list" id="caseProductChart"></div>
       </div>
 
       <!-- Country x Product Matrix -->
@@ -997,7 +1157,7 @@
 
     function makeGeminiUrl(url) {
       if (!url || !url.toLowerCase().startsWith('http')) return '';
-      const prompt = '다음 공고문 URL을 읽고 한국어로 핵심 내용을 개조식으로 요약해줘(품목, 대상국/기업, 조치내용, 관세율, 주요일정): ' + url;
+      const prompt = '다음 공고문 URL을 읽고 한국어로 핵심 내용을 개조식으로 요약해줘(품목, 대상국/기업, 조치내용, 제소자 주장 마진 및 잠정관세율·확정관세율[국가별·업체별·기타업체율], 주요일정): ' + url;
       return 'https://www.google.com/search?q=' + encodeURIComponent(prompt) + '&udm=50';
     }
 
@@ -1065,6 +1225,8 @@
         populateSelect('cStatus', caseState.records.map(r => r.ps), '전체 상태');
         populateSelect('cYear', caseState.records.map(r => r.yr), '전체 연도', true);
 
+        initCaseWorldMap();
+        drawCaseMapLabels();
         applyCaseFilters();
 
         // Preload notices in background so Tab 2 and Case Timeline modal are instant
@@ -1240,63 +1402,582 @@
       `;
     }
 
-    function renderCaseCharts() {
-      const rows = caseState.filtered;
-      const field = caseState.rankMode === 'reporting' ? 'rc' : 'tc';
-      const byCountry = new Map();
+    // ==================== WORLD CHOROPLETH MAP ====================
+    const SVGNS = 'http://www.w3.org/2000/svg';
+    const MAP_BINS = [1, 2, 5, 10, 20, 50];
+    const MAP_BIN_COL = ['#E6ECF3', '#C9DAEC', '#9DBEDD', '#6A9BC9', '#3D75B0', '#1D4E89', '#0F3566'];
+    const MAP_CP_COL  = ['#E6ECF3', '#FCE3C8', '#F9C38E', '#F3A057', '#E07B24', '#B85A0E', '#7E3B06'];
+    const EU27_ISOS = [
+      'AUT','BEL','BGR','HRV','CYP','CZE','DNK','EST','FIN','FRA','DEU','GRC',
+      'HUN','IRL','ITA','LVA','LTU','LUX','MLT','NLD','POL','PRT','ROU','SVK','SVN','ESP','SWE'
+    ];
+    const EU27_SET = new Set(EU27_ISOS);
 
+    const COUNTRY_ALIAS = {
+      'eu': 'EUU', 'european union': 'EUU', '유럽연합': 'EUU',
+      'eu(스페인 제외)': 'EUU_NO_ESP', 'eu (except spain)': 'EUU_NO_ESP',
+      '미국': 'USA', 'usa': 'USA', 'us': 'USA', 'united states': 'USA', 'united states of america': 'USA',
+      '한국': 'KOR', '대한민국': 'KOR', 'south korea': 'KOR', 'korea': 'KOR', 'korea rok': 'KOR',
+      'republic of korea': 'KOR', 'republic of korean': 'KOR', 'korea, republic of': 'KOR',
+      '중국': 'CHN', 'china': 'CHN', "people's republic of china": 'CHN',
+      '대만': 'TWN', 'taiwan': 'TWN', 'chinese taipei': 'TWN', 'republic of china': 'TWN',
+      '홍콩': 'HKG', 'hong kong': 'HKG', 'hong kong, china': 'HKG',
+      '일본': 'JPN', 'japan': 'JPN',
+      '인도': 'IND', 'india': 'IND',
+      '인도네시아': 'IDN', 'indonesia': 'IDN',
+      '베트남': 'VNM', 'vietnam': 'VNM', 'viet nam': 'VNM',
+      '태국': 'THA', 'thailand': 'THA', 'kingdom of thailand': 'THA',
+      '말련': 'MYS', '말레이시아': 'MYS', 'malaysia': 'MYS',
+      '필리핀': 'PHL', 'philippines': 'PHL',
+      '싱가포르': 'SGP', 'singapore': 'SGP',
+      '파키스탄': 'PAK', 'pakistan': 'PAK',
+      '네팔': 'NPL', 'nepal': 'NPL',
+      '스리랑카': 'LKA', 'sri lanka': 'LKA',
+      '호주': 'AUS', 'australia': 'AUS',
+      '뉴질랜드': 'NZL', 'new zealand': 'NZL',
+      '캐나다': 'CAN', 'canada': 'CAN',
+      '멕시코': 'MEX', 'mexico': 'MEX',
+      '브라질': 'BRA', 'brazil': 'BRA',
+      '아르헨티나': 'ARG', 'argentina': 'ARG',
+      '콜롬비아': 'COL', 'colombia': 'COL',
+      '페루': 'PER', 'peru': 'PER',
+      '베네수엘라': 'VEN', 'venezuela': 'VEN', 'republic of venezuela': 'VEN', 'venezuela, bolivarian republic of': 'VEN',
+      '쿠바': 'CUB', 'cuba': 'CUB',
+      '트리니다드토바고': 'TTO', 'trinidad and tobago': 'TTO', 'trinidad & tobago': 'TTO',
+      '영국': 'GBR', 'uk': 'GBR', 'united kingdom': 'GBR',
+      '터키': 'TUR', '튀르키예': 'TUR', 'turkey': 'TUR', 'türkiye': 'TUR', 'turkiye': 'TUR', 'republic of turkey': 'TUR',
+      '러시아': 'RUS', 'russia': 'RUS', 'russian federation': 'RUS',
+      '우크라이나': 'UKR', 'ukraine': 'UKR',
+      '벨라루스': 'BLR', 'belarus': 'BLR',
+      '카자흐스탄': 'KAZ', 'kazakhstan': 'KAZ', 'kazajstán': 'KAZ', 'kazajstan': 'KAZ',
+      '남아공': 'ZAF', '남아프리카공화국': 'ZAF', 'south africa': 'ZAF', 'republic of south africa': 'ZAF',
+      '이집트': 'EGY', 'egypt': 'EGY', 'arab republic of egypt': 'EGY',
+      '알제리': 'DZA', 'algeria': 'DZA', "people's democratic republic of algeria": 'DZA', "people’s democratic republic of algeria": 'DZA',
+      '짐바브웨': 'ZWE', 'zimbabwe': 'ZWE',
+      '사우디아라비아': 'SAU', 'saudi arabia': 'SAU',
+      '아랍에미리트': 'ARE', 'uae': 'ARE', 'united arab emirates': 'ARE', 'united arab emirates (uae)': 'ARE',
+      '오만': 'OMN', 'oman': 'OMN',
+      '이란': 'IRN', 'iran': 'IRN', 'iran, islamic republic of': 'IRN',
+      '바레인': 'BHR', 'bahrain': 'BHR',
+      '쿠웨이트': 'KWT', 'kuwait': 'KWT',
+      '독일': 'DEU', 'germany': 'DEU',
+      '프랑스': 'FRA', 'france': 'FRA',
+      '이탈리아': 'ITA', 'italy': 'ITA',
+      '스페인': 'ESP', 'spain': 'ESP',
+      '포르투갈': 'PRT', 'portugal': 'PRT',
+      '네덜란드': 'NLD', 'netherlands': 'NLD',
+      '벨기에': 'BEL', 'belgium': 'BEL',
+      '오스트리아': 'AUT', 'austria': 'AUT',
+      '스위스': 'CHE', 'switzerland': 'CHE',
+      '스웨덴': 'SWE', 'sweden': 'SWE',
+      '노르웨이': 'NOR', 'norway': 'NOR',
+      '덴마크': 'DNK', 'denmark': 'DNK',
+      '핀란드': 'FIN', 'finland': 'FIN',
+      '폴란드': 'POL', 'poland': 'POL',
+      '체코': 'CZE', 'czechia': 'CZE', 'czech republic': 'CZE',
+      '슬로바키아': 'SVK', 'slovakia': 'SVK', 'slovak republic': 'SVK',
+      '헝가리': 'HUN', 'hungary': 'HUN',
+      '루마니아': 'ROU', 'romania': 'ROU',
+      '불가리아': 'BGR', 'bulgaria': 'BGR',
+      '그리스': 'GRC', 'greece': 'GRC',
+      '라트비아': 'LVA', 'latvia': 'LVA',
+      '리투아니아': 'LTU', 'lithuania': 'LTU',
+      '에스토니아': 'EST', 'estonia': 'EST',
+      '크로아티아': 'HRV', 'croatia': 'HRV',
+      '슬로베니아': 'SVN', 'slovenia': 'SVN',
+      '아일랜드': 'IRL', 'ireland': 'IRL',
+      '룩셈부르크': 'LUX', 'luxembourg': 'LUX',
+      '키프로스': 'CYP', 'cyprus': 'CYP',
+      '몰타': 'MLT', 'malta': 'MLT',
+      '세르비아': 'SRB', 'serbia': 'SRB',
+      '북마케도니아': 'MKD', 'north macedonia': 'MKD'
+    };
+
+    const ISO_KO_NAME = {
+      EUU: 'EU(27)', USA: '미국', KOR: '한국', CHN: '중국', TWN: '대만', HKG: '홍콩',
+      JPN: '일본', IND: '인도', IDN: '인도네시아', VNM: '베트남', THA: '태국', MYS: '말레이시아',
+      PHL: '필리핀', SGP: '싱가포르', PAK: '파키스탄', NPL: '네팔', LKA: '스리랑카',
+      AUS: '호주', NZL: '뉴질랜드', CAN: '캐나다', MEX: '멕시코', BRA: '브라질',
+      ARG: '아르헨티나', COL: '콜롬비아', PER: '페루', VEN: '베네수엘라', CUB: '쿠바',
+      TTO: '트리니다드토바고', GBR: '영국', TUR: '터키', RUS: '러시아', UKR: '우크라이나',
+      BLR: '벨라루스', KAZ: '카자흐스탄', ZAF: '남아공', EGY: '이집트', DZA: '알제리',
+      ZWE: '짐바브웨', SAU: '사우디아라비아', ARE: 'UAE', OMN: '오만', IRN: '이란',
+      DEU: '독일', FRA: '프랑스', ITA: '이탈리아', ESP: '스페인', PRT: '포르투갈',
+      NLD: '네덜란드', BEL: '벨기에', AUT: '오스트리아', CHE: '스위스', SWE: '스웨덴',
+      NOR: '노르웨이', DNK: '덴마크', FIN: '핀란드', POL: '폴란드', CZE: '체코',
+      SVK: '슬로바키아', HUN: '헝가리', ROU: '루마니아', BGR: '불가리아', GRC: '그리스',
+      LVA: '라트비아', LTU: '리투아니아', EST: '에스토니아', HRV: '크로아티아', SVN: '슬로베니아',
+      IRL: '아일랜드', LUX: '룩셈부르크', CYP: '키프로스', MLT: '몰타', SRB: '세르비아', MKD: '북마케도니아'
+    };
+
+    const mapState = {
+      inited: false,
+      vb: { x: 0, y: 0, w: 1000, h: 489, k: 1 },
+      pan: { on: false, moved: false, sx: 0, sy: 0, x: 0, y: 0 },
+      wname: {},
+      counts: {},
+      cp: {},
+      pool: [],
+      selectedIsos: new Set(),
+      selectedLabel: '',
+      globalCount: 0,
+    };
+
+    function mapBinOf(n) {
+      if (!n) return 0;
+      let b = 0;
+      MAP_BINS.forEach((t, i) => { if (n >= t) b = i + 1; });
+      return Math.min(b, 6);
+    }
+
+    function mapBinLabels() {
+      const lab = ['0건'];
+      MAP_BINS.forEach((t, i) => {
+        const nx = MAP_BINS[i + 1];
+        lab.push(nx ? (nx - 1 === t ? `${t}건` : `${t}~${nx - 1}건`) : `${t}건+`);
+      });
+      return lab;
+    }
+
+    function isoOfCountry(nameKo, nameEn) {
+      const candidates = [nameKo, nameEn];
+      for (const raw of candidates) {
+        const k = String(raw || '').replace(/\s+/g, ' ').trim().toLowerCase();
+        if (!k) continue;
+        if (COUNTRY_ALIAS[k]) return COUNTRY_ALIAS[k];
+        if (window.WORLD_MAP) {
+          const hit = window.WORLD_MAP.countries.find(c => c.name.toLowerCase() === k);
+          if (hit) return hit.iso;
+        }
+      }
+      return '';
+    }
+
+    function expandCountryIsos(nameKo, nameEn) {
+      const iso = isoOfCountry(nameKo, nameEn);
+      if (!iso) return [];
+      if (iso === 'EUU') return EU27_ISOS;
+      if (iso === 'EUU_NO_ESP') return EU27_ISOS.filter(x => x !== 'ESP');
+      return [iso];
+    }
+
+    function mapNameOf(iso) {
+      return ISO_KO_NAME[iso] || mapState.wname[iso] || iso;
+    }
+
+    function setCaseMapView() {
+      const svg = document.getElementById('caseWorldMap');
+      if (!svg) return;
+      const vb = mapState.vb;
+      svg.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+      const fs = 7.4 / Math.pow(vb.k, 0.85);
+      svg.querySelectorAll('.lbl').forEach(t => {
+        t.setAttribute('font-size', fs.toFixed(2));
+        t.style.strokeWidth = (2.2 / vb.k) + 'px';
+      });
+      svg.querySelectorAll('circle.c').forEach(c => {
+        c.setAttribute('r', (3.3 / Math.sqrt(vb.k)).toFixed(2));
+      });
+    }
+
+    function zoomCaseMap(factor, cx, cy) {
+      const wm = window.WORLD_MAP;
+      if (!wm) return;
+      const vb = mapState.vb;
+      const k = Math.max(1, Math.min(10, vb.k * factor));
+      if (k === vb.k) return;
+      if (cx === undefined) { cx = vb.x + vb.w / 2; cy = vb.y + vb.h / 2; }
+      const nw = wm.w / k, nh = wm.h / k;
+      vb.x = Math.max(0, Math.min(wm.w - nw, cx - (cx - vb.x) * (nw / vb.w)));
+      vb.y = Math.max(0, Math.min(wm.h - nh, cy - (cy - vb.y) * (nh / vb.h)));
+      vb.w = nw; vb.h = nh; vb.k = k;
+      setCaseMapView();
+    }
+
+    function initCaseWorldMap() {
+      if (mapState.inited || !window.WORLD_MAP) return;
+      const wm = window.WORLD_MAP;
+      const svg = document.getElementById('caseWorldMap');
+      if (!svg) return;
+
+      wm.countries.forEach(c => { mapState.wname[c.iso] = c.name; });
+      mapState.vb = { x: 0, y: 0, w: wm.w, h: wm.h, k: 1 };
+
+      svg.innerHTML = '';
+      const gC = document.createElementNS(SVGNS, 'g');
+      const gD = document.createElementNS(SVGNS, 'g');
+      const gL = document.createElementNS(SVGNS, 'g');
+      gL.id = 'caseMapLabels';
+
+      wm.countries.forEach(c => {
+        let el;
+        if (c.dot) {
+          el = document.createElementNS(SVGNS, 'circle');
+          el.setAttribute('cx', c.c[0]);
+          el.setAttribute('cy', c.c[1]);
+          el.setAttribute('r', 3.3);
+          gD.appendChild(el);
+        } else {
+          el = document.createElementNS(SVGNS, 'path');
+          el.setAttribute('d', c.d);
+          gC.appendChild(el);
+        }
+        el.setAttribute('class', 'c');
+        el.dataset.iso = c.iso;
+        el.addEventListener('mousemove', ev => showCaseMapTip(ev, c.iso));
+        el.addEventListener('mouseleave', () => {
+          document.getElementById('caseMapTip').style.display = 'none';
+        });
+        el.addEventListener('click', () => {
+          if (!mapState.pan.moved) onCaseMapCountryClick(c.iso);
+        });
+      });
+
+      svg.appendChild(gC);
+      svg.appendChild(gD);
+      svg.appendChild(gL);
+      setCaseMapView();
+
+      const toSvg = ev => {
+        const r = svg.getBoundingClientRect();
+        return [
+          mapState.vb.x + ((ev.clientX - r.left) / r.width) * mapState.vb.w,
+          mapState.vb.y + ((ev.clientY - r.top) / r.height) * mapState.vb.h,
+        ];
+      };
+
+      svg.addEventListener('wheel', ev => {
+        ev.preventDefault();
+        const [x, y] = toSvg(ev);
+        zoomCaseMap(ev.deltaY < 0 ? 1.25 : 0.8, x, y);
+      }, { passive: false });
+
+      svg.addEventListener('mousedown', ev => {
+        mapState.pan.on = true;
+        mapState.pan.moved = false;
+        mapState.pan.sx = ev.clientX;
+        mapState.pan.sy = ev.clientY;
+        mapState.pan.x = mapState.vb.x;
+        mapState.pan.y = mapState.vb.y;
+      });
+
+      window.addEventListener('mousemove', ev => {
+        if (!mapState.pan.on) return;
+        const r = svg.getBoundingClientRect();
+        const dx = ((ev.clientX - mapState.pan.sx) / r.width) * mapState.vb.w;
+        const dy = ((ev.clientY - mapState.pan.sy) / r.height) * mapState.vb.h;
+        if (Math.abs(ev.clientX - mapState.pan.sx) + Math.abs(ev.clientY - mapState.pan.sy) > 4) {
+          mapState.pan.moved = true;
+          svg.classList.add('drag');
+        }
+        if (mapState.pan.moved && mapState.vb.k > 1) {
+          mapState.vb.x = Math.max(0, Math.min(wm.w - mapState.vb.w, mapState.pan.x - dx));
+          mapState.vb.y = Math.max(0, Math.min(wm.h - mapState.vb.h, mapState.pan.y - dy));
+          setCaseMapView();
+        }
+      });
+
+      window.addEventListener('mouseup', () => {
+        mapState.pan.on = false;
+        svg.classList.remove('drag');
+        setTimeout(() => { mapState.pan.moved = false; }, 0);
+      });
+
+      document.getElementById('caseMapZoomIn').onclick = () => zoomCaseMap(1.5);
+      document.getElementById('caseMapZoomOut').onclick = () => zoomCaseMap(1 / 1.5);
+      document.getElementById('caseMapZoomReset').onclick = () => {
+        mapState.vb = { x: 0, y: 0, w: wm.w, h: wm.h, k: 1 };
+        setCaseMapView();
+      };
+
+      mapState.inited = true;
+    }
+
+    function drawCaseMapLabels() {
+      const g = document.getElementById('caseMapLabels');
+      if (!g || !window.WORLD_MAP) return;
+      g.innerHTML = '';
+
+      const isos = new Set();
+      let hasEU = false;
+      caseState.records.forEach(r => {
+        const rIso = isoOfCountry(r.rc, '');
+        const tIso = isoOfCountry(r.tc, r.te);
+        [rIso, tIso].forEach(iso => {
+          if (!iso) return;
+          if (iso === 'EUU' || iso === 'EUU_NO_ESP') hasEU = true;
+          else if (!EU27_SET.has(iso)) isos.add(iso);
+        });
+      });
+
+      const pos = {}, dot = {};
+      window.WORLD_MAP.countries.forEach(c => { pos[c.iso] = c.c; dot[c.iso] = !!c.dot; });
+
+      isos.forEach(iso => {
+        if (!pos[iso]) return;
+        const t = document.createElementNS(SVGNS, 'text');
+        t.setAttribute('class', 'lbl');
+        t.dataset.iso = iso;
+        t.setAttribute('x', pos[iso][0]);
+        t.setAttribute('y', pos[iso][1] + (dot[iso] ? -6 : 0));
+        t.textContent = mapNameOf(iso);
+        g.appendChild(t);
+      });
+
+      if (hasEU && window.WORLD_MAP.eu) {
+        const t = document.createElementNS(SVGNS, 'text');
+        t.setAttribute('class', 'lbl');
+        t.dataset.iso = 'EUU';
+        t.setAttribute('x', window.WORLD_MAP.eu[0]);
+        t.setAttribute('y', window.WORLD_MAP.eu[1]);
+        t.textContent = 'EU(27)';
+        g.appendChild(t);
+      }
+      setCaseMapView();
+    }
+
+    function getCaseMapPool() {
+      const q = caseState.search.trim().toLowerCase();
+      const ignoreReporting = caseState.rankMode === 'reporting';
+      const ignoreTarget = caseState.rankMode === 'target';
+      return caseState.records.filter(r => {
+        if (caseState.regType !== 'ALL' && r.rt !== caseState.regType) return false;
+        if (caseState.krOnly && !r.kr) return false;
+        if (!ignoreReporting && caseState.reporting && r.rc !== caseState.reporting) return false;
+        if (!ignoreTarget && caseState.target && r.tc !== caseState.target) return false;
+        if (caseState.category && r.pc !== caseState.category) return false;
+        if (caseState.status && r.ps !== caseState.status) return false;
+        if (caseState.year && r.yr !== caseState.year) return false;
+        if (q) {
+          const hay = `${r.rc} ${r.tc} ${r.te} ${r.cn} ${r.pk} ${r.pe} ${r.pc} ${r.st} ${r.ac} ${r.cs} ${r.dr}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function onCaseMapCountryClick(iso) {
+      const isRep = caseState.rankMode === 'reporting';
+      if (isRep) {
+        let matched = '';
+        if (EU27_SET.has(iso)) {
+          matched = 'EU';
+        } else {
+          const hit = caseState.records.find(r => isoOfCountry(r.rc, '') === iso);
+          if (hit) matched = hit.rc;
+        }
+        if (!matched) return;
+        caseState.reporting = caseState.reporting === matched ? '' : matched;
+        document.getElementById('cReporting').value = caseState.reporting;
+      } else {
+        let matched = '';
+        const exact = caseState.records.find(r => isoOfCountry(r.tc, r.te) === iso);
+        if (exact) {
+          matched = exact.tc;
+        } else if (EU27_SET.has(iso)) {
+          const euHit = caseState.records.find(r => isoOfCountry(r.tc, r.te) === 'EUU');
+          if (euHit) matched = euHit.tc;
+        }
+        if (!matched) return;
+        caseState.target = caseState.target === matched ? '' : matched;
+        document.getElementById('cTarget').value = caseState.target;
+      }
+      applyCaseFilters();
+    }
+
+    function showCaseMapTip(ev, iso) {
+      const tip = document.getElementById('caseMapTip');
+      const wrap = document.getElementById('caseMapWrap').getBoundingClientRect();
+      const isRep = caseState.rankMode === 'reporting';
+      const euSuffix = EU27_SET.has(iso) ? ' (EU 회원국)' : '';
+      let html = `<b>${esc(mapNameOf(iso))}${euSuffix}</b>`;
+
+      const hasSel = mapState.selectedIsos.size > 0;
+      if (hasSel && !mapState.selectedIsos.has(iso) && mapState.cp[iso]) {
+        const relLabel = isRep
+          ? `${esc(mapState.selectedLabel)}이(가) 제소`
+          : `${esc(mapState.selectedLabel)}을(를) 제소`;
+        html += `<br><span style="color:#fdba74;">${relLabel}: <b>${mapState.cp[iso]}</b>건</span>`;
+      }
+
+      const rel = mapState.pool.filter(r => {
+        const isos = isRep ? expandCountryIsos(r.rc, '') : expandCountryIsos(r.tc, r.te);
+        return isos.includes(iso);
+      });
+      const inForce = rel.filter(r => r.ps === '규제중').length;
+      const inv = rel.filter(r => r.ps === '조사중').length;
+      const ad = rel.filter(r => r.rt === 'AD').length;
+      const cvd = rel.filter(r => r.rt === 'CVD').length;
+      const sg = rel.filter(r => r.rt === 'SG').length;
+      const other = rel.length - ad - cvd - sg;
+
+      html += `<br>${isRep ? '제소' : '피소'} 총 <b>${rel.length}</b>건 (규제중 ${inForce} · 조사중 ${inv})`;
+      if (rel.length) {
+        html += `<br><span style="color:#cbd5e1;">AD ${ad} · CVD ${cvd} · SG ${sg}${other ? ` · 기타 ${other}` : ''}</span>`;
+      }
+
+      tip.innerHTML = html;
+      tip.style.display = 'block';
+      let x = ev.clientX - wrap.left + 14;
+      let y = ev.clientY - wrap.top + 14;
+      if (x > wrap.width - 250) x = Math.max(8, x - 260);
+      if (y > wrap.height - 95) y = Math.max(8, y - 95);
+      tip.style.left = x + 'px';
+      tip.style.top = y + 'px';
+    }
+
+    function renderCaseWorldMap() {
+      initCaseWorldMap();
+      if (!window.WORLD_MAP) return;
+
+      const isRep = caseState.rankMode === 'reporting';
+      const pool = getCaseMapPool();
+      mapState.pool = pool;
+
+      const counts = {};
+      const cp = {};
+      let globalCount = 0;
+
+      pool.forEach(r => {
+        const primaryIsos = isRep ? expandCountryIsos(r.rc, '') : expandCountryIsos(r.tc, r.te);
+        if (!primaryIsos.length) {
+          if (!isRep && r.tc) globalCount++;
+          return;
+        }
+        primaryIsos.forEach(iso => { counts[iso] = (counts[iso] || 0) + 1; });
+      });
+
+      const activeVal = isRep ? caseState.reporting : caseState.target;
+      let selectedIsos = new Set();
+      if (activeVal) {
+        const sample = caseState.records.find(r => (isRep ? r.rc : r.tc) === activeVal);
+        const exp = isRep
+          ? expandCountryIsos(activeVal, '')
+          : expandCountryIsos(activeVal, sample ? sample.te : '');
+        selectedIsos = new Set(exp);
+      }
+
+      if (selectedIsos.size > 0) {
+        pool.forEach(r => {
+          const matchesActive = (isRep ? r.rc : r.tc) === activeVal;
+          if (!matchesActive) return;
+          const otherIsos = isRep ? expandCountryIsos(r.tc, r.te) : expandCountryIsos(r.rc, '');
+          otherIsos.forEach(iso => {
+            if (!selectedIsos.has(iso)) cp[iso] = (cp[iso] || 0) + 1;
+          });
+        });
+      }
+
+      mapState.counts = counts;
+      mapState.cp = cp;
+      mapState.selectedIsos = selectedIsos;
+      mapState.selectedLabel = activeVal || '';
+      mapState.globalCount = globalCount;
+
+      const hasSel = selectedIsos.size > 0;
+      document.querySelectorAll('#caseWorldMap .c').forEach(p => {
+        const iso = p.dataset.iso;
+        const isSel = selectedIsos.has(iso);
+        let fill;
+        if (hasSel) {
+          fill = isSel
+            ? MAP_BIN_COL[Math.max(4, mapBinOf(counts[iso] || 0))]
+            : (cp[iso] ? MAP_CP_COL[mapBinOf(cp[iso])] : '#EDF0F4');
+        } else {
+          fill = MAP_BIN_COL[mapBinOf(counts[iso] || 0)];
+        }
+        p.style.fill = fill;
+        p.classList.toggle('sel', isSel);
+      });
+
+      if (hasSel) {
+        selectedIsos.forEach(iso => {
+          const sp = document.querySelector(`#caseWorldMap path.c[data-iso="${iso}"]`);
+          if (sp) sp.parentNode.appendChild(sp);
+        });
+      }
+
+      document.querySelectorAll('#caseWorldMap .lbl').forEach(t => {
+        const iso = t.dataset.iso;
+        const isSelLbl = iso === 'EUU' ? (activeVal === 'EU' || activeVal === 'EU(스페인 제외)') : selectedIsos.has(iso);
+        const isCpLbl = iso === 'EUU' ? EU27_ISOS.some(e => !!cp[e]) : !!cp[iso];
+        t.classList.toggle('sel', isSelLbl);
+        t.classList.toggle('cp', isCpLbl && !isSelLbl);
+      });
+
+      // Selected badge inside map
+      const selBox = document.getElementById('caseMapSel');
+      if (hasSel) {
+        const cpCount = Object.keys(cp).length;
+        selBox.style.display = 'block';
+        selBox.innerHTML = `선택: <b>${esc(activeVal)}</b> (${isRep ? '제소국' : '피소국'}) · ${isRep ? '피소 상대국' : '제소한 국가'} <b>${cpCount}</b>개국 <button type="button" id="caseMapUnsel">선택 해제 ✕</button> <button type="button" id="caseMapToTable">상세 목록 ↓</button>`;
+        document.getElementById('caseMapUnsel').onclick = () => {
+          if (isRep) { caseState.reporting = ''; document.getElementById('cReporting').value = ''; }
+          else { caseState.target = ''; document.getElementById('cTarget').value = ''; }
+          applyCaseFilters();
+        };
+        document.getElementById('caseMapToTable').onclick = () => {
+          document.getElementById('caseDetailSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        };
+      } else {
+        selBox.style.display = 'none';
+      }
+
+      // Legend bar
+      const lab = mapBinLabels();
+      let legHtml = '<div class="map-legend-items">';
+      if (hasSel) {
+        legHtml += `<span class="map-legend-title">${isRep ? '피소 상대국' : '제소한 국가'} (대 ${esc(activeVal)}):</span>`;
+        legHtml += lab.slice(1).map((l, i) =>
+          `<span class="map-sw-item"><span class="map-sw" style="background:${MAP_CP_COL[i + 1]}"></span>${l}</span>`
+        ).join('');
+        legHtml += `<span class="map-sw-item"><span class="map-sw" style="background:${MAP_BIN_COL[4]};border:2px solid #0b1b33;"></span>선택 국가</span>`;
+        legHtml += `<span class="map-sw-item"><span class="map-sw" style="background:#EDF0F4;"></span>관련 없음</span>`;
+      } else {
+        legHtml += `<span class="map-legend-title">${isRep ? '제소국' : '피소국'} 규제 건수:</span>`;
+        legHtml += lab.map((l, i) =>
+          `<span class="map-sw-item"><span class="map-sw" style="background:${MAP_BIN_COL[i]}"></span>${l}</span>`
+        ).join('');
+      }
+      legHtml += '</div>';
+      const globalNote = (!isRep && globalCount > 0) ? ` · 전세계(Erga Omnes 등) ${globalCount}건 별도` : '';
+      legHtml += `<div class="map-legend-note">EU 건은 27개 회원국 반영 · 휠/버튼 확대 · 드래그 이동${globalNote}</div>`;
+      document.getElementById('caseMapLegend').innerHTML = legHtml;
+    }
+
+    function renderCaseCharts() {
+      renderCaseWorldMap();
+
+      // Product Category Bar Chart (Full-width stacked bar graph)
+      const rows = caseState.filtered;
+      const totalRows = rows.length || 1;
+      const byProd = new Map();
       rows.forEach(r => {
-        const key = r[field] || '미상';
-        if (!byCountry.has(key)) byCountry.set(key, { total: 0, AD: 0, CVD: 0, SG: 0, OTHER: 0 });
-        const b = byCountry.get(key);
+        const cat = r.pc || '기타 철강·금속 (Other)';
+        if (!byProd.has(cat)) byProd.set(cat, { total: 0, AD: 0, CVD: 0, SG: 0, OTHER: 0 });
+        const b = byProd.get(cat);
         b.total++;
         if (r.rt === 'AD') b.AD++;
         else if (r.rt === 'CVD') b.CVD++;
         else if (r.rt === 'SG') b.SG++;
         else b.OTHER++;
       });
+      const topP = [...byProd.entries()].sort((a, b) => b[1].total - a[1].total);
+      const maxP = topP[0]?.[1].total || 1;
 
-      const topC = [...byCountry.entries()].sort((a, b) => b[1].total - a[1].total).slice(0, 12);
-      const maxC = topC[0]?.[1].total || 1;
-      const activeCountry = caseState.rankMode === 'reporting' ? caseState.reporting : caseState.target;
-
-      document.getElementById('caseCountryChart').innerHTML = topC.length ? topC.map(([name, d]) => {
-        const sel = activeCountry === name ? ' selected' : '';
-        const clickArg = caseState.rankMode === 'reporting'
-          ? `{reporting: ${JSON.stringify(name)}}`
-          : `{target: ${JSON.stringify(name)}}`;
-        return `
-          <div class="bar-row${sel}" onclick='drillCase(${clickArg})' title="${esc(name)}: 총 ${d.total}건 (AD ${d.AD} / CVD ${d.CVD} / SG ${d.SG} / 기타 ${d.OTHER})">
-            <div class="bar-label">${esc(name)}</div>
-            <div class="bar-track">
-              <div class="bar-seg seg-ad" style="width:${(d.AD / maxC) * 100}%"></div>
-              <div class="bar-seg seg-cvd" style="width:${(d.CVD / maxC) * 100}%"></div>
-              <div class="bar-seg seg-sg" style="width:${(d.SG / maxC) * 100}%"></div>
-              <div class="bar-seg seg-other" style="width:${(d.OTHER / maxC) * 100}%"></div>
-            </div>
-            <div class="bar-count">${d.total}</div>
-          </div>
-        `;
-      }).join('') : '<div class="empty-state">조건에 맞는 데이터가 없습니다.</div>';
-
-      // Product Category Bar Chart
-      const byProd = new Map();
-      rows.forEach(r => {
-        const cat = r.pc || '기타 철강·금속 (Other)';
-        byProd.set(cat, (byProd.get(cat) || 0) + 1);
-      });
-      const topP = [...byProd.entries()].sort((a, b) => b[1] - a[1]);
-      const maxP = topP[0]?.[1] || 1;
-
-      document.getElementById('caseProductChart').innerHTML = topP.length ? topP.map(([cat, cnt]) => {
+      document.getElementById('caseProductChart').innerHTML = topP.length ? topP.map(([cat, d]) => {
         const sel = caseState.category === cat ? ' selected' : '';
+        const pct = ((d.total / totalRows) * 100).toFixed(1);
         return `
-          <div class="bar-row${sel}" onclick='drillCase({category: ${JSON.stringify(cat)}})' title="${esc(cat)}: ${cnt}건">
+          <div class="bar-row${sel}" onclick='drillCase({category: ${JSON.stringify(cat)}})' title="${esc(cat)}: 총 ${d.total}건 (${pct}%) — AD ${d.AD} / CVD ${d.CVD} / SG ${d.SG} / 기타 ${d.OTHER}">
             <div class="bar-label">${esc(shortCat(cat))}</div>
             <div class="bar-track">
-              <div class="bar-seg seg-teal" style="width:${(cnt / maxP) * 100}%"></div>
+              <div class="bar-seg seg-ad" style="width:${(d.AD / maxP) * 100}%"></div>
+              <div class="bar-seg seg-cvd" style="width:${(d.CVD / maxP) * 100}%"></div>
+              <div class="bar-seg seg-sg" style="width:${(d.SG / maxP) * 100}%"></div>
+              <div class="bar-seg seg-other" style="width:${(d.OTHER / maxP) * 100}%"></div>
             </div>
-            <div class="bar-count">${cnt}</div>
+            <div class="bar-count">${d.total}건<span class="bar-pct">(${pct}%)</span></div>
           </div>
         `;
       }).join('') : '<div class="empty-state">조건에 맞는 데이터가 없습니다.</div>';
