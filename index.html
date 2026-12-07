@@ -305,52 +305,8 @@
   <header class="hero">
     <div class="hero-inner">
       <div class="hero-title-group">
-        <div class="hero-logo" aria-label="지구 아이콘" style="background:rgba(255,255,255,0.12);padding:4px;">
-          <svg viewBox="0 0 64 64" width="40" height="40" style="display:block;">
-            <defs>
-              <radialGradient id="globeSea" cx="35%" cy="28%" r="72%">
-                <stop offset="0%" stop-color="#60A5FA"/>
-                <stop offset="48%" stop-color="#2563EB"/>
-                <stop offset="100%" stop-color="#172554"/>
-              </radialGradient>
-              <radialGradient id="globeShine" cx="30%" cy="24%" r="50%">
-                <stop offset="0%" stop-color="rgba(255,255,255,0.42)"/>
-                <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
-              </radialGradient>
-              <clipPath id="globeMask"><circle cx="32" cy="32" r="27"/></clipPath>
-            </defs>
-            <!-- 바다 -->
-            <circle cx="32" cy="32" r="27" fill="url(#globeSea)"/>
-            <!-- 경위선 -->
-            <g clip-path="url(#globeMask)" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="0.9">
-              <ellipse cx="32" cy="32" rx="12" ry="27"/>
-              <ellipse cx="32" cy="32" rx="22" ry="27"/>
-              <line x1="5" y1="32" x2="59" y2="32"/>
-              <path d="M8,20 Q32,25 56,20"/>
-              <path d="M8,44 Q32,39 56,44"/>
-            </g>
-            <!-- 대륙 (유럽·아프리카·아시아·아메리카·호주) -->
-            <g clip-path="url(#globeMask)" fill="#4ADE80" stroke="#15803D" stroke-width="0.6" stroke-linejoin="round">
-              <!-- 북미/남미 서쪽 가장자리 -->
-              <path d="M5,14 L13,12 L18,17 L15,23 L18,28 L14,32 L10,30 L13,36 L19,40 L17,49 L12,55 L7,48 L9,39 L5,34 Z"/>
-              <!-- 그린란드 -->
-              <path d="M18,7 L25,6 L27,11 L22,13 L18,11 Z"/>
-              <!-- 유럽 -->
-              <path d="M27,17 L32,14 L38,15 L41,19 L37,22 L33,21 L30,24 L26,22 Z"/>
-              <!-- 아프리카 -->
-              <path d="M25,26 L33,25 L39,28 L42,34 L39,40 L37,48 L33,52 L29,48 L28,41 L24,35 L23,30 Z"/>
-              <!-- 아시아 -->
-              <path d="M39,14 L49,13 L57,17 L59,25 L55,31 L50,34 L46,31 L43,34 L40,29 L38,23 Z"/>
-              <!-- 동남아/일본 -->
-              <path d="M55,24 L58,23 L59,27 L56,28 Z"/>
-              <path d="M49,36 L54,36 L55,39 L50,39 Z"/>
-              <!-- 호주 -->
-              <path d="M48,43 L56,42 L58,48 L54,52 L48,50 Z"/>
-            </g>
-            <!-- 입체 하이라이트 및 외곽선 -->
-            <circle cx="32" cy="32" r="27" fill="url(#globeShine)"/>
-            <circle cx="32" cy="32" r="27" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="1.6"/>
-          </svg>
+        <div class="hero-logo" aria-label="지구본 아이콘" style="background:rgba(255,255,255,0.14);padding:3px;">
+          <img src="./globe-icon.png" alt="지구본" width="42" height="42" style="display:block;object-fit:contain;" />
         </div>
         <div>
           <h1>글로벌 통상규제 통합 대시보드</h1>
@@ -440,17 +396,7 @@
           <a class="menu-card" href="./wto-remedy.html">
             <div class="card-left">
               <div class="card-emoji" aria-label="WTO 마크">
-                <svg viewBox="0 0 64 64" width="34" height="34" style="display:block;">
-                  <!-- 공식 WTO 6개 테이퍼드 리본 스월 -->
-                  <g transform="translate(32,32)">
-                    <path d="M-23,-10 C-11,-24 11,-24 23,-9 C10,-18 -9,-18 -23,-10 Z" fill="#E31837" transform="rotate(-14)"/>
-                    <path d="M-26,-2 C-12,-14 12,-14 26,-1 C11,-9 -11,-9 -26,-2 Z" fill="#009B48" transform="rotate(-14)"/>
-                    <path d="M-24,6 C-10,-4 10,-4 24,7 C9,1 -9,1 -24,6 Z" fill="#00529B" transform="rotate(-14)"/>
-                    <path d="M-24,12 C-10,24 10,24 24,11 C9,19 -9,19 -24,12 Z" fill="#00529B" transform="rotate(14)"/>
-                    <path d="M-25,4 C-11,15 11,15 25,3 C10,10 -10,10 -25,4 Z" fill="#009B48" transform="rotate(14)"/>
-                    <path d="M-21,-4 C-9,6 9,6 21,-5 C8,1 -8,1 -21,-4 Z" fill="#E31837" transform="rotate(14)"/>
-                  </g>
-                </svg>
+                <img src="./wto-icon.png" alt="WTO" width="34" height="34" style="display:block;object-fit:contain;" />
               </div>
               <div class="card-info">
                 <h3>WTO 무역구제 현황 <span class="pill pill-teal">사용 가능</span></h3>
