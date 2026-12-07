@@ -367,7 +367,9 @@
       font-weight: 600;
     }
     #caseWorldMap .lbl.sel { fill: #0b1b33; font-weight: 800; }
-    #caseWorldMap .lbl.cp { fill: #8a3b00; }
+    #caseWorldMap .lbl.sel-red { fill: #7f1d1d; font-weight: 800; }
+    #caseWorldMap .lbl.cp-blue { fill: #1d4e89; }
+    #caseWorldMap .lbl.cp-red { fill: #991b1b; }
     .map-zoom {
       position: absolute;
       right: 10px;
@@ -849,7 +851,7 @@
         <div class="card-header">
           <div>
             <h2 class="card-title">🌍 국가별 규제 현황</h2>
-            <p class="card-subtitle">국가별 규제 건수를 색깔 그라데이션으로 표시합니다. 국가를 클릭하면 상대국이 주황 음영으로 강조되며 하단 상세 목록이 자동 필터링됩니다.</p>
+            <p class="card-subtitle">제소국은 빨간색 계열, 피소국은 파란색 계열로 표시됩니다. 국가를 클릭하면 상대국이 반대 계열 색상으로 강조되며 하단 상세 목록이 자동 필터링됩니다.</p>
           </div>
           <div class="sub-tabs">
             <button class="sub-tab active" id="btnRankReporting" onclick="setCountryRankMode('reporting')">제소국 기준</button>
@@ -1405,8 +1407,10 @@
     // ==================== WORLD CHOROPLETH MAP ====================
     const SVGNS = 'http://www.w3.org/2000/svg';
     const MAP_BINS = [1, 2, 5, 10, 20, 50];
-    const MAP_BIN_COL = ['#E6ECF3', '#C9DAEC', '#9DBEDD', '#6A9BC9', '#3D75B0', '#1D4E89', '#0F3566'];
-    const MAP_CP_COL  = ['#E6ECF3', '#FCE3C8', '#F9C38E', '#F3A057', '#E07B24', '#B85A0E', '#7E3B06'];
+    // 제소국: 빨간색 계열 (옅은 붉은색 → 진한 붉은색)
+    const MAP_RED_COL  = ['#E6ECF3', '#FDE2E2', '#F9BABA', '#F28B8B', '#E04F4F', '#B91C1C', '#7F1D1D'];
+    // 피소국: 파란색 계열 (옅은 파랑 → 진한 남색)
+    const MAP_BLUE_COL = ['#E6ECF3', '#C9DAEC', '#9DBEDD', '#6A9BC9', '#3D75B0', '#1D4E89', '#0F3566'];
     const EU27_ISOS = [
       'AUT','BEL','BGR','HRV','CYP','CZE','DNK','EST','FIN','FRA','DEU','GRC',
       'HUN','IRL','ITA','LVA','LTU','LUX','MLT','NLD','POL','PRT','ROU','SVK','SVN','ESP','SWE'
@@ -1797,7 +1801,8 @@
         const relLabel = isRep
           ? `${esc(mapState.selectedLabel)}이(가) 제소`
           : `${esc(mapState.selectedLabel)}을(를) 제소`;
-        html += `<br><span style="color:#fdba74;">${relLabel}: <b>${mapState.cp[iso]}</b>건</span>`;
+        const tipColor = isRep ? '#93c5fd' : '#fca5a5';
+        html += `<br><span style="color:${tipColor};">${relLabel}: <b>${mapState.cp[iso]}</b>건</span>`;
       }
 
       const rel = mapState.pool.filter(r => {
@@ -1875,16 +1880,20 @@
       mapState.globalCount = globalCount;
 
       const hasSel = selectedIsos.size > 0;
+      const primaryPal = isRep ? MAP_RED_COL : MAP_BLUE_COL;
+      const cpPal = isRep ? MAP_BLUE_COL : MAP_RED_COL;
+      const selFill = isRep ? '#DC2626' : '#0F3566';
+
       document.querySelectorAll('#caseWorldMap .c').forEach(p => {
         const iso = p.dataset.iso;
         const isSel = selectedIsos.has(iso);
         let fill;
         if (hasSel) {
           fill = isSel
-            ? MAP_BIN_COL[Math.max(4, mapBinOf(counts[iso] || 0))]
-            : (cp[iso] ? MAP_CP_COL[mapBinOf(cp[iso])] : '#EDF0F4');
+            ? selFill
+            : (cp[iso] ? cpPal[mapBinOf(cp[iso])] : '#EDF0F4');
         } else {
-          fill = MAP_BIN_COL[mapBinOf(counts[iso] || 0)];
+          fill = primaryPal[mapBinOf(counts[iso] || 0)];
         }
         p.style.fill = fill;
         p.classList.toggle('sel', isSel);
@@ -1901,8 +1910,10 @@
         const iso = t.dataset.iso;
         const isSelLbl = iso === 'EUU' ? (activeVal === 'EU' || activeVal === 'EU(스페인 제외)') : selectedIsos.has(iso);
         const isCpLbl = iso === 'EUU' ? EU27_ISOS.some(e => !!cp[e]) : !!cp[iso];
-        t.classList.toggle('sel', isSelLbl);
-        t.classList.toggle('cp', isCpLbl && !isSelLbl);
+        t.classList.toggle('sel', isSelLbl && !isRep);
+        t.classList.toggle('sel-red', isSelLbl && isRep);
+        t.classList.toggle('cp-blue', isCpLbl && !isSelLbl && isRep);
+        t.classList.toggle('cp-red', isCpLbl && !isSelLbl && !isRep);
       });
 
       // Selected badge inside map
@@ -1929,14 +1940,14 @@
       if (hasSel) {
         legHtml += `<span class="map-legend-title">${isRep ? '피소 상대국' : '제소한 국가'} (대 ${esc(activeVal)}):</span>`;
         legHtml += lab.slice(1).map((l, i) =>
-          `<span class="map-sw-item"><span class="map-sw" style="background:${MAP_CP_COL[i + 1]}"></span>${l}</span>`
+          `<span class="map-sw-item"><span class="map-sw" style="background:${cpPal[i + 1]}"></span>${l}</span>`
         ).join('');
-        legHtml += `<span class="map-sw-item"><span class="map-sw" style="background:${MAP_BIN_COL[4]};border:2px solid #0b1b33;"></span>선택 국가</span>`;
+        legHtml += `<span class="map-sw-item"><span class="map-sw" style="background:${selFill};border:2px solid #0b1b33;"></span>선택 ${isRep ? '제소국' : '피소국'}</span>`;
         legHtml += `<span class="map-sw-item"><span class="map-sw" style="background:#EDF0F4;"></span>관련 없음</span>`;
       } else {
         legHtml += `<span class="map-legend-title">${isRep ? '제소국' : '피소국'} 규제 건수:</span>`;
         legHtml += lab.map((l, i) =>
-          `<span class="map-sw-item"><span class="map-sw" style="background:${MAP_BIN_COL[i]}"></span>${l}</span>`
+          `<span class="map-sw-item"><span class="map-sw" style="background:${primaryPal[i]}"></span>${l}</span>`
         ).join('');
       }
       legHtml += '</div>';

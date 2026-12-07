@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>WTO 무역구제 대시보드 (Portal &amp; Semiannual Report)</title>
+  <script src="./data/world_map.js"></script>
   <style>
     :root {
       --bg: #f4f6f9;
@@ -378,14 +379,163 @@
     }
 
     /* Overview Charts Layout */
-    .overview-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-      margin-bottom: 18px;
+    .map-wrap {
+      position: relative;
+      background: #f3f7fb;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
     }
-    @media (max-width: 1024px) {
-      .overview-grid { grid-template-columns: 1fr; }
+    #wtoWorldMap {
+      width: 100%;
+      height: auto;
+      max-height: 520px;
+      display: block;
+      cursor: grab;
+      user-select: none;
+    }
+    #wtoWorldMap.drag { cursor: grabbing; }
+    #wtoWorldMap .c {
+      stroke: #ffffff;
+      stroke-width: 0.55;
+      cursor: pointer;
+      transition: fill 0.15s ease;
+    }
+    #wtoWorldMap .c:hover {
+      stroke: #0b1b33;
+      stroke-width: 1.1;
+    }
+    #wtoWorldMap .c.sel {
+      stroke: #0b1b33;
+      stroke-width: 2.1;
+    }
+    #wtoWorldMap circle.c {
+      stroke: #ffffff;
+      stroke-width: 0.65;
+    }
+    #wtoWorldMap .lbl {
+      font-family: 'Malgun Gothic', 'Segoe UI', sans-serif;
+      fill: #1b2a41;
+      paint-order: stroke;
+      stroke: #ffffff;
+      stroke-width: 2.2px;
+      stroke-linejoin: round;
+      pointer-events: none;
+      text-anchor: middle;
+      dominant-baseline: middle;
+      font-weight: 600;
+    }
+    #wtoWorldMap .lbl.sel { fill: #0b1b33; font-weight: 800; }
+    #wtoWorldMap .lbl.sel-red { fill: #7f1d1d; font-weight: 800; }
+    #wtoWorldMap .lbl.cp-blue { fill: #1d4e89; }
+    #wtoWorldMap .lbl.cp-red { fill: #991b1b; }
+    .map-zoom {
+      position: absolute;
+      right: 10px;
+      top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      z-index: 4;
+    }
+    .map-zoom button {
+      width: 30px;
+      height: 30px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.94);
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1;
+      color: #1b2a41;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+    .map-zoom button:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .map-tip {
+      position: absolute;
+      pointer-events: none;
+      background: rgba(15, 23, 42, 0.94);
+      color: #ffffff;
+      font-size: 11.5px;
+      padding: 7px 10px;
+      border-radius: 7px;
+      display: none;
+      z-index: 6;
+      line-height: 1.5;
+      max-width: 280px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25);
+    }
+    .map-sel {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 12px;
+      color: var(--text);
+      display: none;
+      max-width: 82%;
+      z-index: 5;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.1);
+    }
+    .map-sel button {
+      border: none;
+      background: transparent;
+      color: var(--primary);
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 12px;
+      padding: 0 0 0 8px;
+    }
+    .map-sel button:hover { text-decoration: underline; }
+    .map-legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      margin-top: 10px;
+      padding: 8px 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+    .map-legend-items {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 12px;
+    }
+    .map-legend-title {
+      font-weight: 700;
+      color: var(--text);
+      margin-right: 2px;
+    }
+    .map-sw-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .map-sw {
+      width: 18px;
+      height: 11px;
+      border-radius: 2px;
+      border: 1px solid #cbd5e1;
+      display: inline-block;
+    }
+    .map-legend-note {
+      font-size: 11px;
+      color: var(--text-light);
     }
 
     /* Interactive Bar Chart */
@@ -396,13 +546,16 @@
     }
     .bar-row {
       display: grid;
-      grid-template-columns: 155px 1fr 48px;
+      grid-template-columns: 200px 1fr 94px;
       align-items: center;
-      gap: 10px;
-      padding: 5px 8px;
+      gap: 12px;
+      padding: 6px 10px;
       border-radius: 8px;
       cursor: pointer;
       transition: background 0.14s;
+    }
+    @media (max-width: 640px) {
+      .bar-row { grid-template-columns: 125px 1fr 74px; gap: 8px; }
     }
     .bar-row:hover { background: var(--primary-soft); }
     .bar-row.selected {
@@ -418,7 +571,7 @@
       text-overflow: ellipsis;
     }
     .bar-track {
-      height: 18px;
+      height: 20px;
       background: #f1f5f9;
       border-radius: 6px;
       overflow: hidden;
@@ -439,6 +592,13 @@
       font-weight: 700;
       text-align: right;
       color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .bar-pct {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-light);
+      margin-left: 3px;
     }
 
     .legend {
@@ -817,38 +977,46 @@
       <!-- KPI Cards -->
       <div class="kpi-grid" id="portalKpis"></div>
 
-      <!-- Overview Charts Row -->
-      <div class="overview-grid">
-        <div class="card" style="margin-bottom:0;">
-          <div class="card-header">
-            <div>
-              <h2 class="card-title">🌍 국가별 규제 현황 (Top 12)</h2>
-              <p class="card-subtitle">항목을 클릭하면 아래 상세 테이블이 해당 국가로 자동 필터링됩니다.</p>
-            </div>
-            <div class="sub-tabs">
-              <button class="sub-tab active" id="btnRankReporting" onclick="setCountryRankMode('reporting')">규제국 기준</button>
-              <button class="sub-tab" id="btnRankExporter" onclick="setCountryRankMode('exporter')">대상국(수출국) 기준</button>
-            </div>
+      <!-- World Choropleth Map -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">🌍 국가별 규제 현황</h2>
+            <p class="card-subtitle">제소국(규제국)은 빨간색 계열, 피소국(대상국)은 파란색 계열로 표시됩니다. 국가를 클릭하면 상대국이 반대 계열 색상으로 강조되며 하단 상세 테이블이 자동 필터링됩니다.</p>
           </div>
-          <div class="legend" style="margin-bottom:10px;">
+          <div class="sub-tabs">
+            <button class="sub-tab active" id="btnRankReporting" onclick="setCountryRankMode('reporting')">제소국(규제국) 기준</button>
+            <button class="sub-tab" id="btnRankExporter" onclick="setCountryRankMode('exporter')">피소국(수출국) 기준</button>
+          </div>
+        </div>
+        <div class="map-wrap" id="wtoMapWrap">
+          <svg id="wtoWorldMap" xmlns="http://www.w3.org/2000/svg"></svg>
+          <div class="map-zoom">
+            <button type="button" id="wtoMapZoomIn" title="확대">+</button>
+            <button type="button" id="wtoMapZoomOut" title="축소">−</button>
+            <button type="button" id="wtoMapZoomReset" title="전체 보기" style="font-size:12px;">⟲</button>
+          </div>
+          <div class="map-tip" id="wtoMapTip"></div>
+          <div class="map-sel" id="wtoMapSel"></div>
+        </div>
+        <div class="map-legend-bar" id="wtoMapLegend"></div>
+      </div>
+
+      <!-- Product Category Bar Chart -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">📦 품목별 규제 현황</h2>
+            <p class="card-subtitle">품목 막대를 클릭하면 아래 상세 테이블에 해당 품목의 규제 내역이 나열됩니다.</p>
+          </div>
+          <div class="legend">
             <span class="legend-item"><span class="legend-dot seg-ad-mea"></span>AD 규제중</span>
             <span class="legend-item"><span class="legend-dot seg-ad-inv"></span>AD 조사중</span>
             <span class="legend-item"><span class="legend-dot seg-cvd-mea"></span>CVD 규제중</span>
             <span class="legend-item"><span class="legend-dot seg-cvd-inv"></span>CVD 조사중</span>
           </div>
-          <div class="bar-list" id="countryBarChart"></div>
         </div>
-
-        <div class="card" style="margin-bottom:0;">
-          <div class="card-header">
-            <div>
-              <h2 class="card-title">📦 품목별 규제 현황</h2>
-              <p class="card-subtitle">품목을 클릭하면 아래 상세 테이블에 해당 품목의 규제 내역이 나열됩니다.</p>
-            </div>
-            <span class="hint">클릭하여 상세 조회</span>
-          </div>
-          <div class="bar-list" id="productBarChart"></div>
-        </div>
+        <div class="bar-list" id="productBarChart"></div>
       </div>
 
       <!-- Country x Product Matrix -->
@@ -1141,6 +1309,8 @@
       populateSelect(document.getElementById('fYear'), years, '전체 연도', portalState.year);
 
       portalState.page = 1;
+      initWtoWorldMap();
+      drawWtoMapLabels();
       applyPortalFilters();
     }
 
@@ -1355,63 +1525,502 @@
       `;
     }
 
-    function renderCountryBarChart() {
-      const key = portalState.rankMode === 'reporting' ? 'reportingMember' : 'exporter';
-      const selectedVal = portalState.rankMode === 'reporting' ? portalState.reporting : portalState.exporter;
-      const counts = new Map();
+    // ==================== WTO WORLD CHOROPLETH MAP ====================
+    const SVGNS = 'http://www.w3.org/2000/svg';
+    const MAP_BINS = [1, 2, 5, 10, 20, 50];
+    // 제소국(규제국): 빨간색 계열 (옅은 붉은색 → 진한 붉은색)
+    const MAP_RED_COL  = ['#E6ECF3', '#FDE2E2', '#F9BABA', '#F28B8B', '#E04F4F', '#B91C1C', '#7F1D1D'];
+    // 피소국(수출국): 파란색 계열 (옅은 파랑 → 진한 남색)
+    const MAP_BLUE_COL = ['#E6ECF3', '#C9DAEC', '#9DBEDD', '#6A9BC9', '#3D75B0', '#1D4E89', '#0F3566'];
+    const EU27_ISOS = [
+      'AUT','BEL','BGR','HRV','CYP','CZE','DNK','EST','FIN','FRA','DEU','GRC',
+      'HUN','IRL','ITA','LVA','LTU','LUX','MLT','NLD','POL','PRT','ROU','SVK','SVN','ESP','SWE'
+    ];
+    const EU27_SET = new Set(EU27_ISOS);
 
-      portalState.filtered.forEach(r => {
-        const k = r[key] || '(미상)';
-        if (!counts.has(k)) counts.set(k, { total: 0, adInv: 0, cvdInv: 0, adMea: 0, cvdMea: 0 });
-        const o = counts.get(k);
-        o.total++;
-        if (r.sheet === 'AD investigations') o.adInv++;
-        else if (r.sheet === 'CVD investigations') o.cvdInv++;
-        else if (r.sheet === 'AD measures') o.adMea++;
-        else if (r.sheet === 'CVD measures') o.cvdMea++;
+    const WTO_COUNTRY_ALIAS = {
+      'european union': 'EUU', 'eu': 'EUU',
+      'united states': 'USA', 'united states of america': 'USA', 'usa': 'USA',
+      'korea, republic of': 'KOR', 'republic of korea': 'KOR', 'south korea': 'KOR',
+      'china': 'CHN', "people's republic of china": 'CHN',
+      'chinese taipei': 'TWN', 'taiwan': 'TWN',
+      'hong kong, china': 'HKG', 'hong kong': 'HKG',
+      'viet nam': 'VNM', 'vietnam': 'VNM',
+      'türkiye': 'TUR', 'turkiye': 'TUR', 'turkey': 'TUR',
+      'russian federation': 'RUS', 'russia': 'RUS',
+      'united kingdom': 'GBR', 'uk': 'GBR',
+      'bahrain, kingdom of': 'BHR', 'bahrain': 'BHR',
+      'kuwait, the state of': 'KWT', 'kuwait': 'KWT',
+      'saudi arabia, kingdom of': 'SAU', 'saudi arabia': 'SAU',
+      'kyrgyz republic': 'KGZ', 'kyrgyzstan': 'KGZ',
+      'moldova, republic of': 'MDA', 'moldova': 'MDA',
+      'slovak republic': 'SVK', 'slovakia': 'SVK',
+      'czech republic': 'CZE', 'czechia': 'CZE',
+      'venezuela, bolivarian republic of': 'VEN', 'venezuela': 'VEN',
+      'eswatini': 'SWZ', 'swaziland': 'SWZ',
+      'dominican republic': 'DOM',
+      'trinidad and tobago': 'TTO',
+      'united arab emirates': 'ARE', 'uae': 'ARE',
+      'iran, islamic republic of': 'IRN', 'iran': 'IRN',
+      'singapore': 'SGP',
+      'north macedonia': 'MKD',
+      'bosnia and herzegovina': 'BIH',
+      'south africa': 'ZAF',
+      'new zealand': 'NZL',
+      'costa rica': 'CRI',
+      'sri lanka': 'LKA',
+    };
+
+    const WTO_ISO_KO = {
+      EUU: 'EU(27)', USA: '미국', KOR: '한국', CHN: '중국', TWN: '대만', HKG: '홍콩',
+      JPN: '일본', IND: '인도', IDN: '인도네시아', VNM: '베트남', THA: '태국', MYS: '말레이시아',
+      PHL: '필리핀', SGP: '싱가포르', PAK: '파키스탄', LKA: '스리랑카', AUS: '호주', NZL: '뉴질랜드',
+      CAN: '캐나다', MEX: '멕시코', BRA: '브라질', ARG: '아르헨티나', CHL: '칠레', COL: '콜롬비아',
+      PER: '페루', PRY: '파라과이', CRI: '코스타리카', DOM: '도미니카공화국', VEN: '베네수엘라',
+      TTO: '트리니다드토바고', GBR: '영국', TUR: '튀르키예', RUS: '러시아', UKR: '우크라이나',
+      BLR: '벨라루스', KAZ: '카자흐스탄', KGZ: '키르기스스탄', UZB: '우즈베키스탄', ARM: '아르메니아',
+      AZE: '아제르바이잔', GEO: '조지아', MDA: '몰도바', ZAF: '남아공', EGY: '이집트', DZA: '알제리',
+      MAR: '모로코', TUN: '튀니지', GHA: '가나', BWA: '보츠와나', NAM: '나미비아', LSO: '레소토',
+      SWZ: '에스와티니', MOZ: '모잠비크', SAU: '사우디아라비아', ARE: 'UAE', OMN: '오만', QAT: '카타르',
+      BHR: '바레인', KWT: '쿠웨이트', ISR: '이스라엘', JOR: '요르단', IRN: '이란',
+      DEU: '독일', FRA: '프랑스', ITA: '이탈리아', ESP: '스페인', PRT: '포르투갈', NLD: '네덜란드',
+      BEL: '벨기에', AUT: '오스트리아', CHE: '스위스', SWE: '스웨덴', DNK: '덴마크', FIN: '핀란드',
+      POL: '폴란드', CZE: '체코', SVK: '슬로바키아', HUN: '헝가리', ROU: '루마니아', BGR: '불가리아',
+      GRC: '그리스', LVA: '라트비아', HRV: '크로아티아', SVN: '슬로베니아', SRB: '세르비아'
+    };
+
+    const wtoMapState = {
+      inited: false,
+      vb: { x: 0, y: 0, w: 1000, h: 489, k: 1 },
+      pan: { on: false, moved: false, sx: 0, sy: 0, x: 0, y: 0 },
+      wname: {},
+      counts: {},
+      cp: {},
+      pool: [],
+      selectedIsos: new Set(),
+      selectedLabel: '',
+    };
+
+    function wtoMapBinOf(n) {
+      if (!n) return 0;
+      let b = 0;
+      MAP_BINS.forEach((t, i) => { if (n >= t) b = i + 1; });
+      return Math.min(b, 6);
+    }
+
+    function wtoMapBinLabels() {
+      const lab = ['0건'];
+      MAP_BINS.forEach((t, i) => {
+        const nx = MAP_BINS[i + 1];
+        lab.push(nx ? (nx - 1 === t ? `${t}건` : `${t}~${nx - 1}건`) : `${t}건+`);
+      });
+      return lab;
+    }
+
+    function isoOfWtoCountry(name) {
+      const k = String(name || '').replace(/\s+/g, ' ').trim().toLowerCase();
+      if (!k) return '';
+      if (WTO_COUNTRY_ALIAS[k]) return WTO_COUNTRY_ALIAS[k];
+      if (window.WORLD_MAP) {
+        const hit = window.WORLD_MAP.countries.find(c => c.name.toLowerCase() === k);
+        if (hit) return hit.iso;
+      }
+      return '';
+    }
+
+    function expandWtoIsos(name) {
+      const iso = isoOfWtoCountry(name);
+      if (!iso) return [];
+      if (iso === 'EUU') return EU27_ISOS;
+      return [iso];
+    }
+
+    function wtoMapNameOf(iso) {
+      return WTO_ISO_KO[iso] || wtoMapState.wname[iso] || iso;
+    }
+
+    function setWtoMapView() {
+      const svg = document.getElementById('wtoWorldMap');
+      if (!svg) return;
+      const vb = wtoMapState.vb;
+      svg.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+      const fs = 7.4 / Math.pow(vb.k, 0.85);
+      svg.querySelectorAll('.lbl').forEach(t => {
+        t.setAttribute('font-size', fs.toFixed(2));
+        t.style.strokeWidth = (2.2 / vb.k) + 'px';
+      });
+      svg.querySelectorAll('circle.c').forEach(c => {
+        c.setAttribute('r', (3.3 / Math.sqrt(vb.k)).toFixed(2));
+      });
+    }
+
+    function zoomWtoMap(factor, cx, cy) {
+      const wm = window.WORLD_MAP;
+      if (!wm) return;
+      const vb = wtoMapState.vb;
+      const k = Math.max(1, Math.min(10, vb.k * factor));
+      if (k === vb.k) return;
+      if (cx === undefined) { cx = vb.x + vb.w / 2; cy = vb.y + vb.h / 2; }
+      const nw = wm.w / k, nh = wm.h / k;
+      vb.x = Math.max(0, Math.min(wm.w - nw, cx - (cx - vb.x) * (nw / vb.w)));
+      vb.y = Math.max(0, Math.min(wm.h - nh, cy - (cy - vb.y) * (nh / vb.h)));
+      vb.w = nw; vb.h = nh; vb.k = k;
+      setWtoMapView();
+    }
+
+    function initWtoWorldMap() {
+      if (wtoMapState.inited || !window.WORLD_MAP) return;
+      const wm = window.WORLD_MAP;
+      const svg = document.getElementById('wtoWorldMap');
+      if (!svg) return;
+
+      wm.countries.forEach(c => { wtoMapState.wname[c.iso] = c.name; });
+      wtoMapState.vb = { x: 0, y: 0, w: wm.w, h: wm.h, k: 1 };
+
+      svg.innerHTML = '';
+      const gC = document.createElementNS(SVGNS, 'g');
+      const gD = document.createElementNS(SVGNS, 'g');
+      const gL = document.createElementNS(SVGNS, 'g');
+      gL.id = 'wtoMapLabels';
+
+      wm.countries.forEach(c => {
+        let el;
+        if (c.dot) {
+          el = document.createElementNS(SVGNS, 'circle');
+          el.setAttribute('cx', c.c[0]);
+          el.setAttribute('cy', c.c[1]);
+          el.setAttribute('r', 3.3);
+          gD.appendChild(el);
+        } else {
+          el = document.createElementNS(SVGNS, 'path');
+          el.setAttribute('d', c.d);
+          gC.appendChild(el);
+        }
+        el.setAttribute('class', 'c');
+        el.dataset.iso = c.iso;
+        el.addEventListener('mousemove', ev => showWtoMapTip(ev, c.iso));
+        el.addEventListener('mouseleave', () => {
+          document.getElementById('wtoMapTip').style.display = 'none';
+        });
+        el.addEventListener('click', () => {
+          if (!wtoMapState.pan.moved) onWtoMapCountryClick(c.iso);
+        });
       });
 
-      const sorted = [...counts.entries()].sort((a, b) => b[1].total - a[1].total).slice(0, 12);
-      const maxVal = sorted[0]?.[1].total || 1;
-      const el = document.getElementById('countryBarChart');
+      svg.appendChild(gC);
+      svg.appendChild(gD);
+      svg.appendChild(gL);
+      setWtoMapView();
 
-      if (!sorted.length) {
-        el.innerHTML = '<div class="empty-state">조건에 해당하는 데이터가 없습니다.</div>';
-        return;
+      const toSvg = ev => {
+        const r = svg.getBoundingClientRect();
+        return [
+          wtoMapState.vb.x + ((ev.clientX - r.left) / r.width) * wtoMapState.vb.w,
+          wtoMapState.vb.y + ((ev.clientY - r.top) / r.height) * wtoMapState.vb.h,
+        ];
+      };
+
+      svg.addEventListener('wheel', ev => {
+        ev.preventDefault();
+        const [x, y] = toSvg(ev);
+        zoomWtoMap(ev.deltaY < 0 ? 1.25 : 0.8, x, y);
+      }, { passive: false });
+
+      svg.addEventListener('mousedown', ev => {
+        wtoMapState.pan.on = true;
+        wtoMapState.pan.moved = false;
+        wtoMapState.pan.sx = ev.clientX;
+        wtoMapState.pan.sy = ev.clientY;
+        wtoMapState.pan.x = wtoMapState.vb.x;
+        wtoMapState.pan.y = wtoMapState.vb.y;
+      });
+
+      window.addEventListener('mousemove', ev => {
+        if (!wtoMapState.pan.on) return;
+        const r = svg.getBoundingClientRect();
+        const dx = ((ev.clientX - wtoMapState.pan.sx) / r.width) * wtoMapState.vb.w;
+        const dy = ((ev.clientY - wtoMapState.pan.sy) / r.height) * wtoMapState.vb.h;
+        if (Math.abs(ev.clientX - wtoMapState.pan.sx) + Math.abs(ev.clientY - wtoMapState.pan.sy) > 4) {
+          wtoMapState.pan.moved = true;
+          svg.classList.add('drag');
+        }
+        if (wtoMapState.pan.moved && wtoMapState.vb.k > 1) {
+          wtoMapState.vb.x = Math.max(0, Math.min(wm.w - wtoMapState.vb.w, wtoMapState.pan.x - dx));
+          wtoMapState.vb.y = Math.max(0, Math.min(wm.h - wtoMapState.vb.h, wtoMapState.pan.y - dy));
+          setWtoMapView();
+        }
+      });
+
+      window.addEventListener('mouseup', () => {
+        wtoMapState.pan.on = false;
+        svg.classList.remove('drag');
+        setTimeout(() => { wtoMapState.pan.moved = false; }, 0);
+      });
+
+      document.getElementById('wtoMapZoomIn').onclick = () => zoomWtoMap(1.5);
+      document.getElementById('wtoMapZoomOut').onclick = () => zoomWtoMap(1 / 1.5);
+      document.getElementById('wtoMapZoomReset').onclick = () => {
+        wtoMapState.vb = { x: 0, y: 0, w: wm.w, h: wm.h, k: 1 };
+        setWtoMapView();
+      };
+
+      wtoMapState.inited = true;
+    }
+
+    function drawWtoMapLabels() {
+      const g = document.getElementById('wtoMapLabels');
+      if (!g || !window.WORLD_MAP) return;
+      g.innerHTML = '';
+
+      const isos = new Set();
+      let hasEU = false;
+      portalState.records.forEach(r => {
+        [isoOfWtoCountry(r.reportingMember), isoOfWtoCountry(r.exporter)].forEach(iso => {
+          if (!iso) return;
+          if (iso === 'EUU') hasEU = true;
+          else if (!EU27_SET.has(iso)) isos.add(iso);
+        });
+      });
+
+      const pos = {}, dot = {};
+      window.WORLD_MAP.countries.forEach(c => { pos[c.iso] = c.c; dot[c.iso] = !!c.dot; });
+
+      isos.forEach(iso => {
+        if (!pos[iso]) return;
+        const t = document.createElementNS(SVGNS, 'text');
+        t.setAttribute('class', 'lbl');
+        t.dataset.iso = iso;
+        t.setAttribute('x', pos[iso][0]);
+        t.setAttribute('y', pos[iso][1] + (dot[iso] ? -6 : 0));
+        t.textContent = wtoMapNameOf(iso);
+        g.appendChild(t);
+      });
+
+      if (hasEU && window.WORLD_MAP.eu) {
+        const t = document.createElementNS(SVGNS, 'text');
+        t.setAttribute('class', 'lbl');
+        t.dataset.iso = 'EUU';
+        t.setAttribute('x', window.WORLD_MAP.eu[0]);
+        t.setAttribute('y', window.WORLD_MAP.eu[1]);
+        t.textContent = 'EU(27)';
+        g.appendChild(t);
+      }
+      setWtoMapView();
+    }
+
+    function getWtoMapPool() {
+      const q = portalState.search.trim().toLowerCase();
+      const ignoreRep = portalState.rankMode === 'reporting';
+      const ignoreExp = portalState.rankMode === 'exporter';
+      return portalState.records.filter(r => {
+        if (portalState.measureType !== 'ALL' && getRecordMeasureType(r) !== portalState.measureType) return false;
+        if (portalState.stage !== 'ALL' && getRecordStage(r) !== portalState.stage) return false;
+        if (!ignoreRep && portalState.reporting && r.reportingMember !== portalState.reporting) return false;
+        if (!ignoreExp && portalState.exporter && r.exporter !== portalState.exporter) return false;
+        if (portalState.category && r.productCategory !== portalState.category) return false;
+        if (portalState.year && r.year !== portalState.year) return false;
+        if (q) {
+          const hay = `${r.subjectProduct} ${r.idNumber} ${r.reportingMember} ${r.exporter} ${r.productCategory}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function onWtoMapCountryClick(iso) {
+      const isRep = portalState.rankMode === 'reporting';
+      if (isRep) {
+        let matched = '';
+        if (EU27_SET.has(iso)) {
+          const euHit = portalState.records.find(r => isoOfWtoCountry(r.reportingMember) === 'EUU');
+          if (euHit) matched = euHit.reportingMember;
+        } else {
+          const hit = portalState.records.find(r => isoOfWtoCountry(r.reportingMember) === iso);
+          if (hit) matched = hit.reportingMember;
+        }
+        if (!matched) return;
+        portalState.reporting = portalState.reporting === matched ? '' : matched;
+        document.getElementById('fReporting').value = portalState.reporting;
+      } else {
+        let matched = '';
+        const exact = portalState.records.find(r => isoOfWtoCountry(r.exporter) === iso);
+        if (exact) {
+          matched = exact.exporter;
+        } else if (EU27_SET.has(iso)) {
+          const euHit = portalState.records.find(r => isoOfWtoCountry(r.exporter) === 'EUU');
+          if (euHit) matched = euHit.exporter;
+        }
+        if (!matched) return;
+        portalState.exporter = portalState.exporter === matched ? '' : matched;
+        document.getElementById('fExporter').value = portalState.exporter;
+      }
+      applyPortalFilters();
+    }
+
+    function showWtoMapTip(ev, iso) {
+      const tip = document.getElementById('wtoMapTip');
+      const wrap = document.getElementById('wtoMapWrap').getBoundingClientRect();
+      const isRep = portalState.rankMode === 'reporting';
+      const euSuffix = EU27_SET.has(iso) ? ' (EU 회원국)' : '';
+      let html = `<b>${esc(wtoMapNameOf(iso))}${euSuffix}</b>`;
+
+      const hasSel = wtoMapState.selectedIsos.size > 0;
+      if (hasSel && !wtoMapState.selectedIsos.has(iso) && wtoMapState.cp[iso]) {
+        const relLabel = isRep
+          ? `${esc(wtoMapState.selectedLabel)}이(가) 제소`
+          : `${esc(wtoMapState.selectedLabel)}을(를) 제소`;
+        const tipColor = isRep ? '#93c5fd' : '#fca5a5';
+        html += `<br><span style="color:${tipColor};">${relLabel}: <b>${wtoMapState.cp[iso]}</b>건</span>`;
       }
 
-      el.innerHTML = sorted.map(([name, c]) => {
-        const p1 = (c.adInv / maxVal) * 100;
-        const p2 = (c.cvdInv / maxVal) * 100;
-        const p3 = (c.adMea / maxVal) * 100;
-        const p4 = (c.cvdMea / maxVal) * 100;
-        const sel = selectedVal === name ? ' selected' : '';
-        const clickFn = portalState.rankMode === 'reporting'
-          ? `drillPortal({reporting: ${JSON.stringify(name)}})`
-          : `drillPortal({exporter: ${JSON.stringify(name)}})`;
-        return `
-          <div class="bar-row${sel}" onclick='${clickFn}' title="${esc(name)}: 총 ${c.total}건 (AD 규제중 ${c.adMea}, AD 조사중 ${c.adInv}, CVD 규제중 ${c.cvdMea}, CVD 조사중 ${c.cvdInv})">
-            <div class="bar-label">${esc(name)}</div>
-            <div class="bar-track">
-              <div class="bar-seg seg-ad-mea" style="width:${p3}%"></div>
-              <div class="bar-seg seg-ad-inv" style="width:${p1}%"></div>
-              <div class="bar-seg seg-cvd-mea" style="width:${p4}%"></div>
-              <div class="bar-seg seg-cvd-inv" style="width:${p2}%"></div>
-            </div>
-            <div class="bar-count">${c.total}</div>
-          </div>
-        `;
-      }).join('');
+      const rel = wtoMapState.pool.filter(r => {
+        const isos = isRep ? expandWtoIsos(r.reportingMember) : expandWtoIsos(r.exporter);
+        return isos.includes(iso);
+      });
+      const adMea = rel.filter(r => r.sheet === 'AD measures').length;
+      const adInv = rel.filter(r => r.sheet === 'AD investigations').length;
+      const cvdMea = rel.filter(r => r.sheet === 'CVD measures').length;
+      const cvdInv = rel.filter(r => r.sheet === 'CVD investigations').length;
+
+      html += `<br>${isRep ? '제소(규제)' : '피소(수출)'} 총 <b>${rel.length}</b>건 (규제중 ${adMea + cvdMea} · 조사중 ${adInv + cvdInv})`;
+      if (rel.length) {
+        html += `<br><span style="color:#cbd5e1;">AD 규제 ${adMea} · AD 조사 ${adInv} · CVD 규제 ${cvdMea} · CVD 조사 ${cvdInv}</span>`;
+      }
+
+      tip.innerHTML = html;
+      tip.style.display = 'block';
+      let x = ev.clientX - wrap.left + 14;
+      let y = ev.clientY - wrap.top + 14;
+      if (x > wrap.width - 250) x = Math.max(8, x - 260);
+      if (y > wrap.height - 95) y = Math.max(8, y - 95);
+      tip.style.left = x + 'px';
+      tip.style.top = y + 'px';
+    }
+
+    function renderCountryBarChart() {
+      initWtoWorldMap();
+      if (!window.WORLD_MAP) return;
+
+      const isRep = portalState.rankMode === 'reporting';
+      const pool = getWtoMapPool();
+      wtoMapState.pool = pool;
+
+      const counts = {};
+      const cp = {};
+      pool.forEach(r => {
+        const primaryIsos = isRep ? expandWtoIsos(r.reportingMember) : expandWtoIsos(r.exporter);
+        primaryIsos.forEach(iso => { counts[iso] = (counts[iso] || 0) + 1; });
+      });
+
+      const activeVal = isRep ? portalState.reporting : portalState.exporter;
+      const selectedIsos = activeVal ? new Set(expandWtoIsos(activeVal)) : new Set();
+
+      if (selectedIsos.size > 0) {
+        pool.forEach(r => {
+          const matchesActive = (isRep ? r.reportingMember : r.exporter) === activeVal;
+          if (!matchesActive) return;
+          const otherIsos = isRep ? expandWtoIsos(r.exporter) : expandWtoIsos(r.reportingMember);
+          otherIsos.forEach(iso => {
+            if (!selectedIsos.has(iso)) cp[iso] = (cp[iso] || 0) + 1;
+          });
+        });
+      }
+
+      wtoMapState.counts = counts;
+      wtoMapState.cp = cp;
+      wtoMapState.selectedIsos = selectedIsos;
+      wtoMapState.selectedLabel = activeVal || '';
+
+      const hasSel = selectedIsos.size > 0;
+      const primaryPal = isRep ? MAP_RED_COL : MAP_BLUE_COL;
+      const cpPal = isRep ? MAP_BLUE_COL : MAP_RED_COL;
+      const selFill = isRep ? '#DC2626' : '#0F3566';
+
+      document.querySelectorAll('#wtoWorldMap .c').forEach(p => {
+        const iso = p.dataset.iso;
+        const isSel = selectedIsos.has(iso);
+        let fill;
+        if (hasSel) {
+          fill = isSel
+            ? selFill
+            : (cp[iso] ? cpPal[wtoMapBinOf(cp[iso])] : '#EDF0F4');
+        } else {
+          fill = primaryPal[wtoMapBinOf(counts[iso] || 0)];
+        }
+        p.style.fill = fill;
+        p.classList.toggle('sel', isSel);
+      });
+
+      if (hasSel) {
+        selectedIsos.forEach(iso => {
+          const sp = document.querySelector(`#wtoWorldMap path.c[data-iso="${iso}"]`);
+          if (sp) sp.parentNode.appendChild(sp);
+        });
+      }
+
+      document.querySelectorAll('#wtoWorldMap .lbl').forEach(t => {
+        const iso = t.dataset.iso;
+        const isSelLbl = iso === 'EUU' ? (isoOfWtoCountry(activeVal) === 'EUU') : selectedIsos.has(iso);
+        const isCpLbl = iso === 'EUU' ? EU27_ISOS.some(e => !!cp[e]) : !!cp[iso];
+        t.classList.toggle('sel', isSelLbl && !isRep);
+        t.classList.toggle('sel-red', isSelLbl && isRep);
+        t.classList.toggle('cp-blue', isCpLbl && !isSelLbl && isRep);
+        t.classList.toggle('cp-red', isCpLbl && !isSelLbl && !isRep);
+      });
+
+      const selBox = document.getElementById('wtoMapSel');
+      if (hasSel) {
+        const cpCount = Object.keys(cp).length;
+        selBox.style.display = 'block';
+        selBox.innerHTML = `선택: <b>${esc(activeVal)}</b> (${isRep ? '제소국' : '피소국'}) · ${isRep ? '피소 상대국' : '제소한 국가'} <b>${cpCount}</b>개국 <button type="button" id="wtoMapUnsel">선택 해제 ✕</button> <button type="button" id="wtoMapToTable">상세 목록 ↓</button>`;
+        document.getElementById('wtoMapUnsel').onclick = () => {
+          if (isRep) { portalState.reporting = ''; document.getElementById('fReporting').value = ''; }
+          else { portalState.exporter = ''; document.getElementById('fExporter').value = ''; }
+          applyPortalFilters();
+        };
+        document.getElementById('wtoMapToTable').onclick = () => {
+          document.getElementById('portalDetailSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        };
+      } else {
+        selBox.style.display = 'none';
+      }
+
+      const lab = wtoMapBinLabels();
+      let legHtml = '<div class="map-legend-items">';
+      if (hasSel) {
+        legHtml += `<span class="map-legend-title">${isRep ? '피소 상대국' : '제소한 국가'} (대 ${esc(activeVal)}):</span>`;
+        legHtml += lab.slice(1).map((l, i) =>
+          `<span class="map-sw-item"><span class="map-sw" style="background:${cpPal[i + 1]}"></span>${l}</span>`
+        ).join('');
+        legHtml += `<span class="map-sw-item"><span class="map-sw" style="background:${selFill};border:2px solid #0b1b33;"></span>선택 ${isRep ? '제소국' : '피소국'}</span>`;
+        legHtml += `<span class="map-sw-item"><span class="map-sw" style="background:#EDF0F4;"></span>관련 없음</span>`;
+      } else {
+        legHtml += `<span class="map-legend-title">${isRep ? '제소국(규제국)' : '피소국(수출국)'} 규제 건수:</span>`;
+        legHtml += lab.map((l, i) =>
+          `<span class="map-sw-item"><span class="map-sw" style="background:${primaryPal[i]}"></span>${l}</span>`
+        ).join('');
+      }
+      legHtml += '</div>';
+      legHtml += '<div class="map-legend-note">EU 건은 27개 회원국 반영 · 휠/버튼 확대 · 드래그 이동</div>';
+      document.getElementById('wtoMapLegend').innerHTML = legHtml;
     }
 
     function renderProductBarChart() {
+      const rows = portalState.filtered;
+      const totalRows = rows.length || 1;
       const counts = new Map();
-      portalState.filtered.forEach(r => {
+      rows.forEach(r => {
         const k = r.productCategory || '기타';
-        counts.set(k, (counts.get(k) || 0) + 1);
+        if (!counts.has(k)) counts.set(k, { total: 0, adMea: 0, adInv: 0, cvdMea: 0, cvdInv: 0 });
+        const o = counts.get(k);
+        o.total++;
+        if (r.sheet === 'AD measures') o.adMea++;
+        else if (r.sheet === 'AD investigations') o.adInv++;
+        else if (r.sheet === 'CVD measures') o.cvdMea++;
+        else if (r.sheet === 'CVD investigations') o.cvdInv++;
       });
-      const sorted = [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 12);
-      const maxVal = sorted[0]?.[1] || 1;
+      const sorted = [...counts.entries()].sort((a, b) => b[1].total - a[1].total);
+      const maxVal = sorted[0]?.[1].total || 1;
       const el = document.getElementById('productBarChart');
 
       if (!sorted.length) {
@@ -1419,16 +2028,19 @@
         return;
       }
 
-      el.innerHTML = sorted.map(([cat, cnt]) => {
-        const pct = (cnt / maxVal) * 100;
+      el.innerHTML = sorted.map(([cat, c]) => {
+        const pct = ((c.total / totalRows) * 100).toFixed(1);
         const sel = portalState.category === cat ? ' selected' : '';
         return `
-          <div class="bar-row${sel}" onclick='drillPortal({category: ${JSON.stringify(cat)}})' title="${esc(cat)}: ${cnt}건">
+          <div class="bar-row${sel}" onclick='drillPortal({category: ${JSON.stringify(cat)}})' title="${esc(cat)}: 총 ${c.total}건 (${pct}%) — AD 규제중 ${c.adMea}, AD 조사중 ${c.adInv}, CVD 규제중 ${c.cvdMea}, CVD 조사중 ${c.cvdInv}">
             <div class="bar-label">${esc(cat)}</div>
             <div class="bar-track">
-              <div class="bar-seg seg-single" style="width:${pct}%"></div>
+              <div class="bar-seg seg-ad-mea" style="width:${(c.adMea / maxVal) * 100}%"></div>
+              <div class="bar-seg seg-ad-inv" style="width:${(c.adInv / maxVal) * 100}%"></div>
+              <div class="bar-seg seg-cvd-mea" style="width:${(c.cvdMea / maxVal) * 100}%"></div>
+              <div class="bar-seg seg-cvd-inv" style="width:${(c.cvdInv / maxVal) * 100}%"></div>
             </div>
-            <div class="bar-count">${cnt}</div>
+            <div class="bar-count">${c.total}건<span class="bar-pct">(${pct}%)</span></div>
           </div>
         `;
       }).join('');
