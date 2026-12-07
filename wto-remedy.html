@@ -891,13 +891,15 @@
   <header class="topbar">
     <div class="brand">
       <div class="brand-icon" style="background:#ffffff;box-shadow:0 2px 6px rgba(15,23,42,0.22);" aria-label="WTO 마크">
-        <svg viewBox="0 0 40 32" width="30" height="24" style="display:block;">
-          <path d="M6,10 C12,3 28,3 34,10" fill="none" stroke="#E31837" stroke-width="2.6" stroke-linecap="round"/>
-          <path d="M4,15 C11,6 29,6 36,15" fill="none" stroke="#009B48" stroke-width="2.6" stroke-linecap="round"/>
-          <path d="M6,20 C13,11 27,11 34,20" fill="none" stroke="#00529B" stroke-width="2.6" stroke-linecap="round"/>
-          <path d="M6,22 C12,29 28,29 34,22" fill="none" stroke="#00529B" stroke-width="2.4" stroke-linecap="round" opacity="0.9"/>
-          <path d="M9,18 C15,25 25,25 31,18" fill="none" stroke="#009B48" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/>
-          <path d="M12,14 C16,20 24,20 28,14" fill="none" stroke="#E31837" stroke-width="2.0" stroke-linecap="round" opacity="0.9"/>
+        <svg viewBox="0 0 64 64" width="32" height="32" style="display:block;">
+          <g transform="translate(32,32)">
+            <path d="M-23,-10 C-11,-24 11,-24 23,-9 C10,-18 -9,-18 -23,-10 Z" fill="#E31837" transform="rotate(-14)"/>
+            <path d="M-26,-2 C-12,-14 12,-14 26,-1 C11,-9 -11,-9 -26,-2 Z" fill="#009B48" transform="rotate(-14)"/>
+            <path d="M-24,6 C-10,-4 10,-4 24,7 C9,1 -9,1 -24,6 Z" fill="#00529B" transform="rotate(-14)"/>
+            <path d="M-24,12 C-10,24 10,24 24,11 C9,19 -9,19 -24,12 Z" fill="#00529B" transform="rotate(14)"/>
+            <path d="M-25,4 C-11,15 11,15 25,3 C10,10 -10,10 -25,4 Z" fill="#009B48" transform="rotate(14)"/>
+            <path d="M-21,-4 C-9,6 9,6 21,-5 C8,1 -8,1 -21,-4 Z" fill="#E31837" transform="rotate(14)"/>
+          </g>
         </svg>
       </div>
       <div>
@@ -1133,29 +1135,16 @@
       <!-- KPI Cards -->
       <div class="kpi-grid" id="semiKpis"></div>
 
-      <!-- Overview Charts -->
-      <div class="overview-grid">
-        <div class="card" style="margin-bottom:0;">
-          <div class="card-header">
-            <div>
-              <h2 class="card-title">🌍 국가별 리포트 제출 현황 (Top 12)</h2>
-              <p class="card-subtitle">국가를 클릭하면 아래 테이블에 해당 국가의 리포트 링크가 표시됩니다.</p>
-            </div>
-            <span class="hint">클릭하여 필터</span>
+      <!-- Overview Chart -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">🌍 국가별 리포트 제출 현황 (Top 12)</h2>
+            <p class="card-subtitle">국가를 클릭하면 아래 테이블에 해당 국가의 리포트 링크가 표시됩니다.</p>
           </div>
-          <div class="bar-list" id="semiCountryChart"></div>
+          <span class="hint">클릭하여 필터</span>
         </div>
-
-        <div class="card" style="margin-bottom:0;">
-          <div class="card-header">
-            <div>
-              <h2 class="card-title">📅 보고기간별 리포트 현황 (최근 12개 기간)</h2>
-              <p class="card-subtitle">보고기간을 클릭하면 해당 기간의 제출 리포트만 필터링됩니다.</p>
-            </div>
-            <span class="hint">클릭하여 필터</span>
-          </div>
-          <div class="bar-list" id="semiPeriodChart"></div>
-        </div>
+        <div class="bar-list" id="semiCountryChart"></div>
       </div>
 
       <!-- Semiannual Link Table -->
@@ -2333,10 +2322,8 @@
 
     function renderSemiCharts() {
       const mCounts = new Map();
-      const pCounts = new Map();
       semiState.filtered.forEach(r => {
         if (r.reportingMember) mCounts.set(r.reportingMember, (mCounts.get(r.reportingMember) || 0) + 1);
-        if (r.reportPeriod) pCounts.set(r.reportPeriod, (pCounts.get(r.reportPeriod) || 0) + 1);
       });
 
       const topM = [...mCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 12);
@@ -2347,19 +2334,6 @@
           <div class="bar-row${sel}" onclick='drillSemi({member: ${JSON.stringify(m)}})'>
             <div class="bar-label">${esc(m)}</div>
             <div class="bar-track"><div class="bar-seg seg-single" style="width:${(c / maxM) * 100}%"></div></div>
-            <div class="bar-count">${c}</div>
-          </div>
-        `;
-      }).join('') : '<div class="empty-state">데이터가 없습니다.</div>';
-
-      const topP = [...pCounts.entries()].sort((a, b) => b[0].localeCompare(a[0])).slice(0, 12);
-      const maxP = Math.max(...topP.map(x => x[1]), 1);
-      document.getElementById('semiPeriodChart').innerHTML = topP.length ? topP.map(([p, c]) => {
-        const sel = semiState.period === p ? ' selected' : '';
-        return `
-          <div class="bar-row${sel}" onclick='drillSemi({period: ${JSON.stringify(p)}})'>
-            <div class="bar-label">${esc(p)}</div>
-            <div class="bar-track"><div class="bar-seg seg-teal" style="width:${(c / maxP) * 100}%"></div></div>
             <div class="bar-count">${c}</div>
           </div>
         `;
