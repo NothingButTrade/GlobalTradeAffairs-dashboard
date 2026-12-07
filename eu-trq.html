@@ -92,9 +92,21 @@
     }
     .hero-controls {
       display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+    .hero-nav-row,
+    .hero-meta-row {
+      display: flex;
       align-items: center;
-      gap: 10px;
+      justify-content: flex-end;
+      gap: 8px;
       flex-wrap: wrap;
+    }
+    @media (max-width: 768px) {
+      .hero-controls { align-items: flex-start; width: 100%; }
+      .hero-nav-row, .hero-meta-row { justify-content: flex-start; }
     }
     .ctrl-pill {
       display: flex;
@@ -538,28 +550,32 @@
         </div>
       </div>
       <div class="hero-controls">
-        <a class="home-btn" href="./index.html">🏠 홈</a>
-        <a class="home-btn" href="./uk-trq.html" title="UK TRQ 소진 정보로 이동">
-          <svg viewBox="0 0 60 40" width="20" height="14" style="border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,0.28);flex-shrink:0;" aria-hidden="true">
-            <rect width="60" height="40" fill="#012169"/>
-            <path d="M0,0 L60,40 M60,0 L0,40" stroke="#FFFFFF" stroke-width="8"/>
-            <path d="M0,0 L60,40 M60,0 L0,40" stroke="#C8102E" stroke-width="4.5"/>
-            <path d="M30,0 V40 M0,20 H60" stroke="#FFFFFF" stroke-width="12"/>
-            <path d="M30,0 V40 M0,20 H60" stroke="#C8102E" stroke-width="7"/>
-          </svg>
-          UK TRQ
-        </a>
-        <div class="ctrl-pill">
-          <span>TRQ 연도</span>
-          <strong id="trqYearLabel">-</strong>
+        <div class="hero-nav-row">
+          <a class="home-btn" href="./index.html">🏠 홈</a>
+          <a class="home-btn" href="./uk-trq.html" title="UK TRQ 소진 정보로 이동">
+            <svg viewBox="0 0 60 40" width="20" height="14" style="border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,0.28);flex-shrink:0;" aria-hidden="true">
+              <rect width="60" height="40" fill="#012169"/>
+              <path d="M0,0 L60,40 M60,0 L0,40" stroke="#FFFFFF" stroke-width="8"/>
+              <path d="M0,0 L60,40 M60,0 L0,40" stroke="#C8102E" stroke-width="4.5"/>
+              <path d="M30,0 V40 M0,20 H60" stroke="#FFFFFF" stroke-width="12"/>
+              <path d="M30,0 V40 M0,20 H60" stroke="#C8102E" stroke-width="7"/>
+            </svg>
+            UK TRQ
+          </a>
         </div>
-        <div class="ctrl-pill">
-          <span>기준 분기</span>
-          <select id="quarterSelect"></select>
-        </div>
-        <div class="ctrl-pill">
-          <span>기준일</span>
-          <strong id="latestDateLabel">-</strong>
+        <div class="hero-meta-row">
+          <div class="ctrl-pill">
+            <span>TRQ 연도</span>
+            <strong id="trqYearLabel">-</strong>
+          </div>
+          <div class="ctrl-pill">
+            <span>기준 분기</span>
+            <select id="quarterSelect"></select>
+          </div>
+          <div class="ctrl-pill">
+            <span>기준일</span>
+            <strong id="latestDateLabel">-</strong>
+          </div>
         </div>
       </div>
     </div>

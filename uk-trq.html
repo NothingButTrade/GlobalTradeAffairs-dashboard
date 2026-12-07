@@ -92,9 +92,21 @@
     }
     .hero-controls {
       display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+    .hero-nav-row,
+    .hero-meta-row {
+      display: flex;
       align-items: center;
-      gap: 10px;
+      justify-content: flex-end;
+      gap: 8px;
       flex-wrap: wrap;
+    }
+    @media (max-width: 768px) {
+      .hero-controls { align-items: flex-start; width: 100%; }
+      .hero-nav-row, .hero-meta-row { justify-content: flex-start; }
     }
     .ctrl-pill {
       display: flex;
@@ -536,30 +548,34 @@
         </div>
       </div>
       <div class="hero-controls">
-        <a class="home-btn" href="./index.html">🏠 홈</a>
-        <a class="home-btn" href="./eu-trq.html" title="EU TRQ 소진 정보로 이동">
-          <svg viewBox="0 0 36 24" width="20" height="14" style="border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,0.28);flex-shrink:0;" aria-hidden="true">
-            <rect width="36" height="24" fill="#003399"/>
-            <g fill="#FFCC00">
-              <circle cx="18" cy="4.2" r="1.05"/><circle cx="21.9" cy="5.25" r="1.05"/><circle cx="24.75" cy="8.1" r="1.05"/>
-              <circle cx="25.8" cy="12" r="1.05"/><circle cx="24.75" cy="15.9" r="1.05"/><circle cx="21.9" cy="18.75" r="1.05"/>
-              <circle cx="18" cy="19.8" r="1.05"/><circle cx="14.1" cy="18.75" r="1.05"/><circle cx="11.25" cy="15.9" r="1.05"/>
-              <circle cx="10.2" cy="12" r="1.05"/><circle cx="11.25" cy="8.1" r="1.05"/><circle cx="14.1" cy="5.25" r="1.05"/>
-            </g>
-          </svg>
-          EU TRQ
-        </a>
-        <div class="ctrl-pill">
-          <span>TRQ 연도</span>
-          <strong id="trqYearLabel">-</strong>
+        <div class="hero-nav-row">
+          <a class="home-btn" href="./index.html">🏠 홈</a>
+          <a class="home-btn" href="./eu-trq.html" title="EU TRQ 소진 정보로 이동">
+            <svg viewBox="0 0 36 24" width="20" height="14" style="border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,0.28);flex-shrink:0;" aria-hidden="true">
+              <rect width="36" height="24" fill="#003399"/>
+              <g fill="#FFCC00">
+                <circle cx="18" cy="4.2" r="1.05"/><circle cx="21.9" cy="5.25" r="1.05"/><circle cx="24.75" cy="8.1" r="1.05"/>
+                <circle cx="25.8" cy="12" r="1.05"/><circle cx="24.75" cy="15.9" r="1.05"/><circle cx="21.9" cy="18.75" r="1.05"/>
+                <circle cx="18" cy="19.8" r="1.05"/><circle cx="14.1" cy="18.75" r="1.05"/><circle cx="11.25" cy="15.9" r="1.05"/>
+                <circle cx="10.2" cy="12" r="1.05"/><circle cx="11.25" cy="8.1" r="1.05"/><circle cx="14.1" cy="5.25" r="1.05"/>
+              </g>
+            </svg>
+            EU TRQ
+          </a>
         </div>
-        <div class="ctrl-pill">
-          <span>기준 분기</span>
-          <select id="quarterSelect"></select>
-        </div>
-        <div class="ctrl-pill">
-          <span>기준일</span>
-          <strong id="latestDateLabel">-</strong>
+        <div class="hero-meta-row">
+          <div class="ctrl-pill">
+            <span>TRQ 연도</span>
+            <strong id="trqYearLabel">-</strong>
+          </div>
+          <div class="ctrl-pill">
+            <span>기준 분기</span>
+            <select id="quarterSelect"></select>
+          </div>
+          <div class="ctrl-pill">
+            <span>기준일</span>
+            <strong id="latestDateLabel">-</strong>
+          </div>
         </div>
       </div>
     </div>
