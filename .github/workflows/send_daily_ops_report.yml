@@ -1,0 +1,92 @@
+name: Send Daily Ops Report to Telegram
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'data/ops_status.json'
+  workflow_dispatch:
+
+jobs:
+  send-report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      OPS_STATUS_URL: 'https://nothingbuttrade.github.io/tradenews-dashboard/ops-status.html'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Send Daily Operations Report via Telegram
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import sys
+          import urllib.request
+          from pathlib import Path
+
+          token = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
+          chat_ids = [c.strip() for c in os.getenv("TELEGRAM_CHAT_ID", "").split(",") if c.strip()]
+          if not token or not chat_ids:
+              print("[안내] TELEGRAM_BOT_TOKEN 또는 TELEGRAM_CHAT_ID 미설정 -> 텔레그램 발송 생략")
+              sys.exit(0)
+
+          status_path = Path("data/ops_status.json")
+          if not status_path.exists():
+              print("[안내] data/ops_status.json 파일 없음 -> 종료")
+              sys.exit(0)
+
+          data = json.loads(status_path.read_text(encoding="utf-8"))
+          text = str(data.get("telegram_html") or "").strip()
+          if not text:
+              print("[안내] telegram_html 내용 없음 -> 종료")
+              sys.exit(0)
+
+          ops_url = os.getenv("OPS_STATUS_URL", "").strip()
+          if ops_url:
+              text += f'\n\n🔗 <a href="{ops_url}">AI 관제 현황 상세 보기</a>'
+
+          # 4,000자 초과 시 줄 단위 분할
+          chunks = []
+          cur = ""
+          for line in text.splitlines():
+              cand = f"{cur}\n{line}" if cur else line
+              if len(cand) <= 3900:
+                  cur = cand
+              else:
+                  if cur:
+                      chunks.append(cur)
+                  cur = line[:3900]
+          if cur:
+              chunks.append(cur)
+
+          api_url = f"https://api.telegram.org/bot{token}/sendMessage"
+          for cid in chat_ids:
+              for chunk in chunks:
+                  payload = json.dumps(
+                      {
+                          "chat_id": cid,
+                          "text": chunk,
+                          "parse_mode": "HTML",
+                          "disable_web_page_preview": True,
+                      },
+                      ensure_ascii=False,
+                  ).encode("utf-8")
+                  req = urllib.request.Request(
+                      api_url,
+                      data=payload,
+                      headers={"Content-Type": "application/json"},
+                      method="POST",
+                  )
+                  with urllib.request.urlopen(req, timeout=20) as resp:
+                      res = json.loads(resp.read().decode("utf-8", errors="ignore"))
+                      if not res.get("ok"):
+                          raise RuntimeError(f"Telegram API error: {res}")
+          print(f"[완료] Daily Ops Report 텔레그램 발송 성공 ({len(chat_ids)}개 채팅, {len(chunks)}개 메시지)")
+          PY
