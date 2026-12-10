@@ -1,20 +1,26 @@
 {
-  "report_date": "2026-12-09",
-  "generated_at": "2026-12-09T23:54:32.024606+09:00",
+  "report_date": "2026-12-10",
+  "generated_at": "2026-12-10T10:44:16.454341+09:00",
   "qa_status": "WARN",
-  "qa_summary": "일간 뉴스 내 비철강·증시 노이즈 기사 혼입 및 소스 파일 시차 점검 필요",
+  "qa_summary": "일간 뉴스 내 타 산업 노이즈 포함 및 소스 파일 시차 점검 필요",
   "qa_findings": [
     {
       "severity": "WARN",
       "page": "daily_news",
-      "issue": "배터리, 반도체, 코스피 지수 등 철강·통상과 직접 관련 없는 일반 증시 및 산업 기사가 다수 포함됨",
-      "recommendation": "키워드 필터링 로직을 강화하여 철강 및 무역 통상 연관성이 낮은 노이즈 기사 제외"
+      "issue": "배터리, 반도체, 조선, 자동차 등 철강 무관한 타 산업 기사가 다수 수집됨",
+      "recommendation": "키워드 필터링 로직에 철강 연관성 검증 단계를 추가하여 노이즈 제거"
     },
     {
       "severity": "INFO",
       "page": "authority_remedy",
-      "issue": "크롤링 소스 파일 날짜(2026-11-27)와 시스템 갱신일(2026-12-07) 간 약 10일의 시차가 존재함",
-      "recommendation": "수입규제 마스터 데이터의 주기적인 자동 크롤링 및 실시간 동기화 파이프라인 점검"
+      "issue": "마스터 소스 파일 날짜(2026-11-27)와 대시보드 갱신일(2026-12-10) 간 약 2주의 시차가 존재함",
+      "recommendation": "수동 업로드 파일의 최신화 주기를 단축하고 파이프라인 자동화 검토"
+    },
+    {
+      "severity": "INFO",
+      "page": "wto_remedy",
+      "issue": "포털 데이터와 반기 보고서 간 소스 파일 기준일이 2026-11-24로 동일하나 주기적 모니터링 필요",
+      "recommendation": "WTO 통보문 업데이트 주기에 맞춰 정기 스크래핑 로그 점검"
     }
   ],
   "agents": [
@@ -43,12 +49,12 @@
       "name": "주간 핵심 뉴스 (북마크)",
       "section": "통상 뉴스",
       "page": "weekly-news.html",
-      "schedule": "일 20시",
-      "mode": "bookmark_file_watch",
-      "rationale": "매주 일요일 일간통상뉴스에서 북마크(★)로 저장된 Downloads/weekly_*.json을 감지해 주간 핵심 뉴스(Gemini 한글 제목 의역+5문장 요약)를 발행합니다.",
-      "today_status": "STANDBY",
+      "schedule": "수동 전용 (미개입)",
+      "mode": "manual_only",
+      "rationale": "일간통상뉴스 북마크(★) 기반 수동 발행 전용 페이지로, 에이전트 자동 개입을 차단했습니다. (수동 발행: 실행_03_주간뉴스발행.bat)",
+      "today_status": "SKIP",
       "today_delta": 0,
-      "today_reason": "오늘 예정 시각 대기/미도래 — 매주 일요일 일간통상뉴스에서 북마크(★)로 저장된 Downloads/weekly_*.json을 감지해 주간 핵심 뉴스(Gemini 한글 제목 의역+5문장 요약)를 발행합니다.",
+      "today_reason": "일간통상뉴스 북마크(★) 기반 수동 발행 전용 페이지로, 에이전트 자동 개입을 차단했습니다. (수동 발행: 실행_03_주간뉴스발행.bat)",
       "hit_stats_14d": {
         "total_exec": 0,
         "hits": 0,
@@ -86,16 +92,16 @@
       "schedule": "평일 08시,16시",
       "mode": "auto_build",
       "rationale": "미국 Federal Register(KST 22:45) 및 EU Official Journal(KST 14:00) 발행 직후인 평일 08시·16시에 맞춰 21개국 조사기관 데이터를 갱신합니다.",
-      "today_status": "STANDBY",
-      "today_delta": 0,
-      "today_reason": "오늘 예정 시각 대기/미도래 — 미국 Federal Register(KST 22:45) 및 EU Official Journal(KST 14:00) 발행 직후인 평일 08시·16시에 맞춰 21개국 조사기관 데이터를 갱신합니다.",
+      "today_status": "RUN",
+      "today_delta": 1,
+      "today_reason": "주요 21개국 조사기관 무역구제 대시보드 갱신 완료 (변동 1건)",
       "hit_stats_14d": {
-        "total_exec": 0,
-        "hits": 0,
+        "total_exec": 1,
+        "hits": 1,
         "fails": 0,
-        "hit_rate": null,
-        "avg_sec": 0.0,
-        "total_delta": 0
+        "hit_rate": 100.0,
+        "avg_sec": 13.0,
+        "total_delta": 1
       }
     },
     {
@@ -202,6 +208,6 @@
   "schedule_recommendations": [
     "초기 운영 데이터 축적 중 (최소 5회 이상 실행 이력이 쌓이면 적중률 기반 자동 주기 최적화 제안을 표시합니다)."
   ],
-  "telegram_html": "🤖 <b>[글로벌 철강통상 대시보드 Daily Report]</b> (2026-12-09)\n🕒 23:54 KST | QA 판정: <b>WARN</b>\n\n<b>1) 에이전트별 실행·스킵 현황</b>\n🕒 <b>일간 통상뉴스</b>: STANDBY (Δ0) — 오늘 예정 시각 대기/미도래 — 국내 조간 + 미국·EU 전일 마감 기사가 집계 완료되는 매일 07:30 KST 전후\n🕒 <b>주간 핵심 뉴스 (북마크)</b>: STANDBY (Δ0) — 오늘 예정 시각 대기/미도래 — 매주 일요일 일간통상뉴스에서 북마크(★)로 저장된 Downloads/weekly_*.\n🕒 <b>주간 조사기관 공고</b>: STANDBY (Δ0) — 오늘 예정 시각 대기/미도래 — 주요 21개국 조사기관의 직전 1주일 신규 무역구제 공고를 매주 일요일 저녁에 일괄 \n🕒 <b>조사기관 무역구제 현황</b>: STANDBY (Δ0) — 오늘 예정 시각 대기/미도래 — 미국 Federal Register(KST 22:45) 및 EU Official Jo\n🕒 <b>WTO 무역구제 현황</b>: STANDBY (Δ0) — 오늘 예정 시각 대기/미도래 — WTO 무역구제 포털은 회원국 월간/반기 통보 기준이므로 매주 일요일 1회 갱신으로 \n🕒 <b>EU TRQ 소진현황</b>: STANDBY (Δ0) — 오늘 예정 시각 대기/미도래 — EU TAXUD 쿼터 잔량은 브뤼셀 영업일 오전~정오(CET)에 1일 1회 갱신되므로\n🕒 <b>UK TRQ 소진현황</b>: STANDBY (Δ0) — 오늘 예정 시각 대기/미도래 — 영국 HMRC/Trade Tariff 쿼터 잔량은 런던 영업일 기준 갱신되므로 KST\n🕒 <b>EU CBAM (EUA 경매)</b>: STANDBY (Δ0) — 오늘 예정 시각 대기/미도래 — EEX EUA 경매(유럽 영업일 월·화·목·금 CET 오전) 마감 직후 익일 아침 0\n🕒 <b>UK CBAM (UKA 경매)</b>: STANDBY (Δ0) — 오늘 예정 시각 대기/미도래 — UKA 사이트의 이미지 선택 보안검증(CAPTCHA)으로 자동 크롤링 대신 수동 업데\n\n<b>2) QA 정확성·모순 점검</b>\n• 일간 뉴스 내 비철강·증시 노이즈 기사 혼입 및 소스 파일 시차 점검 필요\n  - [WARN] daily_news: 배터리, 반도체, 코스피 지수 등 철강·통상과 직접 관련 없는 일반 증시 및 산업 기사가 다수 포함됨",
-  "report_md_path": "C:\\Users\\kyung.kang\\Documents\\개인업무\\파이선스터디\\0.대시보드\\logs\\daily_ops_report_20261209.md"
+  "telegram_html": "🤖 <b>[글로벌 철강통상 대시보드 Daily Report]</b> (2026-12-10)\n🕒 10:44 KST | QA 판정: <b>WARN</b>\n\n<b>1) 에이전트별 실행·스킵 현황</b>\n🕒 <b>일간 통상뉴스</b>: STANDBY (Δ0) — 오늘 예정 시각 대기/미도래 — 국내 조간 + 미국·EU 전일 마감 기사가 집계 완료되는 매일 07:30 KST 전후\n⏭️ <b>주간 핵심 뉴스 (북마크)</b>: SKIP (Δ0) — 일간통상뉴스 북마크(★) 기반 수동 발행 전용 페이지로, 에이전트 자동 개입을 차단했습니다. (수동 발행: 실행_03\n🕒 <b>주간 조사기관 공고</b>: STANDBY (Δ0) — 오늘 예정 시각 대기/미도래 — 주요 21개국 조사기관의 직전 1주일 신규 무역구제 공고를 매주 일요일 저녁에 일괄 \n✅ <b>조사기관 무역구제 현황</b>: RUN (Δ1) — 주요 21개국 조사기관 무역구제 대시보드 갱신 완료 (변동 1건)\n🕒 <b>WTO 무역구제 현황</b>: STANDBY (Δ0) — 오늘 예정 시각 대기/미도래 — WTO 무역구제 포털은 회원국 월간/반기 통보 기준이므로 매주 일요일 1회 갱신으로 \n🕒 <b>EU TRQ 소진현황</b>: STANDBY (Δ0) — 오늘 예정 시각 대기/미도래 — EU TAXUD 쿼터 잔량은 브뤼셀 영업일 오전~정오(CET)에 1일 1회 갱신되므로\n🕒 <b>UK TRQ 소진현황</b>: STANDBY (Δ0) — 오늘 예정 시각 대기/미도래 — 영국 HMRC/Trade Tariff 쿼터 잔량은 런던 영업일 기준 갱신되므로 KST\n🕒 <b>EU CBAM (EUA 경매)</b>: STANDBY (Δ0) — 오늘 예정 시각 대기/미도래 — EEX EUA 경매(유럽 영업일 월·화·목·금 CET 오전) 마감 직후 익일 아침 0\n🕒 <b>UK CBAM (UKA 경매)</b>: STANDBY (Δ0) — 오늘 예정 시각 대기/미도래 — UKA 사이트의 이미지 선택 보안검증(CAPTCHA)으로 자동 크롤링 대신 수동 업데\n\n<b>2) QA 정확성·모순 점검</b>\n• 일간 뉴스 내 타 산업 노이즈 포함 및 소스 파일 시차 점검 필요\n  - [WARN] daily_news: 배터리, 반도체, 조선, 자동차 등 철강 무관한 타 산업 기사가 다수 수집됨",
+  "report_md_path": "C:\\Users\\kyung.kang\\Documents\\개인업무\\파이선스터디\\0.대시보드\\logs\\daily_ops_report_20261210.md"
 }
