@@ -1,14 +1,14 @@
 {
-  "latestDate": "2026-12-10",
+  "latestDate": "2026-12-11",
   "trqYear": "2026-2027",
   "activeQuarter": "26_4Q",
-  "snapshotCount": 29,
-  "currRate": 67.5,
-  "cumRate": 89.4,
-  "exhaustedCount": 62,
-  "effectiveCount": 7,
-  "warningCount": 72,
+  "snapshotCount": 30,
+  "currRate": 67.9,
+  "cumRate": 89.7,
+  "exhaustedCount": 63,
+  "effectiveCount": 12,
+  "warningCount": 67,
   "koreaMaxProduct": "5_칼라",
   "koreaMaxRate": 100.0,
-  "updatedAt": "2026-12-10 14:30"
+  "updatedAt": "2026-12-11 08:55"
 }
