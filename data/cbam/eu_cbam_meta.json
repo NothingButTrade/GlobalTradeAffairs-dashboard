@@ -1,11 +1,11 @@
 {
   "latestYear": 2026,
-  "latestDate": "2026-12-04",
-  "fileDate": "2026-12-05",
-  "latestEuaPrice": 84.05,
-  "currentCbamPrice": 85.97,
+  "latestDate": "2026-12-09",
+  "fileDate": "2026-12-10",
+  "latestEuaPrice": 81.72,
+  "currentCbamPrice": 85.84,
   "currentCbamLabel": "4Q (잠정)",
   "currentCbamStatus": "잠정",
   "ruleType": "quarterly",
-  "generatedAt": "2026-12-06 16:29:42"
+  "generatedAt": "2026-12-10 11:16:11"
 }

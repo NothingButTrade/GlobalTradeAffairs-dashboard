@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06 16:29:42",
+  "generatedAt": "2026-12-10 11:16:11",
   "defaultYear": "2026",
   "availableYears": [
     "2026"
@@ -10,26 +10,26 @@
       "ruleType": "quarterly",
       "ruleLabel": "분기 단위 가중평균 (2026년)",
       "ruleDescription": "2026년 EU CBAM 인증서 가격은 분기별 EUA 경매가격·물량 가중평균으로 산정되며, 진행 중인 마지막 분기는 분기 시작부터 지난주까지의 누적 가중평균으로 표시됩니다.",
-      "latestDate": "2026-12-04",
-      "fileDate": "2026-12-05",
+      "latestDate": "2026-12-09",
+      "fileDate": "2026-12-10",
       "kpi": {
-        "latestEuaPrice": 84.05,
-        "latestEuaDate": "2026-12-04",
-        "latestEuaRegion": "DE",
-        "latestEuaDiff": 0.13,
-        "currentCbamPrice": 85.97,
+        "latestEuaPrice": 81.72,
+        "latestEuaDate": "2026-12-09",
+        "latestEuaRegion": "PL",
+        "latestEuaDiff": -2.47,
+        "currentCbamPrice": 85.84,
         "currentCbamLabel": "4Q (잠정)",
         "currentCbamStatus": "잠정",
-        "currentCbamRange": "2026-10-01 ~ 2026-12-04",
-        "currentCbamDiff": 3.65,
-        "currentCbamDiffPct": 4.43,
+        "currentCbamRange": "2026-10-01 ~ 2026-12-09",
+        "currentCbamDiff": 3.52,
+        "currentCbamDiffPct": 4.28,
         "prevCbamPrice": 82.32,
         "prevCbamLabel": "3Q",
         "prevCbamStatus": "확정",
         "prevCbamRange": "2026-07-02 ~ 2026-09-30",
         "prevCbamDiff": 7.04,
         "prevCbamDiffPct": 9.35,
-        "annualWeightedAvg": 79.47,
+        "annualWeightedAvg": 79.51,
         "yearMinPrice": 62.19,
         "yearMinDate": "2026-03-19",
         "yearMaxPrice": 91.34,
@@ -85,16 +85,16 @@
           "key": "2026-Q4",
           "label": "4Q (잠정)",
           "quarter": 4,
-          "periodRange": "2026-10-01 ~ 2026-12-04",
+          "periodRange": "2026-10-01 ~ 2026-12-09",
           "startDate": "2026-10-01",
-          "endDate": "2026-12-04",
-          "cbamPrice": 85.97,
-          "prevDiff": 3.65,
-          "prevDiffPct": 4.43,
+          "endDate": "2026-12-09",
+          "cbamPrice": 85.84,
+          "prevDiff": 3.52,
+          "prevDiffPct": 4.28,
           "minPrice": 80.6,
           "maxPrice": 90.16,
           "status": "잠정",
-          "note": "분기 시작(10/01)~지난주(12/04) 누적 가중평균"
+          "note": "분기 시작(10/01)~지난주(12/09) 누적 가중평균"
         }
       ],
       "series": [
@@ -1931,8 +1931,8 @@
           "quarter": 4,
           "region": "EU",
           "euaPrice": 84.7,
-          "cbamPrice": 85.97,
-          "spread": -1.27,
+          "cbamPrice": 85.84,
+          "spread": -1.14,
           "cbamStatus": "잠정"
         },
         {
@@ -1942,8 +1942,8 @@
           "quarter": 4,
           "region": "DE",
           "euaPrice": 85.31,
-          "cbamPrice": 85.97,
-          "spread": -0.66,
+          "cbamPrice": 85.84,
+          "spread": -0.53,
           "cbamStatus": "잠정"
         },
         {
@@ -1953,8 +1953,8 @@
           "quarter": 4,
           "region": "EU",
           "euaPrice": 82.6,
-          "cbamPrice": 85.97,
-          "spread": -3.37,
+          "cbamPrice": 85.84,
+          "spread": -3.24,
           "cbamStatus": "잠정"
         },
         {
@@ -1964,8 +1964,8 @@
           "quarter": 4,
           "region": "EU",
           "euaPrice": 84.31,
-          "cbamPrice": 85.97,
-          "spread": -1.66,
+          "cbamPrice": 85.84,
+          "spread": -1.53,
           "cbamStatus": "잠정"
         },
         {
@@ -1975,8 +1975,8 @@
           "quarter": 4,
           "region": "EU",
           "euaPrice": 85.07,
-          "cbamPrice": 85.97,
-          "spread": -0.9,
+          "cbamPrice": 85.84,
+          "spread": -0.77,
           "cbamStatus": "잠정"
         },
         {
@@ -1986,8 +1986,8 @@
           "quarter": 4,
           "region": "DE",
           "euaPrice": 86.11,
-          "cbamPrice": 85.97,
-          "spread": 0.14,
+          "cbamPrice": 85.84,
+          "spread": 0.27,
           "cbamStatus": "잠정"
         },
         {
@@ -1997,8 +1997,8 @@
           "quarter": 4,
           "region": "EU",
           "euaPrice": 86.28,
-          "cbamPrice": 85.97,
-          "spread": 0.31,
+          "cbamPrice": 85.84,
+          "spread": 0.44,
           "cbamStatus": "잠정"
         },
         {
@@ -2008,8 +2008,8 @@
           "quarter": 4,
           "region": "EU",
           "euaPrice": 87.04,
-          "cbamPrice": 85.97,
-          "spread": 1.07,
+          "cbamPrice": 85.84,
+          "spread": 1.2,
           "cbamStatus": "잠정"
         },
         {
@@ -2019,8 +2019,8 @@
           "quarter": 4,
           "region": "PL",
           "euaPrice": 87.02,
-          "cbamPrice": 85.97,
-          "spread": 1.05,
+          "cbamPrice": 85.84,
+          "spread": 1.18,
           "cbamStatus": "잠정"
         },
         {
@@ -2030,8 +2030,8 @@
           "quarter": 4,
           "region": "EU",
           "euaPrice": 85.84,
-          "cbamPrice": 85.97,
-          "spread": -0.13,
+          "cbamPrice": 85.84,
+          "spread": 0.0,
           "cbamStatus": "잠정"
         },
         {
@@ -2041,8 +2041,8 @@
           "quarter": 4,
           "region": "DE",
           "euaPrice": 85.5,
-          "cbamPrice": 85.97,
-          "spread": -0.47,
+          "cbamPrice": 85.84,
+          "spread": -0.34,
           "cbamStatus": "잠정"
         },
         {
@@ -2052,8 +2052,8 @@
           "quarter": 4,
           "region": "EU",
           "euaPrice": 85.12,
-          "cbamPrice": 85.97,
-          "spread": -0.85,
+          "cbamPrice": 85.84,
+          "spread": -0.72,
           "cbamStatus": "잠정"
         },
         {
@@ -2063,8 +2063,8 @@
           "quarter": 4,
           "region": "EU",
           "euaPrice": 85.1,
-          "cbamPrice": 85.97,
-          "spread": -0.87,
+          "cbamPrice": 85.84,
+          "spread": -0.74,
           "cbamStatus": "잠정"
         },
         {
@@ -2074,8 +2074,8 @@
           "quarter": 4,
           "region": "EU",
           "euaPrice": 84.88,
-          "cbamPrice": 85.97,
-          "spread": -1.09,
+          "cbamPrice": 85.84,
+          "spread": -0.96,
           "cbamStatus": "잠정"
         },
         {
@@ -2085,8 +2085,8 @@
           "quarter": 4,
           "region": "DE",
           "euaPrice": 85.89,
-          "cbamPrice": 85.97,
-          "spread": -0.08,
+          "cbamPrice": 85.84,
+          "spread": 0.05,
           "cbamStatus": "잠정"
         },
         {
@@ -2096,8 +2096,8 @@
           "quarter": 4,
           "region": "EU",
           "euaPrice": 87.68,
-          "cbamPrice": 85.97,
-          "spread": 1.71,
+          "cbamPrice": 85.84,
+          "spread": 1.84,
           "cbamStatus": "잠정"
         },
         {
@@ -2107,8 +2107,8 @@
           "quarter": 4,
           "region": "EU",
           "euaPrice": 87.71,
-          "cbamPrice": 85.97,
-          "spread": 1.74,
+          "cbamPrice": 85.84,
+          "spread": 1.87,
           "cbamStatus": "잠정"
         },
         {
@@ -2118,8 +2118,8 @@
           "quarter": 4,
           "region": "PL",
           "euaPrice": 87.84,
-          "cbamPrice": 85.97,
-          "spread": 1.87,
+          "cbamPrice": 85.84,
+          "spread": 2.0,
           "cbamStatus": "잠정"
         },
         {
@@ -2129,8 +2129,8 @@
           "quarter": 4,
           "region": "EU",
           "euaPrice": 88.05,
-          "cbamPrice": 85.97,
-          "spread": 2.08,
+          "cbamPrice": 85.84,
+          "spread": 2.21,
           "cbamStatus": "잠정"
         },
         {
@@ -2140,8 +2140,8 @@
           "quarter": 4,
           "region": "DE",
           "euaPrice": 89.55,
-          "cbamPrice": 85.97,
-          "spread": 3.58,
+          "cbamPrice": 85.84,
+          "spread": 3.71,
           "cbamStatus": "잠정"
         },
         {
@@ -2151,8 +2151,8 @@
           "quarter": 4,
           "region": "EU",
           "euaPrice": 89.43,
-          "cbamPrice": 85.97,
-          "spread": 3.46,
+          "cbamPrice": 85.84,
+          "spread": 3.59,
           "cbamStatus": "잠정"
         },
         {
@@ -2162,8 +2162,8 @@
           "quarter": 4,
           "region": "EU",
           "euaPrice": 90.16,
-          "cbamPrice": 85.97,
-          "spread": 4.19,
+          "cbamPrice": 85.84,
+          "spread": 4.32,
           "cbamStatus": "잠정"
         },
         {
@@ -2173,8 +2173,8 @@
           "quarter": 4,
           "region": "EU",
           "euaPrice": 90.01,
-          "cbamPrice": 85.97,
-          "spread": 4.04,
+          "cbamPrice": 85.84,
+          "spread": 4.17,
           "cbamStatus": "잠정"
         },
         {
@@ -2184,8 +2184,8 @@
           "quarter": 4,
           "region": "DE",
           "euaPrice": 87.51,
-          "cbamPrice": 85.97,
-          "spread": 1.54,
+          "cbamPrice": 85.84,
+          "spread": 1.67,
           "cbamStatus": "잠정"
         },
         {
@@ -2195,8 +2195,8 @@
           "quarter": 4,
           "region": "EU",
           "euaPrice": 86.91,
-          "cbamPrice": 85.97,
-          "spread": 0.94,
+          "cbamPrice": 85.84,
+          "spread": 1.07,
           "cbamStatus": "잠정"
         },
         {
@@ -2206,8 +2206,8 @@
           "quarter": 4,
           "region": "EU",
           "euaPrice": 87.85,
-          "cbamPrice": 85.97,
-          "spread": 1.88,
+          "cbamPrice": 85.84,
+          "spread": 2.01,
           "cbamStatus": "잠정"
         },
         {
@@ -2217,8 +2217,8 @@
           "quarter": 4,
           "region": "PL",
           "euaPrice": 88.6,
-          "cbamPrice": 85.97,
-          "spread": 2.63,
+          "cbamPrice": 85.84,
+          "spread": 2.76,
           "cbamStatus": "잠정"
         },
         {
@@ -2228,8 +2228,8 @@
           "quarter": 4,
           "region": "EU",
           "euaPrice": 89.69,
-          "cbamPrice": 85.97,
-          "spread": 3.72,
+          "cbamPrice": 85.84,
+          "spread": 3.85,
           "cbamStatus": "잠정"
         },
         {
@@ -2239,8 +2239,8 @@
           "quarter": 4,
           "region": "DE",
           "euaPrice": 89.41,
-          "cbamPrice": 85.97,
-          "spread": 3.44,
+          "cbamPrice": 85.84,
+          "spread": 3.57,
           "cbamStatus": "잠정"
         },
         {
@@ -2250,8 +2250,8 @@
           "quarter": 4,
           "region": "EU",
           "euaPrice": 87.4,
-          "cbamPrice": 85.97,
-          "spread": 1.43,
+          "cbamPrice": 85.84,
+          "spread": 1.56,
           "cbamStatus": "잠정"
         },
         {
@@ -2261,8 +2261,8 @@
           "quarter": 4,
           "region": "EU",
           "euaPrice": 87.15,
-          "cbamPrice": 85.97,
-          "spread": 1.18,
+          "cbamPrice": 85.84,
+          "spread": 1.31,
           "cbamStatus": "잠정"
         },
         {
@@ -2272,8 +2272,8 @@
           "quarter": 4,
           "region": "EU",
           "euaPrice": 81.31,
-          "cbamPrice": 85.97,
-          "spread": -4.66,
+          "cbamPrice": 85.84,
+          "spread": -4.53,
           "cbamStatus": "잠정"
         },
         {
@@ -2283,8 +2283,8 @@
           "quarter": 4,
           "region": "DE",
           "euaPrice": 80.6,
-          "cbamPrice": 85.97,
-          "spread": -5.37,
+          "cbamPrice": 85.84,
+          "spread": -5.24,
           "cbamStatus": "잠정"
         },
         {
@@ -2294,8 +2294,8 @@
           "quarter": 4,
           "region": "EU",
           "euaPrice": 83.06,
-          "cbamPrice": 85.97,
-          "spread": -2.91,
+          "cbamPrice": 85.84,
+          "spread": -2.78,
           "cbamStatus": "잠정"
         },
         {
@@ -2305,8 +2305,8 @@
           "quarter": 4,
           "region": "PL",
           "euaPrice": 82.41,
-          "cbamPrice": 85.97,
-          "spread": -3.56,
+          "cbamPrice": 85.84,
+          "spread": -3.43,
           "cbamStatus": "잠정"
         },
         {
@@ -2316,8 +2316,8 @@
           "quarter": 4,
           "region": "EU",
           "euaPrice": 83.15,
-          "cbamPrice": 85.97,
-          "spread": -2.82,
+          "cbamPrice": 85.84,
+          "spread": -2.69,
           "cbamStatus": "잠정"
         },
         {
@@ -2327,8 +2327,8 @@
           "quarter": 4,
           "region": "DE",
           "euaPrice": 84.31,
-          "cbamPrice": 85.97,
-          "spread": -1.66,
+          "cbamPrice": 85.84,
+          "spread": -1.53,
           "cbamStatus": "잠정"
         },
         {
@@ -2338,8 +2338,8 @@
           "quarter": 4,
           "region": "EU",
           "euaPrice": 85.25,
-          "cbamPrice": 85.97,
-          "spread": -0.72,
+          "cbamPrice": 85.84,
+          "spread": -0.59,
           "cbamStatus": "잠정"
         },
         {
@@ -2349,8 +2349,8 @@
           "quarter": 4,
           "region": "EU",
           "euaPrice": 83.01,
-          "cbamPrice": 85.97,
-          "spread": -2.96,
+          "cbamPrice": 85.84,
+          "spread": -2.83,
           "cbamStatus": "잠정"
         },
         {
@@ -2360,8 +2360,8 @@
           "quarter": 4,
           "region": "EU",
           "euaPrice": 83.92,
-          "cbamPrice": 85.97,
-          "spread": -2.05,
+          "cbamPrice": 85.84,
+          "spread": -1.92,
           "cbamStatus": "잠정"
         },
         {
@@ -2371,8 +2371,30 @@
           "quarter": 4,
           "region": "DE",
           "euaPrice": 84.05,
-          "cbamPrice": 85.97,
-          "spread": -1.92,
+          "cbamPrice": 85.84,
+          "spread": -1.79,
+          "cbamStatus": "잠정"
+        },
+        {
+          "date": "2026-12-07",
+          "periodKey": "2026-Q4",
+          "periodLabel": "4Q",
+          "quarter": 4,
+          "region": "EU",
+          "euaPrice": 84.19,
+          "cbamPrice": 85.84,
+          "spread": -1.65,
+          "cbamStatus": "잠정"
+        },
+        {
+          "date": "2026-12-09",
+          "periodKey": "2026-Q4",
+          "periodLabel": "4Q",
+          "quarter": 4,
+          "region": "PL",
+          "euaPrice": 81.72,
+          "cbamPrice": 85.84,
+          "spread": -4.12,
           "cbamStatus": "잠정"
         }
       ]
