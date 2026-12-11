@@ -3,12 +3,12 @@
   "trqYear": "2026-2027",
   "activeQuarter": "26_4Q",
   "snapshotCount": 30,
-  "currRate": 67.9,
-  "cumRate": 89.7,
+  "currRate": 67.7,
+  "cumRate": 89.6,
   "exhaustedCount": 63,
   "effectiveCount": 12,
   "warningCount": 67,
   "koreaMaxProduct": "5_칼라",
   "koreaMaxRate": 100.0,
-  "updatedAt": "2026-12-11 08:55"
+  "updatedAt": "2026-12-11 12:12"
 }
