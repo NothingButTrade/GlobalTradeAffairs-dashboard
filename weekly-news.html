@@ -1095,13 +1095,18 @@ function render() {
       const excerptHtml = d.summary
         ? `<details class="orig-excerpt"><summary>원문 발췌 보기</summary><div style="margin-top:4px;">${esc(d.summary)}</div></details>`
         : '';
+      const isThinkTank = (d.tab === '싱크탱크');
+      const aiLabel = isThinkTank ? '✨ Gemini 심층 요약' : '✨ Gemini 5문장 기사 요약';
+      const bodyRenderHtml = (isThinkTank && mainLines.length > 1)
+        ? mainLines.map(ln => `<p class="ai-summary-text" style="margin:0 0 8px 0;">${esc(ln)}</p>`).join('')
+        : `<p class="ai-summary-text">${esc(paragraph)}</p>`;
       summaryHtml = `
         <div class="ai-summary-box">
           <div class="ai-summary-head">
-            <span>✨ Gemini 5문장 기사 요약</span>
+            <span>${aiLabel}</span>
             <span style="opacity:.8;">${paragraph.length}자</span>
           </div>
-          <p class="ai-summary-text">${esc(paragraph)}</p>
+          ${bodyRenderHtml}
           ${impactHtml}
         </div>
         ${excerptHtml}`;
