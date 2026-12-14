@@ -451,7 +451,11 @@ function saveHiddenMap() {
   localStorage.setItem(HIDDEN_KEY, JSON.stringify(hiddenByWeek));
 }
 function itemKey(it) {
-  return String((it && (it.url || it.title)) || '');
+  if (!it) return '';
+  if (it.tab === '조사기관 공고' && it.url && it.title) {
+    return `${it.url}||${it.title}`;
+  }
+  return String(it.url || it.title || '');
 }
 function getCurrentWeekId() {
   return currentEdition ? String(currentEdition.week_id || '') : '';
@@ -670,7 +674,7 @@ async function loadLocalStarredItems() {
     const obj = dailyCache.get(d);
     const items = (obj && Array.isArray(obj.items)) ? obj.items : [];
     for (const it of items) {
-      const key = it.url || it.title;
+      const key = itemKey(it);
       if (!key || !bookmarks.has(key)) continue;
       if (seen.has(key)) continue;
       seen.add(key);
@@ -720,7 +724,7 @@ async function cleanOrphanBookmarks() {
     const obj = dailyCache.get(d);
     const items = (obj && Array.isArray(obj.items)) ? obj.items : [];
     for (const it of items) {
-      const k = it.url || it.title;
+      const k = itemKey(it);
       if (k) allValidKeys.add(k);
     }
   }
