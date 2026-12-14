@@ -967,6 +967,8 @@
             <button class="pill-btn active" data-status="ALL">전체 상태</button>
             <button class="pill-btn" data-status="규제중">규제중</button>
             <button class="pill-btn" data-status="조사중">조사중</button>
+            <button class="pill-btn" data-status="일몰재심 조사중">일몰재심 조사중</button>
+            <button class="pill-btn" data-status="연례재심 조사중">연례재심 조사중</button>
             <button class="pill-btn" data-status="규제종결">규제종결</button>
             <button class="pill-btn kr-toggle" id="noticeKrToggle" onclick="toggleNoticeKr()">🇰🇷 한국 피소만</button>
           </div>
@@ -1153,7 +1155,7 @@
 
     function statusBadgeClass(ps) {
       if (ps === '규제중') return 'b-inforce';
-      if (ps === '조사중') return 'b-investigating';
+      if (ps === '조사중' || ps === '일몰재심 조사중' || ps === '연례재심 조사중') return 'b-investigating';
       return 'b-ended';
     }
 
@@ -1362,7 +1364,7 @@
     function renderCaseKpis() {
       const rows = caseState.filtered;
       const inForce = rows.filter(r => r.ps === '규제중').length;
-      const investigating = rows.filter(r => r.ps === '조사중').length;
+      const investigating = rows.filter(r => r.ps === '조사중' || r.ps === '일몰재심 조사중' || r.ps === '연례재심 조사중').length;
       const ended = rows.filter(r => r.ps === '규제종결' || r.ps === '관세미부과').length;
       const krCount = rows.filter(r => r.kr).length;
       const ad = rows.filter(r => r.rt === 'AD').length;
@@ -2235,7 +2237,7 @@
     function renderNoticeKpis() {
       const rows = noticeState.filtered;
       const inForce = rows.filter(r => r.ps === '규제중').length;
-      const investigating = rows.filter(r => r.ps === '조사중').length;
+      const investigating = rows.filter(r => r.ps === '조사중' || r.ps === '일몰재심 조사중' || r.ps === '연례재심 조사중').length;
       const withDuty = rows.filter(r => r.dr || (r.dp && r.dp.length)).length;
       const withUrl = rows.filter(r => r.ul && r.ul.toLowerCase().startsWith('http')).length;
       const krCnt = rows.filter(r => r.kr).length;
