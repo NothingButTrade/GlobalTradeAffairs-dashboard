@@ -646,16 +646,16 @@
         📊 전체 현황 (당기 vs 누적)
       </button>
       <button class="tab-btn" data-tab="lookup" onclick="switchTab('lookup')">
-        🔍 국가 · 제품별 조회
+        🔍 국가, 제품별 소진 조회
       </button>
       <button class="tab-btn" data-tab="exhausted" onclick="switchTab('exhausted')">
-        🔴 소진완료 · 임박 <span class="tab-badge" id="tabBadgeExhausted">0</span>
+        🔴 소진완료, 임박 현황 <span class="tab-badge" id="tabBadgeExhausted">0</span>
       </button>
       <button class="tab-btn" data-tab="korea" onclick="switchTab('korea')">
-        🇰🇷 한국 쿼터 소진 경과
+        🇰🇷 한국 쿼터 소진 현황
       </button>
       <button class="tab-btn" data-tab="posco" onclick="switchTab('posco')">
-        🏭 포스코 해외생산법인
+        🏭 해외생산법인 국가 쿼터 소진
       </button>
     </nav>
 
@@ -939,9 +939,9 @@
     <!-- TAB 4: POSCO Overseas Subsidiaries -->
     <section id="tab-posco" class="tab-panel">
       <div class="filter-bar">
-        <button class="chip active" onclick="setPoscoGroup('all', this)">전체 (8개)</button>
-        <button class="chip" onclick="setPoscoGroup('한국 핵심', this)">한국 핵심 (열연·도금·후판)</button>
-        <button class="chip" onclick="setPoscoGroup('탄소강 판재', this)">해외법인·잔여국 (PT.KP·P-TCS·베트남)</button>
+        <button class="chip active" onclick="setPoscoGroup('all', this)">전체 (4개)</button>
+        <button class="chip" onclick="setPoscoGroup('열연, 후판', this)">열연, 후판</button>
+        <button class="chip" onclick="setPoscoGroup('도금', this)">도금</button>
       </div>
 
       <section class="sub-grid" id="poscoCardGrid"></section>
