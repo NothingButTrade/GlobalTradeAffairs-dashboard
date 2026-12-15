@@ -44,64 +44,34 @@
       ftStyle.textContent =
         ':root{' +
           '--ft-font-serif:"Playfair Display","Noto Serif KR",Georgia,"Batang",serif;' +
-          '--ft-paper:#fff1e5;' +
-          '--ft-surface:#fff8f2;' +
-          '--ft-wheat:#f6eadf;' +
-          '--ft-wheat-deep:#f2dfce;' +
-          '--ft-border:#d9ccc0;' +
-          '--ft-border-strong:#c2b3a6;' +
-          '--ft-ink:#1a1817;' +
-          '--ft-muted:#4d4845;' +
-          '--ft-light:#736c66;' +
-          '--ft-navy:#163a5f;' +
-          '--ft-deep-navy:#102a4c;' +
-          '--ft-navy-soft:#e4ecf4;' +
-          '--ft-green:#0d6e4e;' +
-          '--ft-green-soft:#e3f0ea;' +
-          '--ft-claret:#990f3d;' +
-          '--ft-claret-soft:#f6e2e8;' +
-          /* Global CSS variable overrides for all dashboards */
-          '--bg:#fff1e5 !important;' +
-          '--surface:#fff8f2 !important;' +
-          '--card:#fff8f2 !important;' +
-          '--surface-alt:#f6eadf !important;' +
-          '--border:#d9ccc0 !important;' +
-          '--border-strong:#c2b3a6 !important;' +
-          '--text:#1a1817 !important;' +
-          '--muted:#4d4845 !important;' +
-          '--text-muted:#4d4845 !important;' +
-          '--light:#736c66 !important;' +
-          '--text-light:#736c66 !important;' +
+          /* Harmonized accents on original light slate/white backgrounds (no purple) */
           '--primary:#163a5f !important;' +
           '--primary-dark:#102a4c !important;' +
           '--primary-light:#1e4a73 !important;' +
-          '--primary-soft:#e4ecf4 !important;' +
+          '--primary-soft:#e8eff6 !important;' +
           '--accent:#163a5f !important;' +
           '--blue:#163a5f !important;' +
           '--navy:#102a4c !important;' +
           '--emerald:#0d6e4e !important;' +
-          '--emerald-soft:#e3f0ea !important;' +
+          '--emerald-soft:#e6f4ee !important;' +
           '--teal:#0d6e4e !important;' +
-          '--teal-soft:#e3f0ea !important;' +
+          '--teal-soft:#e6f4ee !important;' +
           '--danger:#990f3d !important;' +
           '--red:#990f3d !important;' +
           '--news-accent:#163a5f !important;' +
-          '--news-soft:#e4ecf4 !important;' +
+          '--news-soft:#e8eff6 !important;' +
           '--remedy-accent:#990f3d !important;' +
-          '--remedy-soft:#f6e2e8 !important;' +
+          '--remedy-soft:#f8e7ec !important;' +
           '--quota-accent:#102a4c !important;' +
-          '--quota-soft:#dce6f0 !important;' +
+          '--quota-soft:#e2ebf4 !important;' +
           '--cbam-accent:#0d6e4e !important;' +
-          '--cbam-soft:#e3f0ea !important;' +
-        '}' +
-        'html,body{' +
-          'background-color:#fff1e5 !important;' +
-          'background:#fff1e5 !important;' +
-          'color:#1a1817 !important;' +
-          '-webkit-font-smoothing:antialiased;' +
+          '--cbam-soft:#e6f4ee !important;' +
         '}' +
         'html,body,body *:not(code):not(pre):not(kbd):not(samp){' +
           'font-family:var(--ft-font-serif) !important;' +
+        '}' +
+        'body{' +
+          '-webkit-font-smoothing:antialiased;' +
         '}' +
         'h1,h2,h3,h4,.hero h1,.section-title h2,.card-info h3{' +
           'letter-spacing:-0.02em;' +
@@ -112,44 +82,19 @@
         'table,td,th,.hero-meta,.card-meta,.kpi-value,.stat-value{' +
           'font-variant-numeric:tabular-nums;' +
         '}' +
-        /* Harmonize surfaces & cards on FT salmon paper */
-        '.section-box,.card,.panel,.kpi-card,.chart-card,.table-card,.filter-bar,.summary-card,.box{' +
-          'background-color:#fff8f2 !important;' +
-          'border-color:#d9ccc0 !important;' +
-        '}' +
         '.section-box.news-box{border-top-color:#163a5f !important;}' +
         '.section-box.remedy-box{border-top-color:#990f3d !important;}' +
         '.section-box.quota-box{border-top-color:#102a4c !important;}' +
         '.section-box.cbam-box{border-top-color:#0d6e4e !important;}' +
-        '.menu-card{' +
-          'background:#f6eadf !important;' +
-          'border-color:#d9ccc0 !important;' +
-        '}' +
-        '.menu-card:hover{' +
-          'background:#fffdfb !important;' +
-          'border-color:#163a5f !important;' +
-        '}' +
+        '.menu-card:hover{border-color:#163a5f !important;}' +
         '.remedy-box .menu-card:hover{border-color:#990f3d !important;}' +
         '.quota-box .menu-card:hover{border-color:#102a4c !important;}' +
         '.cbam-box .menu-card:hover{border-color:#0d6e4e !important;}' +
-        '.menu-card.placeholder-card{background:#f5ebe1 !important;border-color:#c9bbb0 !important;}' +
-        '.card-emoji{background:#fffdfb !important;border-color:#d9ccc0 !important;}' +
-        '.disclaimer-box,footer.disclaimer-box{' +
-          'background:#f2dfce !important;' +
-          'border-color:#d9ccc0 !important;' +
-          'color:#4d4845 !important;' +
-        '}' +
-        'thead th{background-color:#f2dfce !important;color:#1a1817 !important;border-color:#d9ccc0 !important;}' +
-        'tbody tr:hover{background-color:#faf0e6 !important;}' +
-        /* FT-harmonized pills (Green, Navy, Deep Red, Deep Navy) */
-        '.pill{background:#eadcd0 !important;color:#3d3835 !important;}' +
-        '.pill-blue{background:#e4ecf4 !important;color:#163a5f !important;}' +
-        '.pill-teal{background:#f6e2e8 !important;color:#990f3d !important;}' +
-        '.pill-indigo{background:#dce6f0 !important;color:#102a4c !important;}' +
-        '.pill-emerald{background:#e3f0ea !important;color:#0d6e4e !important;}' +
-        '.pill-amber{background:#f6e2e8 !important;color:#990f3d !important;}' +
-        /* Hero & Topbar subtle FT Claret accent underline */
-        '.hero,.topbar{border-bottom:3px solid #990f3d !important;}';
+        '.pill-blue{background:#e8eff6 !important;color:#163a5f !important;}' +
+        '.pill-teal{background:#f8e7ec !important;color:#990f3d !important;}' +
+        '.pill-indigo{background:#e2ebf4 !important;color:#102a4c !important;}' +
+        '.pill-emerald{background:#e6f4ee !important;color:#0d6e4e !important;}' +
+        '.pill-amber{background:#f8e7ec !important;color:#990f3d !important;}';
       document.head.appendChild(ftStyle);
     }
 
