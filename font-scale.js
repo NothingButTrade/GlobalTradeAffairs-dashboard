@@ -34,7 +34,7 @@
       var fontLink = document.createElement('link');
       fontLink.id = FT_FONT_LINK_ID;
       fontLink.rel = 'stylesheet';
-      fontLink.href = 'https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@600;700;900&family=Playfair+Display:wght@600;700;800&display=swap';
+      fontLink.href = 'https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700;900&family=Playfair+Display:wght@400;600;700;800&display=swap';
       document.head.appendChild(fontLink);
     }
 
@@ -44,14 +44,14 @@
       ftStyle.textContent =
         ':root{' +
           '--ft-font-serif:"Playfair Display","Noto Serif KR",Georgia,"Batang",serif;' +
-          '--ft-font-sans:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo","Segoe UI",-apple-system,sans-serif;' +
         '}' +
-        'body,button,input,select,textarea,table,.pill{' +
-          'font-family:var(--ft-font-sans) !important;' +
+        'html,body,body *:not(code):not(pre):not(kbd):not(samp){' +
+          'font-family:var(--ft-font-serif) !important;' +
+        '}' +
+        'body{' +
           '-webkit-font-smoothing:antialiased;' +
         '}' +
         'h1,h2,h3,h4,.hero h1,.section-title h2,.card-info h3{' +
-          'font-family:var(--ft-font-serif) !important;' +
           'letter-spacing:-0.02em;' +
         '}' +
         'code,pre,kbd,samp{' +
@@ -64,7 +64,7 @@
     }
 
     if (window.Chart && window.Chart.defaults && window.Chart.defaults.font) {
-      window.Chart.defaults.font.family = '"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif';
+      window.Chart.defaults.font.family = '"Playfair Display","Noto Serif KR",Georgia,"Batang",serif';
     }
   }
 
