@@ -12,7 +12,61 @@
   var LEVELS = [0.85, 0.92, 1.0, 1.1, 1.2, 1.3, 1.4];
   var DEFAULT_SCALE = 1.0;
   var WIDGET_STYLE_ID = '__tradeFontScaleStyle';
+  var FT_FONT_STYLE_ID = '__tradeFtTypographyStyle';
+  var FT_FONT_LINK_ID = '__tradeFtGoogleFonts';
   var WIDGET_ID = '__tradeFontScaleWidget';
+
+  function injectFtTypography() {
+    if (!document.head) return;
+
+    if (!document.getElementById(FT_FONT_LINK_ID)) {
+      var pc1 = document.createElement('link');
+      pc1.rel = 'preconnect';
+      pc1.href = 'https://fonts.googleapis.com';
+      document.head.appendChild(pc1);
+
+      var pc2 = document.createElement('link');
+      pc2.rel = 'preconnect';
+      pc2.href = 'https://fonts.gstatic.com';
+      pc2.crossOrigin = 'anonymous';
+      document.head.appendChild(pc2);
+
+      var fontLink = document.createElement('link');
+      fontLink.id = FT_FONT_LINK_ID;
+      fontLink.rel = 'stylesheet';
+      fontLink.href = 'https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@600;700;900&family=Playfair+Display:wght@600;700;800&display=swap';
+      document.head.appendChild(fontLink);
+    }
+
+    if (!document.getElementById(FT_FONT_STYLE_ID)) {
+      var ftStyle = document.createElement('style');
+      ftStyle.id = FT_FONT_STYLE_ID;
+      ftStyle.textContent =
+        ':root{' +
+          '--ft-font-serif:"Playfair Display","Noto Serif KR",Georgia,"Batang",serif;' +
+          '--ft-font-sans:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo","Segoe UI",-apple-system,sans-serif;' +
+        '}' +
+        'body,button,input,select,textarea,table,.pill{' +
+          'font-family:var(--ft-font-sans) !important;' +
+          '-webkit-font-smoothing:antialiased;' +
+        '}' +
+        'h1,h2,h3,h4,.hero h1,.section-title h2,.card-info h3{' +
+          'font-family:var(--ft-font-serif) !important;' +
+          'letter-spacing:-0.02em;' +
+        '}' +
+        'code,pre,kbd,samp{' +
+          'font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace !important;' +
+        '}' +
+        'table,td,th,.hero-meta,.card-meta,.kpi-value,.stat-value{' +
+          'font-variant-numeric:tabular-nums;' +
+        '}';
+      document.head.appendChild(ftStyle);
+    }
+
+    if (window.Chart && window.Chart.defaults && window.Chart.defaults.font) {
+      window.Chart.defaults.font.family = '"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif';
+    }
+  }
 
   var baseRuleSizes = new WeakMap();
   var currentScale = loadSavedScale();
@@ -62,7 +116,7 @@
     var sheets = document.styleSheets;
     for (var i = 0; i < sheets.length; i++) {
       var sheet = sheets[i];
-      if (sheet.ownerNode && sheet.ownerNode.id === WIDGET_STYLE_ID) continue;
+      if (sheet.ownerNode && (sheet.ownerNode.id === WIDGET_STYLE_ID || sheet.ownerNode.id === FT_FONT_STYLE_ID)) continue;
       try {
         if (sheet.cssRules) walkRules(sheet.cssRules, scale);
       } catch (_) {
@@ -183,8 +237,13 @@
     }
   });
 
+  injectFtTypography();
+
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', mountWidget);
+    document.addEventListener('DOMContentLoaded', function () {
+      injectFtTypography();
+      mountWidget();
+    });
   } else {
     mountWidget();
   }
