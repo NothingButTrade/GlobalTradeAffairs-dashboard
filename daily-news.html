@@ -240,12 +240,12 @@
     background:#fffbeb; border:1px solid #fde68a; color:#92400e;
     font-size:12px; line-height:1.5;
   }
-  .b-ind { background:#e0e7ff; color:#3730a3; }
+  .b-ind { background:#dce6f0; color:#102a4c; }
   .b-dom { background:#e2efda; color:#2b542c; }
   .b-ga { background:#ddebf7; color:#1f4e78; }
   .b-tr { background:#fce4d6; color:#9a3412; }
   .b-tt { background:#fff2cc; color:#7f6000; }
-  .b-kw { background:#eef2ff; color:#3730a3; }
+  .b-kw { background:#e6eef6; color:#102a4c; }
   .b-cat { background:#f1f5f9; color:#334155; }
   .b-dup { background:#fef3c7; color:#92400e; }
   .b-dup-btn {
@@ -1003,7 +1003,8 @@ function renderAll() {
     let summaryBlockHtml = '';
     const dailyAi = String(d.daily_ai_summary || '').trim();
     if (dailyAi && ['국내산업뉴스', '국내통상뉴스', '해외통상뉴스'].includes(d.tab)) {
-      const aiLines = dailyAi.split(/?
+      const aiLines = dailyAi.split(/
+?
 /).map(s => s.trim()).filter(Boolean);
       const impactLines = aiLines.filter(ln => ln.startsWith('📌') || ln.startsWith('한국기업'));
       const mainLines = aiLines.filter(ln => !impactLines.includes(ln));
