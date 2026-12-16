@@ -242,6 +242,14 @@
       border-color: var(--primary);
       color: var(--primary);
     }
+    .pill-btn:disabled, .pill-btn.zero {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+    .pill-btn:disabled:hover, .pill-btn.zero:hover {
+      border-color: var(--border);
+      color: var(--text-sub);
+    }
     .pill-btn.active {
       background: var(--primary);
       border-color: var(--primary);
@@ -1381,6 +1389,23 @@
       document.getElementById('cntStageALL').textContent = typeRows.length.toLocaleString();
       document.getElementById('cntStageMeasure').textContent = meaCount.toLocaleString();
       document.getElementById('cntStageInvestigation').textContent = invCount.toLocaleString();
+
+      const typeCounts = { AD: adRows.length, CVD: cvdRows.length };
+      document.querySelectorAll('#portalTypePills .pill-btn').forEach(b => {
+        const t = b.dataset.type;
+        if (t === 'ALL') { b.disabled = false; b.classList.remove('zero'); return; }
+        const dis = (typeCounts[t] || 0) === 0 && portalState.measureType !== t;
+        b.disabled = dis;
+        b.classList.toggle('zero', dis);
+      });
+      const stageCounts = { Measure: meaCount, Investigation: invCount };
+      document.querySelectorAll('#portalStagePills .pill-btn').forEach(b => {
+        const s = b.dataset.stage;
+        if (s === 'ALL') { b.disabled = false; b.classList.remove('zero'); return; }
+        const dis = (stageCounts[s] || 0) === 0 && portalState.stage !== s;
+        b.disabled = dis;
+        b.classList.toggle('zero', dis);
+      });
     }
 
     function applyPortalFilters() {
@@ -2223,8 +2248,7 @@
     // ==================== SEMIANNUAL LOGIC ====================
     function applySemiFilters() {
       const q = semiState.search.trim().toLowerCase();
-      semiState.filtered = semiState.records.filter(r => {
-        if (semiState.type !== 'ALL' && r.reportType !== semiState.type) return false;
+      const baseRows = semiState.records.filter(r => {
         if (semiState.member && r.reportingMember !== semiState.member) return false;
         if (semiState.period && r.reportPeriod !== semiState.period) return false;
         if (semiState.hideNil && r.isNil) return false;
@@ -2234,6 +2258,18 @@
         }
         return true;
       });
+      const semiCounts = {
+        AD: baseRows.filter(r => r.reportType === 'AD').length,
+        CVD: baseRows.filter(r => r.reportType === 'CVD').length,
+      };
+      document.querySelectorAll('#semiTypePills .pill-btn').forEach(b => {
+        const t = b.dataset.type;
+        if (t === 'ALL') { b.disabled = false; b.classList.remove('zero'); return; }
+        const dis = (semiCounts[t] || 0) === 0 && semiState.type !== t;
+        b.disabled = dis;
+        b.classList.toggle('zero', dis);
+      });
+      semiState.filtered = baseRows.filter(r => semiState.type === 'ALL' || r.reportType === semiState.type);
       semiState.page = 1;
       renderSemiAll();
     }
@@ -2449,6 +2485,7 @@
 
     document.querySelectorAll('#portalTypePills .pill-btn').forEach(btn => {
       btn.addEventListener('click', () => {
+        if (btn.disabled) return;
         portalState.measureType = btn.dataset.type;
         applyPortalFilters();
       });
@@ -2456,6 +2493,7 @@
 
     document.querySelectorAll('#portalStagePills .pill-btn').forEach(btn => {
       btn.addEventListener('click', () => {
+        if (btn.disabled) return;
         portalState.stage = btn.dataset.stage;
         applyPortalFilters();
       });
@@ -2469,6 +2507,7 @@
 
     document.querySelectorAll('#semiTypePills .pill-btn').forEach(btn => {
       btn.addEventListener('click', () => {
+        if (btn.disabled) return;
         document.querySelectorAll('#semiTypePills .pill-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         semiState.type = btn.dataset.type;

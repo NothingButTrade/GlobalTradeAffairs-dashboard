@@ -90,6 +90,8 @@
   }
   .pill:hover { border-color:var(--accent); color:var(--accent); }
   .pill.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+  .pill.zero, .pill:disabled { opacity:0.45; color:#94a3b8; background:#f8fafc; border-color:#e2e8f0; cursor:not-allowed; }
+  .pill.zero:hover, .pill:disabled:hover { border-color:#e2e8f0; color:#94a3b8; }
 
   /* Publish Action Box */
   .publish-box {
@@ -902,13 +904,19 @@ function render() {
 
   // Tab filter pills
   const tabRow = document.getElementById('tabFilterRow');
+  if (selTab !== 'ALL' && (tabCounts.get(selTab) || 0) === 0) selTab = 'ALL';
   const tabDefs = [['ALL', allItems.length], ...MAIN_TABS.map(t => [t, tabCounts.get(t) || 0])];
   tabRow.innerHTML = tabDefs.map(([t, cnt]) => {
     const lbl = t === 'ALL' ? `전체 (${cnt})` : `${t} (${cnt})`;
-    return `<button class="pill ${selTab === t ? 'active' : ''}" data-tab="${esc(t)}">${esc(lbl)}</button>`;
+    const isZero = t !== 'ALL' && cnt === 0;
+    return `<button class="pill ${!isZero && selTab === t ? 'active' : ''} ${isZero ? 'zero' : ''}" data-tab="${esc(t)}" ${isZero ? 'disabled aria-disabled="true"' : ''}>${esc(lbl)}</button>`;
   }).join('');
   tabRow.querySelectorAll('.pill').forEach(btn => {
-    btn.onclick = () => { selTab = btn.dataset.tab; render(); };
+    btn.onclick = () => {
+      if (btn.disabled || btn.classList.contains('zero')) return;
+      selTab = btn.dataset.tab;
+      render();
+    };
   });
 
   // Filter & Sort

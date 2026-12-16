@@ -152,6 +152,9 @@
     width:14px; height:14px; margin:0; cursor:pointer; accent-color:var(--primary);
   }
   .imp-chk-label:hover { border-color:var(--accent); background:#f4ecda; }
+  .imp-chk-label.zero { opacity:0.45; cursor:not-allowed; }
+  .imp-chk-label.zero input[type="checkbox"] { cursor:not-allowed; }
+  .imp-chk-label.zero:hover { border-color:#e2d8c3; background:#faf5e8; }
   .imp-chk-label.checked.imp-high { background:#fee2e2; color:#b91c1c; border-color:#fca5a5; }
   .imp-chk-label.checked.imp-high input { accent-color:#dc2626; }
   .imp-chk-label.checked.imp-mid { background:#fef3c7; color:#92400e; border-color:#fcd34d; }
@@ -181,12 +184,11 @@
   }
   .pill:hover { border-color:var(--accent); color:var(--accent); background:#f4ecda; }
   .pill.active { background:var(--primary); color:#fff; border-color:var(--primary); }
-  .pill.zero {
-    opacity:0.5; color:#78716c; background:#faf5e8; border-color:#e6decb;
-    font-weight:500;
+  .pill.zero, .pill:disabled {
+    opacity:0.45; color:#78716c; background:#faf5e8; border-color:#e6decb;
+    font-weight:500; cursor:not-allowed;
   }
-  .pill.zero:hover { opacity:0.7; color:#64748b; border-color:#cbd5e1; }
-  .pill.zero.active { opacity:1; background:#64748b; color:#fff; border-color:#64748b; }
+  .pill.zero:hover, .pill:disabled:hover { border-color:#e6decb; color:#78716c; background:#faf5e8; }
 
   /* Collapsible Grouped Keyword Panel */
   .kw-panel {
@@ -700,10 +702,15 @@ function buildSimplePills(containerId, items, current, onClick, allLabel) {
   const el = document.getElementById(containerId);
   let h = `<button class="pill ${current==='ALL'?'active':''}" data-val="ALL">${allLabel}</button>`;
   for (const [label, cnt] of items) {
-    h += `<button class="pill ${current===label?'active':''}" data-val="${esc(label)}">${esc(label)} (${cnt})</button>`;
+    const isZero = cnt === 0;
+    h += `<button class="pill ${isZero?'zero':''} ${!isZero&&current===label?'active':''}" data-val="${esc(label)}" ${isZero?'disabled aria-disabled="true"':''}>${esc(label)} (${cnt})</button>`;
   }
   el.innerHTML = h;
-  el.querySelectorAll('.pill').forEach(btn => btn.onclick = () => { onClick(btn.dataset.val); renderAll(); });
+  el.querySelectorAll('.pill').forEach(btn => btn.onclick = () => {
+    if (btn.disabled || btn.classList.contains('zero')) return;
+    onClick(btn.dataset.val);
+    renderAll();
+  });
 }
 
 function buildGroupedKwPills(kwMap, totalTabCount) {
@@ -737,18 +744,24 @@ function buildGroupedKwPills(kwMap, totalTabCount) {
     return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib) || a.localeCompare(b);
   });
 
+  if (selKw !== 'ALL' && (kwMap.get(selKw) || 0) === 0) {
+    selKw = 'ALL';
+  }
+
   let h = `<div class="kw-group-row"><button class="pill ${selKw==='ALL'?'active':''}" data-val="ALL">전체 보기 (${totalTabCount}건)</button></div>`;
   for (const cat of orderedCats) {
     const kws = byCat.get(cat);
     const btns = kws.map(([k, cnt]) => {
-      const zeroCls = cnt === 0 ? 'zero' : '';
-      const actCls = selKw === k ? 'active' : '';
-      return `<button class="pill ${zeroCls} ${actCls}" data-val="${esc(k)}">${esc(k)} (${cnt})</button>`;
+      const isZero = cnt === 0;
+      const zeroCls = isZero ? 'zero' : '';
+      const actCls = !isZero && selKw === k ? 'active' : '';
+      return `<button class="pill ${zeroCls} ${actCls}" data-val="${esc(k)}" ${isZero ? 'disabled aria-disabled="true"' : ''}>${esc(k)} (${cnt})</button>`;
     }).join('');
     h += `<div class="kw-group-row"><span class="kw-group-label">${esc(cat)}</span>${btns}</div>`;
   }
   el.innerHTML = h;
   el.querySelectorAll('.pill').forEach(btn => btn.onclick = () => {
+    if (btn.disabled || btn.classList.contains('zero')) return;
     selKw = btn.dataset.val;
     if (window.innerWidth < 768) {
       document.getElementById('kwPanel').classList.remove('show');
@@ -796,14 +809,16 @@ function renderImpBar(tabPool) {
     ['하', 'imp-low', '하'],
   ];
   seg.innerHTML = specs.map(([lv, cls, lbl]) => {
-    const checked = selImpSet.has(lv);
-    return `<label class="imp-chk-label ${cls} ${checked ? 'checked' : ''}">
-      <input type="checkbox" value="${lv}" ${checked ? 'checked' : ''} />
+    const isZero = (cnts[lv] || 0) === 0;
+    const checked = !isZero && selImpSet.has(lv);
+    return `<label class="imp-chk-label ${cls} ${checked ? 'checked' : ''} ${isZero ? 'zero' : ''}">
+      <input type="checkbox" value="${lv}" ${checked ? 'checked' : ''} ${isZero ? 'disabled' : ''} />
       <span>${lbl} (${cnts[lv]})</span>
     </label>`;
   }).join('');
   seg.querySelectorAll('input[type="checkbox"]').forEach(chk => {
     chk.onchange = () => {
+      if (chk.disabled) return;
       const lv = chk.value;
       if (chk.checked) selImpSet.add(lv);
       else selImpSet.delete(lv);

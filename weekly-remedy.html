@@ -90,7 +90,9 @@
   .pill.kr-toggle { background:#fef2f2; border-color:#fca5a5; color:#b91c1c; }
   .pill.kr-toggle:hover { background:#fee2e2; }
   .pill.kr-toggle.active { background:#dc2626; border-color:#dc2626; color:#fff; }
-  .pill.zero { opacity:.45; }
+  .pill.zero, .pill:disabled { opacity:.45; cursor:not-allowed; }
+  .pill.zero:hover, .pill:disabled:hover { background:#f1f5f9; }
+  .pill.kr-toggle.zero:hover, .pill.kr-toggle:disabled:hover { background:#fef2f2; }
   .search-input {
     flex:1; min-width:220px; padding:7px 12px; border:1px solid #cbd5e1; border-radius:8px;
     font-size:13px; outline:none;
@@ -264,16 +266,47 @@ function renderAiSummary() {
 }
 
 function renderFilterPills() {
+  const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+  const matchesSearch = x => {
+    if (!q) return true;
+    const hay = `${x.country} ${x.respondent_ko} ${x.respondent_en} ${x.case_no} ${x.product_ko} ${x.product_en} ${x.reg_type} ${x.stage} ${x.action} ${x.notice}`.toLowerCase();
+    return hay.includes(q);
+  };
+  const baseForSteel = ITEMS.filter(x => (!krOnly || x.is_korea_target) && (selEvent === 'ALL' || x.event === selEvent) && (selCountry === 'ALL' || x.country === selCountry) && matchesSearch(x));
+  const steelCnt = baseForSteel.filter(x => x.is_steel).length;
+  const btnSteel = document.getElementById('btnSteelOnly');
+  if (btnSteel) {
+    const dis = steelCnt === 0 && selScope !== 'STEEL';
+    btnSteel.disabled = dis;
+    btnSteel.classList.toggle('zero', dis);
+  }
+  const baseForKr = ITEMS.filter(x => (selScope !== 'STEEL' || x.is_steel) && (selEvent === 'ALL' || x.event === selEvent) && (selCountry === 'ALL' || x.country === selCountry) && matchesSearch(x));
+  const krCnt = baseForKr.filter(x => x.is_korea_target).length;
+  const btnKr = document.getElementById('btnKrOnly');
+  if (btnKr) {
+    const dis = krCnt === 0 && !krOnly;
+    btnKr.disabled = dis;
+    btnKr.classList.toggle('zero', dis);
+  }
+
   const evOrder = ['조사개시', '잠정조치', '최종판정'];
+  const evBase = ITEMS.filter(x => (selScope !== 'STEEL' || x.is_steel) && (!krOnly || x.is_korea_target) && (selCountry === 'ALL' || x.country === selCountry) && matchesSearch(x));
   const evCounts = {};
-  for (const x of ITEMS) evCounts[x.event] = (evCounts[x.event] || 0) + 1;
+  for (const x of evBase) evCounts[x.event] = (evCounts[x.event] || 0) + 1;
+  if (selEvent !== 'ALL' && (evCounts[selEvent] || 0) === 0) selEvent = 'ALL';
   document.getElementById('eventPills').innerHTML =
     `<span class="ctrl-lbl">이벤트</span>` +
-    `<button class="pill ${selEvent==='ALL'?'active':''}" onclick="selEvent='ALL';render()">전체 (${ITEMS.length})</button>` +
-    evOrder.map(e => `<button class="pill ${selEvent===e?'active':''} ${(evCounts[e]||0)===0?'zero':''}" onclick="selEvent='${e}';render()">${e} (${evCounts[e]||0})</button>`).join('');
+    `<button class="pill ${selEvent==='ALL'?'active':''}" onclick="selEvent='ALL';render()">전체 (${evBase.length})</button>` +
+    evOrder.map(e => {
+      const cnt = evCounts[e] || 0;
+      const isZero = cnt === 0;
+      return `<button class="pill ${!isZero&&selEvent===e?'active':''} ${isZero?'zero':''}" ${isZero?'disabled aria-disabled="true"':`onclick="selEvent='${e}';render()"`}>${e} (${cnt})</button>`;
+    }).join('');
 
+  const cBase = ITEMS.filter(x => (selScope !== 'STEEL' || x.is_steel) && (!krOnly || x.is_korea_target) && (selEvent === 'ALL' || x.event === selEvent) && matchesSearch(x));
   const cCounts = new Map();
-  for (const x of ITEMS) cCounts.set(x.country, (cCounts.get(x.country) || 0) + 1);
+  for (const x of cBase) cCounts.set(x.country, (cCounts.get(x.country) || 0) + 1);
+  if (selCountry !== 'ALL' && (cCounts.get(selCountry) || 0) === 0) selCountry = 'ALL';
   const cList = [...cCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
   document.getElementById('countryPills').innerHTML =
     `<span class="ctrl-lbl">제소국</span>` +

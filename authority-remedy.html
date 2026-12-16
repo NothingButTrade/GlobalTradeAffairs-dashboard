@@ -273,6 +273,9 @@
     .pill-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
     .pill-btn.kr-toggle { border-color: #fca5a5; color: #b91c1c; background: #fef2f2; }
     .pill-btn.kr-toggle.active { background: #dc2626; border-color: #dc2626; color: #fff; }
+    .pill-btn:disabled, .pill-btn.zero { opacity: 0.42; cursor: not-allowed; }
+    .pill-btn:disabled:hover, .pill-btn.zero:hover { border-color: var(--border); color: var(--text-sub); }
+    .pill-btn.kr-toggle:disabled:hover, .pill-btn.kr-toggle.zero:hover { border-color: #fca5a5; color: #b91c1c; }
 
     .btn {
       border: 1px solid var(--border-strong);
@@ -1283,9 +1286,7 @@
 
     function applyCaseFilters() {
       const q = caseState.search.trim().toLowerCase();
-      caseState.filtered = caseState.records.filter(r => {
-        if (caseState.regType !== 'ALL' && r.rt !== caseState.regType) return false;
-        if (caseState.krOnly && !r.kr) return false;
+      const matchesCommon = r => {
         if (caseState.reporting && r.rc !== caseState.reporting) return false;
         if (caseState.target && r.tc !== caseState.target) return false;
         if (caseState.category && r.pc !== caseState.category) return false;
@@ -1296,7 +1297,26 @@
           if (!hay.includes(q)) return false;
         }
         return true;
+      };
+      const baseForType = caseState.records.filter(r => (!caseState.krOnly || r.kr) && matchesCommon(r));
+      const typeCnts = {};
+      for (const r of baseForType) typeCnts[r.rt] = (typeCnts[r.rt] || 0) + 1;
+      document.querySelectorAll('#caseTypePills .pill-btn[data-type]').forEach(b => {
+        const t = b.dataset.type;
+        if (t === 'ALL') { b.disabled = false; b.classList.remove('zero'); return; }
+        const dis = (typeCnts[t] || 0) === 0 && caseState.regType !== t;
+        b.disabled = dis;
+        b.classList.toggle('zero', dis);
       });
+      const baseForKr = caseState.records.filter(r => (caseState.regType === 'ALL' || r.rt === caseState.regType) && matchesCommon(r));
+      const krBtn = document.getElementById('caseKrToggle');
+      if (krBtn) {
+        const dis = !baseForKr.some(r => r.kr) && !caseState.krOnly;
+        krBtn.disabled = dis;
+        krBtn.classList.toggle('zero', dis);
+      }
+
+      caseState.filtered = baseForType.filter(r => caseState.regType === 'ALL' || r.rt === caseState.regType);
       caseState.page = 1;
       renderCaseAll();
     }
@@ -2177,10 +2197,7 @@
     function applyNoticeFilters() {
       if (!noticesLoaded) return;
       const q = noticeState.search.trim().toLowerCase();
-      noticeState.filtered = noticeState.records.filter(r => {
-        if (noticeState.regType !== 'ALL' && r.rt !== noticeState.regType) return false;
-        if (noticeState.status !== 'ALL' && r.ps !== noticeState.status) return false;
-        if (noticeState.krOnly && !r.kr) return false;
+      const matchesCommon = r => {
         if (noticeState.reporting && r.rc !== noticeState.reporting) return false;
         if (noticeState.target && r.tc !== noticeState.target) return false;
         if (noticeState.category && r.pc !== noticeState.category) return false;
@@ -2191,7 +2208,36 @@
           if (!hay.includes(q)) return false;
         }
         return true;
+      };
+      const baseForType = noticeState.records.filter(r => (noticeState.status === 'ALL' || r.ps === noticeState.status) && (!noticeState.krOnly || r.kr) && matchesCommon(r));
+      const typeCnts = {};
+      for (const r of baseForType) typeCnts[r.rt] = (typeCnts[r.rt] || 0) + 1;
+      document.querySelectorAll('#noticeTypePills .pill-btn[data-type]').forEach(b => {
+        const t = b.dataset.type;
+        if (t === 'ALL') { b.disabled = false; b.classList.remove('zero'); return; }
+        const dis = (typeCnts[t] || 0) === 0 && noticeState.regType !== t;
+        b.disabled = dis;
+        b.classList.toggle('zero', dis);
       });
+      const baseForStatus = noticeState.records.filter(r => (noticeState.regType === 'ALL' || r.rt === noticeState.regType) && (!noticeState.krOnly || r.kr) && matchesCommon(r));
+      const statusCnts = {};
+      for (const r of baseForStatus) statusCnts[r.ps] = (statusCnts[r.ps] || 0) + 1;
+      document.querySelectorAll('#noticeStatusPills .pill-btn[data-status]').forEach(b => {
+        const s = b.dataset.status;
+        if (s === 'ALL') { b.disabled = false; b.classList.remove('zero'); return; }
+        const dis = (statusCnts[s] || 0) === 0 && noticeState.status !== s;
+        b.disabled = dis;
+        b.classList.toggle('zero', dis);
+      });
+      const baseForKr = noticeState.records.filter(r => (noticeState.regType === 'ALL' || r.rt === noticeState.regType) && (noticeState.status === 'ALL' || r.ps === noticeState.status) && matchesCommon(r));
+      const krBtn = document.getElementById('noticeKrToggle');
+      if (krBtn) {
+        const dis = !baseForKr.some(r => r.kr) && !noticeState.krOnly;
+        krBtn.disabled = dis;
+        krBtn.classList.toggle('zero', dis);
+      }
+
+      noticeState.filtered = baseForType.filter(r => noticeState.regType === 'ALL' || r.rt === noticeState.regType);
       noticeState.page = 1;
       renderNoticeAll();
     }
@@ -2573,6 +2619,7 @@
     // ==================== EVENT BINDINGS ====================
     document.querySelectorAll('#caseTypePills .pill-btn[data-type]').forEach(btn => {
       btn.addEventListener('click', () => {
+        if (btn.disabled) return;
         document.querySelectorAll('#caseTypePills .pill-btn[data-type]').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         caseState.regType = btn.dataset.type;
@@ -2589,6 +2636,7 @@
 
     document.querySelectorAll('#noticeTypePills .pill-btn').forEach(btn => {
       btn.addEventListener('click', () => {
+        if (btn.disabled) return;
         document.querySelectorAll('#noticeTypePills .pill-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         noticeState.regType = btn.dataset.type;
@@ -2598,6 +2646,7 @@
 
     document.querySelectorAll('#noticeStatusPills .pill-btn[data-status]').forEach(btn => {
       btn.addEventListener('click', () => {
+        if (btn.disabled) return;
         document.querySelectorAll('#noticeStatusPills .pill-btn[data-status]').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         noticeState.status = btn.dataset.status;
