@@ -109,14 +109,23 @@
         '}' +
         /* Rectangular boxes & panels: slightly deeper than #FFF1E5 background */
         '.section-box,.card,.panel,.kpi-card,.stat-card,.kpi,.chart-card,.table-card,' +
-        '.filter-bar,.summary-card,.box,.controls,.period-bar,.trq-meta-bar,.daily-picker-bar,' +
-        '.cat-strip,.kw-panel,.tab-summary-item,.tab-summary-box,.sub-tabs,' +
+        '.filter-bar,.summary-card,.summary-box,.box,.controls,.period-bar,.trq-meta-bar,.daily-picker-bar,' +
+        '.cat-strip,.kw-panel,.tab-summary-box,.sub-tabs,' +
         '.bottom-nav,.mode-bar,.edition-note,.empty-box,.modal,.map-legend-bar{' +
           'background:#f3e2d1 !important;' +
           'background-color:#f3e2d1 !important;' +
           'border-color:#d4c2b0 !important;' +
         '}' +
-        '.tab-summary-box{border-left:4px solid #163a5f !important;}' +
+        '.tab-summary-box,.summary-box{border-left:4px solid #163a5f !important;}' +
+        /* 핵심요약 내 각 핵심내용 박스: light light beige */
+        '.tab-summary-item,.summary-box .summary-item{' +
+          'background:#faf3eb !important;' +
+          'background-color:#faf3eb !important;' +
+          'border:1px solid #dfd0c0 !important;' +
+          'border-radius:8px;' +
+          'padding:10px 12px;' +
+        '}' +
+        '.summary-toggle{background-color:#f6ece1 !important;color:#163a5f !important;border-color:#cbb9a6 !important;}' +
         /* Filter group container: clean warm light beige inside #f3e2d1 card */
         '.hier-filter-box{' +
           'background:#f8efe6 !important;' +
