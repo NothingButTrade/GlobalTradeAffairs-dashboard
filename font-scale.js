@@ -44,34 +44,59 @@
       ftStyle.textContent =
         ':root{' +
           '--ft-font-serif:"Playfair Display","Noto Serif KR",Georgia,"Batang",serif;' +
-          /* Harmonized accents on original light slate/white backgrounds (no purple) */
+          /* Financial Times Paper (#FFF1E5) + Slightly Deeper Box (#F3E2D1) + Nested Sand (#EAD7C4) */
+          '--ft-paper:#fff1e5;' +
+          '--ft-box:#f3e2d1;' +
+          '--ft-box-deep:#ead7c4;' +
+          '--ft-input:#fff8f2;' +
+          '--ft-border:#d4c2b0;' +
+          '--ft-border-strong:#bda995;' +
+          '--ft-ink:#1a1817;' +
+          '--ft-muted:#4d4845;' +
+          '--ft-light:#6e6761;' +
+          /* Global CSS variable overrides for all dashboards */
+          '--bg:#fff1e5 !important;' +
+          '--surface:#f3e2d1 !important;' +
+          '--card:#f3e2d1 !important;' +
+          '--surface-alt:#ead7c4 !important;' +
+          '--border:#d4c2b0 !important;' +
+          '--border-strong:#bda995 !important;' +
+          '--text:#1a1817 !important;' +
+          '--muted:#4d4845 !important;' +
+          '--text-muted:#4d4845 !important;' +
+          '--light:#6e6761 !important;' +
+          '--text-light:#6e6761 !important;' +
+          /* Harmonized FT accents (Navy, Deep Red, Deep Navy, Green - no purple) */
           '--primary:#163a5f !important;' +
           '--primary-dark:#102a4c !important;' +
           '--primary-light:#1e4a73 !important;' +
-          '--primary-soft:#e8eff6 !important;' +
+          '--primary-soft:#e1eaf2 !important;' +
           '--accent:#163a5f !important;' +
           '--blue:#163a5f !important;' +
           '--navy:#102a4c !important;' +
           '--emerald:#0d6e4e !important;' +
-          '--emerald-soft:#e6f4ee !important;' +
+          '--emerald-soft:#dfeee7 !important;' +
           '--teal:#0d6e4e !important;' +
-          '--teal-soft:#e6f4ee !important;' +
+          '--teal-soft:#dfeee7 !important;' +
           '--danger:#990f3d !important;' +
           '--red:#990f3d !important;' +
           '--news-accent:#163a5f !important;' +
-          '--news-soft:#e8eff6 !important;' +
+          '--news-soft:#e1eaf2 !important;' +
           '--remedy-accent:#990f3d !important;' +
-          '--remedy-soft:#f8e7ec !important;' +
+          '--remedy-soft:#f3dce3 !important;' +
           '--quota-accent:#102a4c !important;' +
-          '--quota-soft:#e2ebf4 !important;' +
+          '--quota-soft:#dce5ef !important;' +
           '--cbam-accent:#0d6e4e !important;' +
-          '--cbam-soft:#e6f4ee !important;' +
+          '--cbam-soft:#dfeee7 !important;' +
+        '}' +
+        'html,body{' +
+          'background-color:#fff1e5 !important;' +
+          'background:#fff1e5 !important;' +
+          'color:#1a1817 !important;' +
+          '-webkit-font-smoothing:antialiased;' +
         '}' +
         'html,body,body *:not(code):not(pre):not(kbd):not(samp){' +
           'font-family:var(--ft-font-serif) !important;' +
-        '}' +
-        'body{' +
-          '-webkit-font-smoothing:antialiased;' +
         '}' +
         'h1,h2,h3,h4,.hero h1,.section-title h2,.card-info h3{' +
           'letter-spacing:-0.02em;' +
@@ -82,19 +107,62 @@
         'table,td,th,.hero-meta,.card-meta,.kpi-value,.stat-value{' +
           'font-variant-numeric:tabular-nums;' +
         '}' +
+        /* Rectangular boxes & panels: slightly deeper than #FFF1E5 background */
+        '.section-box,.card,.panel,.kpi-card,.stat-card,.kpi,.chart-card,.table-card,' +
+        '.filter-bar,.summary-card,.box,.controls,.period-bar,.trq-meta-bar,.daily-picker-bar,' +
+        '.cat-strip,.kw-panel,.tab-summary-item,.hier-filter-box,.sub-tabs,.main-tabs,' +
+        '.bottom-nav,.mode-bar,.edition-note,.empty-box,.modal,.map-legend-bar{' +
+          'background-color:#f3e2d1 !important;' +
+          'border-color:#d4c2b0 !important;' +
+        '}' +
+        /* Nested inner cards & sub-boxes: one subtle step deeper */
+        '.menu-card,.sub-card,.sub-metrics,.duty-box,.info-grid,.ai-impact-box,.ai-impact-line,' +
+        '.imp-reason,.dup-drawer,.finding-item,.disclaimer-box,footer.disclaimer-box{' +
+          'background-color:#ead7c4 !important;' +
+          'border-color:#cdb9a5 !important;' +
+        '}' +
+        '.menu-card:hover,.sub-card:hover{' +
+          'background-color:#fff6ed !important;' +
+          'border-color:#163a5f !important;' +
+        '}' +
         '.section-box.news-box{border-top-color:#163a5f !important;}' +
         '.section-box.remedy-box{border-top-color:#990f3d !important;}' +
         '.section-box.quota-box{border-top-color:#102a4c !important;}' +
         '.section-box.cbam-box{border-top-color:#0d6e4e !important;}' +
-        '.menu-card:hover{border-color:#163a5f !important;}' +
         '.remedy-box .menu-card:hover{border-color:#990f3d !important;}' +
         '.quota-box .menu-card:hover{border-color:#102a4c !important;}' +
         '.cbam-box .menu-card:hover{border-color:#0d6e4e !important;}' +
-        '.pill-blue{background:#e8eff6 !important;color:#163a5f !important;}' +
-        '.pill-teal{background:#f8e7ec !important;color:#990f3d !important;}' +
-        '.pill-indigo{background:#e2ebf4 !important;color:#102a4c !important;}' +
-        '.pill-emerald{background:#e6f4ee !important;color:#0d6e4e !important;}' +
-        '.pill-amber{background:#f8e7ec !important;color:#990f3d !important;}';
+        '.menu-card.placeholder-card{background-color:#efe0d0 !important;border-color:#c6b4a2 !important;}' +
+        '.card-emoji{background-color:#fff7ef !important;border-color:#d4c2b0 !important;}' +
+        /* Inputs & selects: warm crisp ivory for legibility */
+        'input[type="text"],input[type="search"],select,.search,.select-box,.date-select,.table-select,.text-input{' +
+          'background-color:#fff8f2 !important;' +
+          'border-color:#c8b6a4 !important;' +
+          'color:#1a1817 !important;' +
+        '}' +
+        /* Tables harmonized on FT wheat boxes */
+        'table{border-color:#d4c2b0 !important;}' +
+        'thead th{background-color:#e6d2be !important;color:#1a1817 !important;border-color:#c8b6a4 !important;}' +
+        'tbody td{border-color:#dccab8 !important;}' +
+        'tbody tr:hover{background-color:#faeede !important;}' +
+        /* Secondary filter/tab buttons & chips */
+        '.chip,.filter-btn,.tab-btn,.pill-btn,.btn-origin,.btn-outline,.btn-link{' +
+          'background-color:#fff6ed;' +
+          'border-color:#cdb9a5;' +
+        '}' +
+        /* FT-harmonized pills */
+        '.pill{background:#e2cfb9 !important;color:#2e2a27 !important;}' +
+        '.pill-blue{background:#dce6f0 !important;color:#163a5f !important;}' +
+        '.pill-teal{background:#f3dce3 !important;color:#990f3d !important;}' +
+        '.pill-indigo{background:#d7e2ee !important;color:#102a4c !important;}' +
+        '.pill-emerald{background:#d9ece3 !important;color:#0d6e4e !important;}' +
+        '.pill-amber{background:#f3dce3 !important;color:#990f3d !important;}' +
+        '.topbar .main-tabs,.topbar .sub-tabs,.hero .main-tabs,.hero .sub-tabs{' +
+          'background-color:rgba(255,255,255,0.12) !important;' +
+          'border-color:rgba(255,255,255,0.22) !important;' +
+        '}' +
+        /* Hero & Topbar clean FT Claret hairline accent */
+        '.hero,.topbar{border-bottom:3px solid #990f3d !important;}';
       document.head.appendChild(ftStyle);
     }
 
