@@ -44,59 +44,34 @@
       ftStyle.textContent =
         ':root{' +
           '--ft-font-serif:"Playfair Display","Noto Serif KR",Georgia,"Batang",serif;' +
-          /* Financial Times Paper (#FFF1E5) + Slightly Deeper Box (#F3E2D1) + Nested Sand (#EAD7C4) */
-          '--ft-paper:#fff1e5;' +
-          '--ft-box:#f3e2d1;' +
-          '--ft-box-deep:#ead7c4;' +
-          '--ft-input:#fff8f2;' +
-          '--ft-border:#d4c2b0;' +
-          '--ft-border-strong:#bda995;' +
-          '--ft-ink:#1a1817;' +
-          '--ft-muted:#4d4845;' +
-          '--ft-light:#6e6761;' +
-          /* Global CSS variable overrides for all dashboards */
-          '--bg:#fff1e5 !important;' +
-          '--surface:#f3e2d1 !important;' +
-          '--card:#f3e2d1 !important;' +
-          '--surface-alt:#ead7c4 !important;' +
-          '--border:#d4c2b0 !important;' +
-          '--border-strong:#bda995 !important;' +
-          '--text:#1a1817 !important;' +
-          '--muted:#4d4845 !important;' +
-          '--text-muted:#4d4845 !important;' +
-          '--light:#6e6761 !important;' +
-          '--text-light:#6e6761 !important;' +
-          /* Harmonized FT accents (Navy, Deep Red, Deep Navy, Green - no purple) */
+          /* Harmonized accents on original clean white/light-slate backgrounds (no purple) */
           '--primary:#163a5f !important;' +
           '--primary-dark:#102a4c !important;' +
           '--primary-light:#1e4a73 !important;' +
-          '--primary-soft:#e1eaf2 !important;' +
+          '--primary-soft:#e8eff6 !important;' +
           '--accent:#163a5f !important;' +
           '--blue:#163a5f !important;' +
           '--navy:#102a4c !important;' +
           '--emerald:#0d6e4e !important;' +
-          '--emerald-soft:#dfeee7 !important;' +
+          '--emerald-soft:#e6f4ee !important;' +
           '--teal:#0d6e4e !important;' +
-          '--teal-soft:#dfeee7 !important;' +
+          '--teal-soft:#e6f4ee !important;' +
           '--danger:#990f3d !important;' +
           '--red:#990f3d !important;' +
           '--news-accent:#163a5f !important;' +
-          '--news-soft:#e1eaf2 !important;' +
+          '--news-soft:#f8fafc !important;' +
           '--remedy-accent:#990f3d !important;' +
-          '--remedy-soft:#f3dce3 !important;' +
+          '--remedy-soft:#f8fafc !important;' +
           '--quota-accent:#102a4c !important;' +
-          '--quota-soft:#dce5ef !important;' +
+          '--quota-soft:#f8fafc !important;' +
           '--cbam-accent:#0d6e4e !important;' +
-          '--cbam-soft:#dfeee7 !important;' +
-        '}' +
-        'html,body{' +
-          'background-color:#fff1e5 !important;' +
-          'background:#fff1e5 !important;' +
-          'color:#1a1817 !important;' +
-          '-webkit-font-smoothing:antialiased;' +
+          '--cbam-soft:#f8fafc !important;' +
         '}' +
         'html,body,body *:not(code):not(pre):not(kbd):not(samp){' +
           'font-family:var(--ft-font-serif) !important;' +
+        '}' +
+        'body{' +
+          '-webkit-font-smoothing:antialiased;' +
         '}' +
         'h1,h2,h3,h4,.hero h1,.section-title h2,.card-info h3{' +
           'letter-spacing:-0.02em;' +
@@ -107,187 +82,102 @@
         'table,td,th,.hero-meta,.card-meta,.kpi-value,.stat-value{' +
           'font-variant-numeric:tabular-nums;' +
         '}' +
-        /* Rectangular boxes & panels: slightly deeper than #FFF1E5 background */
-        '.section-box,.card,.panel,.kpi-card,.stat-card,.kpi,.chart-card,.table-card,' +
-        '.filter-bar,.summary-card,.summary-box,.box,.controls,.period-bar,.trq-meta-bar,.daily-picker-bar,' +
-        '.cat-strip,.kw-panel,.tab-summary-box,.sub-tabs,' +
-        '.bottom-nav,.mode-bar,.edition-note,.empty-box,.modal,.map-legend-bar{' +
-          'background:#f3e2d1 !important;' +
-          'background-color:#f3e2d1 !important;' +
-          'border-color:#d4c2b0 !important;' +
-        '}' +
-        '.tab-summary-box,.summary-box{border-left:4px solid #163a5f !important;}' +
-        /* 핵심요약 내 각 핵심내용 박스: light light beige */
-        '.tab-summary-item,.summary-box .summary-item{' +
-          'background:#faf3eb !important;' +
-          'background-color:#faf3eb !important;' +
-          'border:1px solid #dfd0c0 !important;' +
-          'border-radius:8px;' +
-          'padding:10px 12px;' +
-        '}' +
-        '.summary-toggle{background-color:#f6ece1 !important;color:#163a5f !important;border-color:#cbb9a6 !important;}' +
-        /* Filter group container: clean warm light beige inside #f3e2d1 card */
-        '.hier-filter-box{' +
-          'background:#f8efe6 !important;' +
-          'background-color:#f8efe6 !important;' +
-          'border-color:#d4c2b0 !important;' +
-        '}' +
-        '.hier-child{border-left-color:#c5b3a0 !important;border-top-color:#d4c2b0 !important;}' +
-        /* Gemini summary boxes: light light beige instead of light blue */
-        '.ai-sum-box,.ai-summary-box,div[style*="background:#f8fbff"],div[style*="background: #f8fbff"]{' +
-          'background:#faf3eb !important;' +
-          'background-color:#faf3eb !important;' +
-          'border-color:#dfd0c0 !important;' +
-          'border-left:3.5px solid #163a5f !important;' +
-        '}' +
-        '.ai-sum-head,.ai-summary-head{color:#163a5f !important;}' +
-        '.ai-sum-body,.ai-summary-text{color:#1a1817 !important;}' +
-        '.btn-gemini{' +
-          'background:#f6ece1 !important;' +
-          'color:#163a5f !important;' +
-          'border-color:#cbb9a6 !important;' +
-        '}' +
-        '.btn-gemini:hover,.btn-gemini:active{' +
-          'background:#163a5f !important;' +
-          'color:#fff8f2 !important;' +
-          'border-color:#163a5f !important;' +
-        '}' +
-        /* World Map background: light light beige instead of light ocean blue */
-        '.map-wrap{' +
-          'background:#faf3eb !important;' +
-          'background-color:#faf3eb !important;' +
-          'border-color:#d4c2b0 !important;' +
-        '}' +
-        '.map-zoom button{' +
-          'background:rgba(255,248,242,0.95) !important;' +
-          'border-color:#c8b6a4 !important;' +
-          'color:#1a1817 !important;' +
-        '}' +
-        '.map-zoom button:hover{background:#f3e2d1 !important;}' +
-        /* Nested inner cards & sub-boxes: one subtle step deeper */
-        '.menu-card,.sub-card,.sub-metrics,.duty-box,.info-grid,' +
-        '.imp-reason,.dup-drawer,.finding-item,.disclaimer-box,footer.disclaimer-box{' +
-          'background-color:#ead7c4 !important;' +
-          'border-color:#cdb9a5 !important;' +
-        '}' +
-        /* 한국기업·포스코 그룹 영향 박스: light beige */
-        '.ai-impact-box,.ai-impact-line,div[style*="background:#fffbeb"],div[style*="background: #fffbeb"]{' +
-          'background:#f7ede2 !important;' +
-          'background-color:#f7ede2 !important;' +
-          'border-color:#d8c5b2 !important;' +
-          'color:#4a2e19 !important;' +
-        '}' +
-        '.menu-card:hover,.sub-card:hover{' +
-          'background-color:#fff6ed !important;' +
-          'border-color:#163a5f !important;' +
-        '}' +
         '.section-box.news-box{border-top-color:#163a5f !important;}' +
         '.section-box.remedy-box{border-top-color:#990f3d !important;}' +
         '.section-box.quota-box{border-top-color:#102a4c !important;}' +
         '.section-box.cbam-box{border-top-color:#0d6e4e !important;}' +
+        '.section-box .section-icon{background-color:#f8fafc !important;border:1px solid #e2e8f0 !important;}' +
+        '.menu-card:hover{border-color:#163a5f !important;}' +
         '.remedy-box .menu-card:hover{border-color:#990f3d !important;}' +
         '.quota-box .menu-card:hover{border-color:#102a4c !important;}' +
         '.cbam-box .menu-card:hover{border-color:#0d6e4e !important;}' +
-        '.menu-card.placeholder-card{background-color:#efe0d0 !important;border-color:#c6b4a2 !important;}' +
-        /* Home section icons & card emojis: FT background mixed with white (softer cream-white) */
-        '.section-box .section-icon,.news-box .section-icon,.remedy-box .section-icon,.quota-box .section-icon,.cbam-box .section-icon{' +
-          'background-color:#fff8f2 !important;' +
-          'border:1px solid #dfd0c2 !important;' +
+        /* 핵심요약 내 각 핵심내용 박스 & 제미니 요약 & 포스코 영향 & 지도 바탕: light beige */
+        '.tab-summary-box,.summary-box{border-left:4px solid #163a5f !important;}' +
+        '.tab-summary-item,.summary-box .summary-item{' +
+          'background:#faf3eb !important;' +
+          'background-color:#faf3eb !important;' +
+          'border:1px solid #e5d8c8 !important;' +
+          'border-radius:8px;' +
+          'padding:10px 12px;' +
         '}' +
-        '.card-emoji{background-color:#fff8f2 !important;border-color:#d4c2b0 !important;}' +
-        /* Daily News full-width tab bar (high contrast dark ink on light FT cream) */
-        '.main-tabs:has(.main-tabs-inner){' +
-          'background-color:#fff8f2 !important;' +
-          'border-top:1px solid rgba(255,255,255,0.18) !important;' +
-          'border-bottom:2px solid #d4c2b0 !important;' +
+        '.ai-sum-box,.ai-summary-box,div[style*="background:#f8fbff"],div[style*="background: #f8fbff"]{' +
+          'background:#faf3eb !important;' +
+          'background-color:#faf3eb !important;' +
+          'border-color:#e5d8c8 !important;' +
+          'border-left:3.5px solid #163a5f !important;' +
         '}' +
-        '.main-tabs:has(.main-tabs-inner) .main-tab-btn{' +
-          'color:#4d4845 !important;' +
-          'background:transparent !important;' +
+        '.ai-sum-head,.ai-summary-head{color:#163a5f !important;}' +
+        '.ai-impact-box,.ai-impact-line,div[style*="background:#fffbeb"],div[style*="background: #fffbeb"]{' +
+          'background:#f7ede2 !important;' +
+          'background-color:#f7ede2 !important;' +
+          'border-color:#dfd0c0 !important;' +
+          'color:#4a2e19 !important;' +
         '}' +
-        '.main-tabs:has(.main-tabs-inner) .main-tab-btn:hover{' +
-          'color:#1a1817 !important;' +
-          'background:#f7ebe0 !important;' +
+        /* 중요도 바 및 필터 그룹 배경: light light blue */
+        '.imp-bar,.kw-group-row,.hier-filter-box{' +
+          'background:#f3f8fe !important;' +
+          'background-color:#f3f8fe !important;' +
+          'border-color:#d4e4f7 !important;' +
         '}' +
-        '.main-tabs:has(.main-tabs-inner) .main-tab-btn.active{' +
-          'color:#163a5f !important;' +
-          'background:#f3e2d1 !important;' +
-          'border-bottom-color:#990f3d !important;' +
-        '}' +
-        '.main-tabs:has(.main-tabs-inner) .main-tab-btn .t-cnt{' +
-          'background:#e8d7c5 !important;' +
-          'color:#33302e !important;' +
-        '}' +
-        '.main-tabs:has(.main-tabs-inner) .main-tab-btn.active .t-cnt{' +
-          'background:#163a5f !important;' +
-          'color:#fff8f2 !important;' +
-        '}' +
-        /* Authority / WTO Remedy dark-header pill switcher tabs */
-        '.topbar > .main-tabs:not(:has(.main-tabs-inner)){' +
-          'background-color:rgba(255,255,255,0.14) !important;' +
-          'border:1px solid rgba(255,255,255,0.22) !important;' +
-        '}' +
-        '.topbar > .main-tabs:not(:has(.main-tabs-inner)) .main-tab-btn{' +
-          'color:rgba(255,248,242,0.92) !important;' +
-        '}' +
-        '.topbar > .main-tabs:not(:has(.main-tabs-inner)) .main-tab-btn.active{' +
-          'background-color:#fff8f2 !important;' +
-          'color:#102a4c !important;' +
-        '}' +
-        /* Weekly News mode bar tabs */
-        '.mode-btn{color:#4d4845 !important;}' +
-        '.mode-btn.active{color:#163a5f !important;background:#fff8f2 !important;border-bottom-color:#990f3d !important;}' +
-        /* Inputs & selects: warm crisp ivory for legibility */
-        'input[type="text"],input[type="search"],select,.search,.select-box,.date-select,.table-select,.text-input{' +
-          'background-color:#fff8f2 !important;' +
-          'border-color:#c8b6a4 !important;' +
-          'color:#1a1817 !important;' +
-        '}' +
-        /* Tables harmonized on FT wheat boxes */
-        'table{border-color:#d4c2b0 !important;}' +
-        'thead th{background-color:#e6d2be !important;color:#1a1817 !important;border-color:#c8b6a4 !important;}' +
-        'tbody td{border-color:#dccab8 !important;}' +
-        'tbody tr:hover{background-color:#faeede !important;}' +
-        /* Secondary filter/tab buttons & chips (unselected: warm light beige, selected: FT accents) */
-        '.chip,.filter-btn,.tab-btn,.pill-btn,.filter-toggle,.btn-origin,.btn-outline,.btn-link{' +
-          'background-color:#fbf5ee !important;' +
-          'border-color:#c9b7a5 !important;' +
-          'color:#3d3835 !important;' +
-        '}' +
-        '.chip:hover,.filter-btn:hover,.tab-btn:hover,.pill-btn:hover,.filter-toggle:hover{' +
-          'background-color:#f1e3d3 !important;' +
-          'border-color:#163a5f !important;' +
+        '.kw-group-label{' +
+          'background:#e5f0fc !important;' +
+          'background-color:#e5f0fc !important;' +
           'color:#163a5f !important;' +
         '}' +
-        '.pill-cnt{background-color:#eae0d5 !important;color:#4d4845 !important;}' +
-        '.tab-btn.active,.chip.active,.pill-btn.active,.filter-btn.active,.filter-toggle.open{' +
-          'background-color:#163a5f !important;' +
-          'border-color:#163a5f !important;' +
-          'color:#fff8f2 !important;' +
+        /* Daily News 5-tab bar: crisp white background with clear dark text */
+        '.main-tabs:has(.main-tabs-inner){background-color:#ffffff !important;border-bottom:2px solid #e2e8f0 !important;}' +
+        '.main-tabs:has(.main-tabs-inner) .main-tab-btn{color:#475569 !important;background:transparent !important;}' +
+        '.main-tabs:has(.main-tabs-inner) .main-tab-btn.active{color:#163a5f !important;background:#f8fafc !important;border-bottom-color:#990f3d !important;}' +
+        '.main-tabs:has(.main-tabs-inner) .main-tab-btn.active .t-cnt{background:#163a5f !important;color:#ffffff !important;}' +
+        /* Harmonized pills & active filter states (no purple) */
+        '.pill.active,.tab-btn.active,.chip.active,.pill-btn.active,.filter-btn.active,.filter-toggle.open{' +
+          'background-color:#163a5f !important;border-color:#163a5f !important;color:#ffffff !important;' +
         '}' +
-        '.pill-btn.active .pill-cnt,.tab-btn.active .tab-badge{' +
-          'background-color:rgba(255,248,242,0.22) !important;' +
-          'color:#fff8f2 !important;' +
+        '.pill-btn.active.t-cvd{background-color:#0d6e4e !important;border-color:#0d6e4e !important;color:#ffffff !important;}' +
+        '.pill-btn.active.s-mea{background-color:#102a4c !important;border-color:#102a4c !important;color:#ffffff !important;}' +
+        '.pill-btn.active.s-inv,.pill-btn.kr-toggle.active,.chip.active-red{background-color:#990f3d !important;border-color:#990f3d !important;color:#ffffff !important;}' +
+        '.pill-blue{background:#e8eff6 !important;color:#163a5f !important;}' +
+        '.pill-teal{background:#f8e7ec !important;color:#990f3d !important;}' +
+        '.pill-indigo{background:#e2ebf4 !important;color:#102a4c !important;}' +
+        '.pill-emerald{background:#e6f4ee !important;color:#0d6e4e !important;}' +
+        '.pill-amber{background:#f8e7ec !important;color:#990f3d !important;}' +
+        '.badge-region-DE{background:#e2ebf4 !important;color:#102a4c !important;}' +
+        /* 일간/주간 통상뉴스 타일 보기 토글 스위치 & 그리드 레이아웃 */
+        '.__news-tile-toggle{' +
+          'display:inline-flex;align-items:center;gap:8px;padding:7px 12px;' +
+          'border:1px solid #cbd5e1;border-radius:10px;background:#ffffff;' +
+          'color:#163a5f;font-size:12.5px;font-weight:700;cursor:pointer;' +
+          'white-space:nowrap;user-select:none;flex-shrink:0;transition:border-color .15s,background .15s;' +
         '}' +
-        '.pill-btn.active.t-cvd{background-color:#0d6e4e !important;border-color:#0d6e4e !important;color:#fff8f2 !important;}' +
-        '.pill-btn.active.s-mea{background-color:#102a4c !important;border-color:#102a4c !important;color:#fff8f2 !important;}' +
-        '.pill-btn.active.s-inv{background-color:#990f3d !important;border-color:#990f3d !important;color:#fff8f2 !important;}' +
-        '.pill-btn.kr-toggle{background-color:#f8e9ed !important;border-color:#d8a8b6 !important;color:#990f3d !important;}' +
-        '.pill-btn.kr-toggle.active{background-color:#990f3d !important;border-color:#990f3d !important;color:#fff8f2 !important;}' +
-        '.chip.active-red{background-color:#990f3d !important;border-color:#990f3d !important;color:#fff8f2 !important;}' +
-        '.tab-summary-toggle,.btn-secondary{background-color:#f6ece1 !important;color:#163a5f !important;border-color:#cbb9a6 !important;}' +
-        /* FT-harmonized pills */
-        '.pill{background:#e2cfb9 !important;color:#2e2a27 !important;}' +
-        '.pill.active{background:#163a5f !important;color:#fff8f2 !important;border-color:#163a5f !important;}' +
-        '.pill-blue{background:#dce6f0 !important;color:#163a5f !important;}' +
-        '.pill-teal{background:#f3dce3 !important;color:#990f3d !important;}' +
-        '.pill-indigo{background:#d7e2ee !important;color:#102a4c !important;}' +
-        '.pill-emerald{background:#d9ece3 !important;color:#0d6e4e !important;}' +
-        '.pill-amber{background:#f3dce3 !important;color:#990f3d !important;}' +
-        /* Remove any residual purple badge in CBAM */
-        '.badge-region-DE{background:#dce5ef !important;color:#102a4c !important;}' +
-        /* Hero & Topbar clean FT Claret hairline accent */
-        '.hero,.topbar{border-bottom:3px solid #990f3d !important;}';
+        '.__news-tile-toggle:hover{border-color:#163a5f;background:#f8fafc;}' +
+        '.__news-tile-toggle input{position:absolute;opacity:0;width:0;height:0;pointer-events:none;}' +
+        '.__news-tile-track{' +
+          'position:relative;width:36px;height:20px;border-radius:999px;' +
+          'background:#cbd5e1;transition:background .18s;flex-shrink:0;' +
+        '}' +
+        '.__news-tile-track::after{' +
+          'content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;' +
+          'border-radius:50%;background:#ffffff;box-shadow:0 1px 3px rgba(15,23,42,.25);' +
+          'transition:transform .18s;' +
+        '}' +
+        '.__news-tile-toggle input:checked + .__news-tile-track{background:#163a5f;}' +
+        '.__news-tile-toggle input:checked + .__news-tile-track::after{transform:translateX(16px);}' +
+        'body.__news-tile-mode #cards.cards{' +
+          'display:grid !important;' +
+          'grid-template-columns:repeat(auto-fill,minmax(360px,1fr)) !important;' +
+          'gap:14px !important;align-items:stretch !important;' +
+        '}' +
+        'body.__news-tile-mode #cards.cards > .card{' +
+          'display:flex !important;flex-direction:column !important;height:100% !important;margin:0 !important;' +
+        '}' +
+        'body.__news-tile-mode #cards.cards > .card .actions{' +
+          'margin-top:auto !important;padding-top:8px !important;flex-wrap:wrap !important;' +
+        '}' +
+        'body.__news-tile-mode #cards.cards > .empty,body.__news-tile-mode #cards.cards > .empty-box{' +
+          'grid-column:1 / -1 !important;' +
+        '}' +
+        '@media (max-width:760px){body.__news-tile-mode #cards.cards{grid-template-columns:1fr !important;}}' +
+        '@media print{.__news-tile-toggle{display:none !important;}}';
       document.head.appendChild(ftStyle);
     }
 
@@ -458,10 +348,65 @@
     }
   }
 
+  var TILE_STORAGE_KEY = 'trade_news_tile_mode_v1';
+
+  function loadTileMode() {
+    try {
+      return window.localStorage.getItem(TILE_STORAGE_KEY) === '1';
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function applyTileMode(enabled) {
+    if (!document.body) return;
+    document.body.classList.toggle('__news-tile-mode', !!enabled);
+    try {
+      window.localStorage.setItem(TILE_STORAGE_KEY, enabled ? '1' : '0');
+    } catch (_) {}
+    var chk = document.getElementById('__newsTileSwitch');
+    if (chk) chk.checked = !!enabled;
+  }
+
+  function mountNewsTileToggle() {
+    var cardsEl = document.getElementById('cards');
+    var toolbarEl = document.querySelector('.toolbar');
+    if (!cardsEl || !toolbarEl || document.getElementById('__newsTileToggleWrap')) return;
+
+    var label = document.createElement('label');
+    label.id = '__newsTileToggleWrap';
+    label.className = '__news-tile-toggle';
+    label.title = '리스트 보기 / 타일 보기 전환';
+
+    var input = document.createElement('input');
+    input.id = '__newsTileSwitch';
+    input.type = 'checkbox';
+    input.setAttribute('aria-label', '타일 보기 전환');
+
+    var track = document.createElement('span');
+    track.className = '__news-tile-track';
+
+    var text = document.createElement('span');
+    text.textContent = '타일 보기';
+
+    input.addEventListener('change', function () {
+      applyTileMode(input.checked);
+    });
+
+    label.appendChild(input);
+    label.appendChild(track);
+    label.appendChild(text);
+    toolbarEl.appendChild(label);
+
+    applyTileMode(loadTileMode());
+  }
+
   window.addEventListener('storage', function (e) {
     if (e.key === STORAGE_KEY) {
       var next = loadSavedScale();
       if (next !== currentScale) applyScale(next);
+    } else if (e.key === TILE_STORAGE_KEY) {
+      applyTileMode(loadTileMode());
     }
   });
 
@@ -471,8 +416,10 @@
     document.addEventListener('DOMContentLoaded', function () {
       injectFtTypography();
       mountWidget();
+      mountNewsTileToggle();
     });
   } else {
     mountWidget();
+    mountNewsTileToggle();
   }
 })();
