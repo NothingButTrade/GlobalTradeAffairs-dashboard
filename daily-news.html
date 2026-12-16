@@ -1003,8 +1003,7 @@ function renderAll() {
     let summaryBlockHtml = '';
     const dailyAi = String(d.daily_ai_summary || '').trim();
     if (dailyAi && ['국내산업뉴스', '국내통상뉴스', '해외통상뉴스'].includes(d.tab)) {
-      const aiLines = dailyAi.split(/?
-/).map(s => s.trim()).filter(Boolean);
+      const aiLines = dailyAi.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
       const impactLines = aiLines.filter(ln => ln.startsWith('📌') || ln.startsWith('한국기업'));
       const mainLines = aiLines.filter(ln => !impactLines.includes(ln));
       const mainText = mainLines.join(' ');
