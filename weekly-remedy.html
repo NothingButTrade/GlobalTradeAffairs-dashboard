@@ -100,49 +100,12 @@
   .search-input:focus { border-color:#2563eb; }
 
   /* Cards */
-  .result-bar {
-    display:flex; align-items:center; justify-content:space-between; gap:10px;
-    flex-wrap:wrap; margin:0 0 10px 2px;
-  }
-  .result-meta { font-size:12.5px; color:var(--muted); font-weight:700; margin:0; }
-  .tile-switch-wrap {
-    display:inline-flex; align-items:center; gap:8px; cursor:pointer; user-select:none;
-    background:#fff; border:1px solid var(--border); border-radius:999px;
-    padding:4px 10px 4px 12px; font-size:12px; font-weight:700; color:var(--primary);
-    box-shadow:0 1px 2px rgba(15,23,42,.04); transition:.15s;
-  }
-  .tile-switch-wrap:hover { border-color:#94a3b8; }
-  .tile-switch { position:relative; display:inline-block; width:36px; height:20px; flex-shrink:0; }
-  .tile-switch input { opacity:0; width:0; height:0; position:absolute; }
-  .tile-slider {
-    position:absolute; inset:0; background:#cbd5e1; border-radius:999px; transition:.2s;
-  }
-  .tile-slider::before {
-    content:''; position:absolute; left:2px; top:2px; width:16px; height:16px;
-    background:#fff; border-radius:50%; box-shadow:0 1px 2px rgba(15,23,42,.22); transition:.2s;
-  }
-  .tile-switch input:checked + .tile-slider { background:var(--primary); }
-  .tile-switch input:checked + .tile-slider::before { transform:translateX(16px); }
+  .result-meta { font-size:12.5px; color:var(--muted); font-weight:700; margin:0 0 10px 2px; }
   .cards { display:grid; grid-template-columns:1fr; gap:10px; }
-  .cards.tile-view { grid-template-columns:repeat(auto-fill, minmax(340px, 1fr)); gap:12px; align-items:stretch; }
-  @media (max-width: 420px) {
-    .cards.tile-view { grid-template-columns:1fr; }
-  }
   .card {
     background:var(--card); border:1px solid var(--border); border-radius:12px;
     padding:14px 16px; box-shadow:0 1px 3px rgba(15,23,42,.04);
   }
-  .cards.tile-view .card {
-    display:flex; flex-direction:column; height:100%; padding:13px 14px;
-  }
-  .cards.tile-view .card-title { font-size:14px; }
-  .cards.tile-view .card-sub {
-    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
-  }
-  .cards.tile-view .info-grid {
-    grid-template-columns:1fr; gap:4px; font-size:12px; padding:8px 10px;
-  }
-  .cards.tile-view .card-actions { margin-top:auto; padding-top:4px; }
   .card.card-kr { border-left:4px solid #dc2626; }
   .card-top { display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:8px; }
   .badge {
@@ -231,16 +194,7 @@
     <div class="ctrl-row" id="countryPills"></div>
   </section>
 
-  <div class="result-bar">
-    <div class="result-meta" id="resultMeta"></div>
-    <label class="tile-switch-wrap" title="타일형(격자) 보기로 전환">
-      <span>⊞ 타일형 보기</span>
-      <span class="tile-switch">
-        <input type="checkbox" id="tileToggle" onchange="toggleTileView(this.checked)" />
-        <span class="tile-slider"></span>
-      </span>
-    </label>
-  </div>
+  <div class="result-meta" id="resultMeta"></div>
   <section class="cards" id="cards"></section>
 
   <section class="section-box" id="countryTableBox"></section>
@@ -256,21 +210,6 @@ let krOnly = false;
 let selEvent = 'ALL';
 let selCountry = 'ALL';
 let summaryCollapsed = false;
-const TILE_VIEW_KEY = 'weekly_remedy_tile_view_v1';
-let isTileView = localStorage.getItem(TILE_VIEW_KEY) === '1';
-
-function applyTileView() {
-  const cardsEl = document.getElementById('cards');
-  const chk = document.getElementById('tileToggle');
-  if (cardsEl) cardsEl.classList.toggle('tile-view', isTileView);
-  if (chk) chk.checked = isTileView;
-}
-
-function toggleTileView(checked) {
-  isTileView = !!checked;
-  try { localStorage.setItem(TILE_VIEW_KEY, isTileView ? '1' : '0'); } catch (e) {}
-  applyTileView();
-}
 
 function esc(s) {
   return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -423,7 +362,7 @@ function render() {
   document.getElementById('resultMeta').textContent = `표시 공고: ${filtered.length}건 / 전체 ${ITEMS.length}건`;
   const cardsEl = document.getElementById('cards');
   if (!filtered.length) {
-    cardsEl.innerHTML = `<div class="card" style="grid-column:1 / -1;text-align:center;color:#64748b;padding:32px;">조건에 해당하는 주간 조사기관 공고가 없습니다.</div>`;
+    cardsEl.innerHTML = `<div class="card" style="text-align:center;color:#64748b;padding:32px;">조건에 해당하는 주간 조사기관 공고가 없습니다.</div>`;
     return;
   }
 
@@ -463,7 +402,6 @@ function render() {
   }).join('');
 }
 
-applyTileView();
 renderKpi();
 renderAiSummary();
 renderCountryTable();
