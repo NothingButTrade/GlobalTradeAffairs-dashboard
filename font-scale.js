@@ -110,16 +110,63 @@
         /* Rectangular boxes & panels: slightly deeper than #FFF1E5 background */
         '.section-box,.card,.panel,.kpi-card,.stat-card,.kpi,.chart-card,.table-card,' +
         '.filter-bar,.summary-card,.box,.controls,.period-bar,.trq-meta-bar,.daily-picker-bar,' +
-        '.cat-strip,.kw-panel,.tab-summary-item,.hier-filter-box,.sub-tabs,.main-tabs,' +
+        '.cat-strip,.kw-panel,.tab-summary-item,.tab-summary-box,.sub-tabs,' +
         '.bottom-nav,.mode-bar,.edition-note,.empty-box,.modal,.map-legend-bar{' +
+          'background:#f3e2d1 !important;' +
           'background-color:#f3e2d1 !important;' +
           'border-color:#d4c2b0 !important;' +
         '}' +
+        '.tab-summary-box{border-left:4px solid #163a5f !important;}' +
+        /* Filter group container: clean warm light beige inside #f3e2d1 card */
+        '.hier-filter-box{' +
+          'background:#f8efe6 !important;' +
+          'background-color:#f8efe6 !important;' +
+          'border-color:#d4c2b0 !important;' +
+        '}' +
+        '.hier-child{border-left-color:#c5b3a0 !important;border-top-color:#d4c2b0 !important;}' +
+        /* Gemini summary boxes: light light beige instead of light blue */
+        '.ai-sum-box,.ai-summary-box,div[style*="background:#f8fbff"],div[style*="background: #f8fbff"]{' +
+          'background:#faf3eb !important;' +
+          'background-color:#faf3eb !important;' +
+          'border-color:#dfd0c0 !important;' +
+          'border-left:3.5px solid #163a5f !important;' +
+        '}' +
+        '.ai-sum-head,.ai-summary-head{color:#163a5f !important;}' +
+        '.ai-sum-body,.ai-summary-text{color:#1a1817 !important;}' +
+        '.btn-gemini{' +
+          'background:#f6ece1 !important;' +
+          'color:#163a5f !important;' +
+          'border-color:#cbb9a6 !important;' +
+        '}' +
+        '.btn-gemini:hover,.btn-gemini:active{' +
+          'background:#163a5f !important;' +
+          'color:#fff8f2 !important;' +
+          'border-color:#163a5f !important;' +
+        '}' +
+        /* World Map background: light light beige instead of light ocean blue */
+        '.map-wrap{' +
+          'background:#faf3eb !important;' +
+          'background-color:#faf3eb !important;' +
+          'border-color:#d4c2b0 !important;' +
+        '}' +
+        '.map-zoom button{' +
+          'background:rgba(255,248,242,0.95) !important;' +
+          'border-color:#c8b6a4 !important;' +
+          'color:#1a1817 !important;' +
+        '}' +
+        '.map-zoom button:hover{background:#f3e2d1 !important;}' +
         /* Nested inner cards & sub-boxes: one subtle step deeper */
-        '.menu-card,.sub-card,.sub-metrics,.duty-box,.info-grid,.ai-impact-box,.ai-impact-line,' +
+        '.menu-card,.sub-card,.sub-metrics,.duty-box,.info-grid,' +
         '.imp-reason,.dup-drawer,.finding-item,.disclaimer-box,footer.disclaimer-box{' +
           'background-color:#ead7c4 !important;' +
           'border-color:#cdb9a5 !important;' +
+        '}' +
+        /* 한국기업·포스코 그룹 영향 박스: light beige */
+        '.ai-impact-box,.ai-impact-line,div[style*="background:#fffbeb"],div[style*="background: #fffbeb"]{' +
+          'background:#f7ede2 !important;' +
+          'background-color:#f7ede2 !important;' +
+          'border-color:#d8c5b2 !important;' +
+          'color:#4a2e19 !important;' +
         '}' +
         '.menu-card:hover,.sub-card:hover{' +
           'background-color:#fff6ed !important;' +
@@ -133,7 +180,54 @@
         '.quota-box .menu-card:hover{border-color:#102a4c !important;}' +
         '.cbam-box .menu-card:hover{border-color:#0d6e4e !important;}' +
         '.menu-card.placeholder-card{background-color:#efe0d0 !important;border-color:#c6b4a2 !important;}' +
-        '.card-emoji{background-color:#fff7ef !important;border-color:#d4c2b0 !important;}' +
+        /* Home section icons & card emojis: FT background mixed with white (softer cream-white) */
+        '.section-box .section-icon,.news-box .section-icon,.remedy-box .section-icon,.quota-box .section-icon,.cbam-box .section-icon{' +
+          'background-color:#fff8f2 !important;' +
+          'border:1px solid #dfd0c2 !important;' +
+        '}' +
+        '.card-emoji{background-color:#fff8f2 !important;border-color:#d4c2b0 !important;}' +
+        /* Daily News full-width tab bar (high contrast dark ink on light FT cream) */
+        '.main-tabs:has(.main-tabs-inner){' +
+          'background-color:#fff8f2 !important;' +
+          'border-top:1px solid rgba(255,255,255,0.18) !important;' +
+          'border-bottom:2px solid #d4c2b0 !important;' +
+        '}' +
+        '.main-tabs:has(.main-tabs-inner) .main-tab-btn{' +
+          'color:#4d4845 !important;' +
+          'background:transparent !important;' +
+        '}' +
+        '.main-tabs:has(.main-tabs-inner) .main-tab-btn:hover{' +
+          'color:#1a1817 !important;' +
+          'background:#f7ebe0 !important;' +
+        '}' +
+        '.main-tabs:has(.main-tabs-inner) .main-tab-btn.active{' +
+          'color:#163a5f !important;' +
+          'background:#f3e2d1 !important;' +
+          'border-bottom-color:#990f3d !important;' +
+        '}' +
+        '.main-tabs:has(.main-tabs-inner) .main-tab-btn .t-cnt{' +
+          'background:#e8d7c5 !important;' +
+          'color:#33302e !important;' +
+        '}' +
+        '.main-tabs:has(.main-tabs-inner) .main-tab-btn.active .t-cnt{' +
+          'background:#163a5f !important;' +
+          'color:#fff8f2 !important;' +
+        '}' +
+        /* Authority / WTO Remedy dark-header pill switcher tabs */
+        '.topbar > .main-tabs:not(:has(.main-tabs-inner)){' +
+          'background-color:rgba(255,255,255,0.14) !important;' +
+          'border:1px solid rgba(255,255,255,0.22) !important;' +
+        '}' +
+        '.topbar > .main-tabs:not(:has(.main-tabs-inner)) .main-tab-btn{' +
+          'color:rgba(255,248,242,0.92) !important;' +
+        '}' +
+        '.topbar > .main-tabs:not(:has(.main-tabs-inner)) .main-tab-btn.active{' +
+          'background-color:#fff8f2 !important;' +
+          'color:#102a4c !important;' +
+        '}' +
+        /* Weekly News mode bar tabs */
+        '.mode-btn{color:#4d4845 !important;}' +
+        '.mode-btn.active{color:#163a5f !important;background:#fff8f2 !important;border-bottom-color:#990f3d !important;}' +
         /* Inputs & selects: warm crisp ivory for legibility */
         'input[type="text"],input[type="search"],select,.search,.select-box,.date-select,.table-select,.text-input{' +
           'background-color:#fff8f2 !important;' +
@@ -145,22 +239,44 @@
         'thead th{background-color:#e6d2be !important;color:#1a1817 !important;border-color:#c8b6a4 !important;}' +
         'tbody td{border-color:#dccab8 !important;}' +
         'tbody tr:hover{background-color:#faeede !important;}' +
-        /* Secondary filter/tab buttons & chips */
-        '.chip,.filter-btn,.tab-btn,.pill-btn,.btn-origin,.btn-outline,.btn-link{' +
-          'background-color:#fff6ed;' +
-          'border-color:#cdb9a5;' +
+        /* Secondary filter/tab buttons & chips (unselected: warm light beige, selected: FT accents) */
+        '.chip,.filter-btn,.tab-btn,.pill-btn,.filter-toggle,.btn-origin,.btn-outline,.btn-link{' +
+          'background-color:#fbf5ee !important;' +
+          'border-color:#c9b7a5 !important;' +
+          'color:#3d3835 !important;' +
         '}' +
+        '.chip:hover,.filter-btn:hover,.tab-btn:hover,.pill-btn:hover,.filter-toggle:hover{' +
+          'background-color:#f1e3d3 !important;' +
+          'border-color:#163a5f !important;' +
+          'color:#163a5f !important;' +
+        '}' +
+        '.pill-cnt{background-color:#eae0d5 !important;color:#4d4845 !important;}' +
+        '.tab-btn.active,.chip.active,.pill-btn.active,.filter-btn.active,.filter-toggle.open{' +
+          'background-color:#163a5f !important;' +
+          'border-color:#163a5f !important;' +
+          'color:#fff8f2 !important;' +
+        '}' +
+        '.pill-btn.active .pill-cnt,.tab-btn.active .tab-badge{' +
+          'background-color:rgba(255,248,242,0.22) !important;' +
+          'color:#fff8f2 !important;' +
+        '}' +
+        '.pill-btn.active.t-cvd{background-color:#0d6e4e !important;border-color:#0d6e4e !important;color:#fff8f2 !important;}' +
+        '.pill-btn.active.s-mea{background-color:#102a4c !important;border-color:#102a4c !important;color:#fff8f2 !important;}' +
+        '.pill-btn.active.s-inv{background-color:#990f3d !important;border-color:#990f3d !important;color:#fff8f2 !important;}' +
+        '.pill-btn.kr-toggle{background-color:#f8e9ed !important;border-color:#d8a8b6 !important;color:#990f3d !important;}' +
+        '.pill-btn.kr-toggle.active{background-color:#990f3d !important;border-color:#990f3d !important;color:#fff8f2 !important;}' +
+        '.chip.active-red{background-color:#990f3d !important;border-color:#990f3d !important;color:#fff8f2 !important;}' +
+        '.tab-summary-toggle,.btn-secondary{background-color:#f6ece1 !important;color:#163a5f !important;border-color:#cbb9a6 !important;}' +
         /* FT-harmonized pills */
         '.pill{background:#e2cfb9 !important;color:#2e2a27 !important;}' +
+        '.pill.active{background:#163a5f !important;color:#fff8f2 !important;border-color:#163a5f !important;}' +
         '.pill-blue{background:#dce6f0 !important;color:#163a5f !important;}' +
         '.pill-teal{background:#f3dce3 !important;color:#990f3d !important;}' +
         '.pill-indigo{background:#d7e2ee !important;color:#102a4c !important;}' +
         '.pill-emerald{background:#d9ece3 !important;color:#0d6e4e !important;}' +
         '.pill-amber{background:#f3dce3 !important;color:#990f3d !important;}' +
-        '.topbar .main-tabs,.topbar .sub-tabs,.hero .main-tabs,.hero .sub-tabs{' +
-          'background-color:rgba(255,255,255,0.12) !important;' +
-          'border-color:rgba(255,255,255,0.22) !important;' +
-        '}' +
+        /* Remove any residual purple badge in CBAM */
+        '.badge-region-DE{background:#dce5ef !important;color:#102a4c !important;}' +
         /* Hero & Topbar clean FT Claret hairline accent */
         '.hero,.topbar{border-bottom:3px solid #990f3d !important;}';
       document.head.appendChild(ftStyle);
