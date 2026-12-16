@@ -86,7 +86,7 @@
         '.section-box.remedy-box{border-top-color:#990f3d !important;}' +
         '.section-box.quota-box{border-top-color:#102a4c !important;}' +
         '.section-box.cbam-box{border-top-color:#0d6e4e !important;}' +
-        '.section-box .section-icon{background-color:#f8fafc !important;border:1px solid #e2e8f0 !important;}' +
+        '.section-box .section-icon{background-color:#e8f1fa !important;border:1px solid #cfe0f2 !important;}' +
         '.menu-card:hover{border-color:#163a5f !important;}' +
         '.remedy-box .menu-card:hover{border-color:#990f3d !important;}' +
         '.quota-box .menu-card:hover{border-color:#102a4c !important;}' +
@@ -129,6 +129,19 @@
         '.main-tabs:has(.main-tabs-inner) .main-tab-btn{color:#475569 !important;background:transparent !important;}' +
         '.main-tabs:has(.main-tabs-inner) .main-tab-btn.active{color:#163a5f !important;background:#f8fafc !important;border-bottom-color:#990f3d !important;}' +
         '.main-tabs:has(.main-tabs-inner) .main-tab-btn.active .t-cnt{background:#163a5f !important;color:#ffffff !important;}' +
+        /* 일간·주간 통상뉴스, 주간 조사기관 공고 필터 키워드 박스: light gray */
+        '.kw-panel .pill,.cat-strip .pill,.tab-filter-row .pill,.controls .pill{' +
+          'background:#f1f5f9 !important;background-color:#f1f5f9 !important;' +
+          'border-color:#d1d5db !important;color:#1f2937 !important;' +
+        '}' +
+        '.kw-panel .pill:hover,.cat-strip .pill:hover,.tab-filter-row .pill:hover,.controls .pill:hover{' +
+          'background:#e5e7eb !important;border-color:#163a5f !important;color:#163a5f !important;' +
+        '}' +
+        '.kw-panel .pill.zero,.kw-panel .pill:disabled,.tab-filter-row .pill.zero,.controls .pill.zero{' +
+          'background:#f3f4f6 !important;border-color:#e5e7eb !important;color:#9ca3af !important;' +
+        '}' +
+        '.controls .pill.kr-toggle{background:#f8e7ec !important;border-color:#d8a8b6 !important;color:#990f3d !important;}' +
+        '.controls .pill.kr-toggle.active{background:#990f3d !important;border-color:#990f3d !important;color:#ffffff !important;}' +
         /* Harmonized pills & active filter states (no purple) */
         '.pill.active,.tab-btn.active,.chip.active,.pill-btn.active,.filter-btn.active,.filter-toggle.open{' +
           'background-color:#163a5f !important;border-color:#163a5f !important;color:#ffffff !important;' +
