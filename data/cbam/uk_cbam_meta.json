@@ -2,11 +2,11 @@
   "status": "active",
   "latestYear": 2026,
   "latestDate": "2026-12-02",
-  "fileDate": "2026-12-05",
+  "fileDate": "2026-12-12",
   "latestUkaPrice": 61.95,
   "currentCbamPrice": 62.33,
   "currentCbamLabel": "4Q (잠정)",
   "currentCbamStatus": "잠정",
   "ruleType": "quarterly",
-  "generatedAt": "2026-12-10 11:16:11"
+  "generatedAt": "2026-12-17 23:51:24"
 }

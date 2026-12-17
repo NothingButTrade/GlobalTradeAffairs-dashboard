@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10 11:16:11",
+  "generatedAt": "2026-12-17 23:51:24",
   "defaultYear": "2026",
   "availableYears": [
     "2026"
@@ -11,7 +11,7 @@
       "ruleLabel": "분기 단위 산술평균",
       "ruleDescription": "UK CBAM 인증서 가격은 분기별 UKA Auction 경매가격의 산술평균으로 산정되며, 진행 중인 마지막 분기는 분기 시작부터 지난주까지의 누적 산술평균으로 표시됩니다.",
       "latestDate": "2026-12-02",
-      "fileDate": "2026-12-05",
+      "fileDate": "2026-12-12",
       "kpi": {
         "latestUkaPrice": 61.95,
         "latestUkaDate": "2026-12-02",
