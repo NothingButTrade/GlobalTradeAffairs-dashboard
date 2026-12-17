@@ -1,20 +1,26 @@
 {
-  "report_date": "2026-12-16",
-  "generated_at": "2026-12-16T20:59:15.511607+09:00",
+  "report_date": "2026-12-17",
+  "generated_at": "2026-12-17T22:18:55.713946+09:00",
   "qa_status": "WARN",
-  "qa_summary": "일간 뉴스 수집 대상에 비철강 산업 기사가 혼재되어 있으며 데이터 소스 간 시차 관리 필요",
+  "qa_summary": "일간 뉴스 내 철강 무관 기사 혼재 및 규제 데이터 소스 간 시차 존재",
   "qa_findings": [
     {
       "severity": "WARN",
       "page": "daily_news",
-      "issue": "노조 CCTV 거부, HD현대일렉트릭 투자 등 철강 및 통상과 무관한 일반 산업·노사 이슈 기사가 상위 헤드라인에 혼재됨",
-      "recommendation": "철강 및 글로벌 통상 키워드 필터링 로직을 강화하여 노이즈 기사 제외"
+      "issue": "현대차 임원 인사, AI 인프라 금융 등 철강/통상과 무관한 일반 산업 뉴스가 상위 헤드라인에 다수 포함됨",
+      "recommendation": "철강 및 글로벌 통상 키워드 필터링 로직을 강화하여 노이즈 기사 배제"
     },
     {
       "severity": "INFO",
       "page": "authority_remedy",
-      "issue": "수입규제 마스터 파일 기준일(12-11)과 메타데이터 업데이트 시점(12-15) 간 4일 시차 존재",
-      "recommendation": "데이터 갱신 파이프라인의 자동화 주기를 점검하여 파일 생성일과 반영 시차 최소화"
+      "issue": "데이터 파일 기준일(2026-12-11)과 업데이트 일시(2026-12-15) 간 4일의 시차가 발생함",
+      "recommendation": "크롤링 및 마스터 파일 갱신 주기를 단축하여 데이터 신선도 확보"
+    },
+    {
+      "severity": "INFO",
+      "page": "uk_cbam_manual",
+      "issue": "수동 업로드 파일(2026_UKA_Auction)의 age_days가 5.2일로 상대적으로 지연됨",
+      "recommendation": "수동 등록 데이터의 최신화 여부를 주간 단위로 점검"
     }
   ],
   "agents": [
@@ -27,15 +33,15 @@
       "mode": "auto_crawl",
       "rationale": "매일 오전 08:10 KST 실행 (미실행 시 이후 매 1시간마다 자동 Catch-up)",
       "today_status": "RUN",
-      "today_delta": 347,
-      "today_reason": "일간 통상뉴스 크롤링·Gemini 의역 및 대시보드 갱신 완료 (변경 347건)",
+      "today_delta": 227,
+      "today_reason": "일간 통상뉴스 크롤링·Gemini 의역 및 대시보드 갱신 완료 (변경 227건)",
       "hit_stats_14d": {
-        "total_exec": 7,
-        "hits": 7,
+        "total_exec": 8,
+        "hits": 8,
         "fails": 0,
         "hit_rate": 100.0,
-        "avg_sec": 295.3,
-        "total_delta": 1434
+        "avg_sec": 297.2,
+        "total_delta": 1661
       }
     },
     {
@@ -70,11 +76,11 @@
       "today_delta": 0,
       "today_reason": "주간 무역구제 공고 오류(rc=124) -> 롤백",
       "hit_stats_14d": {
-        "total_exec": 19,
+        "total_exec": 28,
         "hits": 1,
-        "fails": 18,
-        "hit_rate": 5.3,
-        "avg_sec": 2096.9,
+        "fails": 27,
+        "hit_rate": 3.6,
+        "avg_sec": 2266.9,
         "total_delta": 1
       }
     },
@@ -130,12 +136,12 @@
       "today_delta": 2,
       "today_reason": "EU TRQ 신규 크롤링 및 대시보드 반영 완료 (변동 2건)",
       "hit_stats_14d": {
-        "total_exec": 7,
-        "hits": 5,
+        "total_exec": 8,
+        "hits": 6,
         "fails": 2,
-        "hit_rate": 71.4,
-        "avg_sec": 1018.0,
-        "total_delta": 10
+        "hit_rate": 75.0,
+        "avg_sec": 1034.0,
+        "total_delta": 12
       }
     },
     {
@@ -150,12 +156,12 @@
       "today_delta": 2,
       "today_reason": "UK TRQ 신규 크롤링 및 대시보드 반영 완료 (변동 2건)",
       "hit_stats_14d": {
-        "total_exec": 7,
-        "hits": 7,
+        "total_exec": 8,
+        "hits": 8,
         "fails": 0,
         "hit_rate": 100.0,
-        "avg_sec": 84.5,
-        "total_delta": 14
+        "avg_sec": 76.3,
+        "total_delta": 16
       }
     },
     {
@@ -170,10 +176,10 @@
       "today_delta": 0,
       "today_reason": "CBAM 대시보드 빌드 실패(rc=1) -> 롤백",
       "hit_stats_14d": {
-        "total_exec": 19,
+        "total_exec": 28,
         "hits": 3,
-        "fails": 16,
-        "hit_rate": 15.8,
+        "fails": 25,
+        "hit_rate": 10.7,
         "avg_sec": 13.9,
         "total_delta": 8
       }
@@ -200,12 +206,12 @@
     }
   ],
   "schedule_recommendations": [
-    "**일간 통상뉴스 (`daily_news`)**: 최근 7회 적중률 100.0%로 매우 양호 → 현재 최적 주기 유지",
-    "**주간 조사기관 공고 (`weekly_remedy`)**: 최근 14일 내 18회 실패 발생 → 크롤러/세션 점검 또는 재시도 시각 분산 권장",
+    "**일간 통상뉴스 (`daily_news`)**: 최근 8회 적중률 100.0%로 매우 양호 → 현재 최적 주기 유지",
+    "**주간 조사기관 공고 (`weekly_remedy`)**: 최근 14일 내 27회 실패 발생 → 크롤러/세션 점검 또는 재시도 시각 분산 권장",
     "**EU TRQ 소진현황 (`eu_trq`)**: 최근 14일 내 2회 실패 발생 → 크롤러/세션 점검 또는 재시도 시각 분산 권장",
-    "**UK TRQ 소진현황 (`uk_trq`)**: 최근 7회 적중률 100.0%로 매우 양호 → 현재 최적 주기 유지",
-    "**EU CBAM (EUA 경매) (`eu_cbam`)**: 최근 14일 내 16회 실패 발생 → 크롤러/세션 점검 또는 재시도 시각 분산 권장"
+    "**UK TRQ 소진현황 (`uk_trq`)**: 최근 8회 적중률 100.0%로 매우 양호 → 현재 최적 주기 유지",
+    "**EU CBAM (EUA 경매) (`eu_cbam`)**: 최근 14일 내 25회 실패 발생 → 크롤러/세션 점검 또는 재시도 시각 분산 권장"
   ],
-  "telegram_html": "🤖 <b>[글로벌 철강통상 대시보드 Daily Report]</b> (2026-12-16)\n🕒 20:59 KST | QA 판정: <b>WARN</b>\n\n<b>1) 에이전트별 실행·스킵 현황</b>\n✅ <b>일간 통상뉴스</b>: RUN (Δ347) — 일간 통상뉴스 크롤링·Gemini 의역 및 대시보드 갱신 완료 (변경 347건)\n⏭️ <b>주간 핵심 뉴스 (북마크)</b>: SKIP (Δ0) — 일간통상뉴스 북마크(★) 기반 수동 발행 전용 페이지로 에이전트 자동 개입을 차단했습니다. (수동: 실행_03_주간뉴\n❌ <b>주간 조사기관 공고</b>: FAIL (Δ0) — 주간 무역구제 공고 오류(rc=124) -> 롤백\n🕒 <b>조사기관 무역구제 현황</b>: STANDBY (Δ0) — 오늘 예정 시각 대기/미도래 — 매주 토요일 12:50 KST에 21개국 최신 개별 엑셀을 Master(전체/철강)로\n🕒 <b>WTO 무역구제 현황</b>: STANDBY (Δ0) — 오늘 예정 시각 대기/미도래 — 매주 일요일 점심시간(11:50~13:00 KST)에 WTO 무역구제 현황을 주간 갱\n✅ <b>EU TRQ 소진현황</b>: RUN (Δ2) — EU TRQ 신규 크롤링 및 대시보드 반영 완료 (변동 2건)\n✅ <b>UK TRQ 소진현황</b>: RUN (Δ2) — UK TRQ 신규 크롤링 및 대시보드 반영 완료 (변동 2건)\n❌ <b>EU CBAM (EUA 경매)</b>: FAIL (Δ0) — CBAM 대시보드 빌드 실패(rc=1) -> 롤백\n⏭️ <b>UK CBAM (UKA 경매)</b>: SKIP (Δ0) — UKA 사이트의 CAPTCHA(이미지 선택)로 인해 완전 수동 전용으로 전환하여 에이전트 개입을 차단했습니다. (수동\n\n<b>2) QA 정확성·모순 점검</b>\n• 일간 뉴스 수집 대상에 비철강 산업 기사가 혼재되어 있으며 데이터 소스 간 시차 관리 필요\n  - [WARN] daily_news: 노조 CCTV 거부, HD현대일렉트릭 투자 등 철강 및 통상과 무관한 일반 산업·노사 이슈 기사가 상위 헤드라인에 혼재됨",
-  "report_md_path": "C:\\Users\\kyung.kang\\Documents\\개인업무\\파이선스터디\\0.대시보드\\logs\\daily_ops_report_20261216.md"
+  "telegram_html": "🤖 <b>[글로벌 철강통상 대시보드 Daily Report]</b> (2026-12-17)\n🕒 22:18 KST | QA 판정: <b>WARN</b>\n\n<b>1) 에이전트별 실행·스킵 현황</b>\n✅ <b>일간 통상뉴스</b>: RUN (Δ227) — 일간 통상뉴스 크롤링·Gemini 의역 및 대시보드 갱신 완료 (변경 227건)\n⏭️ <b>주간 핵심 뉴스 (북마크)</b>: SKIP (Δ0) — 일간통상뉴스 북마크(★) 기반 수동 발행 전용 페이지로 에이전트 자동 개입을 차단했습니다. (수동: 실행_03_주간뉴\n❌ <b>주간 조사기관 공고</b>: FAIL (Δ0) — 주간 무역구제 공고 오류(rc=124) -> 롤백\n🕒 <b>조사기관 무역구제 현황</b>: STANDBY (Δ0) — 오늘 예정 시각 대기/미도래 — 매주 토요일 12:50 KST에 21개국 최신 개별 엑셀을 Master(전체/철강)로\n🕒 <b>WTO 무역구제 현황</b>: STANDBY (Δ0) — 오늘 예정 시각 대기/미도래 — 매주 일요일 점심시간(11:50~13:00 KST)에 WTO 무역구제 현황을 주간 갱\n✅ <b>EU TRQ 소진현황</b>: RUN (Δ2) — EU TRQ 신규 크롤링 및 대시보드 반영 완료 (변동 2건)\n✅ <b>UK TRQ 소진현황</b>: RUN (Δ2) — UK TRQ 신규 크롤링 및 대시보드 반영 완료 (변동 2건)\n❌ <b>EU CBAM (EUA 경매)</b>: FAIL (Δ0) — CBAM 대시보드 빌드 실패(rc=1) -> 롤백\n⏭️ <b>UK CBAM (UKA 경매)</b>: SKIP (Δ0) — UKA 사이트의 CAPTCHA(이미지 선택)로 인해 완전 수동 전용으로 전환하여 에이전트 개입을 차단했습니다. (수동\n\n<b>2) QA 정확성·모순 점검</b>\n• 일간 뉴스 내 철강 무관 기사 혼재 및 규제 데이터 소스 간 시차 존재\n  - [WARN] daily_news: 현대차 임원 인사, AI 인프라 금융 등 철강/통상과 무관한 일반 산업 뉴스가 상위 헤드라인에 다수 포함됨",
+  "report_md_path": "C:\\Users\\kyung.kang\\Documents\\개인업무\\파이선스터디\\0.대시보드\\logs\\daily_ops_report_20261217.md"
 }
