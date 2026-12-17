@@ -1142,7 +1142,7 @@ function render() {
         ${summaryHtml}
         ${d.importance_reason ? `<div class="imp-reason">💡 AI 중요도 근거: ${esc(d.importance_reason)}</div>` : ''}
         <div class="actions">
-          ${d.gemini_url ? `<a class="btn btn-gemini" href="${esc(d.gemini_url)}" target="_blank" rel="noopener">✨ Gemini 요약</a>` : ''}
+          ${d.gemini_url ? `<a class="btn btn-gemini" href="${esc(d.gemini_url)}" target="_blank" rel="noopener">✨ AI 요약</a>` : ''}
           ${d.url ? `<a class="btn btn-origin" href="${esc(d.url)}" target="_blank" rel="noopener">원문 열기 ↗</a>` : ''}
         </div>
       </article>`;

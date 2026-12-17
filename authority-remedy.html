@@ -2142,7 +2142,7 @@
           const links = [];
           if (r.ul && r.ul.toLowerCase().startsWith('http')) {
             links.push(`<a class="ext-link" href="${esc(r.ul)}" target="_blank" rel="noopener noreferrer">🔗 원문</a>`);
-            links.push(`<a class="ai-link" href="${esc(makeGeminiUrl(r.ul, r.ac, r.nt))}" target="_blank" rel="noopener noreferrer">✨ AI요약</a>`);
+            links.push(`<a class="ai-link" href="${esc(makeGeminiUrl(r.ul, r.ac, r.nt))}" target="_blank" rel="noopener noreferrer">✨ AI 요약</a>`);
           }
           const dutyPreview = r.dr
             ? esc(r.dr)
@@ -2431,7 +2431,7 @@
               <td style="max-width:130px; word-break:break-word; font-size:12px;">${dutyPreview}</td>
               <td class="notice-title-cell">
                 <div>${esc(titleShort || '-')}</div>
-                ${hasUrl ? `<div style="margin-top:4px;display:flex;gap:4px;flex-wrap:wrap;"><a class="ext-link" href="${esc(r.ul)}" target="_blank" rel="noopener noreferrer">🔗 원문</a><a class="ai-link" href="${esc(makeGeminiUrl(r.ul, r.ac, r.nt))}" target="_blank" rel="noopener noreferrer">✨ AI요약</a></div>` : ''}
+                ${hasUrl ? `<div style="margin-top:4px;display:flex;gap:4px;flex-wrap:wrap;"><a class="ext-link" href="${esc(r.ul)}" target="_blank" rel="noopener noreferrer">🔗 원문</a><a class="ai-link" href="${esc(makeGeminiUrl(r.ul, r.ac, r.nt))}" target="_blank" rel="noopener noreferrer">✨ AI 요약</a></div>` : ''}
               </td>
               <td><button class="btn btn-sm" onclick="openNoticeModal(${globalIdx})">상세</button></td>
             </tr>
@@ -2462,7 +2462,7 @@
       document.getElementById('modalTitle').textContent = `[${r.rt}] ${r.rc} → ${r.tc} (${r.cn || r.pk})`;
       const hasUrl = r.ul && r.ul.toLowerCase().startsWith('http');
       const linkHtml = hasUrl
-        ? `<a class="ext-link" href="${esc(r.ul)}" target="_blank" rel="noopener noreferrer">🔗 최신 공고 원문</a> <a class="ai-link" href="${esc(makeGeminiUrl(r.ul, r.ac, r.nt))}" target="_blank" rel="noopener noreferrer">✨ Gemini AI 개조식 요약</a>`
+        ? `<a class="ext-link" href="${esc(r.ul)}" target="_blank" rel="noopener noreferrer">🔗 최신 공고 원문</a> <a class="ai-link" href="${esc(makeGeminiUrl(r.ul, r.ac, r.nt))}" target="_blank" rel="noopener noreferrer">✨ AI 요약</a>`
         : '-';
 
       const fields = [
@@ -2543,7 +2543,7 @@
       document.getElementById('modalTitle').textContent = `[공고 상세] ${r.rc} → ${r.tc} (${r.rt})`;
       const hasUrl = r.ul && r.ul.toLowerCase().startsWith('http');
       const linkHtml = hasUrl
-        ? `<a class="ext-link" href="${esc(r.ul)}" target="_blank" rel="noopener noreferrer">🔗 공고 원문 열기</a> <a class="ai-link" href="${esc(makeGeminiUrl(r.ul, r.ac, r.nt))}" target="_blank" rel="noopener noreferrer">✨ Gemini AI 개조식 요약</a>`
+        ? `<a class="ext-link" href="${esc(r.ul)}" target="_blank" rel="noopener noreferrer">🔗 공고 원문 열기</a> <a class="ai-link" href="${esc(makeGeminiUrl(r.ul, r.ac, r.nt))}" target="_blank" rel="noopener noreferrer">✨ AI 요약</a>`
         : '-';
 
       const fields = [
