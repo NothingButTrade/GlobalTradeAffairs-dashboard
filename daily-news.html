@@ -1048,7 +1048,7 @@ function renderAll() {
         <div class="title">${esc(d.title)}</div>
         ${d.orig_title ? `<div class="orig">${esc(d.orig_title)}</div>` : ''}
         ${summaryBlockHtml}
-        ${d.importance_reason ? `<div class="imp-reason">💡 AI 중요도 근거: ${esc(d.importance_reason)}</div>` : ''}
+        ${d.importance_reason ? `<div class="imp-reason">💡 중요도 근거: ${esc(d.importance_reason)}</div>` : ''}
         ${dupDrawerHtml}
         <div class="actions">
           ${d.gemini_url ? `<a class="btn btn-gemini" href="${esc(d.gemini_url)}" target="_blank" rel="noopener">✨ AI 요약</a>` : ''}
