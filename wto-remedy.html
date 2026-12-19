@@ -930,8 +930,8 @@
       <div class="card">
         <div class="filter-top-row">
           <div class="file-picker">
-            <label for="portalFileSelect">📁 데이터 파일:</label>
-            <select id="portalFileSelect" style="width:auto; min-width:280px;"></select>
+            <label for="portalFileSelect">📅 기준일:</label>
+            <select id="portalFileSelect" style="width:auto; min-width:140px;"></select>
             <button class="btn" onclick="reloadAll()">🔄 새로고침</button>
           </div>
           <span class="hint">1단계(AD/CVD) → 2단계(규제중/조사중/규제+조사중) 계층 필터</span>
@@ -1093,8 +1093,8 @@
       <div class="card">
         <div class="filter-top-row">
           <div class="file-picker">
-            <label for="semiFileSelect">📁 리포트 파일:</label>
-            <select id="semiFileSelect" style="width:auto; min-width:280px;"></select>
+            <label for="semiFileSelect">📅 기준일:</label>
+            <select id="semiFileSelect" style="width:auto; min-width:140px;"></select>
             <button class="btn" onclick="reloadAll()">🔄 새로고침</button>
           </div>
           <div class="pill-group" id="semiTypePills">
@@ -1277,10 +1277,10 @@
       const meta = await metaRes.json();
 
       const pSel = document.getElementById('portalFileSelect');
-      pSel.innerHTML = `<option value="${esc(meta.portalFile)}">${esc(meta.portalFile)} (기준일: ${esc(meta.portalDate)})</option>`;
+      pSel.innerHTML = `<option value="${esc(meta.portalFile)}">${esc(meta.portalDate)}</option>`;
 
       const sSel = document.getElementById('semiFileSelect');
-      sSel.innerHTML = `<option value="${esc(meta.semiannualFile)}">${esc(meta.semiannualFile)} (기준일: ${esc(meta.semiannualDate)})</option>`;
+      sSel.innerHTML = `<option value="${esc(meta.semiannualFile)}">${esc(meta.semiannualDate)}</option>`;
 
       await Promise.all([
         loadPortalData(meta.portalFile),

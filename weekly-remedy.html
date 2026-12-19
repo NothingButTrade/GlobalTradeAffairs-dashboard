@@ -204,7 +204,7 @@
   <div class="topbar-inner">
     <div>
       <h1 style="display:flex;align-items:center;gap:8px;"><img src="./scroll-icon.png" alt="공고" width="26" height="26" style="display:block;object-fit:contain;flex-shrink:0;" /><span>주간 조사기관 공고 : 21개국</span></h1>
-      <div class="sub">조사개시 · 잠정조치 · 최종판정 전용 | 생성시각: 2026-12-18 12:10 KST | 기준파일: 주간_무역구제_crawling_20261218.xlsx</div>
+      <div class="sub">조사개시 · 잠정조치 · 최종판정 전용 | 생성시각: 2026-12-18 12:10 KST</div>
     </div>
     <div class="topbar-right">
       <a class="nav-switch-btn" href="./index.html">🏠 홈</a>
@@ -391,14 +391,13 @@ function renderCountryTable() {
       <td>${r.final}</td>
       <td><b>${r.total}</b></td>
       <td>${r.steel}</td>
-      <td style="text-align:left;color:#64748b;font-size:11.5px;">${esc(r.source_file)}</td>
     </tr>`;
   }).join('');
   box.innerHTML = `
     <h2>🌍 21개국 주간 수집 현황</h2>
     <table>
       <thead>
-        <tr><th>국가</th><th>상태</th><th>조사개시</th><th>잠정조치</th><th>최종판정</th><th>합계</th><th>철강</th><th>기준 파일</th></tr>
+        <tr><th>국가</th><th>상태</th><th>조사개시</th><th>잠정조치</th><th>최종판정</th><th>합계</th><th>철강</th></tr>
       </thead>
       <tbody>${rowsHtml}</tbody>
     </table>

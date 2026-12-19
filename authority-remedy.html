@@ -1225,7 +1225,7 @@
         const casesData = await casesRes.json();
 
         document.getElementById('sourceFileBadge').textContent =
-          `📁 ${metaInfo.sourceFile} (기준일: ${metaInfo.fileDate})`;
+          `기준일: ${metaInfo.fileDate}`;
         document.getElementById('casesTabCount').textContent = Number(metaInfo.totalCases).toLocaleString();
         document.getElementById('noticesTabCount').textContent = Number(metaInfo.totalNotices).toLocaleString();
 
