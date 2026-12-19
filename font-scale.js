@@ -84,7 +84,7 @@
         '}' +
         '.section-box.news-box{border-top-color:#990f3d !important;}' +
         '.section-box.remedy-box{border-top-color:#990f3d !important;}' +
-        '.section-box.quota-box{border-top-color:#990f3d !important;}' +
+        '.section-box.quota-box{border-top-color:#0f766e !important;}' +
         '.section-box.cbam-box{border-top-color:#990f3d !important;}' +
         '.section-box .section-icon{background-color:#e8f1fa !important;border:1px solid #cfe0f2 !important;}' +
         '.menu-card:hover{border-color:#163a5f !important;}' +
