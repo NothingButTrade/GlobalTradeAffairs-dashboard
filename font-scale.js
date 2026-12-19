@@ -129,6 +129,11 @@
         '.main-tabs:has(.main-tabs-inner) .main-tab-btn{color:#475569 !important;background:transparent !important;}' +
         '.main-tabs:has(.main-tabs-inner) .main-tab-btn.active{color:#163a5f !important;background:#f8fafc !important;border-bottom-color:#990f3d !important;}' +
         '.main-tabs:has(.main-tabs-inner) .main-tab-btn.active .t-cnt{background:#163a5f !important;color:#ffffff !important;}' +
+        /* Weekly News mode-bar tabs: match Daily News tab underline (#990f3d) */
+        '.mode-bar{background-color:#ffffff !important;border-bottom:2px solid #e2e8f0 !important;}' +
+        '.mode-bar .mode-btn{color:#475569 !important;background:transparent !important;}' +
+        '.mode-bar .mode-btn.active{color:#163a5f !important;background:#f8fafc !important;border-bottom-color:#990f3d !important;}' +
+        '.mode-bar .mode-btn.active .mode-badge{background:#163a5f !important;color:#ffffff !important;}' +
         /* 일간·주간 통상뉴스, 주간 조사기관 공고 필터 키워드 박스: light gray */
         '.kw-panel .pill,.cat-strip .pill,.tab-filter-row .pill,.controls .pill{' +
           'background:#f1f5f9 !important;background-color:#f1f5f9 !important;' +
