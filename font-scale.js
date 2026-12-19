@@ -177,19 +177,34 @@
         '.__news-tile-toggle input:checked + .__news-tile-track::after{transform:translateX(16px);}' +
         'body.__news-tile-mode #cards.cards{' +
           'display:grid !important;' +
-          'grid-template-columns:repeat(auto-fill,minmax(360px,1fr)) !important;' +
+          'grid-template-columns:repeat(6,minmax(0,1fr)) !important;' +
           'gap:14px !important;align-items:stretch !important;' +
         '}' +
         'body.__news-tile-mode #cards.cards > .card{' +
           'display:flex !important;flex-direction:column !important;height:100% !important;margin:0 !important;' +
+          'grid-column:span 2 !important;min-width:0 !important;' +
         '}' +
+        'body.__news-tile-mode #cards.cards > .card[data-tile-cols="1"]{grid-column:span 6 !important;}' +
+        'body.__news-tile-mode #cards.cards > .card[data-tile-cols="2"]{grid-column:span 3 !important;}' +
+        'body.__news-tile-mode #cards.cards > .card[data-tile-cols="3"]{grid-column:span 2 !important;}' +
         'body.__news-tile-mode #cards.cards > .card .actions{' +
           'margin-top:auto !important;padding-top:8px !important;flex-wrap:wrap !important;' +
         '}' +
+        'body.__news-tile-mode #cards.cards > .group-divider{' +
+          'grid-column:1 / -1 !important;width:100% !important;box-sizing:border-box !important;' +
+          'margin:6px 0 0 !important;' +
+        '}' +
+        'body.__news-tile-mode #cards.cards > .group-divider:first-child{margin-top:0 !important;}' +
         'body.__news-tile-mode #cards.cards > .empty,body.__news-tile-mode #cards.cards > .empty-box{' +
           'grid-column:1 / -1 !important;' +
         '}' +
-        '@media (max-width:760px){body.__news-tile-mode #cards.cards{grid-template-columns:1fr !important;}}' +
+        '@media (max-width:760px){' +
+          'body.__news-tile-mode #cards.cards{grid-template-columns:1fr !important;}' +
+          'body.__news-tile-mode #cards.cards > .card,' +
+          'body.__news-tile-mode #cards.cards > .card[data-tile-cols="1"],' +
+          'body.__news-tile-mode #cards.cards > .card[data-tile-cols="2"],' +
+          'body.__news-tile-mode #cards.cards > .card[data-tile-cols="3"]{grid-column:1 / -1 !important;}' +
+        '}' +
         '@media print{.__news-tile-toggle{display:none !important;}}';
       document.head.appendChild(ftStyle);
     }
@@ -371,6 +386,33 @@
     }
   }
 
+  function updateNewsTileSpans(cardsEl) {
+    if (!cardsEl) return;
+    var groups = [];
+    var current = [];
+    var children = cardsEl.children;
+    for (var i = 0; i < children.length; i++) {
+      var el = children[i];
+      if (el.classList.contains('group-divider')) {
+        if (current.length) {
+          groups.push(current);
+          current = [];
+        }
+      } else if (el.classList.contains('card')) {
+        current.push(el);
+      }
+    }
+    if (current.length) groups.push(current);
+
+    for (var g = 0; g < groups.length; g++) {
+      var grp = groups[g];
+      var cols = grp.length === 1 ? '1' : (grp.length === 2 ? '2' : '3');
+      for (var c = 0; c < grp.length; c++) {
+        grp[c].setAttribute('data-tile-cols', cols);
+      }
+    }
+  }
+
   function applyTileMode(enabled) {
     if (!document.body) return;
     document.body.classList.toggle('__news-tile-mode', !!enabled);
@@ -379,12 +421,21 @@
     } catch (_) {}
     var chk = document.getElementById('__newsTileSwitch');
     if (chk) chk.checked = !!enabled;
+    if (enabled) updateNewsTileSpans(document.getElementById('cards'));
   }
 
   function mountNewsTileToggle() {
     var cardsEl = document.getElementById('cards');
     var toolbarEl = document.querySelector('.toolbar');
     if (!cardsEl || !toolbarEl || document.getElementById('__newsTileToggleWrap')) return;
+
+    if (typeof MutationObserver !== 'undefined' && !cardsEl.__tileSpanObserver) {
+      var obs = new MutationObserver(function () {
+        updateNewsTileSpans(cardsEl);
+      });
+      obs.observe(cardsEl, { childList: true });
+      cardsEl.__tileSpanObserver = obs;
+    }
 
     var label = document.createElement('label');
     label.id = '__newsTileToggleWrap';
@@ -411,6 +462,7 @@
     label.appendChild(text);
     toolbarEl.appendChild(label);
 
+    updateNewsTileSpans(cardsEl);
     applyTileMode(loadTileMode());
   }
 

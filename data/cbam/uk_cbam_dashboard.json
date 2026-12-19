@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19 15:49:10",
+  "generatedAt": "2026-12-19 23:53:33",
   "defaultYear": "2026",
   "availableYears": [
     "2026"
@@ -8,8 +8,8 @@
     "2026": {
       "year": 2026,
       "ruleType": "quarterly",
-      "ruleLabel": "분기 단위 산술평균",
-      "ruleDescription": "UK CBAM 인증서 가격은 분기별 UKA Auction 경매가격의 산술평균으로 산정되며, 진행 중인 마지막 분기는 분기 시작부터 지난주까지의 누적 산술평균으로 표시됩니다.",
+      "ruleLabel": "분기 단위 산술평균 (2026년)",
+      "ruleDescription": "2026년 UK CBAM 인증서 가격은 분기별 UKA Auction 경매가격의 산술평균으로 산정되며, 진행 중인 마지막 분기는 분기 시작부터 지난주까지의 누적 산술평균으로 표시됩니다.",
       "latestDate": "2026-12-16",
       "fileDate": "2026-12-19",
       "kpi": {

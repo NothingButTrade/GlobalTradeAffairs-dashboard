@@ -280,7 +280,7 @@
     <div class="topbar-row">
       <div class="brand">
         <h1 style="display:flex;align-items:center;gap:8px;">
-          <span style="background:#ffffff;border-radius:7px;padding:3px;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(15,23,42,0.2);"><img src="./weekly-mag-icon.png?v=2" alt="주간 통상 뉴스" width="24" height="24" style="display:block;object-fit:contain;" /></span>
+          <span style="display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;"><img src="./weekly-mag-icon.png?v=3" alt="주간 통상 뉴스" width="32" height="32" style="display:block;width:32px;height:32px;object-fit:contain;background:transparent;" /></span>
           <span>주간 통상 뉴스</span>
         </h1>
         <div class="sub" id="subHeader">일간 대시보드 북마크(★) 기사 주간 모음 및 공유 발행</div>
@@ -857,6 +857,35 @@ function extractAuthorityCountry(d) {
   const m = String(d.title || '').trim().match(/^\[([^\s\]]+)/);
   return m ? m[1].trim() : '기타';
 }
+const COUNTRY_FLAG_ICONS = {
+  '한국': './kr-flag-icon.png',
+  '대한민국': './kr-flag-icon.png',
+  '미국': './us-flag-icon.png',
+  '브라질': './br-flag-icon.png',
+  '태국': './th-flag-icon.png',
+};
+const COUNTRY_FLAG_EMOJI = {
+  '한국': '🇰🇷', '대한민국': '🇰🇷',
+  '미국': '🇺🇸', '브라질': '🇧🇷', '태국': '🇹🇭',
+  'EU': '🇪🇺', '유럽연합': '🇪🇺', '유럽': '🇪🇺',
+  '영국': '🇬🇧', '중국': '🇨🇳', '일본': '🇯🇵', '대만': '🇹🇼',
+  '인도': '🇮🇳', '베트남': '🇻🇳', '말레이시아': '🇲🇾', '인도네시아': '🇮🇩',
+  '필리핀': '🇵🇭', '호주': '🇦🇺', '뉴질랜드': '🇳🇿', '캐나다': '🇨🇦',
+  '멕시코': '🇲🇽', '아르헨티나': '🇦🇷', '칠레': '🇨🇱', '콜롬비아': '🇨🇴',
+  '페루': '🇵🇪', '튀르키예': '🇹🇷', '터키': '🇹🇷', '남아공': '🇿🇦',
+  '남아프리카공화국': '🇿🇦', '사우디아라비아': '🇸🇦', '사우디': '🇸🇦',
+  'UAE': '🇦🇪', '아랍에미리트': '🇦🇪', '이집트': '🇪🇬', '우크라이나': '🇺🇦',
+  '러시아': '🇷🇺', '파키스탄': '🇵🇰', '모로코': '🇲🇦', '이스라엘': '🇮🇱',
+  '스위스': '🇨🇭', '노르웨이': '🇳🇴',
+};
+function formatCountryDividerHtml(country) {
+  const c = String(country || '').trim();
+  const iconPath = COUNTRY_FLAG_ICONS[c];
+  if (iconPath) {
+    return `<img src="${iconPath}" alt="${esc(c)}" width="18" height="12" style="display:inline-block;vertical-align:middle;width:18px;height:12px;border-radius:2px;margin-right:6px;border:0;">${esc(c)}`;
+  }
+  return `${COUNTRY_FLAG_EMOJI[c] || '🌐'} ${esc(c)}`;
+}
 function getSubgroupLabel(d) {
   if (d.tab === '해외통상뉴스') {
     const cat = primaryCategory(d);
@@ -864,8 +893,7 @@ function getSubgroupLabel(d) {
     return (kw && kw !== '기타') ? `🌐 ${cat} · #${kw}` : `🌐 ${cat}`;
   }
   if (d.tab === '조사기관 공고') {
-    const c = extractAuthorityCountry(d);
-    return c === '미국' ? `🇺🇸 ${c}` : `🌐 ${c}`;
+    return extractAuthorityCountry(d);
   }
   if (d.tab === '싱크탱크') {
     return `📚 ${String(d.outlet || '기타').trim() || '기타'}`;
@@ -1069,7 +1097,8 @@ function render() {
       if (gk && gk !== lastGroupKey) {
         lastGroupKey = gk;
         const cnt = subgroupTotals.get(gk) || 0;
-        dividerHtml = `<div class="group-divider"><div>${esc(subLbl)}</div><span>${cnt}건</span></div>`;
+        const lblHtml = d.tab === '조사기관 공고' ? formatCountryDividerHtml(subLbl) : esc(subLbl);
+        dividerHtml = `<div class="group-divider"><div>${lblHtml}</div><span>${cnt}건</span></div>`;
       }
     }
     const cardCls = `${imp === '상' ? 'card card-must' : 'card'}${isHidden ? ' card-hidden' : ''}`;

@@ -479,7 +479,7 @@
     </section>
 
     <div class="footer-note">
-      데이터 출처: ICE UKA Primary Market Auction · UK CBAM 인증서 가격은 분기별 UKA 경매가격 산술평균 기준으로 자동 산출됩니다.
+      데이터 출처: ICE UKA Primary Market Auction · UK CBAM 인증서 가격은 2026년 분기별 산술평균, 2027년부터 전주(월~일) 산술평균 기준으로 자동 산출됩니다.
     </div>
   </main>
 
@@ -507,76 +507,219 @@
       return `<span class="${cls}">${sign}£${val.toFixed(2)}</span>`;
     }
 
-    // 차트 내 분기 구분선 및 분기 CBAM 가격 라벨 플러그인
+    // 차트 내 분기 구분선, 연도 경계선 및 분기 CBAM 가격 라벨 플러그인
     const quarterOverlayPlugin = {
       id: 'quarterOverlay',
       afterDatasetsDraw(chart) {
         const meta = chart.options.plugins.quarterOverlay;
-        if (!meta || !meta.segments || !meta.segments.length) return;
-
-        const { ctx, chartArea: { top, bottom }, scales: { x, y } } = chart;
+        if (!meta) return;
+        const { ctx, chartArea: { top, bottom, left, right }, scales: { x, y } } = chart;
         ctx.save();
 
-        meta.segments.forEach((seg, idx) => {
-          const xStart = x.getPixelForValue(seg.startIdx);
-          const xEnd = x.getPixelForValue(seg.endIdx);
-          const yVal = y.getPixelForValue(seg.cbamPrice);
-
-          if (idx > 0) {
+        // 다년도(전체) 보기 시 연도 경계선 표시
+        if (meta.yearBoundaries && meta.yearBoundaries.length) {
+          meta.yearBoundaries.forEach(b => {
+            const xPos = x.getPixelForValue(b.idx);
             ctx.beginPath();
-            ctx.setLineDash([4, 4]);
-            ctx.strokeStyle = 'rgba(148, 163, 184, 0.55)';
-            ctx.lineWidth = 1;
-            ctx.moveTo(xStart, top);
-            ctx.lineTo(xStart, bottom);
+            ctx.setLineDash([6, 4]);
+            ctx.strokeStyle = 'rgba(30, 58, 138, 0.45)';
+            ctx.lineWidth = 1.5;
+            ctx.moveTo(xPos, top);
+            ctx.lineTo(xPos, bottom);
             ctx.stroke();
             ctx.setLineDash([]);
-          }
 
-          const midX = (xStart + xEnd) / 2;
-          const isProv = seg.status === '잠정';
-          const text = `${seg.label} £${seg.cbamPrice.toFixed(2)}`;
-          ctx.font = '700 11px "Malgun Gothic", "Segoe UI", sans-serif';
-          const textW = ctx.measureText(text).width;
-          const padX = 7;
-          const boxW = textW + padX * 2;
-          const boxH = 20;
-          const boxX = Math.max(chart.chartArea.left + 4, Math.min(midX - boxW / 2, chart.chartArea.right - boxW - 4));
-          const boxY = Math.max(top + 4, yVal - boxH - 8);
+            const tag = `${b.year}년`;
+            ctx.font = '700 11px "Malgun Gothic", "Segoe UI", sans-serif';
+            const tw = ctx.measureText(tag).width + 12;
+            const bx = Math.max(left + 4, Math.min(xPos + 4, right - tw - 4));
+            ctx.fillStyle = 'rgba(30, 58, 138, 0.88)';
+            ctx.beginPath();
+            ctx.roundRect(bx, top + 6, tw, 19, 5);
+            ctx.fill();
+            ctx.fillStyle = '#ffffff';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(tag, bx + tw / 2, top + 16);
+          });
+        }
 
-          ctx.fillStyle = isProv ? 'rgba(254, 243, 199, 0.95)' : 'rgba(209, 250, 229, 0.95)';
-          ctx.strokeStyle = isProv ? '#d97706' : '#059669';
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.roundRect(boxX, boxY, boxW, boxH, 6);
-          ctx.fill();
-          ctx.stroke();
+        if (meta.segments && meta.segments.length) {
+          meta.segments.forEach((seg, idx) => {
+            const xStart = x.getPixelForValue(seg.startIdx);
+            const xEnd = x.getPixelForValue(seg.endIdx);
+            const yVal = y.getPixelForValue(seg.cbamPrice);
 
-          ctx.fillStyle = isProv ? '#92400e' : '#065f46';
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText(text, boxX + boxW / 2, boxY + boxH / 2 + 0.5);
-        });
+            if (idx > 0) {
+              ctx.beginPath();
+              ctx.setLineDash([4, 4]);
+              ctx.strokeStyle = 'rgba(148, 163, 184, 0.55)';
+              ctx.lineWidth = 1;
+              ctx.moveTo(xStart, top);
+              ctx.lineTo(xStart, bottom);
+              ctx.stroke();
+              ctx.setLineDash([]);
+            }
+
+            const midX = (xStart + xEnd) / 2;
+            const isProv = seg.status === '잠정';
+            const text = `${seg.label} £${seg.cbamPrice.toFixed(2)}`;
+            ctx.font = '700 11px "Malgun Gothic", "Segoe UI", sans-serif';
+            const textW = ctx.measureText(text).width;
+            const padX = 7;
+            const boxW = textW + padX * 2;
+            const boxH = 20;
+            const boxX = Math.max(left + 4, Math.min(midX - boxW / 2, right - boxW - 4));
+            const boxY = Math.max(top + 4, yVal - boxH - 8);
+
+            ctx.fillStyle = isProv ? 'rgba(254, 243, 199, 0.95)' : 'rgba(209, 250, 229, 0.95)';
+            ctx.strokeStyle = isProv ? '#d97706' : '#059669';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.roundRect(boxX, boxY, boxW, boxH, 6);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = isProv ? '#92400e' : '#065f46';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(text, boxX + boxW / 2, boxY + boxH / 2 + 0.5);
+          });
+        }
 
         ctx.restore();
       }
     };
 
+    function getSortedAscYears() {
+      return [...rawData.availableYears].sort((a, b) => Number(a) - Number(b));
+    }
+
+    function getViewData() {
+      if (activeYear !== 'ALL') {
+        const yd = rawData.years[activeYear];
+        return {
+          ...yd,
+          isAll: false,
+          displayYearLabel: `${yd.year}년`,
+          periods: yd.periods.map(p => ({ ...p, year: yd.year, ruleType: yd.ruleType })),
+          series: yd.series.map(s => ({ ...s, year: yd.year, ruleType: yd.ruleType }))
+        };
+      }
+      const ascYears = getSortedAscYears();
+      const firstYear = ascYears[0];
+      const latestYear = ascYears[ascYears.length - 1];
+      const latestYd = rawData.years[latestYear];
+      const combinedSeries = [];
+      const combinedPeriods = [];
+      let minRow = null;
+      let maxRow = null;
+      let sumPrice = 0;
+
+      ascYears.forEach(y => {
+        const yd = rawData.years[y];
+        yd.series.forEach(s => {
+          const item = { ...s, year: yd.year, ruleType: yd.ruleType };
+          combinedSeries.push(item);
+          sumPrice += Number(s.ukaPrice || 0);
+          if (!minRow || s.ukaPrice < minRow.ukaPrice) minRow = s;
+          if (!maxRow || s.ukaPrice > maxRow.ukaPrice) maxRow = s;
+        });
+        yd.periods.forEach(p => {
+          combinedPeriods.push({
+            ...p,
+            year: yd.year,
+            ruleType: yd.ruleType,
+            label: ascYears.length > 1 ? `${yd.year} ${p.label}` : p.label
+          });
+        });
+      });
+
+      const validPeriods = combinedPeriods.filter(p => p.cbamPrice !== null && p.cbamPrice !== undefined);
+      const currP = validPeriods[validPeriods.length - 1] || combinedPeriods[combinedPeriods.length - 1];
+      const prevP = validPeriods.length >= 2 ? validPeriods[validPeriods.length - 2] : null;
+      const latestS = combinedSeries[combinedSeries.length - 1];
+      const prevS = combinedSeries.length >= 2 ? combinedSeries[combinedSeries.length - 2] : null;
+      const avgVal = ascYears.length === 1
+        ? latestYd.kpi.annualArithmeticAvg
+        : (combinedSeries.length ? Number((sumPrice / combinedSeries.length).toFixed(2)) : null);
+
+      return {
+        isAll: true,
+        year: `${firstYear}~현재`,
+        displayYearLabel: `${firstYear}년~현재`,
+        ruleType: ascYears.length === 1 ? latestYd.ruleType : 'mixed',
+        ruleLabel: ascYears.length === 1
+          ? latestYd.ruleLabel
+          : '2026년 분기 산술평균 · 2027년~ 전주 산술평균',
+        ruleDescription: '전체 기간(2026년~현재) 추이를 연속으로 표시합니다. 2026년은 분기별 UKA 산술평균, 2027년부터는 전주(월~일) UKA 산술평균(경매 휴장 시 직전 경매주 이월) 기준이 적용됩니다.',
+        latestDate: latestS ? latestS.date : latestYd.latestDate,
+        fileDate: latestYd.fileDate,
+        kpi: {
+          latestUkaPrice: latestS ? latestS.ukaPrice : latestYd.kpi.latestUkaPrice,
+          latestUkaDate: latestS ? latestS.date : latestYd.kpi.latestUkaDate,
+          latestUkaRegion: latestS ? latestS.region : latestYd.kpi.latestUkaRegion,
+          latestUkaDiff: (latestS && prevS) ? Number((latestS.ukaPrice - prevS.ukaPrice).toFixed(2)) : null,
+          currentCbamPrice: currP ? currP.cbamPrice : latestYd.kpi.currentCbamPrice,
+          currentCbamLabel: currP ? currP.label : latestYd.kpi.currentCbamLabel,
+          currentCbamStatus: currP ? currP.status : latestYd.kpi.currentCbamStatus,
+          currentCbamRange: currP ? currP.periodRange : latestYd.kpi.currentCbamRange,
+          currentCbamDiff: currP ? currP.prevDiff : latestYd.kpi.currentCbamDiff,
+          currentCbamDiffPct: currP ? currP.prevDiffPct : latestYd.kpi.currentCbamDiffPct,
+          prevCbamPrice: prevP ? prevP.cbamPrice : null,
+          prevCbamLabel: prevP ? prevP.label : null,
+          prevCbamStatus: prevP ? prevP.status : null,
+          prevCbamRange: prevP ? prevP.periodRange : null,
+          prevCbamDiff: prevP ? prevP.prevDiff : null,
+          prevCbamDiffPct: prevP ? prevP.prevDiffPct : null,
+          annualArithmeticAvg: avgVal,
+          avgLabel: ascYears.length === 1 ? `${latestYear}년 연간 산술평균` : `${firstYear}~현재 기간 평균`,
+          yearMinPrice: minRow ? minRow.ukaPrice : latestYd.kpi.yearMinPrice,
+          yearMinDate: minRow ? minRow.date : latestYd.kpi.yearMinDate,
+          yearMaxPrice: maxRow ? maxRow.ukaPrice : latestYd.kpi.yearMaxPrice,
+          yearMaxDate: maxRow ? maxRow.date : latestYd.kpi.yearMaxDate,
+        },
+        periods: combinedPeriods,
+        series: combinedSeries
+      };
+    }
+
     function getYearData() {
-      return rawData.years[activeYear];
+      return getViewData();
     }
 
     function renderYearSelect() {
       const sel = document.getElementById('yearSelect');
-      sel.innerHTML = rawData.availableYears
-        .map(y => `<option value="${y}" ${y === activeYear ? 'selected' : ''}>${y}년</option>`)
-        .join('');
+      const ascYears = getSortedAscYears();
+      const firstY = ascYears[0] || '2026';
+      const opts = [`<option value="ALL" ${activeYear === 'ALL' ? 'selected' : ''}>전체 (${firstY}~현재)</option>`]
+        .concat(rawData.availableYears.map(y => `<option value="${y}" ${y === activeYear ? 'selected' : ''}>${y}년</option>`));
+      sel.innerHTML = opts.join('');
     }
 
     function renderQuarterButtons() {
       const yd = getYearData();
-      const quartersPresent = [...new Set(yd.series.map(s => s.quarter))].sort((a, b) => a - b);
       const grp = document.getElementById('quarterFilterGroup');
+      if (yd.isAll) {
+        const ascYears = getSortedAscYears();
+        const items = [{ val: 'ALL', label: `전체 (${ascYears[0]}~현재)` }]
+          .concat(ascYears.map(y => ({ val: `Y:${y}`, label: `${y}년` })));
+        grp.innerHTML = items.map(it =>
+          `<button class="filter-btn ${it.val === 'ALL' ? 'active' : ''}" data-q="${it.val}">${it.label}</button>`
+        ).join('');
+        grp.querySelectorAll('.filter-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const v = btn.dataset.q;
+            if (v.startsWith('Y:')) {
+              activeYear = v.slice(2);
+              activeQuarter = 'ALL';
+              renderAll();
+            }
+          });
+        });
+        return;
+      }
+      const quartersPresent = [...new Set(yd.series.map(s => s.quarter))].sort((a, b) => a - b);
       const items = [{ val: 'ALL', label: `전체 (${yd.year})` }]
         .concat(quartersPresent.map(q => ({ val: String(q), label: `${q}Q` })));
 
@@ -606,6 +749,9 @@
       document.getElementById('updatedMeta').textContent = `업데이트: ${rawData.generatedAt}`;
 
       const isProv = k.currentCbamStatus === '잠정';
+      const prevTitle = yd.ruleType === 'weekly' ? '이전 주 UK CBAM 인증서 가격' : (yd.ruleType === 'quarterly' ? '이전 분기 UK CBAM 인증서 가격' : '직전 기간 UK CBAM 인증서 가격');
+      const rangeTitle = `${yd.displayYearLabel} UKA 최저 ~ 최고`;
+      const avgTitle = k.avgLabel || `${yd.displayYearLabel} 연간 산술평균`;
       const hasPrev = k.prevCbamPrice !== null && k.prevCbamPrice !== undefined;
 
       document.getElementById('kpiGrid').innerHTML = `
@@ -623,7 +769,7 @@
 
         <div class="kpi-card accent-blue">
           <div class="kpi-label">
-            <span>이전 분기 UK CBAM 인증서 가격</span>
+            <span>${prevTitle}</span>
             <span class="badge badge-confirmed">${hasPrev ? k.prevCbamLabel : '-'}</span>
           </div>
           <div class="kpi-value">${fmtGbp(k.prevCbamPrice)}</div>
@@ -635,7 +781,7 @@
 
         <div class="kpi-card accent-slate">
           <div class="kpi-label">
-            <span>${yd.year}년 UKA 최저 ~ 최고</span>
+            <span>${rangeTitle}</span>
             <span class="badge badge-region">Range</span>
           </div>
           <div class="kpi-value" style="font-size:22px;">${fmtGbp(k.yearMinPrice)} ~ ${fmtGbp(k.yearMaxPrice)}</div>
@@ -646,7 +792,7 @@
 
         <div class="kpi-card accent-emerald">
           <div class="kpi-label">
-            <span>${yd.year}년 연간 산술평균</span>
+            <span>${avgTitle}</span>
             <span class="badge badge-confirmed">누적</span>
           </div>
           <div class="kpi-value">${fmtGbp(k.annualArithmeticAvg)}</div>
@@ -664,6 +810,7 @@
     }
 
     function renderChart() {
+      const yd = getYearData();
       const series = getFilteredSeries();
       const labels = series.map(s => s.date);
       const ukaValues = series.map(s => s.ukaPrice);
@@ -673,19 +820,28 @@
       const hasProvisional = provisionalCbam.some(v => v !== null);
 
       const segments = [];
+      const yearBoundaries = [];
       const byQ = new Map();
+      let prevY = null;
       series.forEach((s, idx) => {
-        if (!byQ.has(s.quarter)) {
-          byQ.set(s.quarter, {
-            quarter: s.quarter,
-            label: s.cbamStatus === '잠정' ? `${s.quarter}Q 잠정` : `${s.quarter}Q`,
-            cbamPrice: s.cbamPrice,
-            status: s.cbamStatus,
-            startIdx: idx,
-            endIdx: idx
-          });
-        } else {
-          byQ.get(s.quarter).endIdx = idx;
+        if (yd.isAll && prevY !== null && s.year !== prevY) {
+          yearBoundaries.push({ idx, year: s.year });
+        }
+        prevY = s.year;
+        if (s.ruleType === 'quarterly') {
+          const qKey = `${s.year}-Q${s.quarter}`;
+          if (!byQ.has(qKey)) {
+            byQ.set(qKey, {
+              quarter: s.quarter,
+              label: s.cbamStatus === '잠정' ? `${s.quarter}Q 잠정` : `${s.quarter}Q`,
+              cbamPrice: s.cbamPrice,
+              status: s.cbamStatus,
+              startIdx: idx,
+              endIdx: idx
+            });
+          } else {
+            byQ.get(qKey).endIdx = idx;
+          }
         }
       });
       byQ.forEach(v => segments.push(v));
@@ -705,7 +861,9 @@
           order: 3
         },
         {
-          label: 'UK CBAM 인증서 가격 (분기 산술평균·확정)',
+          label: yd.ruleType === 'weekly'
+            ? 'UK CBAM 인증서 가격 (전주 산술평균)'
+            : (yd.ruleType === 'quarterly' ? 'UK CBAM 인증서 가격 (분기 산술평균·확정)' : 'UK CBAM 인증서 가격 (분기 확정·전주 산술평균)'),
           data: confirmedCbam,
           borderColor: '#059669',
           backgroundColor: 'transparent',
@@ -746,7 +904,7 @@
           maintainAspectRatio: false,
           interaction: { mode: 'index', intersect: false },
           plugins: {
-            quarterOverlay: { segments },
+            quarterOverlay: { segments, yearBoundaries },
             legend: {
               position: 'top',
               align: 'start',
@@ -791,7 +949,7 @@
                 font: { size: 11 },
                 callback(val) {
                   const d = this.getLabelForValue(val);
-                  return d ? d.slice(5) : '';
+                  return d ? (yd.isAll ? d.slice(2) : d.slice(5)) : '';
                 }
               }
             },
@@ -811,16 +969,23 @@
 
     function renderPeriodTable() {
       const yd = getYearData();
-      document.getElementById('periodTableTitle').textContent = `📊 ${yd.year}년 분기별 UK CBAM 인증서 가격 요약`;
-      document.getElementById('periodTableSub').textContent =
-        '분기별 UKA 경매가격 산술평균 결과입니다. 행을 클릭하면 해당 분기로 필터링됩니다.';
+      const isQ = yd.ruleType === 'quarterly';
+      document.getElementById('periodTableTitle').textContent = yd.isAll
+        ? `📊 ${yd.displayYearLabel} UK CBAM 인증서 가격 요약`
+        : (isQ ? `📊 ${yd.year}년 분기별 UK CBAM 인증서 가격 요약` : `📊 ${yd.year}년 주차별 UK CBAM 인증서 가격 요약`);
+      document.getElementById('periodTableSub').textContent = yd.isAll
+        ? '2026년은 분기별 산술평균, 2027년부터는 전주(월~일) 산술평균이 적용됩니다.'
+        : (isQ
+          ? '분기별 UKA 경매가격 산술평균 결과입니다. 행을 클릭하면 해당 분기로 필터링됩니다.'
+          : '전주(월~일) UKA 경매 산술평균이 금주 UK CBAM 인증서 가격으로 적용됩니다. (휴장 시 직전 경매주 이월)');
 
+      const rows = isQ ? yd.periods : [...yd.periods].reverse();
       const tbody = document.getElementById('periodTableBody');
-      tbody.innerHTML = yd.periods.map(p => {
+      tbody.innerHTML = rows.map(p => {
         const isProv = p.status === '잠정';
-        const isSelected = activeQuarter === String(p.quarter);
+        const isSelected = isQ && activeQuarter === String(p.quarter);
         return `
-          <tr class="clickable-row ${isSelected ? 'selected-row' : ''}" data-q="${p.quarter}">
+          <tr class="${isQ ? 'clickable-row' : ''} ${isSelected ? 'selected-row' : ''}" data-q="${p.quarter}">
             <td><strong>${p.label}</strong></td>
             <td>${p.periodRange}</td>
             <td class="num ${isProv ? 'cbam-prov' : 'cbam-strong'}">${fmtGbp(p.cbamPrice)}</td>
@@ -835,16 +1000,18 @@
         `;
       }).join('');
 
-      tbody.querySelectorAll('tr.clickable-row').forEach(tr => {
-        tr.addEventListener('click', () => {
-          const q = tr.dataset.q;
-          activeQuarter = (activeQuarter === q) ? 'ALL' : q;
-          renderQuarterButtons();
-          renderChart();
-          renderPeriodTable();
-          renderDetailTable();
+      if (isQ) {
+        tbody.querySelectorAll('tr.clickable-row').forEach(tr => {
+          tr.addEventListener('click', () => {
+            const q = tr.dataset.q;
+            activeQuarter = (activeQuarter === q) ? 'ALL' : q;
+            renderQuarterButtons();
+            renderChart();
+            renderPeriodTable();
+            renderDetailTable();
+          });
         });
-      });
+      }
     }
 
     function renderDetailTable() {
@@ -894,7 +1061,7 @@
         const res = await fetch('./data/cbam/uk_cbam_dashboard.json?v=' + Date.now());
         if (!res.ok) throw new Error('UK CBAM 데이터 파일을 불러올 수 없습니다.');
         rawData = await res.json();
-        activeYear = rawData.defaultYear || rawData.availableYears[0];
+        activeYear = 'ALL';
         renderAll();
       } catch (err) {
         document.getElementById('mainContainer').innerHTML =
