@@ -62,7 +62,7 @@
           '--news-soft:#f8fafc !important;' +
           '--remedy-accent:#990f3d !important;' +
           '--remedy-soft:#f8fafc !important;' +
-          '--quota-accent:#2c6e7f !important;' +
+          '--quota-accent:#102a4c !important;' +
           '--quota-soft:#f8fafc !important;' +
           '--cbam-accent:#0d6e4e !important;' +
           '--cbam-soft:#f8fafc !important;' +
@@ -84,12 +84,12 @@
         '}' +
         '.section-box.news-box{border-top-color:#163a5f !important;}' +
         '.section-box.remedy-box{border-top-color:#990f3d !important;}' +
-        '.section-box.quota-box{border-top-color:#2c6e7f !important;}' +
+        '.section-box.quota-box{border-top-color:#102a4c !important;}' +
         '.section-box.cbam-box{border-top-color:#0d6e4e !important;}' +
         '.section-box .section-icon{background-color:#e8f1fa !important;border:1px solid #cfe0f2 !important;}' +
         '.menu-card:hover{border-color:#163a5f !important;}' +
         '.remedy-box .menu-card:hover{border-color:#990f3d !important;}' +
-        '.quota-box .menu-card:hover{border-color:#2c6e7f !important;}' +
+        '.quota-box .menu-card:hover{border-color:#102a4c !important;}' +
         '.cbam-box .menu-card:hover{border-color:#0d6e4e !important;}' +
         /* 핵심요약 내 각 핵심내용 박스 & 제미니 요약 & 포스코 영향 & 지도 바탕: light beige */
         '.tab-summary-box,.summary-box{border-left:4px solid #163a5f !important;}' +
@@ -129,11 +129,6 @@
         '.main-tabs:has(.main-tabs-inner) .main-tab-btn{color:#475569 !important;background:transparent !important;}' +
         '.main-tabs:has(.main-tabs-inner) .main-tab-btn.active{color:#163a5f !important;background:#f8fafc !important;border-bottom-color:#990f3d !important;}' +
         '.main-tabs:has(.main-tabs-inner) .main-tab-btn.active .t-cnt{background:#163a5f !important;color:#ffffff !important;}' +
-        /* Weekly News mode-bar tabs: match Daily News tab underline (#990f3d) */
-        '.mode-bar{background-color:#ffffff !important;border-bottom:2px solid #e2e8f0 !important;}' +
-        '.mode-bar .mode-btn{color:#475569 !important;background:transparent !important;}' +
-        '.mode-bar .mode-btn.active{color:#163a5f !important;background:#f8fafc !important;border-bottom-color:#990f3d !important;}' +
-        '.mode-bar .mode-btn.active .mode-badge{background:#163a5f !important;color:#ffffff !important;}' +
         /* 일간·주간 통상뉴스, 주간 조사기관 공고 필터 키워드 박스: light gray */
         '.kw-panel .pill,.cat-strip .pill,.tab-filter-row .pill,.controls .pill{' +
           'background:#f1f5f9 !important;background-color:#f1f5f9 !important;' +
@@ -182,34 +177,19 @@
         '.__news-tile-toggle input:checked + .__news-tile-track::after{transform:translateX(16px);}' +
         'body.__news-tile-mode #cards.cards{' +
           'display:grid !important;' +
-          'grid-template-columns:repeat(6,minmax(0,1fr)) !important;' +
+          'grid-template-columns:repeat(auto-fill,minmax(360px,1fr)) !important;' +
           'gap:14px !important;align-items:stretch !important;' +
         '}' +
         'body.__news-tile-mode #cards.cards > .card{' +
           'display:flex !important;flex-direction:column !important;height:100% !important;margin:0 !important;' +
-          'grid-column:span 2 !important;min-width:0 !important;' +
         '}' +
-        'body.__news-tile-mode #cards.cards > .card[data-tile-cols="1"]{grid-column:span 6 !important;}' +
-        'body.__news-tile-mode #cards.cards > .card[data-tile-cols="2"]{grid-column:span 3 !important;}' +
-        'body.__news-tile-mode #cards.cards > .card[data-tile-cols="3"]{grid-column:span 2 !important;}' +
         'body.__news-tile-mode #cards.cards > .card .actions{' +
           'margin-top:auto !important;padding-top:8px !important;flex-wrap:wrap !important;' +
         '}' +
-        'body.__news-tile-mode #cards.cards > .group-divider{' +
-          'grid-column:1 / -1 !important;width:100% !important;box-sizing:border-box !important;' +
-          'margin:6px 0 0 !important;' +
-        '}' +
-        'body.__news-tile-mode #cards.cards > .group-divider:first-child{margin-top:0 !important;}' +
         'body.__news-tile-mode #cards.cards > .empty,body.__news-tile-mode #cards.cards > .empty-box{' +
           'grid-column:1 / -1 !important;' +
         '}' +
-        '@media (max-width:760px){' +
-          'body.__news-tile-mode #cards.cards{grid-template-columns:1fr !important;}' +
-          'body.__news-tile-mode #cards.cards > .card,' +
-          'body.__news-tile-mode #cards.cards > .card[data-tile-cols="1"],' +
-          'body.__news-tile-mode #cards.cards > .card[data-tile-cols="2"],' +
-          'body.__news-tile-mode #cards.cards > .card[data-tile-cols="3"]{grid-column:1 / -1 !important;}' +
-        '}' +
+        '@media (max-width:760px){body.__news-tile-mode #cards.cards{grid-template-columns:1fr !important;}}' +
         '@media print{.__news-tile-toggle{display:none !important;}}';
       document.head.appendChild(ftStyle);
     }
@@ -391,33 +371,6 @@
     }
   }
 
-  function updateNewsTileSpans(cardsEl) {
-    if (!cardsEl) return;
-    var groups = [];
-    var current = [];
-    var children = cardsEl.children;
-    for (var i = 0; i < children.length; i++) {
-      var el = children[i];
-      if (el.classList.contains('group-divider')) {
-        if (current.length) {
-          groups.push(current);
-          current = [];
-        }
-      } else if (el.classList.contains('card')) {
-        current.push(el);
-      }
-    }
-    if (current.length) groups.push(current);
-
-    for (var g = 0; g < groups.length; g++) {
-      var grp = groups[g];
-      var cols = grp.length === 1 ? '1' : (grp.length === 2 ? '2' : '3');
-      for (var c = 0; c < grp.length; c++) {
-        grp[c].setAttribute('data-tile-cols', cols);
-      }
-    }
-  }
-
   function applyTileMode(enabled) {
     if (!document.body) return;
     document.body.classList.toggle('__news-tile-mode', !!enabled);
@@ -426,21 +379,12 @@
     } catch (_) {}
     var chk = document.getElementById('__newsTileSwitch');
     if (chk) chk.checked = !!enabled;
-    if (enabled) updateNewsTileSpans(document.getElementById('cards'));
   }
 
   function mountNewsTileToggle() {
     var cardsEl = document.getElementById('cards');
     var toolbarEl = document.querySelector('.toolbar');
     if (!cardsEl || !toolbarEl || document.getElementById('__newsTileToggleWrap')) return;
-
-    if (typeof MutationObserver !== 'undefined' && !cardsEl.__tileSpanObserver) {
-      var obs = new MutationObserver(function () {
-        updateNewsTileSpans(cardsEl);
-      });
-      obs.observe(cardsEl, { childList: true });
-      cardsEl.__tileSpanObserver = obs;
-    }
 
     var label = document.createElement('label');
     label.id = '__newsTileToggleWrap';
@@ -467,7 +411,6 @@
     label.appendChild(text);
     toolbarEl.appendChild(label);
 
-    updateNewsTileSpans(cardsEl);
     applyTileMode(loadTileMode());
   }
 
