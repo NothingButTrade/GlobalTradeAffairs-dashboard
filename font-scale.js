@@ -93,7 +93,8 @@
         '.cbam-box .menu-card:hover{border-color:#0d6e4e !important;}' +
         /* 핵심요약 내 각 핵심내용 박스 & 제미니 요약 & 포스코 영향 & 지도 바탕: light beige */
         '.tab-summary-box,.summary-box{border-left:4px solid #163a5f !important;}' +
-        '.card.card-must,.group-divider,.edition-banner,.publish-box{border-left-color:#163a5f !important;}' +
+        '.card.card-must{border-left-color:#990f3d !important;}' +
+        '.group-divider,.edition-banner,.publish-box{border-left-color:#163a5f !important;}' +
         '.tab-summary-item,.summary-box .summary-item{' +
           'background:#faf3eb !important;' +
           'background-color:#faf3eb !important;' +
