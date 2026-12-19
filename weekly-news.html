@@ -176,6 +176,13 @@
     display:flex; align-items:center; justify-content:space-between;
   }
   .group-divider span { font-size:11.5px; font-weight:700; color:var(--muted); }
+  body.__news-tile-mode #cards.cards > .group-divider {
+    grid-column:1 / -1 !important;
+    width:100% !important;
+    box-sizing:border-box !important;
+    margin:6px 0 0 !important;
+  }
+  body.__news-tile-mode #cards.cards > .group-divider:first-child { margin-top:0 !important; }
   .card {
     background:var(--card); border:1px solid var(--border); border-radius:12px;
     padding:14px 15px; box-shadow:0 1px 2px rgba(15,23,42,.04);
@@ -1433,6 +1440,6 @@ document.getElementById('sortSelect').onchange = e => { sortBy = e.target.value;
   }
 })();
 </script>
-<script src="./font-scale.js"></script>
+<script src="./font-scale.js?v=20261220"></script>
 </body>
 </html>
