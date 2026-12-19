@@ -82,17 +82,18 @@
         'table,td,th,.hero-meta,.card-meta,.kpi-value,.stat-value{' +
           'font-variant-numeric:tabular-nums;' +
         '}' +
-        '.section-box.news-box{border-top-color:#163a5f !important;}' +
+        '.section-box.news-box{border-top-color:#990f3d !important;}' +
         '.section-box.remedy-box{border-top-color:#990f3d !important;}' +
-        '.section-box.quota-box{border-top-color:#102a4c !important;}' +
-        '.section-box.cbam-box{border-top-color:#0d6e4e !important;}' +
+        '.section-box.quota-box{border-top-color:#990f3d !important;}' +
+        '.section-box.cbam-box{border-top-color:#990f3d !important;}' +
         '.section-box .section-icon{background-color:#e8f1fa !important;border:1px solid #cfe0f2 !important;}' +
         '.menu-card:hover{border-color:#163a5f !important;}' +
         '.remedy-box .menu-card:hover{border-color:#990f3d !important;}' +
         '.quota-box .menu-card:hover{border-color:#102a4c !important;}' +
         '.cbam-box .menu-card:hover{border-color:#0d6e4e !important;}' +
         /* 핵심요약 내 각 핵심내용 박스 & 제미니 요약 & 포스코 영향 & 지도 바탕: light beige */
-        '.tab-summary-box,.summary-box{border-left:4px solid #163a5f !important;}' +
+        '.tab-summary-box,.summary-box{border-left:4px solid #990f3d !important;}' +
+        '.card.card-must,.group-divider,.edition-banner,.publish-box{border-left-color:#990f3d !important;}' +
         '.tab-summary-item,.summary-box .summary-item{' +
           'background:#faf3eb !important;' +
           'background-color:#faf3eb !important;' +
@@ -104,7 +105,7 @@
           'background:#faf3eb !important;' +
           'background-color:#faf3eb !important;' +
           'border-color:#e5d8c8 !important;' +
-          'border-left:3.5px solid #163a5f !important;' +
+          'border-left:3.5px solid #990f3d !important;' +
         '}' +
         '.ai-sum-head,.ai-summary-head{color:#163a5f !important;}' +
         '.ai-impact-box,.ai-impact-line,div[style*="background:#fffbeb"],div[style*="background: #fffbeb"]{' +
@@ -129,6 +130,8 @@
         '.main-tabs:has(.main-tabs-inner) .main-tab-btn{color:#475569 !important;background:transparent !important;}' +
         '.main-tabs:has(.main-tabs-inner) .main-tab-btn.active{color:#163a5f !important;background:#f8fafc !important;border-bottom-color:#990f3d !important;}' +
         '.main-tabs:has(.main-tabs-inner) .main-tab-btn.active .t-cnt{background:#163a5f !important;color:#ffffff !important;}' +
+        '.mode-bar .mode-btn.active{color:#163a5f !important;background:#f8fafc !important;border-bottom-color:#990f3d !important;}' +
+        '.mode-bar .mode-btn.active .mode-badge{background:#163a5f !important;color:#ffffff !important;}' +
         /* 일간·주간 통상뉴스, 주간 조사기관 공고 필터 키워드 박스: light gray */
         '.kw-panel .pill,.cat-strip .pill,.tab-filter-row .pill,.controls .pill{' +
           'background:#f1f5f9 !important;background-color:#f1f5f9 !important;' +
