@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18 18:10:27",
+  "generatedAt": "2026-12-19 09:55:46",
   "defaultYear": "2026",
   "availableYears": [
     "2026"
@@ -10,26 +10,26 @@
       "ruleType": "quarterly",
       "ruleLabel": "분기 단위 산술평균",
       "ruleDescription": "UK CBAM 인증서 가격은 분기별 UKA Auction 경매가격의 산술평균으로 산정되며, 진행 중인 마지막 분기는 분기 시작부터 지난주까지의 누적 산술평균으로 표시됩니다.",
-      "latestDate": "2026-12-02",
-      "fileDate": "2026-12-12",
+      "latestDate": "2026-12-16",
+      "fileDate": "2026-12-19",
       "kpi": {
-        "latestUkaPrice": 61.95,
-        "latestUkaDate": "2026-12-02",
+        "latestUkaPrice": 60.19,
+        "latestUkaDate": "2026-12-16",
         "latestUkaRegion": "UK",
-        "latestUkaDiff": 3.62,
-        "currentCbamPrice": 62.33,
+        "latestUkaDiff": -1.76,
+        "currentCbamPrice": 61.97,
         "currentCbamLabel": "4Q (잠정)",
         "currentCbamStatus": "잠정",
-        "currentCbamRange": "2026-10-07 ~ 2026-12-02",
-        "currentCbamDiff": 4.18,
-        "currentCbamDiffPct": 7.19,
+        "currentCbamRange": "2026-10-07 ~ 2026-12-16",
+        "currentCbamDiff": 3.82,
+        "currentCbamDiffPct": 6.57,
         "prevCbamPrice": 58.15,
         "prevCbamLabel": "3Q",
         "prevCbamStatus": "확정",
         "prevCbamRange": "2026-07-01 ~ 2026-09-23",
         "prevCbamDiff": 8.9,
         "prevCbamDiffPct": 18.07,
-        "annualArithmeticAvg": 54.66,
+        "annualArithmeticAvg": 54.88,
         "yearMinPrice": 36.38,
         "yearMinDate": "2026-03-25",
         "yearMaxPrice": 67.69,
@@ -85,16 +85,16 @@
           "key": "2026-Q4",
           "label": "4Q (잠정)",
           "quarter": 4,
-          "periodRange": "2026-10-07 ~ 2026-12-02",
+          "periodRange": "2026-10-07 ~ 2026-12-16",
           "startDate": "2026-10-07",
-          "endDate": "2026-12-02",
-          "cbamPrice": 62.33,
-          "prevDiff": 4.18,
-          "prevDiffPct": 7.19,
+          "endDate": "2026-12-16",
+          "cbamPrice": 61.97,
+          "prevDiff": 3.82,
+          "prevDiffPct": 6.57,
           "minPrice": 58.33,
           "maxPrice": 67.69,
           "status": "잠정",
-          "note": "분기 시작(10/01)~지난주(12/02) 누적 산술평균"
+          "note": "분기 시작(10/01)~지난주(12/16) 누적 산술평균"
         }
       ],
       "series": [
@@ -314,8 +314,8 @@
           "quarter": 4,
           "region": "UK",
           "ukaPrice": 59.64,
-          "cbamPrice": 62.33,
-          "spread": -2.69,
+          "cbamPrice": 61.97,
+          "spread": -2.33,
           "cbamStatus": "잠정"
         },
         {
@@ -325,8 +325,8 @@
           "quarter": 4,
           "region": "UK",
           "ukaPrice": 64.02,
-          "cbamPrice": 62.33,
-          "spread": 1.69,
+          "cbamPrice": 61.97,
+          "spread": 2.05,
           "cbamStatus": "잠정"
         },
         {
@@ -336,8 +336,8 @@
           "quarter": 4,
           "region": "UK",
           "ukaPrice": 67.69,
-          "cbamPrice": 62.33,
-          "spread": 5.36,
+          "cbamPrice": 61.97,
+          "spread": 5.72,
           "cbamStatus": "잠정"
         },
         {
@@ -347,8 +347,8 @@
           "quarter": 4,
           "region": "UK",
           "ukaPrice": 58.33,
-          "cbamPrice": 62.33,
-          "spread": -4.0,
+          "cbamPrice": 61.97,
+          "spread": -3.64,
           "cbamStatus": "잠정"
         },
         {
@@ -358,8 +358,19 @@
           "quarter": 4,
           "region": "UK",
           "ukaPrice": 61.95,
-          "cbamPrice": 62.33,
-          "spread": -0.38,
+          "cbamPrice": 61.97,
+          "spread": -0.02,
+          "cbamStatus": "잠정"
+        },
+        {
+          "date": "2026-12-16",
+          "periodKey": "2026-Q4",
+          "periodLabel": "4Q",
+          "quarter": 4,
+          "region": "UK",
+          "ukaPrice": 60.19,
+          "cbamPrice": 61.97,
+          "spread": -1.78,
           "cbamStatus": "잠정"
         }
       ]

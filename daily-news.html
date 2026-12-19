@@ -344,7 +344,7 @@
             </svg>
             <span>일간 통상 뉴스</span>
           </h1>
-          <div class="sub" id="subHeader">엑셀 기준: 일간_dashboard_20261219.xlsx (2026-12-19 07:47 KST)</div>
+          <div class="sub" id="subHeader">2026-12-19 07:47 KST</div>
         </div>
       </div>
       <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
@@ -370,7 +370,7 @@
     <!-- 일간호 선택 & 엑셀 열기 컨트롤 -->
     <section class="daily-picker-bar" aria-label="일간호 선택">
       <span class="daily-picker-label">📅 일간호 선택</span>
-      <select id="dateSelect" class="date-select" aria-label="날짜별 엑셀 선택"></select>
+      <select id="dateSelect" class="date-select" aria-label="날짜 선택"></select>
       <label class="daily-excel-btn" for="excelFileInput" title="PC의 다른 일간_dashboard_YYYYMMDD.xlsx 파일 직접 열기">📂 엑셀 열기</label>
       <input id="excelFileInput" type="file" accept=".xlsx,.xls" style="display:none;" />
     </section>
@@ -646,7 +646,7 @@ function loadFromExcelArrayBuffer(buf, fileName) {
     TAB_SUMMARIES[t] = buildClientFallbackSummary5(items.filter(d => d.tab === t), t);
   }
   selKw = 'ALL';
-  document.getElementById('subHeader').textContent = `엑셀 직접 로드: ${fileName} (${items.length}건)`;
+  document.getElementById('subHeader').textContent = `${items.length}건`;
   renderAll();
 }
 
@@ -665,7 +665,7 @@ function initDateSelect() {
       DATA = obj.items || [];
       KW_CAT = obj.kw_cat || KW_CAT;
       TAB_SUMMARIES = obj.tab_summaries || {};
-      document.getElementById('subHeader').textContent = `엑셀 기준: ${obj.excel_file || ('일간_dashboard_' + target + '.xlsx')} (${DATA.length}건)`;
+      document.getElementById('subHeader').textContent = `${obj.generated_at || target} (${DATA.length}건)`;
       selKw = 'ALL';
       renderAll();
       return;
@@ -678,7 +678,7 @@ function initDateSelect() {
           DATA = obj.items || [];
           KW_CAT = obj.kw_cat || KW_CAT;
           TAB_SUMMARIES = obj.tab_summaries || {};
-          document.getElementById('subHeader').textContent = `엑셀 기준: ${obj.excel_file || ('일간_dashboard_' + target + '.xlsx')} (${DATA.length}건)`;
+          document.getElementById('subHeader').textContent = `${obj.generated_at || target} (${DATA.length}건)`;
           selKw = 'ALL';
           renderAll();
         }
