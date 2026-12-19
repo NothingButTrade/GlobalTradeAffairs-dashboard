@@ -62,9 +62,9 @@
           '--news-soft:#f8fafc !important;' +
           '--remedy-accent:#990f3d !important;' +
           '--remedy-soft:#f8fafc !important;' +
-          '--quota-accent:#0f766e !important;' +
+          '--quota-accent:#134e4a !important;' +
           '--quota-soft:#f8fafc !important;' +
-          '--cbam-accent:#065f46 !important;' +
+          '--cbam-accent:#10b981 !important;' +
           '--cbam-soft:#f8fafc !important;' +
         '}' +
         'html,body,body *:not(code):not(pre):not(kbd):not(samp){' +
@@ -84,8 +84,8 @@
         '}' +
         '.section-box.news-box{border-top-color:#163a5f !important;}' +
         '.section-box.remedy-box{border-top-color:#990f3d !important;}' +
-        '.section-box.quota-box{border-top-color:#0f766e !important;}' +
-        '.section-box.cbam-box{border-top-color:#065f46 !important;}' +
+        '.section-box.quota-box{border-top-color:#134e4a !important;}' +
+        '.section-box.cbam-box{border-top-color:#10b981 !important;}' +
         '.section-box .section-icon{background-color:#e8f1fa !important;border:1px solid #cfe0f2 !important;}' +
         '.menu-card:hover{border-color:#163a5f !important;}' +
         '.remedy-box .menu-card:hover{border-color:#990f3d !important;}' +
