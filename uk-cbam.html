@@ -396,14 +396,6 @@
   </header>
 
   <main class="container" id="mainContainer">
-    <div class="rule-banner" id="ruleBanner">
-      <div>
-        <span class="rule-badge" id="ruleBadge">산정 기준</span>
-        <span id="ruleText">산정 기준 로딩 중...</span>
-      </div>
-      <div id="updatedMeta" style="font-size:12px; opacity:0.85;"></div>
-    </div>
-
     <!-- KPI Cards -->
     <section class="kpi-grid" id="kpiGrid"></section>
 
@@ -744,9 +736,6 @@
 
       document.getElementById('heroSub').textContent =
         `${yd.ruleLabel} · 최신 경매일 ${yd.latestDate} (파일 기준 ${yd.fileDate})`;
-      document.getElementById('ruleBadge').textContent = yd.ruleLabel;
-      document.getElementById('ruleText').textContent = yd.ruleDescription;
-      document.getElementById('updatedMeta').textContent = `업데이트: ${rawData.generatedAt}`;
 
       const isProv = k.currentCbamStatus === '잠정';
       const prevTitle = yd.ruleType === 'weekly' ? '이전 주 UK CBAM 인증서 가격' : (yd.ruleType === 'quarterly' ? '이전 분기 UK CBAM 인증서 가격' : '직전 기간 UK CBAM 인증서 가격');
