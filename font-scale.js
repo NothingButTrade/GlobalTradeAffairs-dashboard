@@ -44,14 +44,21 @@
       ftStyle.textContent =
         ':root{' +
           '--ft-font-serif:"Playfair Display","Noto Serif KR",Georgia,"Batang",serif;' +
-          /* Harmonized accents on original clean white/light-slate backgrounds (no purple) */
+          /* Clean WSJ editorial palette (top bar colors untouched) */
+          '--bg:#ffffff !important;' +
+          '--surface:#ffffff !important;' +
+          '--card:#ffffff !important;' +
+          '--border:#d6d6d6 !important;' +
+          '--text:#111111 !important;' +
+          '--muted:#555555 !important;' +
+          '--light:#666666 !important;' +
           '--primary:#163a5f !important;' +
           '--primary-dark:#102a4c !important;' +
           '--primary-light:#1e4a73 !important;' +
-          '--primary-soft:#e8eff6 !important;' +
+          '--primary-soft:#f4f4f4 !important;' +
           '--accent:#163a5f !important;' +
           '--blue:#163a5f !important;' +
-          '--navy:#102a4c !important;' +
+          '--navy:#111111 !important;' +
           '--emerald:#0d6e4e !important;' +
           '--emerald-soft:#e6f4ee !important;' +
           '--teal:#0d6e4e !important;' +
@@ -59,18 +66,19 @@
           '--danger:#990f3d !important;' +
           '--red:#990f3d !important;' +
           '--news-accent:#163a5f !important;' +
-          '--news-soft:#f8fafc !important;' +
-          '--remedy-accent:#990f3d !important;' +
-          '--remedy-soft:#f8fafc !important;' +
-          '--quota-accent:#2c6e7f !important;' +
-          '--quota-soft:#f8fafc !important;' +
-          '--cbam-accent:#0d6e4e !important;' +
-          '--cbam-soft:#f8fafc !important;' +
+          '--news-soft:#f4f4f4 !important;' +
+          '--remedy-accent:#163a5f !important;' +
+          '--remedy-soft:#f4f4f4 !important;' +
+          '--quota-accent:#163a5f !important;' +
+          '--quota-soft:#f4f4f4 !important;' +
+          '--cbam-accent:#163a5f !important;' +
+          '--cbam-soft:#f4f4f4 !important;' +
         '}' +
         'html,body,body *:not(code):not(pre):not(kbd):not(samp){' +
           'font-family:var(--ft-font-serif) !important;' +
         '}' +
         'body{' +
+          'background:#ffffff !important;color:#111111 !important;' +
           '-webkit-font-smoothing:antialiased;' +
         '}' +
         'h1,h2,h3,h4,.hero h1,.section-title h2,.card-info h3{' +
@@ -82,68 +90,91 @@
         'table,td,th,.hero-meta,.card-meta,.kpi-value,.stat-value{' +
           'font-variant-numeric:tabular-nums;' +
         '}' +
-        '.section-box.news-box{border-top-color:#163a5f !important;}' +
-        '.section-box.remedy-box{border-top-color:#990f3d !important;}' +
-        '.section-box.quota-box{border-top-color:#2c6e7f !important;}' +
-        '.section-box.cbam-box{border-top-color:#0d6e4e !important;}' +
-        '.section-box .section-icon{background-color:#e8f1fa !important;border:1px solid #cfe0f2 !important;}' +
-        '.menu-card:hover{border-color:#163a5f !important;}' +
-        '.remedy-box .menu-card:hover{border-color:#990f3d !important;}' +
-        '.quota-box .menu-card:hover{border-color:#2c6e7f !important;}' +
-        '.cbam-box .menu-card:hover{border-color:#0d6e4e !important;}' +
-        /* 핵심요약 내 각 핵심내용 박스 & 제미니 요약 & 포스코 영향 & 지도 바탕: light beige */
+        /* WSJ sharp geometry & flat ink-and-rule hierarchy (top bar backgrounds untouched) */
+        '.section-box,.menu-card,.section-icon,.card,.panel,.kpi-card,.kpi,.stat-card,' +
+        '.table-card,.chart-card,.chart-box,.filter-bar,.filter-box,.hier-filter-box,' +
+        '.imp-bar,.kw-panel,.kw-group-row,.kw-group-label,.publish-box,.edition-banner,' +
+        '.tab-summary-box,.summary-box,.tab-summary-item,.summary-item,.ai-sum-box,' +
+        '.ai-summary-box,.ai-impact-box,.ai-impact-line,.imp-reason,.group-divider,' +
+        '.search,.text-input,.select-box,.filter-toggle,.btn,.btn-action,.nav-switch-btn,' +
+        '.pill,.badge,.hero-logo,.hero-meta,.info-box,.notice-box,.empty-box,.status-card,' +
+        '.__news-tile-toggle,.imp-chk-label,.pill-btn,.chip,.tab-btn,.filter-btn{' +
+          'border-radius:0 !important;' +
+        '}' +
+        '.section-box,.menu-card,.card,.panel,.kpi-card,.kpi,.stat-card,.table-card,' +
+        '.chart-card,.chart-box,.filter-bar,.filter-box,.publish-box,.edition-banner,' +
+        '.status-card,.info-box,.notice-box{' +
+          'box-shadow:none !important;' +
+          'border-color:#d6d6d6 !important;' +
+        '}' +
+        /* Integrated dashboard home: match 4 box thick top lines to hero color (#163a5f) */
+        '.section-box{background:#ffffff !important;border-top:4px solid #163a5f !important;}' +
+        '.section-box.news-box,.section-box.remedy-box,.section-box.quota-box,.section-box.cbam-box{' +
+          'border-top:4px solid #163a5f !important;' +
+        '}' +
+        '.section-header{border-bottom:1.5px solid #111111 !important;}' +
+        '.section-box .section-icon{background-color:#f4f4f4 !important;border:1px solid #d6d6d6 !important;}' +
+        '.menu-card{background:#ffffff !important;border:1px solid #d6d6d6 !important;}' +
+        '.menu-card:hover,.remedy-box .menu-card:hover,.quota-box .menu-card:hover,.cbam-box .menu-card:hover{' +
+          'border-color:#163a5f !important;background:#f4f4f4 !important;box-shadow:none !important;transform:none !important;' +
+        '}' +
+        '.kpi-card,.kpi,.stat-card{background:#ffffff !important;border-top:2px solid #111111 !important;}' +
+        '.table-card,.chart-card,.panel,.card{background:#ffffff !important;}' +
+        '.card:not(.card-must){border-top:1.5px solid #111111 !important;}' +
+        '.group-divider{background:#f4f4f4 !important;border:1px solid #d6d6d6 !important;border-left:3px solid #111111 !important;color:#111111 !important;}' +
+        /* 핵심요약 내 각 핵심내용 박스 & 제미니 요약 & 포스코 영향: WSJ newsprint #f4f4f4 */
         '.tab-summary-box,.summary-box{border-left:4px solid #163a5f !important;}' +
         '.tab-summary-item,.summary-box .summary-item{' +
-          'background:#faf3eb !important;' +
-          'background-color:#faf3eb !important;' +
-          'border:1px solid #e5d8c8 !important;' +
-          'border-radius:8px;' +
+          'background:#f4f4f4 !important;' +
+          'background-color:#f4f4f4 !important;' +
+          'border:1px solid #d6d6d6 !important;' +
           'padding:10px 12px;' +
         '}' +
         '.ai-sum-box,.ai-summary-box,div[style*="background:#f8fbff"],div[style*="background: #f8fbff"]{' +
-          'background:#faf3eb !important;' +
-          'background-color:#faf3eb !important;' +
-          'border-color:#e5d8c8 !important;' +
+          'background:#f4f4f4 !important;' +
+          'background-color:#f4f4f4 !important;' +
+          'border-color:#d6d6d6 !important;' +
           'border-left:3.5px solid #163a5f !important;' +
         '}' +
-        '.ai-sum-head,.ai-summary-head{color:#163a5f !important;}' +
+        '.ai-sum-head,.ai-summary-head{color:#111111 !important;}' +
         '.ai-impact-box,.ai-impact-line,div[style*="background:#fffbeb"],div[style*="background: #fffbeb"]{' +
-          'background:#f7ede2 !important;' +
-          'background-color:#f7ede2 !important;' +
-          'border-color:#dfd0c0 !important;' +
-          'color:#4a2e19 !important;' +
+          'background:#ffffff !important;' +
+          'background-color:#ffffff !important;' +
+          'border-color:#d6d6d6 !important;' +
+          'border-left:3px solid #990f3d !important;' +
+          'color:#111111 !important;' +
         '}' +
-        /* 중요도 바 및 필터 그룹 배경: light light blue */
+        /* 중요도 바 및 필터 그룹 배경: WSJ clean newsprint gray */
         '.imp-bar,.kw-group-row,.hier-filter-box{' +
-          'background:#f3f8fe !important;' +
-          'background-color:#f3f8fe !important;' +
-          'border-color:#d4e4f7 !important;' +
+          'background:#f4f4f4 !important;' +
+          'background-color:#f4f4f4 !important;' +
+          'border-color:#d6d6d6 !important;' +
         '}' +
         '.kw-group-label{' +
-          'background:#e5f0fc !important;' +
-          'background-color:#e5f0fc !important;' +
-          'color:#163a5f !important;' +
+          'background:#111111 !important;' +
+          'background-color:#111111 !important;' +
+          'color:#ffffff !important;' +
         '}' +
-        /* Daily News 5-tab bar: crisp white background with clear dark text */
-        '.main-tabs:has(.main-tabs-inner){background-color:#ffffff !important;border-bottom:2px solid #e2e8f0 !important;}' +
-        '.main-tabs:has(.main-tabs-inner) .main-tab-btn{color:#475569 !important;background:transparent !important;}' +
-        '.main-tabs:has(.main-tabs-inner) .main-tab-btn.active{color:#163a5f !important;background:#f8fafc !important;border-bottom-color:#990f3d !important;}' +
+        /* Daily News 5-tab bar: crisp white background with dark red active rule */
+        '.main-tabs:has(.main-tabs-inner){background-color:#ffffff !important;border-bottom:2px solid #d6d6d6 !important;}' +
+        '.main-tabs:has(.main-tabs-inner) .main-tab-btn{color:#555555 !important;background:transparent !important;}' +
+        '.main-tabs:has(.main-tabs-inner) .main-tab-btn.active{color:#163a5f !important;background:#f4f4f4 !important;border-bottom-color:#990f3d !important;}' +
         '.main-tabs:has(.main-tabs-inner) .main-tab-btn.active .t-cnt{background:#163a5f !important;color:#ffffff !important;}' +
         /* Weekly News mode-bar tabs: match Daily News tab underline (#990f3d) */
-        '.mode-bar{background-color:#ffffff !important;border-bottom:2px solid #e2e8f0 !important;}' +
-        '.mode-bar .mode-btn{color:#475569 !important;background:transparent !important;}' +
-        '.mode-bar .mode-btn.active{color:#163a5f !important;background:#f8fafc !important;border-bottom-color:#990f3d !important;}' +
+        '.mode-bar{background-color:#ffffff !important;border-bottom:2px solid #d6d6d6 !important;}' +
+        '.mode-bar .mode-btn{color:#555555 !important;background:transparent !important;}' +
+        '.mode-bar .mode-btn.active{color:#163a5f !important;background:#f4f4f4 !important;border-bottom-color:#990f3d !important;}' +
         '.mode-bar .mode-btn.active .mode-badge{background:#163a5f !important;color:#ffffff !important;}' +
-        /* 일간·주간 통상뉴스, 주간 조사기관 공고 필터 키워드 박스: light gray */
+        /* 일간·주간 통상뉴스, 주간 조사기관 공고 필터 키워드 박스: WSJ white/light gray */
         '.kw-panel .pill,.cat-strip .pill,.tab-filter-row .pill,.controls .pill{' +
-          'background:#f1f5f9 !important;background-color:#f1f5f9 !important;' +
-          'border-color:#d1d5db !important;color:#1f2937 !important;' +
+          'background:#ffffff !important;background-color:#ffffff !important;' +
+          'border-color:#d6d6d6 !important;color:#111111 !important;' +
         '}' +
         '.kw-panel .pill:hover,.cat-strip .pill:hover,.tab-filter-row .pill:hover,.controls .pill:hover{' +
-          'background:#e5e7eb !important;border-color:#163a5f !important;color:#163a5f !important;' +
+          'background:#f4f4f4 !important;border-color:#111111 !important;color:#111111 !important;' +
         '}' +
         '.kw-panel .pill.zero,.kw-panel .pill:disabled,.tab-filter-row .pill.zero,.controls .pill.zero{' +
-          'background:#f3f4f6 !important;border-color:#e5e7eb !important;color:#9ca3af !important;' +
+          'background:#f4f4f4 !important;border-color:#e5e5e5 !important;color:#9ca3af !important;' +
         '}' +
         '.controls .pill.kr-toggle{background:#f8e7ec !important;border-color:#d8a8b6 !important;color:#990f3d !important;}' +
         '.controls .pill.kr-toggle.active{background:#990f3d !important;border-color:#990f3d !important;color:#ffffff !important;}' +
@@ -322,24 +353,23 @@
       '#' + WIDGET_ID + '{' +
         'position:fixed;right:14px;bottom:14px;z-index:9999;' +
         'display:inline-flex;align-items:center;gap:2px;' +
-        'padding:4px 6px;border-radius:999px;' +
-        'background:rgba(16,42,76,0.94);color:#fff8f2;' +
-        'border:1px solid rgba(255,255,255,0.22);' +
-        'box-shadow:0 4px 14px rgba(15,23,42,0.25);' +
-        'backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);' +
+        'padding:3px 5px;border-radius:0;' +
+        'background:#111111;color:#ffffff;' +
+        'border:1px solid #333333;' +
+        'box-shadow:0 4px 12px rgba(0,0,0,0.22);' +
         'font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;' +
         'user-select:none;' +
       '}' +
       '#' + WIDGET_ID + ' button{' +
         'appearance:none;border:none;background:transparent;color:#fff;' +
         'font-size:12px;font-weight:700;line-height:1;cursor:pointer;' +
-        'padding:6px 8px;border-radius:999px;transition:background .15s,opacity .15s;' +
+        'padding:6px 8px;border-radius:0;transition:background .15s,opacity .15s;' +
       '}' +
-      '#' + WIDGET_ID + ' button:hover:not(:disabled){background:rgba(255,255,255,0.18);}' +
+      '#' + WIDGET_ID + ' button:hover:not(:disabled){background:#990f3d;}' +
       '#' + WIDGET_ID + ' button:disabled{opacity:0.35;cursor:default;}' +
       '#' + WIDGET_ID + ' #__tfsLabel{' +
         'min-width:44px;text-align:center;font-size:11.5px;font-weight:700;' +
-        'color:#dbeafe;padding:6px 4px;' +
+        'color:#d6d6d6;padding:6px 4px;' +
       '}' +
       '@media print{#' + WIDGET_ID + '{display:none !important;}}';
     document.head.appendChild(style);
