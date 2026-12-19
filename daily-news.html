@@ -155,8 +155,8 @@
   .imp-chk-label.zero { opacity:0.45; cursor:not-allowed; }
   .imp-chk-label.zero input[type="checkbox"] { cursor:not-allowed; }
   .imp-chk-label.zero:hover { border-color:#eae2d0; background:#fcf9f1; }
-  .imp-chk-label.checked.imp-high { background:#fee2e2; color:#b91c1c; border-color:#fca5a5; }
-  .imp-chk-label.checked.imp-high input { accent-color:#dc2626; }
+  .imp-chk-label.checked.imp-high { background:#f8e7ec; color:#990f3d; border-color:#d8a8b6; }
+  .imp-chk-label.checked.imp-high input { accent-color:#990f3d; }
   .imp-chk-label.checked.imp-mid { background:#fef3c7; color:#92400e; border-color:#fcd34d; }
   .imp-chk-label.checked.imp-mid input { accent-color:#d97706; }
   .imp-chk-label.checked.imp-low { background:#e2e8f0; color:#334155; border-color:#cbd5e1; }
@@ -216,11 +216,11 @@
     background:var(--card); border:1px solid var(--border); border-radius:12px;
     padding:14px 15px; box-shadow:0 1px 2px rgba(15,23,42,.04);
   }
-  .card.card-must { border-left:4px solid #dc2626; }
+  .card.card-must { border-left:4px solid #990f3d; }
   .card.card-low { opacity:0.86; }
   .card-top { display:flex; flex-wrap:wrap; gap:5px; align-items:center; margin-bottom:7px; }
   .badge { padding:2px 7px; border-radius:6px; font-weight:700; font-size:11px; }
-  .b-imp-must { background:#fee2e2; color:#b91c1c; border:1px solid #fecaca; }
+  .b-imp-must { background:#f8e7ec; color:#990f3d; border:1px solid #d8a8b6; }
   .b-imp-ref { background:#fef3c7; color:#92400e; border:1px solid #fde68a; }
   .b-imp-low { background:#f1f5f9; color:#64748b; border:1px solid #e2e8f0; }
   .imp-reason {
@@ -885,7 +885,7 @@ function renderSummaryView(catEntries) {
     impCounts[g] = (impCounts[g] || 0) + 1;
   }
   const impSpecs = [
-    ['🔴 상', impCounts['상'], '#dc2626'],
+    ['🔴 상', impCounts['상'], '#990f3d'],
     ['🟡 중', impCounts['중'], '#d97706'],
     ['⚪ 하', impCounts['하'], '#94a3b8'],
   ];

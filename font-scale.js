@@ -62,7 +62,7 @@
           '--news-soft:#f8fafc !important;' +
           '--remedy-accent:#990f3d !important;' +
           '--remedy-soft:#f8fafc !important;' +
-          '--quota-accent:#102a4c !important;' +
+          '--quota-accent:#2c6e7f !important;' +
           '--quota-soft:#f8fafc !important;' +
           '--cbam-accent:#0d6e4e !important;' +
           '--cbam-soft:#f8fafc !important;' +
@@ -84,12 +84,12 @@
         '}' +
         '.section-box.news-box{border-top-color:#163a5f !important;}' +
         '.section-box.remedy-box{border-top-color:#990f3d !important;}' +
-        '.section-box.quota-box{border-top-color:#102a4c !important;}' +
+        '.section-box.quota-box{border-top-color:#2c6e7f !important;}' +
         '.section-box.cbam-box{border-top-color:#0d6e4e !important;}' +
         '.section-box .section-icon{background-color:#e8f1fa !important;border:1px solid #cfe0f2 !important;}' +
         '.menu-card:hover{border-color:#163a5f !important;}' +
         '.remedy-box .menu-card:hover{border-color:#990f3d !important;}' +
-        '.quota-box .menu-card:hover{border-color:#102a4c !important;}' +
+        '.quota-box .menu-card:hover{border-color:#2c6e7f !important;}' +
         '.cbam-box .menu-card:hover{border-color:#0d6e4e !important;}' +
         /* 핵심요약 내 각 핵심내용 박스 & 제미니 요약 & 포스코 영향 & 지도 바탕: light beige */
         '.tab-summary-box,.summary-box{border-left:4px solid #163a5f !important;}' +
