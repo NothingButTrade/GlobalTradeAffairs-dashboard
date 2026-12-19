@@ -22,7 +22,7 @@
       --primary-hover: #1e40af;
       --primary-soft: #eff6ff;
       --ad-color: #2563eb;
-      --cvd-color: #102a4c;
+      --cvd-color: #7c3aed;
       --sg-color: #0d9488;
       --other-color: #d97706;
       --danger: #dc2626;
@@ -602,7 +602,7 @@
       white-space: nowrap;
     }
     .b-ad { background: #dbeafe; color: #1d4ed8; }
-    .b-cvd { background: #e4ecf4; color: #102a4c; }
+    .b-cvd { background: #ede9fe; color: #6d28d9; }
     .b-sg { background: #ccfbf1; color: #0f766e; }
     .b-ac { background: #fef3c7; color: #b45309; }
     .b-trq { background: #fce7f3; color: #be185d; }
@@ -853,7 +853,7 @@
       <div class="card">
         <div class="card-header">
           <div>
-            <h2 class="card-title">🌍 국가별 현황</h2>
+            <h2 class="card-title">🌍 국가별 규제 현황</h2>
             <p class="card-subtitle">제소국은 회색 계열, 피소국은 진한 남색 계열로 표시됩니다. 국가를 클릭하면 상대국이 반대 계열 색상으로 강조되며 하단 상세 목록이 자동 필터링됩니다.</p>
           </div>
           <div class="sub-tabs">
@@ -2142,7 +2142,7 @@
           const links = [];
           if (r.ul && r.ul.toLowerCase().startsWith('http')) {
             links.push(`<a class="ext-link" href="${esc(r.ul)}" target="_blank" rel="noopener noreferrer">🔗 원문</a>`);
-            links.push(`<a class="ai-link" href="${esc(makeGeminiUrl(r.ul, r.ac, r.nt))}" target="_blank" rel="noopener noreferrer">✨ AI 요약</a>`);
+            links.push(`<a class="ai-link" href="${esc(makeGeminiUrl(r.ul, r.ac, r.nt))}" target="_blank" rel="noopener noreferrer">✨ AI요약</a>`);
           }
           const dutyPreview = r.dr
             ? esc(r.dr)
@@ -2431,7 +2431,7 @@
               <td style="max-width:130px; word-break:break-word; font-size:12px;">${dutyPreview}</td>
               <td class="notice-title-cell">
                 <div>${esc(titleShort || '-')}</div>
-                ${hasUrl ? `<div style="margin-top:4px;display:flex;gap:4px;flex-wrap:wrap;"><a class="ext-link" href="${esc(r.ul)}" target="_blank" rel="noopener noreferrer">🔗 원문</a><a class="ai-link" href="${esc(makeGeminiUrl(r.ul, r.ac, r.nt))}" target="_blank" rel="noopener noreferrer">✨ AI 요약</a></div>` : ''}
+                ${hasUrl ? `<div style="margin-top:4px;display:flex;gap:4px;flex-wrap:wrap;"><a class="ext-link" href="${esc(r.ul)}" target="_blank" rel="noopener noreferrer">🔗 원문</a><a class="ai-link" href="${esc(makeGeminiUrl(r.ul, r.ac, r.nt))}" target="_blank" rel="noopener noreferrer">✨ AI요약</a></div>` : ''}
               </td>
               <td><button class="btn btn-sm" onclick="openNoticeModal(${globalIdx})">상세</button></td>
             </tr>
@@ -2462,7 +2462,7 @@
       document.getElementById('modalTitle').textContent = `[${r.rt}] ${r.rc} → ${r.tc} (${r.cn || r.pk})`;
       const hasUrl = r.ul && r.ul.toLowerCase().startsWith('http');
       const linkHtml = hasUrl
-        ? `<a class="ext-link" href="${esc(r.ul)}" target="_blank" rel="noopener noreferrer">🔗 최신 공고 원문</a> <a class="ai-link" href="${esc(makeGeminiUrl(r.ul, r.ac, r.nt))}" target="_blank" rel="noopener noreferrer">✨ AI 요약</a>`
+        ? `<a class="ext-link" href="${esc(r.ul)}" target="_blank" rel="noopener noreferrer">🔗 최신 공고 원문</a> <a class="ai-link" href="${esc(makeGeminiUrl(r.ul, r.ac, r.nt))}" target="_blank" rel="noopener noreferrer">✨ Gemini AI 개조식 요약</a>`
         : '-';
 
       const fields = [
@@ -2543,7 +2543,7 @@
       document.getElementById('modalTitle').textContent = `[공고 상세] ${r.rc} → ${r.tc} (${r.rt})`;
       const hasUrl = r.ul && r.ul.toLowerCase().startsWith('http');
       const linkHtml = hasUrl
-        ? `<a class="ext-link" href="${esc(r.ul)}" target="_blank" rel="noopener noreferrer">🔗 공고 원문 열기</a> <a class="ai-link" href="${esc(makeGeminiUrl(r.ul, r.ac, r.nt))}" target="_blank" rel="noopener noreferrer">✨ AI 요약</a>`
+        ? `<a class="ext-link" href="${esc(r.ul)}" target="_blank" rel="noopener noreferrer">🔗 공고 원문 열기</a> <a class="ai-link" href="${esc(makeGeminiUrl(r.ul, r.ac, r.nt))}" target="_blank" rel="noopener noreferrer">✨ Gemini AI 개조식 요약</a>`
         : '-';
 
       const fields = [
