@@ -639,7 +639,7 @@
           `<span class="pill">기준일: ${a.fileDate}</span>` +
           `<span class="pill">${a.countryCount}개국 · 사건 ${Number(a.totalCases).toLocaleString()}건</span>` +
           `<span class="pill">공고 ${Number(a.totalNotices).toLocaleString()}건</span>` +
-          `<span class="pill">🇰🇷 한국 피조사 ${Number(a.koreaTargetCases).toLocaleString()}건</span>`;
+          `<span class="pill"><span class="ico-kr-flag" aria-hidden="true"></span>한국 피조사 ${Number(a.koreaTargetCases).toLocaleString()}건</span>`;
         heroParts.push(`조사기관 기준: ${a.fileDate}`);
       }
 

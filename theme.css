@@ -37,6 +37,7 @@
   --quota-accent: #134e4a;
   --quota-soft: #e6f2f1;
   --cbam-accent: #0d6e4e;
+  --cbam-line: #10b981;
   --cbam-soft: #e6f4ee;
   --ops-accent: #38bdf8;
   --ops-soft: #e8eff6;
@@ -245,7 +246,7 @@ body[data-section="hub"] header.hero { --header-accent: #1e4a73; }
 body[data-section="news"] header.topbar { --header-accent: #3b82f6; }
 body[data-section="remedy"] header.topbar { --header-accent: #990f3d; }
 body[data-section="quota"] header.hero { --header-accent: #0f766e; }
-body[data-section="cbam"] header.hero { --header-accent: #10b981; }
+body[data-section="cbam"] header.hero { --header-accent: var(--cbam-line); }
 body[data-section="ops"] header.hero { --header-accent: #38bdf8; }
 
 /* ---------- Phase 3: Unified Sticky Policy & Header Action Buttons ---------- */
@@ -320,7 +321,7 @@ header.hero .btn-back:hover {
 .section-box.news-box { border-top-color: var(--news-accent); }
 .section-box.remedy-box { border-top-color: var(--remedy-accent); }
 .section-box.quota-box { border-top-color: var(--quota-accent); }
-.section-box.cbam-box { border-top-color: var(--cbam-accent); }
+.section-box.cbam-box { border-top-color: var(--cbam-line); }
 
 .news-box .section-icon { background: var(--news-soft); border: 1px solid #cfe0f2; }
 .remedy-box .section-icon { background: var(--remedy-soft); border: 1px solid #ebd0d8; }
@@ -330,7 +331,7 @@ header.hero .btn-back:hover {
 .news-box .menu-card:hover { border-color: var(--news-accent); }
 .remedy-box .menu-card:hover { border-color: var(--remedy-accent); }
 .quota-box .menu-card:hover { border-color: var(--quota-accent); }
-.cbam-box .menu-card:hover { border-color: var(--cbam-accent); }
+.cbam-box .menu-card:hover { border-color: var(--cbam-line); }
 
 /* Semantic Status Pills (사용 가능 / 준비 중 / 경고·소진완료 명확히 분리) */
 .pill-status-ok {
@@ -630,4 +631,34 @@ div[style*="background: #fffbeb"] {
   body[data-page="uk-cbam.html"] .hero-controls {
     width: 100%;
   }
+}
+
+/* ---------- Unified Taegeukgi (South Korea Flag) Icon — Windows/Mobile 동일 렌더링 ---------- */
+.ico-kr-flag {
+  display: inline-block;
+  width: 18px;
+  height: 12px;
+  vertical-align: -1.5px;
+  margin-right: 5px;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.16);
+  background-color: #ffffff;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  background-image: url("data:image/png;base64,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");
+  flex-shrink: 0;
+}
+.card-title .ico-kr-flag {
+  width: 21px;
+  height: 14px;
+  vertical-align: -2px;
+  margin-right: 6px;
+}
+.badge .ico-kr-flag,
+.pill .ico-kr-flag {
+  width: 16px;
+  height: 11px;
+  vertical-align: -1px;
+  margin-right: 4px;
 }

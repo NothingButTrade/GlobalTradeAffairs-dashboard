@@ -824,7 +824,7 @@
             <button class="pill-btn" data-type="SG">SG (세이프가드)</button>
             <button class="pill-btn" data-type="AC">AC (우회방지)</button>
             <button class="pill-btn" data-type="TRQ">TRQ</button>
-            <button class="pill-btn kr-toggle" id="caseKrToggle" onclick="toggleCaseKr()">🇰🇷 한국 피조사</button>
+            <button class="pill-btn kr-toggle" id="caseKrToggle" onclick="toggleCaseKr()"><span class="ico-kr-flag" aria-hidden="true"></span>한국 피조사</button>
           </div>
         </div>
 
@@ -986,7 +986,7 @@
             <button class="pill-btn" data-status="일몰재심 조사중">일몰재심 조사중</button>
             <button class="pill-btn" data-status="연례재심 조사중">연례재심 조사중</button>
             <button class="pill-btn" data-status="규제종결">규제종결</button>
-            <button class="pill-btn kr-toggle" id="noticeKrToggle" onclick="toggleNoticeKr()">🇰🇷 한국 피조사</button>
+            <button class="pill-btn kr-toggle" id="noticeKrToggle" onclick="toggleNoticeKr()"><span class="ico-kr-flag" aria-hidden="true"></span>한국 피조사</button>
           </div>
         </div>
 
@@ -1431,7 +1431,7 @@
           <div class="kpi-sub">종료·철회·미부과</div>
         </div>
         <div class="kpi-card c-red">
-          <div class="kpi-label">🇰🇷 한국 피조사</div>
+          <div class="kpi-label"><span class="ico-kr-flag" aria-hidden="true"></span>한국 피조사</div>
           <div class="kpi-value">${krCount.toLocaleString()}</div>
           <div class="kpi-sub">현재 필터 내 한국 대상</div>
         </div>
@@ -2091,7 +2091,7 @@
     function renderCaseChips() {
       const chips = [];
       if (caseState.regType !== 'ALL') chips.push({ label: `규제: ${caseState.regType}`, clear: () => { caseState.regType = 'ALL'; document.querySelectorAll('#caseTypePills .pill-btn[data-type]').forEach(b => b.classList.toggle('active', b.dataset.type === 'ALL')); applyCaseFilters(); } });
-      if (caseState.krOnly) chips.push({ label: '🇰🇷 한국 피조사', clear: () => { caseState.krOnly = false; document.getElementById('caseKrToggle').classList.remove('active'); applyCaseFilters(); } });
+      if (caseState.krOnly) chips.push({ label: '한국 피조사', krFlag: true, clear: () => { caseState.krOnly = false; document.getElementById('caseKrToggle').classList.remove('active'); applyCaseFilters(); } });
       if (caseState.reporting) chips.push({ label: `조사국: ${caseState.reporting}`, clear: () => { caseState.reporting = ''; document.getElementById('cReporting').value = ''; applyCaseFilters(); } });
       if (caseState.target) chips.push({ label: `피조사국: ${caseState.target}`, clear: () => { caseState.target = ''; document.getElementById('cTarget').value = ''; applyCaseFilters(); } });
       if (caseState.category) chips.push({ label: `품목: ${shortCat(caseState.category)}`, clear: () => { caseState.category = ''; document.getElementById('cCategory').value = ''; applyCaseFilters(); } });
@@ -2108,7 +2108,7 @@
       chips.forEach(ch => {
         const span = document.createElement('span');
         span.className = 'chip';
-        span.innerHTML = `${esc(ch.label)} <button type="button" title="해제">×</button>`;
+        span.innerHTML = `${ch.krFlag ? '<span class="ico-kr-flag" aria-hidden="true"></span>' : ''}${esc(ch.label)} <button type="button" title="해제">×</button>`;
         span.querySelector('button').onclick = ch.clear;
         el.appendChild(span);
       });
@@ -2150,7 +2150,7 @@
         tbody.innerHTML = pageRows.map((r, idx) => {
           const globalIdx = start + idx;
           const targetHtml = r.kr
-            ? `<span class="badge b-kr">🇰🇷 ${esc(r.tc)}</span>`
+            ? `<span class="badge b-kr"><span class="ico-kr-flag" aria-hidden="true"></span>${esc(r.tc)}</span>`
             : esc(r.tc || '-');
           const links = [];
           if (r.ul && r.ul.toLowerCase().startsWith('http')) {
@@ -2322,7 +2322,7 @@
           <div class="kpi-sub">진행중인 조사</div>
         </div>
         <div class="kpi-card c-red">
-          <div class="kpi-label">🇰🇷 한국 피조사 공고</div>
+          <div class="kpi-label"><span class="ico-kr-flag" aria-hidden="true"></span>한국 피조사 공고</div>
           <div class="kpi-value">${krCnt.toLocaleString()}</div>
           <div class="kpi-sub">한국 대상 공고</div>
         </div>
@@ -2379,7 +2379,7 @@
       const chips = [];
       if (noticeState.regType !== 'ALL') chips.push({ label: `규제: ${noticeState.regType}`, clear: () => { noticeState.regType = 'ALL'; document.querySelectorAll('#noticeTypePills .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.type === 'ALL')); applyNoticeFilters(); } });
       if (noticeState.status !== 'ALL') chips.push({ label: `상태: ${noticeState.status}`, clear: () => { noticeState.status = 'ALL'; document.querySelectorAll('#noticeStatusPills .pill-btn[data-status]').forEach(b => b.classList.toggle('active', b.dataset.status === 'ALL')); applyNoticeFilters(); } });
-      if (noticeState.krOnly) chips.push({ label: '🇰🇷 한국 피조사', clear: () => { noticeState.krOnly = false; document.getElementById('noticeKrToggle').classList.remove('active'); applyNoticeFilters(); } });
+      if (noticeState.krOnly) chips.push({ label: '한국 피조사', krFlag: true, clear: () => { noticeState.krOnly = false; document.getElementById('noticeKrToggle').classList.remove('active'); applyNoticeFilters(); } });
       if (noticeState.reporting) chips.push({ label: `조사국: ${noticeState.reporting}`, clear: () => { noticeState.reporting = ''; document.getElementById('nReporting').value = ''; applyNoticeFilters(); } });
       if (noticeState.target) chips.push({ label: `피조사국: ${noticeState.target}`, clear: () => { noticeState.target = ''; document.getElementById('nTarget').value = ''; applyNoticeFilters(); } });
       if (noticeState.category) chips.push({ label: `품목: ${shortCat(noticeState.category)}`, clear: () => { noticeState.category = ''; document.getElementById('nCategory').value = ''; applyNoticeFilters(); } });
@@ -2421,7 +2421,7 @@
       } else {
         tbody.innerHTML = pageRows.map((r, idx) => {
           const globalIdx = start + idx;
-          const targetHtml = r.kr ? `<span class="badge b-kr">🇰🇷 ${esc(r.tc)}</span>` : esc(r.tc || '-');
+          const targetHtml = r.kr ? `<span class="badge b-kr"><span class="ico-kr-flag" aria-hidden="true"></span>${esc(r.tc)}</span>` : esc(r.tc || '-');
           const hasUrl = r.ul && r.ul.toLowerCase().startsWith('http');
           const titleShort = r.nt.length > 68 ? r.nt.slice(0, 68) + '…' : r.nt;
           const dutyPreview = r.dr

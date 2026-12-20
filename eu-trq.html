@@ -724,7 +724,7 @@
         <div class="kpi-sub" id="kpiWarningSub">-</div>
       </div>
       <div class="kpi-card kpi-indigo clickable" onclick="switchTab('korea')">
-        <div class="kpi-label"><span>🇰🇷 한국 최고 소진</span><span>경과 보기 →</span></div>
+        <div class="kpi-label"><span><span class="ico-kr-flag" aria-hidden="true"></span>한국 최고 소진</span><span>경과 보기 →</span></div>
         <div class="kpi-value" id="kpiKoreaMax" style="color:var(--sem-korea, #990f3d)">-</div>
         <div class="kpi-sub" id="kpiKoreaSub">-</div>
       </div>
@@ -742,7 +742,7 @@
         🔴 소진완료, 임박 현황 <span class="tab-badge" id="tabBadgeExhausted">0</span>
       </button>
       <button class="tab-btn" data-tab="korea" onclick="switchTab('korea')">
-        🇰🇷 한국 쿼터 소진 현황
+        <span class="ico-kr-flag" aria-hidden="true"></span>한국 쿼터 소진 현황
       </button>
       <button class="tab-btn" data-tab="posco" onclick="switchTab('posco')">
         🏭 해외생산법인 국가 쿼터 소진
@@ -783,7 +783,7 @@
           <button class="chip active" data-st="all" onclick="setOvStatus('all', this)">전체</button>
           <button class="chip" data-st="exhausted" onclick="setOvStatus('exhausted', this)">🔴 소진완료만</button>
           <button class="chip" data-st="risk" onclick="setOvStatus('risk', this)">🟠 가소진·임박</button>
-          <button class="chip" data-st="korea" onclick="setOvStatus('korea', this)">🇰🇷 한국만</button>
+          <button class="chip" data-st="korea" onclick="setOvStatus('korea', this)"><span class="ico-kr-flag" aria-hidden="true"></span>한국만</button>
         </div>
         <div class="table-scroll-hint">← 좌우로 스크롤하여 전체 열 확인 (품명·국가 고정) →</div>
         <div class="table-wrap sticky-2col">
@@ -984,7 +984,7 @@
       <div class="card">
         <div class="card-header">
           <div>
-            <h2 class="card-title">🇰🇷 한국(Korea) 품목별 쿼터 소진 경과 추이</h2>
+            <h2 class="card-title"><span class="ico-kr-flag" aria-hidden="true"></span>한국(Korea) 품목별 쿼터 소진 경과 추이</h2>
             <p class="card-desc">해당 분기 내 주간 크롤링 스냅샷 기준 소진율(해당분기+이월 기준, %) 변화 · 회색 점선은 분기 경과일 기준 균등 소진선입니다.</p>
           </div>
           <div class="filter-bar" style="margin:0">
@@ -1388,7 +1388,7 @@
           r.status === 'warning' ? 'row-warning' : '',
           r.country.toLowerCase() === 'korea' ? 'row-korea' : ''
         ].join(' ');
-        const countryDisp = r.country.toLowerCase() === 'korea' ? '🇰🇷 Korea' : r.country;
+        const countryDisp = r.country.toLowerCase() === 'korea' ? '<span class="ico-kr-flag" aria-hidden="true"></span>Korea' : r.country;
         return `<tr class="${rowCls}">
           <td><strong>${r.product_label}</strong></td>
           <td>${countryDisp}</td>
@@ -1429,7 +1429,7 @@
 
       const countries = [...new Set(rows.map(r => r.country))].sort((a, b) => a.localeCompare(b));
       cSel.innerHTML = '<option value="">전체 국가</option>' +
-        countries.map(c => `<option value="${c}">${c === 'Korea' ? '🇰🇷 Korea' : c}</option>`).join('');
+        countries.map(c => `<option value="${c}">${c === 'Korea' ? 'Korea (한국)' : c}</option>`).join('');
       cSel.value = prevC || 'Korea';
 
       const prods = [...new Map(rows.map(r => [r.product_code, r])).values()].sort((a, b) => a.sort_idx - b.sort_idx);
@@ -1446,7 +1446,7 @@
       wrap.innerHTML = '<span style="font-size:12px;font-weight:700;color:var(--light);margin-right:4px">주요 국가 빠른 선택:</span>' +
         QUICK_COUNTRIES.map(c => {
           const act = curC === c ? 'active' : '';
-          const label = c === 'Korea' ? '🇰🇷 Korea' : c === 'FTA Quota – Other countries' ? 'FTA 기타국' : c;
+          const label = c === 'Korea' ? '<span class="ico-kr-flag" aria-hidden="true"></span>Korea' : c === 'FTA Quota – Other countries' ? 'FTA 기타국' : c;
           return `<button class="chip ${act}" onclick="pickQuickCountry('${c.replace(/'/g, "\\'")}')">${label}</button>`;
         }).join('');
     }
@@ -1653,7 +1653,7 @@
         const rowCls = r.status === 'exhausted' ? 'row-exhausted' : r.status === 'effective' ? 'row-effective' : r.status === 'warning' ? 'row-warning' : '';
         return `<tr class="${rowCls}">
           <td><strong>${r.product_label}</strong></td>
-          <td>${r.country === 'Korea' ? '🇰🇷 Korea' : r.country}</td>
+          <td>${r.country === 'Korea' ? '<span class="ico-kr-flag" aria-hidden="true"></span>Korea' : r.country}</td>
           <td class="center">${r.order_no}</td>
           <td class="center">${statusBadge(r.status)}</td>
           <td class="num">${fmtNum(r.initial)}</td>
@@ -1756,7 +1756,7 @@
         const rowCls = r.status === 'exhausted' ? 'row-exhausted' : r.status === 'effective' ? 'row-effective' : 'row-warning';
         return `<tr class="${rowCls}">
           <td><strong>${r.product_label}</strong></td>
-          <td>${r.country.toLowerCase() === 'korea' ? '🇰🇷 Korea' : r.country}</td>
+          <td>${r.country.toLowerCase() === 'korea' ? '<span class="ico-kr-flag" aria-hidden="true"></span>Korea' : r.country}</td>
           <td class="center">${statusBadge(r.status)}</td>
           <td class="num">${fmtNum(r.initial)}</td>
           <td class="num">${fmtNum(r.carryover)}</td>

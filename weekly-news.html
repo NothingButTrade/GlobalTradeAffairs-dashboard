@@ -874,7 +874,6 @@ const COUNTRY_FLAG_ICONS = {
   '태국': './th-flag-icon.png',
 };
 const COUNTRY_FLAG_EMOJI = {
-  '한국': '🇰🇷', '대한민국': '🇰🇷',
   '미국': '🇺🇸', '브라질': '🇧🇷', '태국': '🇹🇭',
   'EU': '🇪🇺', '유럽연합': '🇪🇺', '유럽': '🇪🇺',
   '영국': '🇬🇧', '중국': '🇨🇳', '일본': '🇯🇵', '대만': '🇹🇼',
@@ -889,6 +888,9 @@ const COUNTRY_FLAG_EMOJI = {
 };
 function formatCountryDividerHtml(country) {
   const c = String(country || '').trim();
+  if (c === '한국' || c === '대한민국') {
+    return `<span class="ico-kr-flag" aria-hidden="true"></span>${esc(c)}`;
+  }
   const iconPath = COUNTRY_FLAG_ICONS[c];
   if (iconPath) {
     return `<img src="${iconPath}" alt="${esc(c)}" width="18" height="12" style="display:inline-block;vertical-align:middle;width:18px;height:12px;border-radius:2px;margin-right:6px;border:0;">${esc(c)}`;

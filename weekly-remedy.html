@@ -228,7 +228,7 @@
       <span class="ctrl-lbl">품목/대상</span>
       <button class="pill active" id="btnAllProd" onclick="setScopeFilter('ALL')">전체 품목</button>
       <button class="pill" id="btnSteelOnly" onclick="setScopeFilter('STEEL')">🔩 철강 품목만</button>
-      <button class="pill kr-toggle" id="btnKrOnly" onclick="toggleKrOnly()">🇰🇷 한국 피조사</button>
+      <button class="pill kr-toggle" id="btnKrOnly" onclick="toggleKrOnly()"><span class="ico-kr-flag" aria-hidden="true"></span>한국 피조사</button>
       <input class="search-input" id="searchInput" type="search" placeholder="품목명, 피조사국, 사건번호(Case#), 공고문 검색..." oninput="render()" />
     </div>
     <div class="ctrl-row" id="eventPills"></div>
@@ -306,7 +306,7 @@ function renderKpi() {
     <div class="kpi k-init"><div class="lbl">조사개시</div><div class="num">${initC}건</div></div>
     <div class="kpi k-prov"><div class="lbl">잠정조치</div><div class="num">${provC}건</div></div>
     <div class="kpi k-final"><div class="lbl">최종판정</div><div class="num">${finalC}건</div></div>
-    <div class="kpi k-kr"><div class="lbl">🇰🇷 한국 피조사</div><div class="num">${krC}건</div></div>
+    <div class="kpi k-kr"><div class="lbl"><span class="ico-kr-flag" aria-hidden="true"></span>한국 피조사</div><div class="num">${krC}건</div></div>
   `;
 }
 
@@ -445,7 +445,7 @@ function render() {
           <span class="badge ${evCls}">${esc(x.event)}</span>
           <span class="badge b-country">${esc(x.country)}</span>
           ${x.is_steel ? '<span class="badge b-steel">🔩 철강</span>' : ''}
-          ${x.is_korea_target ? '<span class="badge b-kr">🇰🇷 한국 피조사</span>' : ''}
+          ${x.is_korea_target ? '<span class="badge b-kr"><span class="ico-kr-flag" aria-hidden="true"></span>한국 피조사</span>' : ''}
           ${x.reg_type ? `<span class="badge ${rtCls}">${esc(x.reg_type)}</span>` : ''}
           ${x.stage ? `<span class="badge b-meta">${esc(x.stage)}</span>` : ''}
           <span class="badge b-meta">📅 ${esc(x.date)}</span>
