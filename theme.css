@@ -1,0 +1,409 @@
+/* ==========================================================================
+   글로벌 통상규제 통합 대시보드 - 공통 디자인 시스템 (theme.css)
+   - 전 페이지 단일 딥 네이비 헤더 + 도메인 포인트 라인
+   - 현상태 타이포그래피(Playfair Display + Noto Serif KR) 유지 + 숫자 정렬 보강
+   - 도메인(섹션) 색상과 시맨틱(상태) 색상 분리
+   ========================================================================== */
+
+:root {
+  /* 1. Brand & Base */
+  --ft-font-serif: "Playfair Display", "Noto Serif KR", Georgia, "Batang", serif;
+  --brand-navy-deep: #0d2137;
+  --brand-navy: #163a5f;
+  --brand-navy-mid: #1e4a73;
+  --brand-navy-soft: #e8eff6;
+  --header-bg: linear-gradient(135deg, #0d2137 0%, #163a5f 60%, #1e4a73 100%);
+
+  /* Legacy variable compatibility (harmonized palette) */
+  --primary: #163a5f;
+  --primary-dark: #102a4c;
+  --primary-light: #1e4a73;
+  --primary-soft: #e8eff6;
+  --accent: #163a5f;
+  --blue: #163a5f;
+  --navy: #102a4c;
+  --emerald: #0d6e4e;
+  --emerald-soft: #e6f4ee;
+  --teal: #134e4a;
+  --teal-soft: #e6f2f1;
+  --danger: #990f3d;
+  --red: #990f3d;
+
+  /* 2. Domain / Section Accents (4대 영역 + 관제) */
+  --news-accent: #163a5f;
+  --news-soft: #e8eff6;
+  --remedy-accent: #990f3d;
+  --remedy-soft: #f8e7ec;
+  --quota-accent: #134e4a;
+  --quota-soft: #e6f2f1;
+  --cbam-accent: #0d6e4e;
+  --cbam-soft: #e6f4ee;
+  --ops-accent: #38bdf8;
+  --ops-soft: #e8eff6;
+
+  /* 3. Semantic Status Colors */
+  --status-ok: #0d6e4e;
+  --status-ok-bg: #e6f4ee;
+  --status-ok-border: #b7e4d1;
+  --status-warn: #92400e;
+  --status-warn-bg: #fef3c7;
+  --status-warn-border: #fde68a;
+  --status-danger: #990f3d;
+  --status-danger-bg: #f8e7ec;
+  --status-danger-border: #d8a8b6;
+  --status-neutral: #334155;
+  --status-neutral-bg: #e2e8f0;
+  --status-neutral-border: #cbd5e1;
+}
+
+/* ---------- Typography (현상태 세리프 폰트 유지 + 숫자/한글 가독성 보강) ---------- */
+html,
+body,
+body *:not(code):not(pre):not(kbd):not(samp) {
+  font-family: var(--ft-font-serif);
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+}
+
+code,
+pre,
+kbd,
+samp {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+h1, h2, h3, h4,
+.hero h1,
+.section-title h2,
+.card-info h3 {
+  letter-spacing: -0.02em;
+}
+
+h1, h2, h3, h4,
+.kpi-label,
+.kpi .lbl,
+.tab-btn,
+.main-tab-btn,
+.nav-btn,
+.home-btn,
+.nav-switch-btn,
+.nav-link-btn,
+.btn-back,
+.pill,
+.badge {
+  word-break: keep-all;
+}
+
+table,
+td,
+th,
+.hero-meta,
+.card-meta,
+.kpi-value,
+.kpi-val,
+.kpi .num,
+.stat-value,
+.pill,
+.badge {
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "lnum" 1, "tnum" 1;
+}
+
+/* ---------- Unified Deep Navy Header Across All Pages ---------- */
+header.hero,
+header.topbar {
+  background: var(--header-bg);
+  color: #ffffff;
+}
+
+header.hero {
+  border-bottom: 3px solid var(--header-accent, #1e4a73);
+}
+
+header.topbar {
+  border-bottom: 3px solid var(--header-accent, #1e4a73);
+}
+
+/* 뉴스 페이지(daily-news, weekly-news)처럼 header.topbar 내부에 흰색 탭/모드바가 있는 경우 */
+header.topbar:has(.main-tabs-inner),
+header.topbar:has(.mode-bar) {
+  border-bottom: none;
+}
+
+header.topbar:has(.main-tabs-inner) .topbar-inner,
+header.topbar:has(.mode-bar) .topbar-inner {
+  border-bottom: 3px solid var(--header-accent, #3b82f6);
+}
+
+body[data-section="hub"] header.hero { --header-accent: #1e4a73; }
+body[data-section="news"] header.topbar { --header-accent: #3b82f6; }
+body[data-section="remedy"] header.topbar { --header-accent: #990f3d; }
+body[data-section="quota"] header.hero { --header-accent: #0f766e; }
+body[data-section="cbam"] header.hero { --header-accent: #10b981; }
+body[data-section="ops"] header.hero { --header-accent: #38bdf8; }
+
+/* ---------- Phase 3: Unified Sticky Policy & Header Action Buttons ---------- */
+/* 글로벌 바(#__tradeGlobalBar, 42px)만 상단 고정하고 각 페이지 헤더는 자연 스크롤로 통일 */
+body.__has-global-bar header.topbar {
+  position: relative;
+  top: auto;
+  z-index: 30;
+}
+
+/* 일간 뉴스의 2차 sticky 바(cat-strip)를 글로벌 바 높이에 동적 밀착 */
+body.__has-global-bar .cat-strip {
+  top: var(--gnav-h, 42px);
+}
+
+/* 글로벌 바에 표준 '🏠 홈'이 있으므로 페이지 헤더 내 중복 홈 버튼 숨김 */
+body.__has-global-bar header.topbar a[href="./index.html"],
+body.__has-global-bar header.topbar a[href="./pwa_app/index.html"],
+body.__has-global-bar header.hero a[href="./index.html"] {
+  display: none !important;
+}
+
+/* 페이지 헤더 내 섹션 전환/보조 버튼 단일 스타일 통일 (7종 버튼 규격 일원화) */
+header.topbar .excel-open-btn,
+header.topbar .nav-switch-btn,
+header.topbar .nav-link-btn,
+header.topbar a[href$=".html"],
+header.hero .home-btn,
+header.hero .nav-btn,
+header.hero .btn-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 6px 12px !important;
+  border-radius: 9px !important;
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  color: #ffffff !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+  white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+header.topbar .excel-open-btn:hover,
+header.topbar .nav-switch-btn:hover,
+header.topbar .nav-link-btn:hover,
+header.topbar a[href$=".html"]:hover,
+header.hero .home-btn:hover,
+header.hero .nav-btn:hover,
+header.hero .btn-back:hover {
+  background: rgba(255, 255, 255, 0.24) !important;
+  border-color: rgba(255, 255, 255, 0.36) !important;
+}
+
+/* 주간 조사기관 공고 타일 보기 토글을 일간/주간 뉴스 타일 토글과 동일 외형으로 통일 */
+.tile-switch-wrap {
+  padding: 7px 12px;
+  border-radius: 10px;
+  border-color: #cbd5e1;
+  font-size: 12.5px;
+  color: var(--brand-navy);
+}
+.tile-switch-wrap:hover {
+  border-color: var(--brand-navy);
+  background: #f8fafc;
+}
+
+/* ---------- Hub (index.html) Section Boxes, Icons, Hover & Semantic Badges ---------- */
+.section-box.news-box { border-top-color: var(--news-accent); }
+.section-box.remedy-box { border-top-color: var(--remedy-accent); }
+.section-box.quota-box { border-top-color: var(--quota-accent); }
+.section-box.cbam-box { border-top-color: var(--cbam-accent); }
+
+.news-box .section-icon { background: var(--news-soft); border: 1px solid #cfe0f2; }
+.remedy-box .section-icon { background: var(--remedy-soft); border: 1px solid #ebd0d8; }
+.quota-box .section-icon { background: var(--quota-soft); border: 1px solid #c5e2df; }
+.cbam-box .section-icon { background: var(--cbam-soft); border: 1px solid #c5e6d8; }
+
+.news-box .menu-card:hover { border-color: var(--news-accent); }
+.remedy-box .menu-card:hover { border-color: var(--remedy-accent); }
+.quota-box .menu-card:hover { border-color: var(--quota-accent); }
+.cbam-box .menu-card:hover { border-color: var(--cbam-accent); }
+
+/* Semantic Status Pills (사용 가능 / 준비 중 / 경고·소진완료 명확히 분리) */
+.pill-status-ok {
+  background: var(--status-ok-bg);
+  color: var(--status-ok);
+  border: 1px solid var(--status-ok-border);
+}
+.pill-status-wip {
+  background: var(--status-warn-bg);
+  color: var(--status-warn);
+  border: 1px solid var(--status-warn-border);
+}
+.pill-status-alert {
+  background: var(--status-danger-bg);
+  color: var(--status-danger);
+  border: 1px solid var(--status-danger-border);
+}
+
+/* Domain & Data Pills (기존 클래스 의미 정상화) */
+.pill-blue { background: var(--news-soft); color: var(--news-accent); }
+.pill-teal { background: var(--quota-soft); color: var(--quota-accent); }
+.pill-indigo { background: #e2ebf4; color: #102a4c; }
+.pill-emerald { background: var(--cbam-soft); color: var(--cbam-accent); }
+.pill-amber { background: var(--status-warn-bg); color: var(--status-warn); }
+.pill-remedy { background: var(--remedy-soft); color: var(--remedy-accent); }
+.badge-region-DE { background: #e2ebf4; color: #102a4c; }
+
+/* ---------- Editorial Summary & AI Boxes (기존 라이트 베이지 톤 보존) ---------- */
+.tab-summary-box,
+.summary-box {
+  border-left: 4px solid var(--brand-navy);
+}
+
+.card.card-must {
+  border-left-color: var(--status-danger);
+}
+
+.group-divider,
+.edition-banner,
+.publish-box {
+  border-left-color: var(--brand-navy);
+}
+
+.tab-summary-item,
+.summary-box .summary-item {
+  background: #faf3eb;
+  border: 1px solid #e5d8c8;
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.ai-sum-box,
+.ai-summary-box,
+div[style*="background:#f8fbff"],
+div[style*="background: #f8fbff"] {
+  background: #faf3eb !important;
+  border-color: #e5d8c8 !important;
+  border-left: 3.5px solid var(--brand-navy) !important;
+}
+
+.ai-sum-head,
+.ai-summary-head {
+  color: var(--brand-navy);
+}
+
+.ai-impact-box,
+.ai-impact-line,
+div[style*="background:#fffbeb"],
+div[style*="background: #fffbeb"] {
+  background: #f7ede2 !important;
+  border-color: #dfd0c0 !important;
+  color: #4a2e19 !important;
+}
+
+/* ---------- News Filter Bars & Tabs ---------- */
+.imp-bar,
+.kw-group-row,
+.hier-filter-box {
+  background: #f3f8fe;
+  border-color: #d4e4f7;
+}
+
+.kw-group-label {
+  background: #e5f0fc;
+  color: var(--brand-navy);
+}
+
+.main-tabs:has(.main-tabs-inner) {
+  background-color: #ffffff;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.main-tabs:has(.main-tabs-inner) .main-tab-btn {
+  color: #475569;
+  background: transparent;
+}
+
+.main-tabs:has(.main-tabs-inner) .main-tab-btn.active {
+  color: var(--brand-navy);
+  background: #f8fafc;
+  border-bottom-color: var(--remedy-accent);
+}
+
+.main-tabs:has(.main-tabs-inner) .main-tab-btn.active .t-cnt {
+  background: var(--brand-navy);
+  color: #ffffff;
+}
+
+.mode-bar .mode-btn.active {
+  color: var(--brand-navy);
+  background: #f8fafc;
+  border-bottom-color: var(--remedy-accent);
+}
+
+.mode-bar .mode-btn.active .mode-badge {
+  background: var(--brand-navy);
+  color: #ffffff;
+}
+
+/* Filter keyword pills */
+.kw-panel .pill,
+.cat-strip .pill,
+.tab-filter-row .pill,
+.controls .pill {
+  background: #f1f5f9;
+  border-color: #d1d5db;
+  color: #1f2937;
+}
+
+.kw-panel .pill:hover,
+.cat-strip .pill:hover,
+.tab-filter-row .pill:hover,
+.controls .pill:hover {
+  background: #e5e7eb;
+  border-color: var(--brand-navy);
+  color: var(--brand-navy);
+}
+
+.kw-panel .pill.zero,
+.kw-panel .pill:disabled,
+.tab-filter-row .pill.zero,
+.controls .pill.zero {
+  background: #f3f4f6;
+  border-color: #e5e7eb;
+  color: #9ca3af;
+}
+
+/* Active filter states */
+.pill.active,
+.tab-btn.active,
+.chip.active,
+.pill-btn.active,
+.filter-btn.active,
+.filter-toggle.open {
+  background-color: var(--brand-navy);
+  border-color: var(--brand-navy);
+  color: #ffffff;
+}
+
+.controls .pill.kr-toggle,
+.pill-btn.kr-toggle {
+  background: var(--status-danger-bg);
+  border-color: var(--status-danger-border);
+  color: var(--status-danger);
+}
+
+.controls .pill.kr-toggle.active,
+.pill-btn.kr-toggle.active,
+.pill-btn.active.s-inv,
+.chip.active-red {
+  background-color: var(--status-danger);
+  border-color: var(--status-danger);
+  color: #ffffff;
+}
+
+.pill-btn.active.s-mea {
+  background-color: var(--primary-dark);
+  border-color: var(--primary-dark);
+  color: #ffffff;
+}

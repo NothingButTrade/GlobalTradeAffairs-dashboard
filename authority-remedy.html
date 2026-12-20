@@ -768,19 +768,20 @@
       font-weight: 600;
     }
   </style>
+  <link rel="stylesheet" href="./theme.css" />
 </head>
-<body>
+<body data-section="remedy" data-page="authority-remedy.html">
   <header class="topbar">
     <div class="brand">
       <div class="brand-icon">🏛️</div>
       <div>
         <h1>조사기관 무역구제 현황</h1>
-        <p>주요 21개국 철강 무역구제 사건·공고·관세율 현황 (WTO 규제현황 매칭)</p>
+        <p>주요 21개국 철강 무역구제 사건·공고·관세율 현황 (WTO 구제현황 매칭)</p>
       </div>
     </div>
 
     <div class="top-right">
-      <a class="nav-link-btn" href="./index.html" title="통합 포탈 초화면으로 이동">🏠 홈</a>
+      <a class="nav-link-btn" href="./index.html" title="통합 포털 초기 화면으로 이동">🏠 홈</a>
       <a class="nav-link-btn" href="./wto-remedy.html" title="WTO 무역구제 현황으로 이동"><span style="background:#fff;border-radius:4px;padding:1px;display:inline-flex;"><img src="./wto-icon.png" alt="" width="15" height="15" style="display:block;object-fit:contain;" /></span> WTO 무역구제</a>
       <nav class="main-tabs" role="tablist">
         <button class="main-tab-btn active" id="tabBtnCases" onclick="switchMainTab('cases')">
@@ -811,18 +812,18 @@
             <button class="pill-btn" data-type="SG">SG (세이프가드)</button>
             <button class="pill-btn" data-type="AC">AC (우회방지)</button>
             <button class="pill-btn" data-type="TRQ">TRQ</button>
-            <button class="pill-btn kr-toggle" id="caseKrToggle" onclick="toggleCaseKr()">🇰🇷 한국 피소만</button>
+            <button class="pill-btn kr-toggle" id="caseKrToggle" onclick="toggleCaseKr()">🇰🇷 한국 피조사</button>
           </div>
         </div>
 
         <div class="filter-grid">
           <div class="field">
-            <label for="cReporting">제소국 (조사기관)</label>
+            <label for="cReporting">조사국 (조사기관)</label>
             <select id="cReporting"><option value="">전체 21개국</option></select>
           </div>
           <div class="field">
-            <label for="cTarget">피소국 (대상국)</label>
-            <select id="cTarget"><option value="">전체 피소국</option></select>
+            <label for="cTarget">피조사국 (대상국)</label>
+            <select id="cTarget"><option value="">전체 피조사국</option></select>
           </div>
           <div class="field">
             <label for="cCategory">품목 분류 (WTO 매칭)</label>
@@ -853,12 +854,12 @@
       <div class="card">
         <div class="card-header">
           <div>
-            <h2 class="card-title">🌍 국가별 규제 현황</h2>
-            <p class="card-subtitle">제소국은 회색 계열, 피소국은 진한 남색 계열로 표시됩니다. 국가를 클릭하면 상대국이 반대 계열 색상으로 강조되며 하단 상세 목록이 자동 필터링됩니다.</p>
+            <h2 class="card-title">🌍 국가별 구제 현황</h2>
+            <p class="card-subtitle">조사국은 회색 계열, 피조사국은 진한 남색 계열로 표시됩니다. 국가를 클릭하면 상대국이 반대 계열 색상으로 강조되며 하단 상세 목록이 자동 필터링됩니다.</p>
           </div>
           <div class="sub-tabs">
-            <button class="sub-tab active" id="btnRankReporting" onclick="setCountryRankMode('reporting')">제소국 기준</button>
-            <button class="sub-tab" id="btnRankTarget" onclick="setCountryRankMode('target')">피소국 기준</button>
+            <button class="sub-tab active" id="btnRankReporting" onclick="setCountryRankMode('reporting')">조사국 기준</button>
+            <button class="sub-tab" id="btnRankTarget" onclick="setCountryRankMode('target')">피조사국 기준</button>
           </div>
         </div>
         <div class="map-wrap" id="caseMapWrap">
@@ -878,7 +879,7 @@
       <div class="card">
         <div class="card-header">
           <div>
-            <h2 class="card-title">📦 품목별 규제 현황 (WTO 품목 체계)</h2>
+            <h2 class="card-title">📦 품목별 구제 현황 (WTO 품목 체계)</h2>
             <p class="card-subtitle">품목 막대를 클릭하면 아래 상세 테이블에 해당 철강 품목 사건이 필터링됩니다.</p>
           </div>
           <div class="legend">
@@ -895,8 +896,8 @@
       <div class="card">
         <div class="card-header">
           <div>
-            <h2 class="card-title">🔎 제소국 × 품목별 규제 개요 매트릭스 (Top 12 제소국)</h2>
-            <p class="card-subtitle">WTO 규제현황 페이지와 동일한 매트릭스 구조입니다. 숫자 셀을 클릭해 아래 상세 사건을 확인하세요.</p>
+            <h2 class="card-title">🔎 조사국 × 품목별 구제 개요 매트릭스 (Top 12 조사국)</h2>
+            <p class="card-subtitle">WTO 무역구제 현황 페이지와 동일한 매트릭스 구조입니다. 숫자 셀을 클릭해 아래 상세 사건을 확인하세요.</p>
           </div>
           <span class="hint">셀 또는 국가명 클릭 → 하단 상세 테이블 이동</span>
         </div>
@@ -907,7 +908,7 @@
       <div class="card" id="caseDetailSection">
         <div class="card-header">
           <div>
-            <h2 class="card-title">📋 상세 사건 목록 (<span id="caseFilteredCount">0</span>건)</h2>
+            <h2 class="card-title">📋 상세 Case 목록 (<span id="caseFilteredCount">0</span>건)</h2>
             <p class="card-subtitle">헤더 클릭으로 정렬하고, <strong>이력/상세</strong> 버튼으로 업체별 관세율과 전체 공고 타임라인을 확인하세요.</p>
           </div>
           <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
@@ -928,8 +929,8 @@
             <thead>
               <tr>
                 <th onclick="sortCases('rt')">규제 ⇅</th>
-                <th onclick="sortCases('rc')">제소국 ⇅</th>
-                <th onclick="sortCases('tc')">피소국 ⇅</th>
+                <th onclick="sortCases('rc')">조사국 ⇅</th>
+                <th onclick="sortCases('tc')">피조사국 ⇅</th>
                 <th onclick="sortCases('cn')">Case# ⇅</th>
                 <th onclick="sortCases('pc')">품목 분류 ⇅</th>
                 <th onclick="sortCases('pk')">제품명 ⇅</th>
@@ -973,18 +974,18 @@
             <button class="pill-btn" data-status="일몰재심 조사중">일몰재심 조사중</button>
             <button class="pill-btn" data-status="연례재심 조사중">연례재심 조사중</button>
             <button class="pill-btn" data-status="규제종결">규제종결</button>
-            <button class="pill-btn kr-toggle" id="noticeKrToggle" onclick="toggleNoticeKr()">🇰🇷 한국 피소만</button>
+            <button class="pill-btn kr-toggle" id="noticeKrToggle" onclick="toggleNoticeKr()">🇰🇷 한국 피조사</button>
           </div>
         </div>
 
         <div class="filter-grid">
           <div class="field">
-            <label for="nReporting">제소국</label>
+            <label for="nReporting">조사국</label>
             <select id="nReporting"><option value="">전체 21개국</option></select>
           </div>
           <div class="field">
-            <label for="nTarget">피소국</label>
-            <select id="nTarget"><option value="">전체 피소국</option></select>
+            <label for="nTarget">피조사국</label>
+            <select id="nTarget"><option value="">전체 피조사국</option></select>
           </div>
           <div class="field">
             <label for="nCategory">품목 분류</label>
@@ -1016,7 +1017,7 @@
         <div class="card" style="margin-bottom:0;">
           <div class="card-header">
             <div>
-              <h2 class="card-title">🌍 제소국별 공고 건수 (Top 12)</h2>
+              <h2 class="card-title">🌍 조사국별 공고 건수 (Top 12)</h2>
               <p class="card-subtitle">국가를 클릭하면 해당 조사기관 공고만 필터링됩니다.</p>
             </div>
           </div>
@@ -1058,8 +1059,8 @@
             <thead>
               <tr>
                 <th onclick="sortNotices('rt')">규제 ⇅</th>
-                <th onclick="sortNotices('rc')">제소국 ⇅</th>
-                <th onclick="sortNotices('tc')">피소국 ⇅</th>
+                <th onclick="sortNotices('rc')">조사국 ⇅</th>
+                <th onclick="sortNotices('tc')">피조사국 ⇅</th>
                 <th onclick="sortNotices('cn')">Case# ⇅</th>
                 <th onclick="sortNotices('pc')">품목 분류 ⇅</th>
                 <th onclick="sortNotices('pk')">제품명 ⇅</th>
@@ -1231,7 +1232,7 @@
 
         caseState.records = casesData.records || [];
         populateSelect('cReporting', caseState.records.map(r => r.rc), '전체 21개국');
-        populateSelect('cTarget', caseState.records.map(r => r.tc), '전체 피소국');
+        populateSelect('cTarget', caseState.records.map(r => r.tc), '전체 피조사국');
         populateSelect('cCategory', caseState.records.map(r => r.pc), '전체 품목');
         populateSelect('cStatus', caseState.records.map(r => r.ps), '전체 상태');
         populateSelect('cYear', caseState.records.map(r => r.yr), '전체 년도', true);
@@ -1262,7 +1263,7 @@
           noticesByCase.get(n.ck).push(n);
         }
         populateSelect('nReporting', noticeState.records.map(r => r.rc), '전체 21개국');
-        populateSelect('nTarget', noticeState.records.map(r => r.tc), '전체 피소국');
+        populateSelect('nTarget', noticeState.records.map(r => r.tc), '전체 피조사국');
         populateSelect('nCategory', noticeState.records.map(r => r.pc), '전체 품목');
         populateSelect('nStage', noticeState.records.map(r => r.sg), '전체 단계');
         populateSelect('nYear', noticeState.records.map(r => r.yr), '전체 년도', true);
@@ -1418,7 +1419,7 @@
           <div class="kpi-sub">종료·철회·미부과</div>
         </div>
         <div class="kpi-card c-red">
-          <div class="kpi-label">🇰🇷 한국 피소 사건</div>
+          <div class="kpi-label">🇰🇷 한국 피조사</div>
           <div class="kpi-value">${krCount.toLocaleString()}</div>
           <div class="kpi-sub">현재 필터 내 한국 대상</div>
         </div>
@@ -1433,9 +1434,9 @@
     // ==================== WORLD CHOROPLETH MAP ====================
     const SVGNS = 'http://www.w3.org/2000/svg';
     const MAP_BINS = [1, 2, 5, 10, 20, 50];
-    // 제소국: 중간단계 회색 계열 (옅은 회색 → 중간/진한 회색)
+    // 조사국: 중간단계 회색 계열 (옅은 회색 → 중간/진한 회색)
     const MAP_GRAY_COL = ['#E6ECF3', '#CBD5E1', '#94A3B8', '#64748B', '#475569', '#334155', '#1E293B'];
-    // 피소국: 진한 남색 계열 (옅은 남색 → 진한 남색)
+    // 피조사국: 진한 남색 계열 (옅은 남색 → 진한 남색)
     const MAP_NAVY_COL = ['#E6ECF3', '#BFDBFE', '#93B4DF', '#5B86BF', '#2B5B9C', '#153B75', '#0A224A'];
     const EU27_ISOS = [
       'AUT','BEL','BGR','HRV','CYP','CZE','DNK','EST','FIN','FRA','DEU','GRC',
@@ -1825,8 +1826,8 @@
       const hasSel = mapState.selectedIsos.size > 0;
       if (hasSel && !mapState.selectedIsos.has(iso) && mapState.cp[iso]) {
         const relLabel = isRep
-          ? `${esc(mapState.selectedLabel)}이(가) 제소`
-          : `${esc(mapState.selectedLabel)}을(를) 제소`;
+          ? `${esc(mapState.selectedLabel)}이(가) 조사`
+          : `${esc(mapState.selectedLabel)}을(를) 조사`;
         const tipColor = isRep ? '#93c5fd' : '#cbd5e1';
         html += `<br><span style="color:${tipColor};">${relLabel}: <b>${mapState.cp[iso]}</b>건</span>`;
       }
@@ -1842,7 +1843,7 @@
       const sg = rel.filter(r => r.rt === 'SG').length;
       const other = rel.length - ad - cvd - sg;
 
-      html += `<br>${isRep ? '제소' : '피소'} 총 <b>${rel.length}</b>건 (규제중 ${inForce} · 조사중 ${inv})`;
+      html += `<br>${isRep ? '조사국' : '피조사국'} 총 <b>${rel.length}</b>건 (규제중 ${inForce} · 조사중 ${inv})`;
       if (rel.length) {
         html += `<br><span style="color:#cbd5e1;">AD ${ad} · CVD ${cvd} · SG ${sg}${other ? ` · 기타 ${other}` : ''}</span>`;
       }
@@ -1947,7 +1948,7 @@
       if (hasSel) {
         const cpCount = Object.keys(cp).length;
         selBox.style.display = 'block';
-        selBox.innerHTML = `선택: <b>${esc(activeVal)}</b> (${isRep ? '제소국' : '피소국'}) · ${isRep ? '피소 상대국' : '제소한 국가'} <b>${cpCount}</b>개국 <button type="button" id="caseMapUnsel">선택 해제 ✕</button> <button type="button" id="caseMapToTable">상세 목록 ↓</button>`;
+        selBox.innerHTML = `선택: <b>${esc(activeVal)}</b> (${isRep ? '조사국' : '피조사국'}) · ${isRep ? '피조사 상대국' : '조사 국가'} <b>${cpCount}</b>개국 <button type="button" id="caseMapUnsel">선택 해제 ✕</button> <button type="button" id="caseMapToTable">상세 목록 ↓</button>`;
         document.getElementById('caseMapUnsel').onclick = () => {
           if (isRep) { caseState.reporting = ''; document.getElementById('cReporting').value = ''; }
           else { caseState.target = ''; document.getElementById('cTarget').value = ''; }
@@ -1964,14 +1965,14 @@
       const lab = mapBinLabels();
       let legHtml = '<div class="map-legend-items">';
       if (hasSel) {
-        legHtml += `<span class="map-legend-title">${isRep ? '피소 상대국' : '제소한 국가'} (대 ${esc(activeVal)}):</span>`;
+        legHtml += `<span class="map-legend-title">${isRep ? '피조사 상대국' : '조사 국가'} (대 ${esc(activeVal)}):</span>`;
         legHtml += lab.slice(1).map((l, i) =>
           `<span class="map-sw-item"><span class="map-sw" style="background:${cpPal[i + 1]}"></span>${l}</span>`
         ).join('');
-        legHtml += `<span class="map-sw-item"><span class="map-sw" style="background:${selFill};border:2px solid #0b1b33;"></span>선택 ${isRep ? '제소국' : '피소국'}</span>`;
+        legHtml += `<span class="map-sw-item"><span class="map-sw" style="background:${selFill};border:2px solid #0b1b33;"></span>선택 ${isRep ? '조사국' : '피조사국'}</span>`;
         legHtml += `<span class="map-sw-item"><span class="map-sw" style="background:#EDF0F4;"></span>관련 없음</span>`;
       } else {
-        legHtml += `<span class="map-legend-title">${isRep ? '제소국' : '피소국'} 규제 건수:</span>`;
+        legHtml += `<span class="map-legend-title">${isRep ? '조사국' : '피조사국'} 구제 건수:</span>`;
         legHtml += lab.map((l, i) =>
           `<span class="map-sw-item"><span class="map-sw" style="background:${primaryPal[i]}"></span>${l}</span>`
         ).join('');
@@ -2049,7 +2050,7 @@
         if (v > maxCell) maxCell = v;
       }));
 
-      let html = `<table class="matrix-table"><thead><tr><th class="row-hdr">제소국 \\ 품목</th>`;
+      let html = `<table class="matrix-table"><thead><tr><th class="row-hdr">조사국 \\ 품목</th>`;
       products.forEach(p => {
         html += `<th title="${esc(p)}">${esc(shortCat(p))}</th>`;
       });
@@ -2078,9 +2079,9 @@
     function renderCaseChips() {
       const chips = [];
       if (caseState.regType !== 'ALL') chips.push({ label: `규제: ${caseState.regType}`, clear: () => { caseState.regType = 'ALL'; document.querySelectorAll('#caseTypePills .pill-btn[data-type]').forEach(b => b.classList.toggle('active', b.dataset.type === 'ALL')); applyCaseFilters(); } });
-      if (caseState.krOnly) chips.push({ label: '🇰🇷 한국 피소만', clear: () => { caseState.krOnly = false; document.getElementById('caseKrToggle').classList.remove('active'); applyCaseFilters(); } });
-      if (caseState.reporting) chips.push({ label: `제소국: ${caseState.reporting}`, clear: () => { caseState.reporting = ''; document.getElementById('cReporting').value = ''; applyCaseFilters(); } });
-      if (caseState.target) chips.push({ label: `피소국: ${caseState.target}`, clear: () => { caseState.target = ''; document.getElementById('cTarget').value = ''; applyCaseFilters(); } });
+      if (caseState.krOnly) chips.push({ label: '🇰🇷 한국 피조사', clear: () => { caseState.krOnly = false; document.getElementById('caseKrToggle').classList.remove('active'); applyCaseFilters(); } });
+      if (caseState.reporting) chips.push({ label: `조사국: ${caseState.reporting}`, clear: () => { caseState.reporting = ''; document.getElementById('cReporting').value = ''; applyCaseFilters(); } });
+      if (caseState.target) chips.push({ label: `피조사국: ${caseState.target}`, clear: () => { caseState.target = ''; document.getElementById('cTarget').value = ''; applyCaseFilters(); } });
       if (caseState.category) chips.push({ label: `품목: ${shortCat(caseState.category)}`, clear: () => { caseState.category = ''; document.getElementById('cCategory').value = ''; applyCaseFilters(); } });
       if (caseState.status) chips.push({ label: `상태: ${caseState.status}`, clear: () => { caseState.status = ''; document.getElementById('cStatus').value = ''; applyCaseFilters(); } });
       if (caseState.year) chips.push({ label: `년도: ${caseState.year}`, clear: () => { caseState.year = ''; document.getElementById('cYear').value = ''; applyCaseFilters(); } });
@@ -2180,7 +2181,7 @@
     }
 
     function exportCasesCSV() {
-      const headers = ['규제종류', '제소국', '피소국', '피소국_영문', 'Case#', '품목분류', '제품명', '제품명_영문', '최초시행일', '최신공고일', '조치종료일', '진행상황', '조사단계', '최신조치', '대표관세율', '공고건수', '최신원문URL'];
+      const headers = ['규제종류', '조사국', '피조사국', '피조사국_영문', 'Case#', '품목분류', '제품명', '제품명_영문', '최초시행일', '최신공고일', '조치종료일', '진행상황', '조사단계', '최신조치', '대표관세율', '공고건수', '최신원문URL'];
       const rows = (window._caseSortedRows || caseState.filtered).map(r => [
         r.rt, r.rc, r.tc, r.te, r.cn, r.pc, r.pk, r.pe, r.fd, r.ld, r.ed, r.ps, r.st, r.ac, r.dr, r.nc, r.ul
       ]);
@@ -2309,7 +2310,7 @@
           <div class="kpi-sub">진행중인 조사</div>
         </div>
         <div class="kpi-card c-red">
-          <div class="kpi-label">🇰🇷 한국 피소 공고</div>
+          <div class="kpi-label">🇰🇷 한국 피조사 공고</div>
           <div class="kpi-value">${krCnt.toLocaleString()}</div>
           <div class="kpi-sub">한국 대상 공고</div>
         </div>
@@ -2366,9 +2367,9 @@
       const chips = [];
       if (noticeState.regType !== 'ALL') chips.push({ label: `규제: ${noticeState.regType}`, clear: () => { noticeState.regType = 'ALL'; document.querySelectorAll('#noticeTypePills .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.type === 'ALL')); applyNoticeFilters(); } });
       if (noticeState.status !== 'ALL') chips.push({ label: `상태: ${noticeState.status}`, clear: () => { noticeState.status = 'ALL'; document.querySelectorAll('#noticeStatusPills .pill-btn[data-status]').forEach(b => b.classList.toggle('active', b.dataset.status === 'ALL')); applyNoticeFilters(); } });
-      if (noticeState.krOnly) chips.push({ label: '🇰🇷 한국 피소만', clear: () => { noticeState.krOnly = false; document.getElementById('noticeKrToggle').classList.remove('active'); applyNoticeFilters(); } });
-      if (noticeState.reporting) chips.push({ label: `제소국: ${noticeState.reporting}`, clear: () => { noticeState.reporting = ''; document.getElementById('nReporting').value = ''; applyNoticeFilters(); } });
-      if (noticeState.target) chips.push({ label: `피소국: ${noticeState.target}`, clear: () => { noticeState.target = ''; document.getElementById('nTarget').value = ''; applyNoticeFilters(); } });
+      if (noticeState.krOnly) chips.push({ label: '🇰🇷 한국 피조사', clear: () => { noticeState.krOnly = false; document.getElementById('noticeKrToggle').classList.remove('active'); applyNoticeFilters(); } });
+      if (noticeState.reporting) chips.push({ label: `조사국: ${noticeState.reporting}`, clear: () => { noticeState.reporting = ''; document.getElementById('nReporting').value = ''; applyNoticeFilters(); } });
+      if (noticeState.target) chips.push({ label: `피조사국: ${noticeState.target}`, clear: () => { noticeState.target = ''; document.getElementById('nTarget').value = ''; applyNoticeFilters(); } });
       if (noticeState.category) chips.push({ label: `품목: ${shortCat(noticeState.category)}`, clear: () => { noticeState.category = ''; document.getElementById('nCategory').value = ''; applyNoticeFilters(); } });
       if (noticeState.stage) chips.push({ label: `단계: ${noticeState.stage}`, clear: () => { noticeState.stage = ''; document.getElementById('nStage').value = ''; applyNoticeFilters(); } });
       if (noticeState.year) chips.push({ label: `년도: ${noticeState.year}`, clear: () => { noticeState.year = ''; document.getElementById('nYear').value = ''; applyNoticeFilters(); } });
@@ -2447,7 +2448,7 @@
     }
 
     function exportNoticesCSV() {
-      const headers = ['규제종류', '제소국', '피소국', '피소국_영문', 'Case#', '품목분류', '제품명', '제품명_영문', '조치시행일', '조치종료일', '조사단계', '진행상황', '조치', '대표관세율', '공고문', '원문URL'];
+      const headers = ['규제종류', '조사국', '피조사국', '피조사국_영문', 'Case#', '품목분류', '제품명', '제품명_영문', '조치시행일', '조치종료일', '조사단계', '진행상황', '조치', '대표관세율', '공고문', '원문URL'];
       const rows = (window._noticeSortedRows || noticeState.filtered).map(r => [
         r.rt, r.rc, r.tc, r.te, r.cn, r.pc, r.pk, r.pe, r.sd, r.ed, r.st, r.ps, r.ac, r.dr, r.nt, r.ul
       ]);
@@ -2467,7 +2468,7 @@
 
       const fields = [
         ['규제종류', `${r.rt}${r.rd ? ' (' + r.rd + ')' : ''}`],
-        ['제소국 / 피소국', `${r.rc} → ${r.tc}${r.te ? ' (' + r.te + ')' : ''}`],
+        ['조사국 / 피조사국', `${r.rc} → ${r.tc}${r.te ? ' (' + r.te + ')' : ''}`],
         ['Case#', r.cn],
         ['품목 분류', r.pc],
         ['제품명 (국문)', r.pk],
@@ -2548,7 +2549,7 @@
 
       const fields = [
         ['규제종류', `${r.rt}${r.rd ? ' (' + r.rd + ')' : ''}`],
-        ['제소국 / 피소국', `${r.rc} → ${r.tc}${r.te ? ' (' + r.te + ')' : ''}`],
+        ['조사국 / 피조사국', `${r.rc} → ${r.tc}${r.te ? ' (' + r.te + ')' : ''}`],
         ['Case#', r.cn],
         ['품목 분류', r.pc],
         ['제품명 (국문)', r.pk],

@@ -3,11 +3,15 @@
   "trqYear": "2026-2027",
   "activeQuarter": "26_4Q",
   "snapshotCount": 9,
+  "initTotal": 1400523,
+  "carryoverTotal": 192422,
+  "amountTotal": 1592945,
+  "usedTotal": 830167,
+  "initRate": 59.3,
   "currRate": 52.1,
-  "cumRate": 55.2,
   "exhaustedCount": 13,
   "warningCount": 18,
   "koreaMaxProduct": "7_후판",
   "koreaMaxRate": 96.4,
-  "updatedAt": "2026-12-19 07:52"
+  "updatedAt": "2026-12-20 16:14"
 }

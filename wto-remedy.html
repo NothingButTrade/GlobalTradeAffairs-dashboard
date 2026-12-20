@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>WTO 무역구제 현황 (Portal &amp; Semiannual Report)</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#163a5f" />
   <script src="./data/world_map.js"></script>
   <style>
     :root {
@@ -894,8 +897,9 @@
       font-weight: 600;
     }
   </style>
+  <link rel="stylesheet" href="./theme.css" />
 </head>
-<body>
+<body data-section="remedy" data-page="wto-remedy.html">
   <header class="topbar">
     <div class="brand">
       <div class="brand-icon" style="background:#ffffff;box-shadow:0 2px 6px rgba(15,23,42,0.22);" aria-label="WTO 마크">
@@ -903,16 +907,16 @@
       </div>
       <div>
         <h1>WTO 무역구제 현황</h1>
-        <p>국가·품목별 규제 현황 개요 및 상세 조회 / Semiannual Report 링크</p>
+        <p>국가·품목별 구제 현황 개요 및 상세 조회 / Semiannual Report 링크</p>
       </div>
     </div>
 
     <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-      <a href="./index.html" style="text-decoration:none;background:rgba(255,255,255,0.16);color:#fff;padding:8px 13px;border-radius:9px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(255,255,255,0.22);" title="통합 포탈 초화면으로 이동">🏠 홈</a>
+      <a href="./index.html" style="text-decoration:none;background:rgba(255,255,255,0.16);color:#fff;padding:8px 13px;border-radius:9px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(255,255,255,0.22);" title="통합 포털 초기 화면으로 이동">🏠 홈</a>
       <a href="./authority-remedy.html" style="text-decoration:none;background:rgba(255,255,255,0.12);color:#fff;padding:8px 13px;border-radius:9px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(255,255,255,0.18);" title="조사기관 무역구제 정보로 이동">🏛️ 조사기관</a>
       <nav class="main-tabs" role="tablist">
       <button class="main-tab-btn active" id="tabBtnPortal" onclick="switchMainTab('portal')">
-        <span>📊 포탈_스크래핑</span>
+        <span>📊 WTO 포털 현황</span>
         <span class="tab-badge" id="portalTabCount">-</span>
       </button>
       <button class="main-tab-btn" id="tabBtnSemiannual" onclick="switchMainTab('semiannual')">
@@ -924,7 +928,7 @@
   </header>
 
   <main class="container">
-    <!-- ==================== TAB 1: 포탈_스크래핑 ==================== -->
+    <!-- ==================== TAB 1: WTO 포털 현황 ==================== -->
     <section id="panelPortal" class="tab-panel active">
       <!-- File & Filter Card -->
       <div class="card">
@@ -959,12 +963,12 @@
 
         <div class="filter-grid">
           <div class="field">
-            <label for="fReporting">규제국 (Reporting Member)</label>
-            <select id="fReporting"><option value="">전체 국가</option></select>
+            <label for="fReporting">조사국 (Reporting Member)</label>
+            <select id="fReporting"><option value="">전체 조사국</option></select>
           </div>
           <div class="field">
-            <label for="fExporter">대상국/수출국 (Exporter)</label>
-            <select id="fExporter"><option value="">전체 대상국</option></select>
+            <label for="fExporter">피조사국 (Exporter)</label>
+            <select id="fExporter"><option value="">전체 피조사국</option></select>
           </div>
           <div class="field">
             <label for="fCategory">품목 분류 (Product Category)</label>
@@ -991,12 +995,12 @@
       <div class="card">
         <div class="card-header">
           <div>
-            <h2 class="card-title">🌍 국가별 규제 현황</h2>
-            <p class="card-subtitle">제소국은 회색 계열, 피소국은 진한 남색 계열로 표시됩니다. 국가를 클릭하면 상대국이 반대 계열 색상으로 강조되며 하단 상세 테이블이 자동 필터링됩니다.</p>
+            <h2 class="card-title">🌍 국가별 구제 현황</h2>
+            <p class="card-subtitle">조사국은 회색 계열, 피조사국은 진한 남색 계열로 표시됩니다. 국가를 클릭하면 상대국이 반대 계열 색상으로 강조되며 하단 상세 테이블이 자동 필터링됩니다.</p>
           </div>
           <div class="sub-tabs">
-            <button class="sub-tab active" id="btnRankReporting" onclick="setCountryRankMode('reporting')">제소국 기준</button>
-            <button class="sub-tab" id="btnRankExporter" onclick="setCountryRankMode('exporter')">피소국 기준</button>
+            <button class="sub-tab active" id="btnRankReporting" onclick="setCountryRankMode('reporting')">조사국 기준</button>
+            <button class="sub-tab" id="btnRankExporter" onclick="setCountryRankMode('exporter')">피조사국 기준</button>
           </div>
         </div>
         <div class="map-wrap" id="wtoMapWrap">
@@ -1016,7 +1020,7 @@
       <div class="card">
         <div class="card-header">
           <div>
-            <h2 class="card-title">📦 품목별 규제 현황</h2>
+            <h2 class="card-title">📦 품목별 구제 현황 (WTO 품목 체계)</h2>
             <p class="card-subtitle">품목 막대를 클릭하면 아래 상세 테이블에 해당 품목의 규제 내역이 나열됩니다.</p>
           </div>
           <div class="legend">
@@ -1033,7 +1037,7 @@
       <div class="card">
         <div class="card-header">
           <div>
-            <h2 class="card-title">🔎 규제국 × 품목별 규제 개요 매트릭스 (Top 12 규제국)</h2>
+            <h2 class="card-title">🔎 조사국 × 품목별 구제 개요 매트릭스 (Top 12 조사국)</h2>
             <p class="card-subtitle">어느 국가가 어떤 품목에 얼마나 규제를 하는지 한눈에 확인하고, 숫자 셀을 클릭해 아래 상세 내역을 확인하세요.</p>
           </div>
           <span class="hint">셀 또는 국가명 클릭 → 하단 상세 테이블 이동</span>
@@ -1045,7 +1049,7 @@
       <div class="card" id="portalDetailSection">
         <div class="card-header">
           <div>
-            <h2 class="card-title">📋 상세 규제 내역 (<span id="portalFilteredCount">0</span>건)</h2>
+            <h2 class="card-title">📋 상세 Case 목록 (<span id="portalFilteredCount">0</span>건)</h2>
             <p class="card-subtitle">헤더를 클릭해 정렬하거나, WTO 링크 버튼으로 원문 페이지를 바로 열 수 있습니다.</p>
           </div>
           <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
@@ -1066,14 +1070,14 @@
             <thead>
               <tr>
                 <th onclick="sortPortal('sheetLabel')">구분 ⇅</th>
-                <th onclick="sortPortal('reportingMember')">규제국 ⇅</th>
-                <th onclick="sortPortal('exporter')">대상국(수출국) ⇅</th>
+                <th onclick="sortPortal('reportingMember')">조사국 ⇅</th>
+                <th onclick="sortPortal('exporter')">피조사국 ⇅</th>
                 <th onclick="sortPortal('productCategory')">품목 분류 ⇅</th>
                 <th onclick="sortPortal('subjectProduct')">대상 제품 (Subject product) ⇅</th>
                 <th onclick="sortPortal('primaryDate')">개시/발효일 ⇅</th>
                 <th onclick="sortPortal('status')">상태 ⇅</th>
                 <th>관세율 / 마진</th>
-                <th>WTO 포탈 링크</th>
+                <th>WTO 포털 링크</th>
                 <th>상세</th>
               </tr>
             </thead>
@@ -1300,8 +1304,8 @@
       const categories = [...new Set(portalState.records.map(r => r.productCategory).filter(Boolean))].sort();
       const years = [...new Set(portalState.records.map(r => r.year).filter(Boolean))].sort().reverse();
 
-      populateSelect(document.getElementById('fReporting'), reportings, '전체 규제국', portalState.reporting);
-      populateSelect(document.getElementById('fExporter'), exporters, '전체 대상국', portalState.exporter);
+      populateSelect(document.getElementById('fReporting'), reportings, '전체 조사국', portalState.reporting);
+      populateSelect(document.getElementById('fExporter'), exporters, '전체 피조사국', portalState.exporter);
       populateSelect(document.getElementById('fCategory'), categories, '전체 품목 분류', portalState.category);
       populateSelect(document.getElementById('fYear'), years, '전체 년도', portalState.year);
 
@@ -1532,7 +1536,7 @@
           <div class="kpi-sub">CVD Investigations</div>
         </div>
         <div class="kpi-card c-slate">
-          <div class="kpi-label">규제국 / 대상국</div>
+          <div class="kpi-label">조사국 / 피조사국</div>
           <div class="kpi-value">${nRep} / ${nExp}</div>
           <div class="kpi-sub">Reporting / Exporter</div>
         </div>
@@ -1542,9 +1546,9 @@
     // ==================== WTO WORLD CHOROPLETH MAP ====================
     const SVGNS = 'http://www.w3.org/2000/svg';
     const MAP_BINS = [1, 2, 5, 10, 20, 50];
-    // 제소국: 중간단계 회색 계열 (옅은 회색 → 중간/진한 회색)
+    // 조사국: 중간단계 회색 계열 (옅은 회색 → 중간/진한 회색)
     const MAP_GRAY_COL = ['#E6ECF3', '#CBD5E1', '#94A3B8', '#64748B', '#475569', '#334155', '#1E293B'];
-    // 피소국: 진한 남색 계열 (옅은 남색 → 진한 남색)
+    // 피조사국: 진한 남색 계열 (옅은 남색 → 진한 남색)
     const MAP_NAVY_COL = ['#E6ECF3', '#BFDBFE', '#93B4DF', '#5B86BF', '#2B5B9C', '#153B75', '#0A224A'];
     const EU27_ISOS = [
       'AUT','BEL','BGR','HRV','CYP','CZE','DNK','EST','FIN','FRA','DEU','GRC',
@@ -1881,8 +1885,8 @@
       const hasSel = wtoMapState.selectedIsos.size > 0;
       if (hasSel && !wtoMapState.selectedIsos.has(iso) && wtoMapState.cp[iso]) {
         const relLabel = isRep
-          ? `${esc(wtoMapState.selectedLabel)}이(가) 제소`
-          : `${esc(wtoMapState.selectedLabel)}을(를) 제소`;
+          ? `${esc(wtoMapState.selectedLabel)}이(가) 조사`
+          : `${esc(wtoMapState.selectedLabel)}을(를) 조사`;
         const tipColor = isRep ? '#93c5fd' : '#cbd5e1';
         html += `<br><span style="color:${tipColor};">${relLabel}: <b>${wtoMapState.cp[iso]}</b>건</span>`;
       }
@@ -1896,7 +1900,7 @@
       const cvdMea = rel.filter(r => r.sheet === 'CVD measures').length;
       const cvdInv = rel.filter(r => r.sheet === 'CVD investigations').length;
 
-      html += `<br>${isRep ? '제소(규제)' : '피소(수출)'} 총 <b>${rel.length}</b>건 (규제중 ${adMea + cvdMea} · 조사중 ${adInv + cvdInv})`;
+      html += `<br>${isRep ? '조사국' : '피조사국'} 총 <b>${rel.length}</b>건 (규제중 ${adMea + cvdMea} · 조사중 ${adInv + cvdInv})`;
       if (rel.length) {
         html += `<br><span style="color:#cbd5e1;">AD 규제 ${adMea} · AD 조사 ${adInv} · CVD 규제 ${cvdMea} · CVD 조사 ${cvdInv}</span>`;
       }
@@ -1986,7 +1990,7 @@
       if (hasSel) {
         const cpCount = Object.keys(cp).length;
         selBox.style.display = 'block';
-        selBox.innerHTML = `선택: <b>${esc(activeVal)}</b> (${isRep ? '제소국' : '피소국'}) · ${isRep ? '피소 상대국' : '제소한 국가'} <b>${cpCount}</b>개국 <button type="button" id="wtoMapUnsel">선택 해제 ✕</button> <button type="button" id="wtoMapToTable">상세 목록 ↓</button>`;
+        selBox.innerHTML = `선택: <b>${esc(activeVal)}</b> (${isRep ? '조사국' : '피조사국'}) · ${isRep ? '피조사 상대국' : '조사 국가'} <b>${cpCount}</b>개국 <button type="button" id="wtoMapUnsel">선택 해제 ✕</button> <button type="button" id="wtoMapToTable">상세 목록 ↓</button>`;
         document.getElementById('wtoMapUnsel').onclick = () => {
           if (isRep) { portalState.reporting = ''; document.getElementById('fReporting').value = ''; }
           else { portalState.exporter = ''; document.getElementById('fExporter').value = ''; }
@@ -2002,14 +2006,14 @@
       const lab = wtoMapBinLabels();
       let legHtml = '<div class="map-legend-items">';
       if (hasSel) {
-        legHtml += `<span class="map-legend-title">${isRep ? '피소 상대국' : '제소한 국가'} (대 ${esc(activeVal)}):</span>`;
+        legHtml += `<span class="map-legend-title">${isRep ? '피조사 상대국' : '조사 국가'} (대 ${esc(activeVal)}):</span>`;
         legHtml += lab.slice(1).map((l, i) =>
           `<span class="map-sw-item"><span class="map-sw" style="background:${cpPal[i + 1]}"></span>${l}</span>`
         ).join('');
-        legHtml += `<span class="map-sw-item"><span class="map-sw" style="background:${selFill};border:2px solid #0b1b33;"></span>선택 ${isRep ? '제소국' : '피소국'}</span>`;
+        legHtml += `<span class="map-sw-item"><span class="map-sw" style="background:${selFill};border:2px solid #0b1b33;"></span>선택 ${isRep ? '조사국' : '피조사국'}</span>`;
         legHtml += `<span class="map-sw-item"><span class="map-sw" style="background:#EDF0F4;"></span>관련 없음</span>`;
       } else {
-        legHtml += `<span class="map-legend-title">${isRep ? '제소국' : '피소국'} 규제 건수:</span>`;
+        legHtml += `<span class="map-legend-title">${isRep ? '조사국' : '피조사국'} 구제 건수:</span>`;
         legHtml += lab.map((l, i) =>
           `<span class="map-sw-item"><span class="map-sw" style="background:${primaryPal[i]}"></span>${l}</span>`
         ).join('');
@@ -2092,7 +2096,7 @@
 
       const shortCat = name => name.split(' (')[0];
 
-      let html = `<table class="matrix-table"><thead><tr><th class="row-hdr">규제국 \\ 품목</th>`;
+      let html = `<table class="matrix-table"><thead><tr><th class="row-hdr">조사국 \\ 품목</th>`;
       topCats.forEach(p => { html += `<th title="${esc(p)}">${esc(shortCat(p))}</th>`; });
       html += `<th>합계</th></tr></thead><tbody>`;
 
@@ -2120,8 +2124,8 @@
       const chips = [];
       if (portalState.measureType !== 'ALL') chips.push({ label: `규제 유형: ${getTypeLabel(portalState.measureType)}`, clear: () => { portalState.measureType = 'ALL'; applyPortalFilters(); } });
       if (portalState.stage !== 'ALL') chips.push({ label: `진행 구분: ${getStageLabel(portalState.stage)}`, clear: () => { portalState.stage = 'ALL'; applyPortalFilters(); } });
-      if (portalState.reporting) chips.push({ label: `규제국: ${portalState.reporting}`, clear: () => { portalState.reporting = ''; document.getElementById('fReporting').value = ''; applyPortalFilters(); } });
-      if (portalState.exporter) chips.push({ label: `대상국: ${portalState.exporter}`, clear: () => { portalState.exporter = ''; document.getElementById('fExporter').value = ''; applyPortalFilters(); } });
+      if (portalState.reporting) chips.push({ label: `조사국: ${portalState.reporting}`, clear: () => { portalState.reporting = ''; document.getElementById('fReporting').value = ''; applyPortalFilters(); } });
+      if (portalState.exporter) chips.push({ label: `피조사국: ${portalState.exporter}`, clear: () => { portalState.exporter = ''; document.getElementById('fExporter').value = ''; applyPortalFilters(); } });
       if (portalState.category) chips.push({ label: `품목: ${portalState.category}`, clear: () => { portalState.category = ''; document.getElementById('fCategory').value = ''; applyPortalFilters(); } });
       if (portalState.year) chips.push({ label: `년도: ${portalState.year}`, clear: () => { portalState.year = ''; document.getElementById('fYear').value = ''; applyPortalFilters(); } });
       if (portalState.search) chips.push({ label: `검색: "${portalState.search}"`, clear: () => { portalState.search = ''; document.getElementById('fSearch').value = ''; applyPortalFilters(); } });
@@ -2207,13 +2211,13 @@
       document.getElementById('modalTitle').textContent = `[${r.sheetLabel}] ${r.reportingMember} → ${r.exporter}`;
       const fields = [
         ['구분', r.sheet],
-        ['규제국 (Reporting Member)', r.reportingMember],
-        ['대상국 (Exporter)', r.exporter],
+        ['조사국 (Reporting Member)', r.reportingMember],
+        ['피조사국 (Exporter)', r.exporter],
         ['품목 분류', r.productCategory],
         ['대상 제품 (Subject product)', r.subjectProduct],
         ['HS Section', r.hsSection],
         ['ID Number', r.idNumber],
-        ['WTO 포탈 링크', r.link ? `<a class="wto-link" href="${esc(r.link)}" target="_blank" rel="noopener noreferrer">🔗 WTO 원문 페이지 열기</a>` : '-'],
+        ['WTO 포털 링크', r.link ? `<a class="wto-link" href="${esc(r.link)}" target="_blank" rel="noopener noreferrer">🔗 WTO 원문 페이지 열기</a>` : '-'],
         ['상태', r.status],
         ['조사 개시일 (Initiation date)', r.initiationDate],
         ['조치 발효일 (Measure in force from)', r.inForceFrom],
@@ -2227,7 +2231,7 @@
       ];
       document.getElementById('modalBody').innerHTML = fields
         .filter(([, v]) => v)
-        .map(([k, v]) => `<div class="modal-key">${esc(k)}</div><div class="modal-val">${k === 'WTO 포탈 링크' ? v : esc(v)}</div>`)
+        .map(([k, v]) => `<div class="modal-key">${esc(k)}</div><div class="modal-val">${k === 'WTO 포털 링크' ? v : esc(v)}</div>`)
         .join('');
       document.getElementById('detailModal').classList.add('open');
     }
@@ -2237,7 +2241,7 @@
     }
 
     function exportPortalCSV() {
-      const headers = ['구분', '규제국', '대상국', '품목분류', '대상제품', '개시/발효일', '상태', 'ID번호', '관세율/마진', '관보참조', 'WTO링크'];
+      const headers = ['구분', '조사국', '피조사국', '품목분류', '대상제품', '개시/발효일', '상태', 'ID번호', '관세율/마진', '관보참조', 'WTO링크'];
       const rows = (window._portalSortedRows || portalState.filtered).map(r => [
         r.sheetLabel, r.reportingMember, r.exporter, r.productCategory, r.subjectProduct,
         r.primaryDate, r.status, r.idNumber, r.margins || r.appliedRate, r.publicationRef, r.link

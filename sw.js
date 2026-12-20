@@ -1,4 +1,4 @@
-const CACHE_NAME = 'trade-news-pwa-v3';
+const CACHE_NAME = 'trade-news-pwa-v4';
 self.addEventListener('install', event => { self.skipWaiting(); });
 self.addEventListener('activate', event => {
   event.waitUntil(
@@ -10,8 +10,8 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
-  const isHtmlOrJson = event.request.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('.json') || url.pathname.endsWith('/');
-  const req = isHtmlOrJson ? new Request(event.request, { cache: 'no-cache' }) : event.request;
+  const isFreshAsset = event.request.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('.json') || url.pathname.endsWith('.css') || url.pathname.endsWith('.js') || url.pathname.endsWith('/');
+  const req = isFreshAsset ? new Request(event.request, { cache: 'no-cache' }) : event.request;
   event.respondWith(
     fetch(req)
       .then(resp => {

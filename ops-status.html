@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI 멀티에이전트 관제 현황 · 글로벌 철강통상 대시보드</title>
+  <title>AI 멀티에이전트 관제 현황 · 글로벌 통상규제 통합 대시보드</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#163a5f" />
   <style>
     :root {
       --bg: #f1f5f9;
@@ -167,17 +170,18 @@
     }
     .empty-msg { color: var(--light); font-size: 13px; padding: 12px 0; }
   </style>
+  <link rel="stylesheet" href="./theme.css" />
 </head>
-<body>
+<body data-section="ops" data-page="ops-status.html">
   <header class="hero">
     <div class="hero-inner">
       <div>
         <h1>🤖 AI 멀티에이전트 관제 현황</h1>
-        <p>8개 대시보드 에이전트 자율 업데이트 주기·의사결정 근거(Why Log) 및 2단계 QA 교차검증 리포트</p>
+        <p><span id="heroAgentCnt">9</span>개 대시보드 에이전트 자율 업데이트 주기·의사결정 근거(Why Log) 및 2단계 QA 교차검증 리포트</p>
       </div>
       <div class="hero-actions">
         <span class="meta-pill" id="genTime">불러오는 중...</span>
-        <a class="btn-back" href="./index.html">← 통합 대시보드</a>
+        <a class="btn-back" href="./index.html">🏠 홈</a>
       </div>
     </div>
   </header>
@@ -261,7 +265,7 @@
         const data = await res.json();
 
         document.getElementById('genTime').textContent =
-          '생성: ' + String(data.generated_at || '').slice(0, 16).replace('T', ' ') + ' KST';
+          '수정 : ' + String(data.generated_at || '').slice(0, 16).replace('T', ' ') + ' KST';
         document.getElementById('kpiDate').textContent = data.report_date || '-';
 
         const qaStatus = data.qa_status || 'N/A';
@@ -274,6 +278,8 @@
         const totalDelta = agents.reduce((acc, a) => acc + (Number(a.today_delta) || 0), 0);
 
         document.getElementById('kpiAgents').textContent = agents.length + '개';
+        const heroCntEl = document.getElementById('heroAgentCnt');
+        if (heroCntEl) heroCntEl.textContent = String(agents.length);
         document.getElementById('kpiRunSub').textContent = `실행 ${ranCnt} · 실패 ${failCnt} · 대기/스킵 ${agents.length - ranCnt - failCnt}`;
         document.getElementById('kpiDelta').textContent = totalDelta.toLocaleString() + '건';
 

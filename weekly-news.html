@@ -280,8 +280,9 @@
     .card { break-inside:avoid; box-shadow:none; }
   }
 </style>
+<link rel="stylesheet" href="./theme.css" />
 </head>
-<body>
+<body data-section="news" data-page="weekly-news.html">
 <header class="topbar">
   <div class="topbar-inner">
     <div class="topbar-row">
@@ -293,7 +294,7 @@
         <div class="sub" id="subHeader">일간 대시보드 북마크(★) 기사 주간 모음 및 공유 발행</div>
       </div>
       <div class="nav-links">
-        <a class="nav-switch-btn" href="./index.html" title="통합 대시보드 초화면으로 이동">🏠 홈</a>
+        <a class="nav-switch-btn" href="./index.html" title="통합 대시보드 초기 화면으로 이동">🏠 홈</a>
         <a class="nav-switch-btn" href="./daily-news.html" title="일간 통상 뉴스로 이동">📰 일간 통상 뉴스</a>
         <a class="nav-switch-btn" href="./weekly-remedy.html" title="21개국 주간 조사기관 공고로 이동"><img src="./scroll-icon.png" alt="" width="15" height="15" style="display:block;object-fit:contain;" /> 주간 조사기관 공고</a>
       </div>
@@ -1440,6 +1441,6 @@ document.getElementById('sortSelect').onchange = e => { sortBy = e.target.value;
   }
 })();
 </script>
-<script src="./font-scale.js?v=20261220"></script>
+<script src="./font-scale.js"></script>
 </body>
 </html>

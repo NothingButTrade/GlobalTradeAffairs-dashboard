@@ -300,8 +300,9 @@
       font-style: italic;
     }
   </style>
+  <link rel="stylesheet" href="./theme.css" />
 </head>
-<body>
+<body data-section="hub" data-page="index.html">
   <header class="hero">
     <div class="hero-inner">
       <div class="hero-title-group">
@@ -310,12 +311,12 @@
         </div>
         <div>
           <h1>글로벌 통상규제 통합 대시보드</h1>
-          <p>뉴스 모니터링과 글로벌 무역구제 규제 현황을 한곳에서 선택해 조회하세요.</p>
+          <p>뉴스 모니터링과 글로벌 무역구제 현황을 한곳에서 선택해 조회하세요.</p>
         </div>
       </div>
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
         <div class="hero-meta" id="heroMeta">데이터 상태 확인 중...</div>
-        <a href="./ops-status.html" style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.28);color:#fff;text-decoration:none;font-size:12px;font-weight:700;white-space:nowrap;">🤖 AI 관제 현황</a>
+        <a class="nav-btn" href="./ops-status.html">🤖 AI 관제 현황</a>
       </div>
     </div>
   </header>
@@ -367,7 +368,7 @@
               </div>
               <div class="card-info">
                 <h3>주간 조사기관 공고 <span class="pill pill-blue">Weekly Notice</span></h3>
-                <p>주요 21개국 주간 무역구제 신규 공고 요약 및 철강·한국 피소 필터링</p>
+                <p>주요 21개국 주간 무역구제 신규 공고 요약 및 철강·한국 피조사 필터링</p>
               </div>
             </div>
             <span class="card-arrow">→</span>
@@ -382,7 +383,7 @@
             <div class="section-icon">⚖️</div>
             <div>
               <h2>글로벌 무역구제</h2>
-              <span>주요국 조사기관 데이터 및 WTO 공식 포탈 데이터 분석</span>
+              <span>주요국 조사기관 데이터 및 WTO 공식 포털 데이터 분석</span>
             </div>
           </div>
         </div>
@@ -392,7 +393,7 @@
             <div class="card-left">
               <div class="card-emoji">🏛️</div>
               <div class="card-info">
-                <h3>조사기관 무역구제 현황 <span class="pill pill-teal">사용 가능</span></h3>
+                <h3>조사기관 무역구제 현황 <span class="pill pill-status-ok">사용 가능</span></h3>
                 <p>주요 21개국 조사기관 철강 무역구제(AD/CVD/SG/AC/TRQ) 사건·공고·업체별 관세율 및 원문/AI요약</p>
                 <div class="card-meta" id="authorityMeta"></div>
               </div>
@@ -406,8 +407,8 @@
                 <img src="./wto-icon.png" alt="WTO" width="34" height="34" style="display:block;object-fit:contain;" />
               </div>
               <div class="card-info">
-                <h3>WTO 무역구제 현황 <span class="pill pill-teal">사용 가능</span></h3>
-                <p>포탈 스크래핑(AD/CVD 조사·조치 국가×품목 개요 &amp; 상세 테이블) 및 세미애뉴얼 리포트 링크</p>
+                <h3>WTO 무역구제 현황 <span class="pill pill-status-ok">사용 가능</span></h3>
+                <p>WTO 포털 데이터(AD/CVD 조사·조치 국가×품목 개요 &amp; 상세 테이블) 및 세미애뉴얼 리포트 링크</p>
                 <div class="card-meta" id="wtoMeta"></div>
               </div>
             </div>
@@ -425,7 +426,7 @@
             </div>
             <div>
               <h2>쿼터 관리</h2>
-              <span>EU · UK 철강 세이프가드 TRQ 분기·누적 소진현황 및 한국·해외법인 추적</span>
+              <span>EU · UK 철강 세이프가드 TRQ 해당분기 및 이월 포함 소진현황 · 한국·해외법인 추적</span>
             </div>
           </div>
         </div>
@@ -453,8 +454,8 @@
                 </svg>
               </div>
               <div class="card-info">
-                <h3>EU TRQ 소진 정보 <span class="pill pill-indigo">사용 가능</span></h3>
-                <p>EU 세이프가드 당기·누적(3Q~2Q) 쿼터 소진 비교, 소진완료 워치리스트, 한국 및 포스코 해외생산법인 소진 경과</p>
+                <h3>EU TRQ 소진 정보 <span class="pill pill-status-ok">사용 가능</span></h3>
+                <p>EU 세이프가드 해당분기 쿼터·이월 포함 쿼터 소진 비교, 소진완료 워치리스트, 한국 및 포스코 해외생산법인 소진 경과</p>
                 <div class="card-meta" id="euTrqMeta"></div>
               </div>
             </div>
@@ -476,8 +477,8 @@
                 </svg>
               </div>
               <div class="card-info">
-                <h3>UK TRQ 소진 정보 <span class="pill pill-indigo">사용 가능</span></h3>
-                <p>영국 세이프가드 당기·누적(3Q~2Q) 쿼터 소진 비교, 국가·제품별 조회, 소진완료 워치리스트 및 한국·해외법인 추적</p>
+                <h3>UK TRQ 소진 정보 <span class="pill pill-status-ok">사용 가능</span></h3>
+                <p>영국 세이프가드 해당분기 쿼터·이월 포함 쿼터 소진 비교, 국가·제품별 조회, 소진완료 워치리스트 및 한국·해외법인 추적</p>
                 <div class="card-meta" id="ukTrqMeta"></div>
               </div>
             </div>
@@ -523,7 +524,7 @@
                 </svg>
               </div>
               <div class="card-info">
-                <h3>EU CBAM 정보 <span class="pill pill-emerald">사용 가능</span></h3>
+                <h3>EU CBAM 정보 <span class="pill pill-status-ok">사용 가능</span></h3>
                 <p>EUA Auction Clearing 가격 추이 및 분기별(2026)·주간별(2027~) 가중평균 EU CBAM 인증서 가격 트렌드</p>
                 <div class="card-meta" id="euCbamMeta"></div>
               </div>
@@ -546,7 +547,7 @@
                 </svg>
               </div>
               <div class="card-info">
-                <h3>UK CBAM 정보 <span class="pill pill-emerald">사용 가능</span></h3>
+                <h3>UK CBAM 정보 <span class="pill pill-status-ok">사용 가능</span></h3>
                 <p>UK ETS(UKA) Auction Clearing 가격 추이 및 분기별 산술평균 UK CBAM 인증서 가격 트렌드</p>
                 <div class="card-meta" id="ukCbamMeta"></div>
               </div>
@@ -560,7 +561,7 @@
                 <img src="./abacus-icon.png" alt="CBAM 비용 시뮬레이션" width="36" height="36" style="display:block;object-fit:contain;" />
               </div>
               <div class="card-info">
-                <h3>CBAM 비용 시뮬레이션 <span class="pill pill-amber">준비 중</span></h3>
+                <h3>CBAM 비용 시뮬레이션 <span class="pill pill-status-wip">준비 중</span></h3>
                 <p>철강 품목·탄소배출량·EUA/UKA 가격 기반 EU·UK CBAM 예상 부담 비용 시뮬레이션</p>
               </div>
             </div>
@@ -571,7 +572,7 @@
     </div>
 
     <div class="footer-note">
-      각 대시보드 상단의 <strong>🏠 홈</strong> 버튼을 누르면 언제든 이 초화면으로 돌아올 수 있습니다.
+      각 대시보드 최상단의 <strong>홈</strong> 버튼과 전체 메뉴를 통해 언제든 초기 화면과 타 영역으로 바로 이동할 수 있습니다.
     </div>
 
     <footer class="disclaimer-box">
@@ -594,97 +595,94 @@
     }
 
     async function loadPortalSummary() {
+      const bust = '?v=' + Date.now();
+      const fetchJson = async (url) => {
+        const res = await fetch(url + bust);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      };
+
+      const [dRes, wRes, aRes, tRes, uRes, cRes, ukcRes] = await Promise.allSettled([
+        fetchJson('./data/dates.json'),
+        fetchJson('./data/wto_meta.json'),
+        fetchJson('./data/authority_meta.json'),
+        fetchJson('./data/eu_trq/eu_trq_meta.json'),
+        fetchJson('./data/uk_trq/uk_trq_meta.json'),
+        fetchJson('./data/cbam/eu_cbam_meta.json'),
+        fetchJson('./data/cbam/uk_cbam_meta.json'),
+      ]);
+
       const heroParts = [];
-      try {
-        const dRes = await fetch('./data/dates.json?v=' + Date.now());
-        if (dRes.ok) {
-          const dates = await dRes.json();
-          if (Array.isArray(dates) && dates.length) {
-            const latest = dates[0];
-            document.getElementById('dailyMeta').innerHTML =
-              `<span class="pill">최신 기준일: ${latest}</span><span class="pill">보관 일자: ${dates.length}일</span>`;
-            heroParts.push(`뉴스 최신: ${latest}`);
-          }
-        }
-      } catch (e) {}
 
-      try {
-        const wRes = await fetch('./data/wto_meta.json?v=' + Date.now());
-        if (wRes.ok) {
-          const m = await wRes.json();
-          document.getElementById('wtoMeta').innerHTML =
-            `<span class="pill">기준일: ${m.portalDate}</span>` +
-            `<span class="pill">포탈 ${Number(m.portalTotal).toLocaleString()}건</span>` +
-            `<span class="pill">세미애뉴얼 ${Number(m.semiannualTotal).toLocaleString()}건</span>`;
-          heroParts.push(`WTO 기준: ${m.portalDate}`);
+      if (dRes.status === 'fulfilled') {
+        const dates = dRes.value;
+        if (Array.isArray(dates) && dates.length) {
+          const latest = dates[0];
+          document.getElementById('dailyMeta').innerHTML =
+            `<span class="pill">최신 기준일: ${latest}</span><span class="pill">보관 일자: ${dates.length}일</span>`;
+          heroParts.push(`뉴스 최신: ${latest}`);
         }
-      } catch (e) {}
+      }
 
-      try {
-        const aRes = await fetch('./data/authority_meta.json?v=' + Date.now());
-        if (aRes.ok) {
-          const a = await aRes.json();
-          document.getElementById('authorityMeta').innerHTML =
-            `<span class="pill">기준일: ${a.fileDate}</span>` +
-            `<span class="pill">${a.countryCount}개국 · 사건 ${Number(a.totalCases).toLocaleString()}건</span>` +
-            `<span class="pill">공고 ${Number(a.totalNotices).toLocaleString()}건</span>` +
-            `<span class="pill">🇰🇷 한국 피소 ${Number(a.koreaTargetCases).toLocaleString()}건</span>`;
-          heroParts.push(`조사기관 기준: ${a.fileDate}`);
-        }
-      } catch (e) {}
+      if (wRes.status === 'fulfilled') {
+        const m = wRes.value;
+        document.getElementById('wtoMeta').innerHTML =
+          `<span class="pill">기준일: ${m.portalDate}</span>` +
+          `<span class="pill">포털 ${Number(m.portalTotal).toLocaleString()}건</span>` +
+          `<span class="pill">세미애뉴얼 ${Number(m.semiannualTotal).toLocaleString()}건</span>`;
+        heroParts.push(`WTO 기준: ${m.portalDate}`);
+      }
 
-      try {
-        const tRes = await fetch('./data/eu_trq/eu_trq_meta.json?v=' + Date.now());
-        if (tRes.ok) {
-          const t = await tRes.json();
-          document.getElementById('euTrqMeta').innerHTML =
-            `<span class="pill">기준일: ${t.latestDate}</span>` +
-            `<span class="pill pill-teal">${t.activeQuarter} ${t.currRate}% (누적 ${t.cumRate}%)</span>` +
-            `<span class="pill pill-amber">🔴 소진완료 ${t.exhaustedCount}건</span>`;
-          heroParts.push(`EU TRQ 기준: ${t.latestDate}`);
-        }
-      } catch (e) {}
+      if (aRes.status === 'fulfilled') {
+        const a = aRes.value;
+        document.getElementById('authorityMeta').innerHTML =
+          `<span class="pill">기준일: ${a.fileDate}</span>` +
+          `<span class="pill">${a.countryCount}개국 · 사건 ${Number(a.totalCases).toLocaleString()}건</span>` +
+          `<span class="pill">공고 ${Number(a.totalNotices).toLocaleString()}건</span>` +
+          `<span class="pill">🇰🇷 한국 피조사 ${Number(a.koreaTargetCases).toLocaleString()}건</span>`;
+        heroParts.push(`조사기관 기준: ${a.fileDate}`);
+      }
 
-      try {
-        const uRes = await fetch('./data/uk_trq/uk_trq_meta.json?v=' + Date.now());
-        if (uRes.ok) {
-          const u = await uRes.json();
-          document.getElementById('ukTrqMeta').innerHTML =
-            `<span class="pill">기준일: ${u.latestDate}</span>` +
-            `<span class="pill pill-indigo">${u.activeQuarter} ${u.currRate}% (누적 ${u.cumRate}%)</span>` +
-            `<span class="pill pill-amber">🔴 소진완료 ${u.exhaustedCount}건</span>`;
-          heroParts.push(`UK TRQ 기준: ${u.latestDate}`);
-        }
-      } catch (e) {}
+      if (tRes.status === 'fulfilled') {
+        const t = tRes.value;
+        document.getElementById('euTrqMeta').innerHTML =
+          `<span class="pill">기준일: ${t.latestDate}</span>` +
+          `<span class="pill pill-teal">${t.activeQuarter} 해당분기 ${t.initRate}% · 이월포함 ${t.currRate}%</span>` +
+          `<span class="pill pill-status-alert">🔴 소진완료 ${t.exhaustedCount}건</span>`;
+        heroParts.push(`EU TRQ 기준: ${t.latestDate}`);
+      }
 
-      try {
-        const cRes = await fetch('./data/cbam/eu_cbam_meta.json?v=' + Date.now());
-        if (cRes.ok) {
-          const c = await cRes.json();
-          document.getElementById('euCbamMeta').innerHTML =
-            `<span class="pill">최신 경매일: ${c.latestDate}</span>` +
-            `<span class="pill pill-blue">EUA €${Number(c.latestEuaPrice).toFixed(2)}</span>` +
-            `<span class="pill pill-emerald">CBAM ${c.currentCbamLabel} €${Number(c.currentCbamPrice).toFixed(2)}</span>`;
-          heroParts.push(`EUA 기준: ${c.latestDate}`);
-        }
-      } catch (e) {}
+      if (uRes.status === 'fulfilled') {
+        const u = uRes.value;
+        document.getElementById('ukTrqMeta').innerHTML =
+          `<span class="pill">기준일: ${u.latestDate}</span>` +
+          `<span class="pill pill-teal">${u.activeQuarter} 해당분기 ${u.initRate}% · 이월포함 ${u.currRate}%</span>` +
+          `<span class="pill pill-status-alert">🔴 소진완료 ${u.exhaustedCount}건</span>`;
+        heroParts.push(`UK TRQ 기준: ${u.latestDate}`);
+      }
 
-      try {
-        const ukcRes = await fetch('./data/cbam/uk_cbam_meta.json?v=' + Date.now());
-        if (ukcRes.ok) {
-          const ukc = await ukcRes.json();
-          if (ukc.latestDate) {
-            document.getElementById('ukCbamMeta').innerHTML =
-              `<span class="pill">최신 경매일: ${ukc.latestDate}</span>` +
-              `<span class="pill pill-blue">UKA £${Number(ukc.latestUkaPrice).toFixed(2)}</span>` +
-              `<span class="pill pill-emerald">CBAM ${ukc.currentCbamLabel} £${Number(ukc.currentCbamPrice).toFixed(2)}</span>`;
-            heroParts.push(`UKA 기준: ${ukc.latestDate}`);
-          }
+      if (cRes.status === 'fulfilled') {
+        const c = cRes.value;
+        document.getElementById('euCbamMeta').innerHTML =
+          `<span class="pill">최신 경매일: ${c.latestDate}</span>` +
+          `<span class="pill pill-blue">EUA €${Number(c.latestEuaPrice).toFixed(2)}</span>` +
+          `<span class="pill pill-emerald">CBAM ${c.currentCbamLabel} €${Number(c.currentCbamPrice).toFixed(2)}</span>`;
+        heroParts.push(`EUA 기준: ${c.latestDate}`);
+      }
+
+      if (ukcRes.status === 'fulfilled') {
+        const ukc = ukcRes.value;
+        if (ukc.latestDate) {
+          document.getElementById('ukCbamMeta').innerHTML =
+            `<span class="pill">최신 경매일: ${ukc.latestDate}</span>` +
+            `<span class="pill pill-blue">UKA £${Number(ukc.latestUkaPrice).toFixed(2)}</span>` +
+            `<span class="pill pill-emerald">CBAM ${ukc.currentCbamLabel} £${Number(ukc.currentCbamPrice).toFixed(2)}</span>`;
+          heroParts.push(`UKA 기준: ${ukc.latestDate}`);
         }
-      } catch (e) {}
+      }
 
       document.getElementById('heroMeta').textContent =
-        heroParts.length ? heroParts.join('  |  ') : 'GitHub Pages 통합 포탈';
+        heroParts.length ? heroParts.join('  |  ') : 'GitHub Pages 통합 포털';
     }
 
     loadPortalSummary();

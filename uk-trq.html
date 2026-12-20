@@ -44,7 +44,7 @@
 
     /* Hero */
     .hero {
-      background: linear-gradient(135deg, #0f172a 0%, #163a5f 45%, #134e4a 100%);
+      background: linear-gradient(135deg, #0d2137 0%, #163a5f 60%, #1e4a73 100%);
       color: #fff;
       padding: 20px 20px 22px;
       box-shadow: 0 4px 16px rgba(15, 23, 42, 0.2);
@@ -555,8 +555,9 @@
       font-style: italic;
     }
   </style>
+  <link rel="stylesheet" href="./theme.css" />
 </head>
-<body>
+<body data-section="quota" data-page="uk-trq.html">
   <header class="hero">
     <div class="hero-inner">
       <div class="hero-left">
@@ -601,8 +602,8 @@
       </div>
       <div class="trq-meta-div"></div>
       <div class="trq-meta-item">
-        <span>기준 분기</span>
-        <select id="quarterSelect"></select>
+        <span>해당 분기</span>
+        <strong id="activeQuarterLabel">-</strong>
       </div>
       <div class="trq-meta-div"></div>
       <div class="trq-meta-item">
@@ -614,19 +615,19 @@
     <!-- KPI Cards -->
     <section class="kpi-grid">
       <div class="kpi-card kpi-blue">
-        <div class="kpi-label"><span>당기 전체 소진율</span><span id="kpiTimePace">경과 -%</span></div>
-        <div class="kpi-value" id="kpiCurrRate">-</div>
-        <div class="kpi-sub" id="kpiCurrVol">-</div>
+        <div class="kpi-label"><span>해당분기 쿼터 소진율</span><span id="kpiTimePace">경과 -%</span></div>
+        <div class="kpi-value" id="kpiInitRate">-</div>
+        <div class="kpi-sub" id="kpiInitVol">-</div>
       </div>
       <div class="kpi-card kpi-teal">
-        <div class="kpi-label"><span>누적 소진율 (3Q~당기)</span><span id="kpiCumSpan">누계</span></div>
-        <div class="kpi-value" id="kpiCumRate">-</div>
-        <div class="kpi-sub" id="kpiCumVol">-</div>
+        <div class="kpi-label"><span>해당분기+이월 소진율</span><span id="kpiCarrySpan">이월포함</span></div>
+        <div class="kpi-value" id="kpiCurrRate">-</div>
+        <div class="kpi-sub" id="kpiCurrVol">-</div>
       </div>
       <div class="kpi-card kpi-red clickable" onclick="switchTab('exhausted')">
         <div class="kpi-label"><span>🔴 소진 완료</span><span>클릭하여 보기 →</span></div>
         <div class="kpi-value" id="kpiExhausted" style="color:var(--red)">-</div>
-        <div class="kpi-sub" id="kpiExhaustedSub">당기 쿼터 100% 소진</div>
+        <div class="kpi-sub" id="kpiExhaustedSub">해당분기+이월 쿼터 100% 소진</div>
       </div>
       <div class="kpi-card kpi-orange clickable" onclick="switchTab('exhausted')">
         <div class="kpi-label"><span>🟠 Critical · 임박(≥85%)</span><span>리스크 워치</span></div>
@@ -635,7 +636,7 @@
       </div>
       <div class="kpi-card kpi-indigo clickable" onclick="switchTab('korea')">
         <div class="kpi-label"><span>🇰🇷 한국 최고 소진</span><span>경과 보기 →</span></div>
-        <div class="kpi-value" id="kpiKoreaMax" style="color:#4f46e5">-</div>
+        <div class="kpi-value" id="kpiKoreaMax" style="color:var(--primary)">-</div>
         <div class="kpi-sub" id="kpiKoreaSub">-</div>
       </div>
     </section>
@@ -643,7 +644,7 @@
     <!-- Tabs -->
     <nav class="tabs">
       <button class="tab-btn active" data-tab="overview" onclick="switchTab('overview')">
-        📊 전체 현황 (당기 vs 누적)
+        📊 전체 현황 (해당분기 vs 이월포함)
       </button>
       <button class="tab-btn" data-tab="lookup" onclick="switchTab('lookup')">
         🔍 국가, 제품별 소진 조회
@@ -659,13 +660,13 @@
       </button>
     </nav>
 
-    <!-- TAB 1: Overview (Current vs Cumulative) -->
+    <!-- TAB 1: Overview (Current Quarter vs Current+Carryover) -->
     <section id="tab-overview" class="tab-panel active">
       <div class="card">
         <div class="card-header">
           <div>
-            <h2 class="card-title">제품군별 당기 소진율 vs TRQ 년도 누적 소진율 비교</h2>
-            <p class="card-desc">TRQ 년도(3Q 시작 ~ 2Q 종료) 기준 · 점선은 당기 시간 경과율(%)을 나타냅니다.</p>
+            <h2 class="card-title">제품군별 소진율 비교 (해당분기 쿼터 vs 해당분기+이월 쿼터)</h2>
+            <p class="card-desc">해당분기 기본 배정 쿼터 대비 소진율(파랑) vs 이월 포함 총 가용 쿼터 대비 소진율(청록) · 빨간 점선은 당기 시간 경과율(%)입니다.</p>
           </div>
           <div class="filter-bar" style="margin:0">
             <button class="chip active" id="ovChartMajorBtn" onclick="setOvChartMode('major')">주요 판재·선재 (8개)</button>
@@ -675,14 +676,14 @@
         <div class="chart-box chart-box-tall">
           <canvas id="overviewChart"></canvas>
         </div>
-        <div class="legend-note">※ 누적 소진율 = (3Q~당기 Used 합계) ÷ (3Q~당기 Initial Amount 합계) — 전분기 이월물량 중복 합산 방지</div>
+        <div class="legend-note">※ 해당분기 쿼터 기준 = 소진량 ÷ 해당분기 기본 쿼터 (이월물량까지 소진 시 100% 초과 가능) · 해당분기+이월 기준 = 소진량 ÷ (해당분기+이월 쿼터)</div>
       </div>
 
       <div class="card">
         <div class="card-header">
           <div>
-            <h2 class="card-title">제품 · 국가별 당기 및 누적 쿼터 소진 상세</h2>
-            <p class="card-desc">소진 완료(빨강) · 가소진(주황) · 임박(노랑) 행이 자동 하이라이트됩니다. 헤더 클릭 시 정렬.</p>
+            <h2 class="card-title">제품 · 국가별 해당분기 및 이월 포함 쿼터 소진 상세</h2>
+            <p class="card-desc">소진 완료(빨강) · Critical/임박(노랑) 행이 자동 하이라이트됩니다. 헤더 클릭 시 정렬.</p>
           </div>
         </div>
         <div class="filter-bar">
@@ -692,7 +693,7 @@
           </select>
           <button class="chip active" data-st="all" onclick="setOvStatus('all', this)">전체</button>
           <button class="chip" data-st="exhausted" onclick="setOvStatus('exhausted', this)">🔴 소진완료만</button>
-          <button class="chip" data-st="risk" onclick="setOvStatus('risk', this)">🟠 가소진·임박</button>
+          <button class="chip" data-st="risk" onclick="setOvStatus('risk', this)">🟠 Critical·임박</button>
           <button class="chip" data-st="korea" onclick="setOvStatus('korea', this)">🇰🇷 한국만</button>
         </div>
         <div class="table-wrap">
@@ -702,15 +703,14 @@
                 <th onclick="sortOv('product_label')">품명 ↕</th>
                 <th onclick="sortOv('country')">국가 ↕</th>
                 <th class="center" onclick="sortOv('status')">상태 ↕</th>
-                <th class="num" onclick="sortOv('amount')">당기 쿼터(MT) ↕</th>
-                <th class="num" onclick="sortOv('carryover')">전분기 이월 ↕</th>
-                <th class="num" onclick="sortOv('used')">당기 소진(MT) ↕</th>
-                <th class="num" onclick="sortOv('balance')">당기 잔량(MT) ↕</th>
-                <th onclick="sortOv('rate')">당기 소진율 ↕</th>
-                <th class="num" onclick="sortOv('cum_initial')">누적 쿼터(MT) ↕</th>
-                <th class="num" onclick="sortOv('cum_used')">누적 소진(MT) ↕</th>
-                <th onclick="sortOv('cum_rate')">누적 소진율 ↕</th>
-                <th class="num" onclick="sortOv('awaiting')">API 상태 ↕</th>
+                <th class="num" onclick="sortOv('initial')">해당분기 쿼터(MT) ↕</th>
+                <th class="num" onclick="sortOv('carryover')">이월 쿼터(MT) ↕</th>
+                <th class="num" onclick="sortOv('amount')">해당분기+이월(MT) ↕</th>
+                <th class="num" onclick="sortOv('used')">소진(MT) ↕</th>
+                <th class="num" onclick="sortOv('balance')">잔량(MT) ↕</th>
+                <th onclick="sortOv('init_rate')">해당분기 소진율 ↕</th>
+                <th onclick="sortOv('rate')">해당분기+이월 소진율 ↕</th>
+                <th class="num" onclick="sortOv('api_status')">API 상태 ↕</th>
                 <th class="center" onclick="sortOv('exhaustion_date')">소진일 ↕</th>
               </tr>
             </thead>
@@ -726,7 +726,7 @@
         <div class="card-header">
           <div>
             <h2 class="card-title">🔍 국가 · 제품별 쿼터 현황 집중 조회</h2>
-            <p class="card-desc">국가와 제품을 조합해 선택하면 당기·누적 소진율, 주간 소진 경과, 분기별 비교를 한눈에 확인할 수 있습니다.</p>
+            <p class="card-desc">국가와 제품을 조합해 선택하면 해당분기 쿼터 및 이월 포함 소진율, 주간 소진 경과를 한눈에 확인할 수 있습니다.</p>
           </div>
           <button class="chip" onclick="resetLookup()">선택 초기화</button>
         </div>
@@ -747,17 +747,17 @@
 
       <section class="lookup-kpi-grid">
         <div class="kpi-card kpi-blue">
-          <div class="kpi-label"><span>선택 대상 당기 소진율</span><span id="lkKpiCount">-</span></div>
+          <div class="kpi-label"><span>해당분기 쿼터 소진율</span><span id="lkKpiCount">-</span></div>
+          <div class="kpi-value" id="lkKpiInitRate">-</div>
+          <div class="kpi-sub" id="lkKpiInitVol">-</div>
+        </div>
+        <div class="kpi-card kpi-teal">
+          <div class="kpi-label"><span>해당분기+이월 소진율</span><span id="lkKpiCarrySpan">이월포함</span></div>
           <div class="kpi-value" id="lkKpiCurrRate">-</div>
           <div class="kpi-sub" id="lkKpiCurrVol">-</div>
         </div>
-        <div class="kpi-card kpi-teal">
-          <div class="kpi-label"><span>누적 소진율 (3Q~당기)</span><span id="lkKpiCumSpan">누계</span></div>
-          <div class="kpi-value" id="lkKpiCumRate">-</div>
-          <div class="kpi-sub" id="lkKpiCumVol">-</div>
-        </div>
         <div class="kpi-card kpi-orange">
-          <div class="kpi-label"><span>당기 잔량 / 이월량</span><span id="lkKpiStatus">-</span></div>
+          <div class="kpi-label"><span>잔량 / 이월 쿼터</span><span id="lkKpiStatus">-</span></div>
           <div class="kpi-value" id="lkKpiBalance">-</div>
           <div class="kpi-sub" id="lkKpiAwaiting">-</div>
         </div>
@@ -773,7 +773,7 @@
           <div class="card-header">
             <div>
               <h2 class="card-title" id="lkLineTitle">주간 소진 경과 추이</h2>
-              <p class="card-desc">기준 분기 내 스냅샷별 소진율(%) 추이 · 회색 점선은 경과율 기준선</p>
+              <p class="card-desc">해당 분기 내 스냅샷별 소진율(해당분기+이월 기준, %) 추이 · 회색 점선은 경과율 기준선</p>
             </div>
           </div>
           <div class="chart-box chart-box-med">
@@ -784,7 +784,7 @@
         <div class="card" style="margin-bottom:0">
           <div class="card-header">
             <div>
-              <h2 class="card-title" id="lkBarTitle">당기 vs 누적 소진율 비교</h2>
+              <h2 class="card-title" id="lkBarTitle">해당분기 vs 해당분기+이월 소진율 비교</h2>
               <p class="card-desc" id="lkBarDesc">선택 조건에 해당하는 항목별 비교</p>
             </div>
           </div>
@@ -809,13 +809,14 @@
                 <th>국가</th>
                 <th class="center">오더번호</th>
                 <th class="center">상태</th>
-                <th class="num">당기 쿼터(MT)</th>
-                <th class="num">전분기 이월</th>
-                <th class="num">당기 소진(MT)</th>
-                <th class="num">당기 잔량(MT)</th>
-                <th>당기 소진율</th>
+                <th class="num">해당분기 쿼터(MT)</th>
+                <th class="num">이월 쿼터(MT)</th>
+                <th class="num">해당분기+이월(MT)</th>
+                <th class="num">소진(MT)</th>
+                <th class="num">잔량(MT)</th>
+                <th>해당분기 소진율</th>
+                <th>해당분기+이월 소진율</th>
                 <th class="center">전주 대비</th>
-                <th>누적 소진율(3Q~)</th>
                 <th class="num">API 상태</th>
                 <th class="center">소진일</th>
                 <th class="center">최종 배정일</th>
@@ -849,15 +850,14 @@
       <div class="card">
         <div class="card-header">
           <div>
-            <h2 class="card-title">소진 완료 · 가소진 · 소진임박 워치리스트</h2>
-            <p class="card-desc">가소진 = 잔량 &gt; 0 이나 API 상태(Awaiting Allocation)이 잔량을 초과하여 사실상 소진 확정된 항목</p>
+            <h2 class="card-title">소진 완료 · Critical · 소진임박 워치리스트</h2>
+            <p class="card-desc">Critical / 임박 = UK Trade Remedies API 기준 Critical 상태 또는 해당분기+이월 소진율 85% 이상 항목</p>
           </div>
         </div>
         <div class="filter-bar">
           <button class="chip active-red" data-ex="all_risk" onclick="setExFilter('all_risk', this)">전체 리스크</button>
           <button class="chip" data-ex="exhausted" onclick="setExFilter('exhausted', this)">🔴 소진완료</button>
-          <button class="chip" data-ex="effective" onclick="setExFilter('effective', this)">🟠 Critical / 임박</button>
-          <button class="chip" data-ex="warning" onclick="setExFilter('warning', this)">🟡 소진임박(≥85%)</button>
+          <button class="chip" data-ex="warning" onclick="setExFilter('warning', this)">🟡 Critical·임박(≥85%)</button>
           <input type="text" id="exSearch" placeholder="품명 또는 국가 검색..." oninput="renderExhaustedTable()" />
         </div>
         <div class="table-wrap">
@@ -867,12 +867,13 @@
                 <th>품명</th>
                 <th>국가</th>
                 <th class="center">상태</th>
-                <th class="num">분기 쿼터(MT)</th>
-                <th class="num">전분기 이월</th>
-                <th class="num">당기 소진(MT)</th>
+                <th class="num">해당분기 쿼터(MT)</th>
+                <th class="num">이월 쿼터(MT)</th>
+                <th class="num">해당분기+이월(MT)</th>
+                <th class="num">소진(MT)</th>
                 <th class="num">잔량(MT)</th>
-                <th class="num">당기 소진율</th>
-                <th class="num">누적 소진율</th>
+                <th class="num">해당분기 소진율</th>
+                <th class="num">해당분기+이월 소진율</th>
                 <th class="num">API 상태</th>
                 <th class="center">소진일</th>
                 <th class="center">소진소요일</th>
@@ -885,13 +886,13 @@
       </div>
     </section>
 
-    <!-- TAB 3: Korea Progression -->
+    <!-- TAB 4: Korea Progression -->
     <section id="tab-korea" class="tab-panel">
       <div class="card">
         <div class="card-header">
           <div>
-            <h2 class="card-title">🇰🇷 한국(Korea) 품목별 쿼터 소진 경과 추이</h2>
-            <p class="card-desc">기준 분기 내 주간 크롤링 스냅샷 기준 소진율(%) 변화 · 회색 점선은 분기 경과일 기준 균등 소진선입니다.</p>
+            <h2 class="card-title">🇰🇷 한국(South Korea) 품목별 쿼터 소진 경과 추이</h2>
+            <p class="card-desc">해당 분기 내 주간 크롤링 스냅샷 기준 소진율(해당분기+이월 기준, %) 변화 · 회색 점선은 분기 경과일 기준 균등 소진선입니다.</p>
           </div>
           <div class="filter-bar" style="margin:0">
             <button class="chip active" onclick="selectKoreaPreset('core')">핵심 판재류</button>
@@ -908,8 +909,8 @@
       <div class="card">
         <div class="card-header">
           <div>
-            <h2 class="card-title">한국 배정 전 품목 당기 · 누적 현황 및 전주 대비(WoW)</h2>
-            <p class="card-desc">직전 크롤링 스냅샷 대비 소진율 변화(+%p)와 누적 소진율을 함께 확인합니다.</p>
+            <h2 class="card-title">한국 배정 전 품목 해당분기 · 이월포함 현황 및 전주 대비(WoW)</h2>
+            <p class="card-desc">해당분기 쿼터 기준 소진율, 해당분기+이월 쿼터 기준 소진율, 직전 스냅샷 대비 변화(+%p)를 함께 확인합니다.</p>
           </div>
         </div>
         <div class="table-wrap">
@@ -919,13 +920,14 @@
                 <th>품명</th>
                 <th class="center">오더번호</th>
                 <th class="center">상태</th>
-                <th class="num">당기 쿼터(MT)</th>
-                <th class="num">전분기 이월</th>
-                <th class="num">당기 소진(MT)</th>
-                <th class="num">당기 잔량(MT)</th>
-                <th>당기 소진율</th>
+                <th class="num">해당분기 쿼터(MT)</th>
+                <th class="num">이월 쿼터(MT)</th>
+                <th class="num">해당분기+이월(MT)</th>
+                <th class="num">소진(MT)</th>
+                <th class="num">잔량(MT)</th>
+                <th>해당분기 소진율</th>
+                <th>해당분기+이월 소진율</th>
                 <th class="center">전주 대비(WoW)</th>
-                <th>누적 소진율(3Q~)</th>
                 <th class="num">API 상태</th>
                 <th class="center">소진일</th>
               </tr>
@@ -936,7 +938,7 @@
       </div>
     </section>
 
-    <!-- TAB 4: POSCO Overseas Subsidiaries -->
+    <!-- TAB 5: POSCO Overseas Subsidiaries -->
     <section id="tab-posco" class="tab-panel">
       <div class="filter-bar">
         <button class="chip active" onclick="setPoscoGroup('all', this)">전체 (4개)</button>
@@ -950,7 +952,7 @@
         <div class="card-header">
           <div>
             <h2 class="card-title">🏭 포스코 해외생산법인 쿼터 소진 경과 추이</h2>
-            <p class="card-desc">개별쿼터(CSQ)와 공용쿼터(기타국/FTA)의 주간 소진율 추이를 한눈에 비교합니다.</p>
+            <p class="card-desc">개별쿼터(CSQ)와 공용쿼터(Residual)의 주간 소진율(해당분기+이월 기준) 추이를 한눈에 비교합니다.</p>
           </div>
         </div>
         <div class="chart-box chart-box-med">
@@ -961,7 +963,7 @@
       <div class="card">
         <div class="card-header">
           <div>
-            <h2 class="card-title">해외생산법인별 적용 쿼터 및 당기·누적 상세 비교</h2>
+            <h2 class="card-title">해외생산법인별 적용 쿼터 및 해당분기·이월포함 상세 비교</h2>
             <p class="card-desc">매핑 기준은 <code>1.EU_TRQ\uk_posco_subsidiary_map.json</code>에서 언제든 수정 가능합니다.</p>
           </div>
         </div>
@@ -971,15 +973,17 @@
               <tr>
                 <th>해외법인</th>
                 <th>품목</th>
-                <th>EU 적용 쿼터</th>
+                <th>UK 적용 쿼터</th>
                 <th class="center">쿼터 유형</th>
                 <th class="center">상태</th>
-                <th class="num">당기 쿼터(MT)</th>
-                <th class="num">당기 소진(MT)</th>
+                <th class="num">해당분기 쿼터(MT)</th>
+                <th class="num">이월(MT)</th>
+                <th class="num">해당분기+이월(MT)</th>
+                <th class="num">소진(MT)</th>
                 <th class="num">잔량(MT)</th>
-                <th>당기 소진율</th>
+                <th>해당분기 소진율</th>
+                <th>해당분기+이월 소진율</th>
                 <th class="center">전주 대비(WoW)</th>
-                <th>누적 소진율(3Q~)</th>
                 <th class="num">API 상태</th>
                 <th class="center">소진일</th>
               </tr>
@@ -1066,50 +1070,29 @@
       return DATA.quarters.find(x => x.quarter === q) || DATA.quarters[DATA.quarters.length - 1];
     }
 
-    // 선택된 분기 기준, 각 (product_code, country, order_no)별 누적(3Q ~ 선택분기) 계산
-    function getEnrichedQuarterRecords(q) {
-      const qMeta = getQuarterMeta(q);
-      const qOrder = qMeta ? qMeta.trq_q_order : 99;
-      const cumMap = new Map();
-
-      for (const r of DATA.records) {
-        if (r.trq_q_order <= qOrder) {
-          const key = `${r.product_code}||${r.country}||${r.order_no}`;
-          if (!cumMap.has(key)) cumMap.set(key, { cum_initial: 0, cum_used: 0, cum_amount: 0 });
-          const acc = cumMap.get(key);
-          acc.cum_initial += r.initial;
-          acc.cum_used += r.used;
-          acc.cum_amount += r.amount;
-        }
-      }
-
+    // 해당분기(activeQuarter) 레코드만 사용 — 해당분기 쿼터(initial) vs 해당분기+이월 쿼터(amount)
+    function getActiveQuarterRecords(q) {
       return DATA.records
         .filter(r => r.quarter === q)
         .map(r => {
-          const key = `${r.product_code}||${r.country}||${r.order_no}`;
-          const acc = cumMap.get(key) || { cum_initial: r.initial, cum_used: r.used };
-          const cum_rate = acc.cum_initial > 0 ? Math.round((acc.cum_used / acc.cum_initial) * 1000) / 10 : 0;
-          return {
-            ...r,
-            cum_initial: acc.cum_initial,
-            cum_used: acc.cum_used,
-            cum_rate,
-          };
+          const init_rate = (r.init_rate !== undefined && r.init_rate !== null)
+            ? Number(r.init_rate)
+            : (r.initial > 0 ? Math.round((r.used / r.initial) * 1000) / 10 : 0);
+          return { ...r, init_rate };
         });
     }
 
     function renderAll() {
       const qMeta = getQuarterMeta(selectedQuarter);
-      const rows = getEnrichedQuarterRecords(selectedQuarter);
+      const rows = getActiveQuarterRecords(selectedQuarter);
 
-      // KPIs
-      const totCurrAmt = rows.reduce((s, r) => s + r.amount, 0);
-      const totCurrUsed = rows.reduce((s, r) => s + r.used, 0);
-      const currRate = totCurrAmt > 0 ? (totCurrUsed / totCurrAmt * 100) : 0;
-
-      const totCumInit = rows.reduce((s, r) => s + r.cum_initial, 0);
-      const totCumUsed = rows.reduce((s, r) => s + r.cum_used, 0);
-      const cumRate = totCumInit > 0 ? (totCumUsed / totCumInit * 100) : 0;
+      // KPIs (해당분기 쿼터 vs 해당분기+이월 쿼터)
+      const totInit = rows.reduce((s, r) => s + r.initial, 0);
+      const totCarry = rows.reduce((s, r) => s + r.carryover, 0);
+      const totAmt = rows.reduce((s, r) => s + r.amount, 0);
+      const totUsed = rows.reduce((s, r) => s + r.used, 0);
+      const initRate = totInit > 0 ? (totUsed / totInit * 100) : 0;
+      const currRate = totAmt > 0 ? (totUsed / totAmt * 100) : 0;
 
       const exRows = rows.filter(r => r.status === 'exhausted');
       const effRows = rows.filter(r => r.status === 'effective');
@@ -1118,18 +1101,18 @@
       const krMax = krRows.length ? krRows.reduce((a, b) => (b.rate > a.rate ? b : a), krRows[0]) : null;
 
       document.getElementById('kpiTimePace').textContent = `경과율 ${qMeta.time_pct}%`;
-      document.getElementById('kpiCurrRate').textContent = fmtPct(currRate);
-      document.getElementById('kpiCurrVol').textContent = `${fmtNum(totCurrUsed)} / ${fmtNum(totCurrAmt)} MT`;
+      document.getElementById('kpiInitRate').textContent = fmtPct(initRate);
+      document.getElementById('kpiInitVol').textContent = `소진 ${fmtNum(totUsed)} / 해당분기 ${fmtNum(totInit)} MT`;
 
-      document.getElementById('kpiCumSpan').textContent = `${DATA.quarters[0].quarter} ~ ${selectedQuarter}`;
-      document.getElementById('kpiCumRate').textContent = fmtPct(cumRate);
-      document.getElementById('kpiCumVol').textContent = `${fmtNum(totCumUsed)} / ${fmtNum(totCumInit)} MT`;
+      document.getElementById('kpiCarrySpan').textContent = `이월 +${fmtNum(totCarry)} MT`;
+      document.getElementById('kpiCurrRate').textContent = fmtPct(currRate);
+      document.getElementById('kpiCurrVol').textContent = `소진 ${fmtNum(totUsed)} / 총가용 ${fmtNum(totAmt)} MT`;
 
       document.getElementById('kpiExhausted').textContent = `${exRows.length}건`;
       document.getElementById('kpiExhaustedSub').textContent = `전체 ${rows.length}개 쿼터 중 ${(rows.length ? (exRows.length/rows.length*100).toFixed(1) : 0)}%`;
 
       document.getElementById('kpiWarning').textContent = `${effRows.length + warnRows.length}건`;
-      document.getElementById('kpiWarningSub').textContent = `가소진 ${effRows.length}건 · 임박(≥85%) ${warnRows.length}건`;
+      document.getElementById('kpiWarningSub').textContent = `Critical · 임박(≥85%) ${effRows.length + warnRows.length}건`;
 
       document.getElementById('kpiKoreaMax').textContent = krMax ? fmtPct(krMax.rate) : '-';
       document.getElementById('kpiKoreaSub').textContent = krMax ? `${krMax.product_label} (잔량 ${fmtNum(krMax.balance)} MT)` : '-';
@@ -1170,20 +1153,19 @@
 
     function renderOverviewChart() {
       const qMeta = getQuarterMeta(selectedQuarter);
-      const rows = getEnrichedQuarterRecords(selectedQuarter);
+      const rows = getActiveQuarterRecords(selectedQuarter);
       const byProd = new Map();
       for (const r of rows) {
         if (!byProd.has(r.product_code)) {
           byProd.set(r.product_code, {
             code: r.product_code, label: r.product_label, sort_idx: r.sort_idx,
-            curr_amt: 0, curr_used: 0, cum_init: 0, cum_used: 0
+            init_amt: 0, curr_amt: 0, curr_used: 0
           });
         }
         const p = byProd.get(r.product_code);
+        p.init_amt += r.initial;
         p.curr_amt += r.amount;
         p.curr_used += r.used;
-        p.cum_init += r.cum_initial;
-        p.cum_used += r.cum_used;
       }
 
       let list = [...byProd.values()].sort((a, b) => a.sort_idx - b.sort_idx);
@@ -1193,8 +1175,10 @@
       }
 
       const labels = list.map(x => x.label);
+      const initRates = list.map(x => x.init_amt > 0 ? +(x.curr_used / x.init_amt * 100).toFixed(1) : 0);
       const currRates = list.map(x => x.curr_amt > 0 ? +(x.curr_used / x.curr_amt * 100).toFixed(1) : 0);
-      const cumRates = list.map(x => x.cum_init > 0 ? +(x.cum_used / x.cum_init * 100).toFixed(1) : 0);
+      const maxVal = Math.max(110, ...initRates, ...currRates);
+      const xMax = Math.ceil(maxVal / 10) * 10;
 
       const box = document.getElementById('overviewChart').parentElement;
       box.style.height = `${Math.max(360, labels.length * 30 + 70)}px`;
@@ -1227,8 +1211,8 @@
         data: {
           labels,
           datasets: [
-            { label: `당기 소진율 (${selectedQuarter})`, data: currRates, backgroundColor: '#2563eb', borderRadius: 4, barPercentage: 0.8 },
-            { label: `누적 소진율 (${DATA.quarters[0].quarter}~${selectedQuarter})`, data: cumRates, backgroundColor: '#0d9488', borderRadius: 4, barPercentage: 0.8 }
+            { label: `해당분기 쿼터 기준 (${selectedQuarter})`, data: initRates, backgroundColor: '#2563eb', borderRadius: 4, barPercentage: 0.8 },
+            { label: `해당분기+이월 기준 (${selectedQuarter})`, data: currRates, backgroundColor: '#0d9488', borderRadius: 4, barPercentage: 0.8 }
           ]
         },
         options: {
@@ -1236,7 +1220,7 @@
           responsive: true,
           maintainAspectRatio: false,
           scales: {
-            x: { min: 0, max: 110, ticks: { callback: v => v + '%' }, grid: { color: '#eef2f6' } },
+            x: { min: 0, max: xMax, ticks: { callback: v => v + '%' }, grid: { color: '#eef2f6' } },
             y: { grid: { display: false }, ticks: { font: { size: 12, weight: 'bold' } } }
           },
           plugins: {
@@ -1262,7 +1246,7 @@
     }
 
     function renderOverviewTable() {
-      let rows = getEnrichedQuarterRecords(selectedQuarter);
+      let rows = getActiveQuarterRecords(selectedQuarter);
       const q = (document.getElementById('ovSearch').value || '').trim().toLowerCase();
       const pf = document.getElementById('ovProductFilter').value;
 
@@ -1288,7 +1272,7 @@
 
       const tbody = document.getElementById('overviewTbody');
       if (!rows.length) {
-        tbody.innerHTML = '<tr><td colspan="13" class="empty-msg">조건에 해당하는 쿼터 데이터가 없습니다.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="12" class="empty-msg">조건에 해당하는 쿼터 데이터가 없습니다.</td></tr>';
         return;
       }
 
@@ -1304,14 +1288,13 @@
           <td><strong>${r.product_label}</strong></td>
           <td>${countryDisp}</td>
           <td class="center">${statusBadge(r.status)}</td>
-          <td class="num">${fmtNum(r.amount)}</td>
+          <td class="num">${fmtNum(r.initial)}</td>
           <td class="num">${fmtNum(r.carryover)}</td>
+          <td class="num"><strong>${fmtNum(r.amount)}</strong></td>
           <td class="num">${fmtNum(r.used)}</td>
           <td class="num">${fmtNum(r.balance)}</td>
+          <td>${barHtml(r.init_rate, r.init_rate >= 100 ? 'exhausted' : r.init_rate >= 85 ? 'warning' : 'normal')}</td>
           <td>${barHtml(r.rate, r.status)}</td>
-          <td class="num">${fmtNum(r.cum_initial)}</td>
-          <td class="num">${fmtNum(r.cum_used)}</td>
-          <td>${barHtml(r.cum_rate, r.cum_rate >= 100 ? 'exhausted' : r.cum_rate >= 85 ? 'warning' : 'normal')}</td>
           <td class="num">${r.api_status || '-'}</td>
           <td class="center">${r.exhaustion_date ? `<strong style="color:var(--red)">${r.exhaustion_date}</strong>` : '-'}</td>
         </tr>`;
@@ -1333,7 +1316,7 @@
     }
 
     function initLookupControls() {
-      const rows = getEnrichedQuarterRecords(selectedQuarter);
+      const rows = getActiveQuarterRecords(selectedQuarter);
       const cSel = document.getElementById('lkCountry');
       const pSel = document.getElementById('lkProduct');
       const prevC = cSel.value;
@@ -1384,33 +1367,32 @@
       const selC = document.getElementById('lkCountry').value;
       const selP = document.getElementById('lkProduct').value;
 
-      let rows = getEnrichedQuarterRecords(selectedQuarter);
+      let rows = getActiveQuarterRecords(selectedQuarter);
       if (selC) rows = rows.filter(r => r.country === selC);
       if (selP) rows = rows.filter(r => r.product_code === selP);
       rows.sort((a, b) => (a.sort_idx - b.sort_idx) || (b.rate - a.rate));
 
       const isSingle = rows.length === 1;
+      const totInit = rows.reduce((s, r) => s + r.initial, 0);
+      const totCarry = rows.reduce((s, r) => s + r.carryover, 0);
       const totAmt = rows.reduce((s, r) => s + r.amount, 0);
       const totUsed = rows.reduce((s, r) => s + r.used, 0);
       const totBal = rows.reduce((s, r) => s + r.balance, 0);
-      const totAwait = rows.reduce((s, r) => s + r.awaiting, 0);
-      const totCumInit = rows.reduce((s, r) => s + r.cum_initial, 0);
-      const totCumUsed = rows.reduce((s, r) => s + r.cum_used, 0);
+      const initRate = totInit > 0 ? (totUsed / totInit * 100) : 0;
       const currRate = totAmt > 0 ? (totUsed / totAmt * 100) : 0;
-      const cumRate = totCumInit > 0 ? (totCumUsed / totCumInit * 100) : 0;
       const exCnt = rows.filter(r => r.status === 'exhausted').length;
 
       document.getElementById('lkKpiCount').textContent = `${rows.length}개 쿼터`;
-      document.getElementById('lkKpiCurrRate').textContent = rows.length ? fmtPct(currRate) : '-';
-      document.getElementById('lkKpiCurrVol').textContent = rows.length ? `${fmtNum(totUsed)} / ${fmtNum(totAmt)} MT` : '해당 조합 개별쿼터 없음';
+      document.getElementById('lkKpiInitRate').textContent = rows.length ? fmtPct(initRate) : '-';
+      document.getElementById('lkKpiInitVol').textContent = rows.length ? `소진 ${fmtNum(totUsed)} / 해당분기 ${fmtNum(totInit)} MT` : '해당 조합 개별쿼터 없음';
 
-      document.getElementById('lkKpiCumSpan').textContent = `${DATA.quarters[0].quarter}~${selectedQuarter}`;
-      document.getElementById('lkKpiCumRate').textContent = rows.length ? fmtPct(cumRate) : '-';
-      document.getElementById('lkKpiCumVol').textContent = rows.length ? `${fmtNum(totCumUsed)} / ${fmtNum(totCumInit)} MT` : '-';
+      document.getElementById('lkKpiCarrySpan').textContent = rows.length ? `이월 +${fmtNum(totCarry)} MT` : '-';
+      document.getElementById('lkKpiCurrRate').textContent = rows.length ? fmtPct(currRate) : '-';
+      document.getElementById('lkKpiCurrVol').textContent = rows.length ? `소진 ${fmtNum(totUsed)} / 총가용 ${fmtNum(totAmt)} MT` : '-';
 
       document.getElementById('lkKpiStatus').innerHTML = isSingle ? statusBadge(rows[0].status) : `경과율 ${qMeta.time_pct}%`;
       document.getElementById('lkKpiBalance').textContent = rows.length ? `${fmtNum(totBal)} MT` : '-';
-      document.getElementById('lkKpiAwaiting').textContent = rows.length ? `전분기 이월 ${fmtNum(rows.reduce((s,r)=>s+r.carryover,0))} MT` : '-';
+      document.getElementById('lkKpiAwaiting').textContent = rows.length ? `이월 쿼터 ${fmtNum(totCarry)} MT` : '-';
 
       if (isSingle) {
         const r0 = rows[0];
@@ -1418,13 +1400,13 @@
         document.getElementById('lkKpiWow').innerHTML = `WoW ${wowBadge(wow)}`;
         document.getElementById('lkKpiExhaust').textContent = r0.exhaustion_date || (r0.status === 'exhausted' ? '소진완료' : '진행중');
         document.getElementById('lkKpiExhaustSub').textContent = r0.exhaustion_date
-          ? `오픈 ${r0.days_to_exhaust || '-'}일 만에 소진 · 최종 배정 ${r0.last_import_date || '-'}`
-          : `최종 배정일: ${r0.last_import_date || '-'} · 오더 ${r0.order_no}`;
+          ? `오픈 ${r0.days_to_exhaust || '-'}일 만에 소진 · 최종 배정 ${r0.last_alloc_date || '-'}`
+          : `최종 배정일: ${r0.last_alloc_date || '-'} · 오더 ${r0.order_no}`;
       } else {
         document.getElementById('lkKpiWow').textContent = `전체 ${rows.length}건 중`;
         document.getElementById('lkKpiExhaust').textContent = `소진 ${exCnt}건`;
         document.getElementById('lkKpiExhaustSub').textContent =
-          `가소진 ${rows.filter(r => r.status === 'effective').length}건 · 임박 ${rows.filter(r => r.status === 'warning').length}건`;
+          `Critical · 임박 ${rows.filter(r => r.status === 'warning' || r.status === 'effective').length}건`;
       }
 
       // Line chart: weekly progression for top 8 matching items
@@ -1484,42 +1466,42 @@
         }
       });
 
-      // Bar chart: if single country+product -> quarterly comparison (3Q, 4Q, ..., 누적); else item breakdown
+      // Bar chart: 해당분기 쿼터 기준 vs 해당분기+이월 쿼터 기준 비교
       if (charts.lookupBar) charts.lookupBar.destroy();
       if (isSingle) {
         const r0 = rows[0];
-        const qMatches = DATA.quarters.map(qm => {
-          const m = DATA.records.find(x => x.quarter === qm.quarter && x.product_code === r0.product_code && x.country === r0.country);
-          return { label: qm.quarter, rate: m ? m.rate : 0, used: m ? m.used : 0, amt: m ? m.amount : 0 };
-        });
-        qMatches.push({ label: '누적(3Q~)', rate: r0.cum_rate, used: r0.cum_used, amt: r0.cum_initial });
+        const cmpItems = [
+          { label: `해당분기 쿼터 (${selectedQuarter})`, rate: r0.init_rate, used: r0.used, quota: r0.initial, color: '#2563eb' },
+          { label: `해당분기+이월 (${selectedQuarter})`, rate: r0.rate, used: r0.used, quota: r0.amount, color: '#0d9488' }
+        ];
+        const yMax = Math.ceil(Math.max(110, r0.init_rate, r0.rate) / 10) * 10;
 
-        document.getElementById('lkBarTitle').textContent = `${r0.country} · ${r0.product_label} 분기별 & 누적 비교`;
-        document.getElementById('lkBarDesc').textContent = 'TRQ 년도(3Q~2Q) 분기별 소진율 및 누적 소진율';
+        document.getElementById('lkBarTitle').textContent = `${r0.country} · ${r0.product_label} 쿼터 기준별 소진율`;
+        document.getElementById('lkBarDesc').textContent = `해당분기 ${fmtNum(r0.initial)} MT + 이월 ${fmtNum(r0.carryover)} MT = 총 ${fmtNum(r0.amount)} MT`;
 
         charts.lookupBar = new Chart(document.getElementById('lookupBarChart'), {
           type: 'bar',
           data: {
-            labels: qMatches.map(x => x.label),
+            labels: cmpItems.map(x => x.label),
             datasets: [{
               label: '소진율 (%)',
-              data: qMatches.map(x => x.rate),
-              backgroundColor: qMatches.map((x, i) => i === qMatches.length - 1 ? '#0d9488' : barColor(x.rate, x.rate >= 100 ? 'exhausted' : 'normal')),
+              data: cmpItems.map(x => x.rate),
+              backgroundColor: cmpItems.map(x => x.color),
               borderRadius: 6,
-              maxBarThickness: 56,
+              maxBarThickness: 64,
             }]
           },
           options: {
             responsive: true,
             maintainAspectRatio: false,
-            scales: { y: { min: 0, max: 110, ticks: { callback: v => v + '%' } } },
+            scales: { y: { min: 0, max: yMax, ticks: { callback: v => v + '%' } } },
             plugins: {
               legend: { display: false },
               tooltip: {
                 callbacks: {
                   label: ctx => {
-                    const it = qMatches[ctx.dataIndex];
-                    return `소진율 ${it.rate}% (${fmtNum(it.used)} / ${fmtNum(it.amt)} MT)`;
+                    const it = cmpItems[ctx.dataIndex];
+                    return `소진율 ${it.rate}% (${fmtNum(it.used)} / ${fmtNum(it.quota)} MT)`;
                   }
                 }
               }
@@ -1528,22 +1510,23 @@
         });
       } else {
         const topBar = rows.slice(0, 12);
-        document.getElementById('lkBarTitle').textContent = '항목별 당기 vs 누적 소진율 비교 (상위 12건)';
-        document.getElementById('lkBarDesc').textContent = `${selectedQuarter} 당기 소진율(파랑) vs 누적 소진율(청록)`;
+        const xMax = Math.ceil(Math.max(110, ...topBar.map(r => Math.max(r.init_rate, r.rate))) / 10) * 10;
+        document.getElementById('lkBarTitle').textContent = '항목별 해당분기 vs 해당분기+이월 소진율 비교 (상위 12건)';
+        document.getElementById('lkBarDesc').textContent = `${selectedQuarter} 해당분기 쿼터 기준(파랑) vs 해당분기+이월 기준(청록)`;
         charts.lookupBar = new Chart(document.getElementById('lookupBarChart'), {
           type: 'bar',
           data: {
             labels: topBar.map(r => selC && !selP ? r.product_label : (!selC && selP ? r.country : `${r.product_code}·${r.country}`)),
             datasets: [
-              { label: `당기 (${selectedQuarter})`, data: topBar.map(r => r.rate), backgroundColor: '#2563eb', borderRadius: 4 },
-              { label: '누적 (3Q~)', data: topBar.map(r => r.cum_rate), backgroundColor: '#0d9488', borderRadius: 4 }
+              { label: `해당분기 (${selectedQuarter})`, data: topBar.map(r => r.init_rate), backgroundColor: '#2563eb', borderRadius: 4 },
+              { label: `해당분기+이월 (${selectedQuarter})`, data: topBar.map(r => r.rate), backgroundColor: '#0d9488', borderRadius: 4 }
             ]
           },
           options: {
             indexAxis: 'y',
             responsive: true,
             maintainAspectRatio: false,
-            scales: { x: { min: 0, max: 110, ticks: { callback: v => v + '%' } }, y: { grid: { display: false } } },
+            scales: { x: { min: 0, max: xMax, ticks: { callback: v => v + '%' } }, y: { grid: { display: false } } },
             plugins: { legend: { position: 'top' } }
           }
         });
@@ -1554,7 +1537,7 @@
         `조회 조건: ${selC || '전체 국가'} / ${selP || '전체 제품'} · 총 ${rows.length}건`;
       const tbody = document.getElementById('lookupTbody');
       if (!rows.length) {
-        tbody.innerHTML = '<tr><td colspan="14" class="empty-msg">해당 국가는 선택한 품목의 개별쿼터(CSQ)가 없습니다. 상단에서 <strong>Residual</strong> 또는 <strong>Residual (Other countries)</strong>를 선택해 공용쿼터를 확인하세요.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="15" class="empty-msg">해당 국가는 선택한 품목의 개별쿼터(CSQ)가 없습니다. 상단에서 <strong>Residual</strong> 또는 <strong>Residual (Other countries)</strong>를 선택해 공용쿼터를 확인하세요.</td></tr>';
         return;
       }
       tbody.innerHTML = rows.map(r => {
@@ -1565,13 +1548,14 @@
           <td>${r.country.toLowerCase().includes('korea') ? '🇰🇷 ' + r.country : r.country}</td>
           <td class="center">${r.order_no}</td>
           <td class="center">${statusBadge(r.status)}</td>
-          <td class="num">${fmtNum(r.amount)}</td>
+          <td class="num">${fmtNum(r.initial)}</td>
           <td class="num">${fmtNum(r.carryover)}</td>
+          <td class="num"><strong>${fmtNum(r.amount)}</strong></td>
           <td class="num">${fmtNum(r.used)}</td>
           <td class="num">${fmtNum(r.balance)}</td>
+          <td>${barHtml(r.init_rate, r.init_rate >= 100 ? 'exhausted' : r.init_rate >= 85 ? 'warning' : 'normal')}</td>
           <td>${barHtml(r.rate, r.status)}</td>
           <td class="center">${wowBadge(wow)}</td>
-          <td>${barHtml(r.cum_rate, r.cum_rate >= 100 ? 'exhausted' : r.cum_rate >= 85 ? 'warning' : 'normal')}</td>
           <td class="num">${r.api_status || '-'}</td>
           <td class="center">${r.exhaustion_date ? `<strong style="color:var(--red)">${r.exhaustion_date}</strong>` : '-'}</td>
           <td class="center">${r.last_alloc_date || '-'}</td>
@@ -1582,13 +1566,13 @@
     // --- TAB 3: Exhausted & Risk ---
     function renderExhaustedCallout(qMeta, exRows, effRows, warnRows) {
       document.getElementById('exCalloutText').innerHTML =
-        `<strong>${selectedQuarter} 기준 소진 완료 ${exRows.length}건</strong> · 가소진(통관대기 초과) <strong>${effRows.length}건</strong> · 소진임박(≥85%) <strong>${warnRows.length}건</strong>`;
+        `<strong>${selectedQuarter} 기준 소진 완료 ${exRows.length}건</strong> · Critical · 소진임박(≥85%) <strong>${effRows.length + warnRows.length}건</strong>`;
       document.getElementById('exDdayPill').textContent =
         qMeta.days_left > 0 ? `다음 분기 오픈까지 D-${qMeta.days_left}` : `${selectedQuarter} 분기 종료`;
     }
 
     function renderExhaustedChart() {
-      const rows = getEnrichedQuarterRecords(selectedQuarter)
+      const rows = getActiveQuarterRecords(selectedQuarter)
         .filter(r => r.status === 'exhausted' && r.days_to_exhaust !== null)
         .sort((a, b) => a.days_to_exhaust - b.days_to_exhaust)
         .slice(0, 15);
@@ -1625,7 +1609,7 @@
               callbacks: {
                 label: ctx => {
                   const r = rows[ctx.dataIndex];
-                  return `오픈 ${r.days_to_exhaust}일 만에 소진 (${r.exhaustion_date}) · 쿼터 ${fmtNum(r.amount)} MT`;
+                  return `오픈 ${r.days_to_exhaust}일 만에 소진 (${r.exhaustion_date}) · 해당분기+이월 ${fmtNum(r.amount)} MT`;
                 }
               }
             }
@@ -1642,7 +1626,7 @@
     }
 
     function renderExhaustedTable() {
-      let rows = getEnrichedQuarterRecords(selectedQuarter).filter(r => r.status !== 'normal');
+      let rows = getActiveQuarterRecords(selectedQuarter).filter(r => r.status !== 'normal');
       if (exFilter !== 'all_risk') rows = rows.filter(r => r.status === exFilter);
 
       const q = (document.getElementById('exSearch').value || '').trim().toLowerCase();
@@ -1653,7 +1637,7 @@
 
       const tbody = document.getElementById('exhaustedTbody');
       if (!rows.length) {
-        tbody.innerHTML = '<tr><td colspan="13" class="empty-msg">해당 조건의 소진/임박 품목이 없습니다.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="14" class="empty-msg">해당 조건의 소진/임박 품목이 없습니다.</td></tr>';
         return;
       }
 
@@ -1663,12 +1647,13 @@
           <td><strong>${r.product_label}</strong></td>
           <td>${r.country.toLowerCase().includes('korea') ? '🇰🇷 Korea' : r.country}</td>
           <td class="center">${statusBadge(r.status)}</td>
-          <td class="num">${fmtNum(r.amount)}</td>
+          <td class="num">${fmtNum(r.initial)}</td>
           <td class="num">${fmtNum(r.carryover)}</td>
+          <td class="num"><strong>${fmtNum(r.amount)}</strong></td>
           <td class="num">${fmtNum(r.used)}</td>
           <td class="num">${fmtNum(r.balance)}</td>
+          <td class="num">${fmtPct(r.init_rate)}</td>
           <td class="num"><strong>${fmtPct(r.rate)}</strong></td>
-          <td class="num">${fmtPct(r.cum_rate)}</td>
           <td class="num">${r.api_status || '-'}</td>
           <td class="center">${r.exhaustion_date ? `<strong style="color:var(--red)">${r.exhaustion_date}</strong>` : '-'}</td>
           <td class="center">${r.days_to_exhaust ? `${r.days_to_exhaust}일` : '-'}</td>
@@ -1677,9 +1662,9 @@
       }).join('');
     }
 
-    // --- TAB 3: Korea Progression ---
+    // --- TAB 4: Korea Progression ---
     function getKoreaProducts() {
-      return getEnrichedQuarterRecords(selectedQuarter)
+      return getActiveQuarterRecords(selectedQuarter)
         .filter(r => r.country.toLowerCase().includes('korea'))
         .sort((a, b) => a.sort_idx - b.sort_idx);
     }
@@ -1793,20 +1778,21 @@
           <td><strong>${r.product_label}</strong></td>
           <td class="center">${r.order_no}</td>
           <td class="center">${statusBadge(r.status)}</td>
-          <td class="num">${fmtNum(r.amount)}</td>
+          <td class="num">${fmtNum(r.initial)}</td>
           <td class="num">${fmtNum(r.carryover)}</td>
+          <td class="num"><strong>${fmtNum(r.amount)}</strong></td>
           <td class="num">${fmtNum(r.used)}</td>
           <td class="num">${fmtNum(r.balance)}</td>
+          <td>${barHtml(r.init_rate, r.init_rate >= 100 ? 'exhausted' : r.init_rate >= 85 ? 'warning' : 'normal')}</td>
           <td>${barHtml(r.rate, r.status)}</td>
           <td class="center">${wowBadge(wow)}</td>
-          <td>${barHtml(r.cum_rate, r.cum_rate >= 100 ? 'exhausted' : r.cum_rate >= 85 ? 'warning' : 'normal')}</td>
           <td class="num">${r.api_status || '-'}</td>
           <td class="center">${r.exhaustion_date ? `<strong style="color:var(--red)">${r.exhaustion_date}</strong>` : '-'}</td>
         </tr>`;
       }).join('');
     }
 
-    // --- TAB 4: POSCO Overseas Subsidiaries ---
+    // --- TAB 5: POSCO Overseas Subsidiaries ---
     function setPoscoGroup(g, btn) {
       poscoGroupFilter = g;
       btn.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
@@ -1817,7 +1803,7 @@
     }
 
     function getPoscoMatchedRows() {
-      const qRows = getEnrichedQuarterRecords(selectedQuarter);
+      const qRows = getActiveQuarterRecords(selectedQuarter);
       const hist = DATA.poscoHistory.filter(h => h.quarter === selectedQuarter);
       const dates = [...new Set(hist.map(h => h.date))].sort();
       const prevDate = dates.length >= 2 ? dates[dates.length - 2] : null;
@@ -1859,16 +1845,16 @@
             ${wowBadge(wow)}
           </div>
           <div>
-            <div style="font-size:11px;color:var(--light);margin-bottom:2px">당기 소진율 (${selectedQuarter})</div>
-            ${rec ? barHtml(rec.rate, rec.status) : '-'}
+            <div style="font-size:11px;color:var(--light);margin-bottom:2px">해당분기 소진율 (${selectedQuarter})</div>
+            ${rec ? barHtml(rec.init_rate, rec.init_rate >= 100 ? 'exhausted' : rec.init_rate >= 85 ? 'warning' : 'normal') : '-'}
           </div>
           <div>
-            <div style="font-size:11px;color:var(--light);margin-bottom:2px">누적 소진율 (${DATA.quarters[0].quarter}~${selectedQuarter})</div>
-            ${rec ? barHtml(rec.cum_rate, rec.cum_rate >= 100 ? 'exhausted' : rec.cum_rate >= 85 ? 'warning' : 'normal') : '-'}
+            <div style="font-size:11px;color:var(--light);margin-bottom:2px">해당분기+이월 소진율 (${selectedQuarter})</div>
+            ${rec ? barHtml(rec.rate, rec.status) : '-'}
           </div>
           <div class="sub-metrics">
-            <div><span>당기 잔량</span><strong>${rec ? fmtNum(rec.balance) + ' MT' : '-'}</strong></div>
-            <div><span>API 상태</span><strong style="${rec && rec.awaiting > 0 ? 'color:var(--orange)' : ''}">${rec ? (rec.api_status || '-') : '-'}</strong></div>
+            <div><span>잔량(이월포함)</span><strong>${rec ? fmtNum(rec.balance) + ' MT' : '-'}</strong></div>
+            <div><span>API 상태</span><strong>${rec ? (rec.api_status || '-') : '-'}</strong></div>
           </div>
           ${rec && rec.exhaustion_date ? `<div style="font-size:11.5px;color:var(--red);font-weight:800">소진일: ${rec.exhaustion_date} (${rec.days_to_exhaust || '-'}일 소요)</div>` : ''}
         </div>`;
@@ -1941,12 +1927,14 @@
           <td>${sub.allocation_country}</td>
           <td class="center">${qBadge}</td>
           <td class="center">${rec ? statusBadge(rec.status) : '-'}</td>
-          <td class="num">${rec ? fmtNum(rec.amount) : '-'}</td>
+          <td class="num">${rec ? fmtNum(rec.initial) : '-'}</td>
+          <td class="num">${rec ? fmtNum(rec.carryover) : '-'}</td>
+          <td class="num"><strong>${rec ? fmtNum(rec.amount) : '-'}</strong></td>
           <td class="num">${rec ? fmtNum(rec.used) : '-'}</td>
           <td class="num">${rec ? fmtNum(rec.balance) : '-'}</td>
+          <td>${rec ? barHtml(rec.init_rate, rec.init_rate >= 100 ? 'exhausted' : rec.init_rate >= 85 ? 'warning' : 'normal') : '-'}</td>
           <td>${rec ? barHtml(rec.rate, rec.status) : '-'}</td>
           <td class="center">${wowBadge(wow)}</td>
-          <td>${rec ? barHtml(rec.cum_rate, rec.cum_rate >= 100 ? 'exhausted' : rec.cum_rate >= 85 ? 'warning' : 'normal') : '-'}</td>
           <td class="num">${rec ? (rec.api_status || '-') : '-'}</td>
           <td class="center">${rec && rec.exhaustion_date ? `<strong style="color:var(--red)">${rec.exhaustion_date}</strong>` : '-'}</td>
         </tr>`;
@@ -1959,22 +1947,16 @@
         if (!res.ok) throw new Error('JSON 로드 실패: ' + res.status);
         DATA = await res.json();
 
-        document.getElementById('trqYearLabel').textContent = `${DATA.meta.trqYear} (3Q~2Q)`;
+        selectedQuarter = DATA.meta.activeQuarter;
+        const qMeta = getQuarterMeta(selectedQuarter);
+
+        document.getElementById('trqYearLabel').textContent = `${DATA.meta.trqYear}`;
+        document.getElementById('activeQuarterLabel').textContent = qMeta
+          ? `${qMeta.quarter} (${qMeta.start_date} ~ ${qMeta.end_date})`
+          : selectedQuarter;
         document.getElementById('latestDateLabel').textContent = DATA.meta.latestDate;
         document.getElementById('heroSub').textContent =
-          `영국(UK) 세이프가드 TRQ 분기·누적 소진현황 · 한국 및 포스코 해외생산법인 추적 (스냅샷 ${DATA.meta.snapshotCount}회 누적)`;
-
-        const qSel = document.getElementById('quarterSelect');
-        qSel.innerHTML = DATA.quarters.map(q =>
-          `<option value="${q.quarter}">${q.quarter} (${q.start_date} ~ ${q.end_date})</option>`
-        ).join('');
-        selectedQuarter = DATA.meta.activeQuarter;
-        qSel.value = selectedQuarter;
-        qSel.addEventListener('change', e => {
-          selectedQuarter = e.target.value;
-          koreaSelectedProds.clear();
-          renderAll();
-        });
+          `영국(UK) 세이프가드 TRQ 해당분기 · 이월포함 소진현황 및 한국·해외생산법인 추적 (스냅샷 ${DATA.meta.snapshotCount}회)`;
 
         renderAll();
       } catch (err) {

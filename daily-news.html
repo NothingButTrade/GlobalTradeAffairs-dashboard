@@ -327,8 +327,9 @@
     .kw-panel { display:block; }
   }
 </style>
+<link rel="stylesheet" href="./theme.css" />
 </head>
-<body>
+<body data-section="news" data-page="daily-news.html">
 <header class="topbar">
   <div class="topbar-inner">
     <div class="topbar-row">
@@ -344,11 +345,11 @@
             </svg>
             <span>일간 통상 뉴스</span>
           </h1>
-          <div class="sub" id="subHeader">2026-12-20 07:47 KST</div>
+          <div class="sub" id="subHeader">수정 : 2026-12-20 07:47 KST</div>
         </div>
       </div>
       <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-        <a class="excel-open-btn" href="./index.html" style="text-decoration:none;display:inline-flex;align-items:center;gap:4px;" title="통합 대시보드 초화면으로 이동">🏠 홈</a>
+        <a class="excel-open-btn" href="./index.html" style="text-decoration:none;display:inline-flex;align-items:center;gap:4px;" title="통합 대시보드 초기 화면으로 이동">🏠 홈</a>
         <a class="excel-open-btn" href="./weekly-news.html" style="text-decoration:none;display:inline-flex;align-items:center;gap:5px;" title="주간 통상 뉴스로 이동"><img src="./weekly-mag-icon.png" alt="" width="15" height="15" style="display:block;object-fit:contain;" /> 주간 통상 뉴스</a>
         <a class="excel-open-btn" href="./weekly-remedy.html" style="text-decoration:none;display:inline-flex;align-items:center;gap:5px;" title="21개국 주간 조사기관 공고로 이동"><img src="./scroll-icon.png" alt="" width="15" height="15" style="display:block;object-fit:contain;" /> 주간 조사기관 공고</a>
       </div>
@@ -665,7 +666,7 @@ function initDateSelect() {
       DATA = obj.items || [];
       KW_CAT = obj.kw_cat || KW_CAT;
       TAB_SUMMARIES = obj.tab_summaries || {};
-      document.getElementById('subHeader').textContent = `${obj.generated_at || target} (${DATA.length}건)`;
+      document.getElementById('subHeader').textContent = `수정 : ${obj.generated_at || target} (${DATA.length}건)`;
       selKw = 'ALL';
       renderAll();
       return;
@@ -678,7 +679,7 @@ function initDateSelect() {
           DATA = obj.items || [];
           KW_CAT = obj.kw_cat || KW_CAT;
           TAB_SUMMARIES = obj.tab_summaries || {};
-          document.getElementById('subHeader').textContent = `${obj.generated_at || target} (${DATA.length}건)`;
+          document.getElementById('subHeader').textContent = `수정 : ${obj.generated_at || target} (${DATA.length}건)`;
           selKw = 'ALL';
           renderAll();
         }
