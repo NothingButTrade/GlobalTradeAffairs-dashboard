@@ -1081,15 +1081,19 @@ function renderAll() {
 
   cardsEl.querySelectorAll('.bm-btn').forEach(btn => {
     btn.onclick = () => {
+      if (!(window.TradeEditor && window.TradeEditor.isEnabled())) return;
       const k = btn.dataset.bm;
-      if (bookmarks.has(k)) bookmarks.delete(k); else bookmarks.add(k);
+      const nextSaved = !bookmarks.has(k);
+      if (nextSaved) bookmarks.add(k); else bookmarks.delete(k);
       saveBookmarks();
+      if (window.TradeEditor) window.TradeEditor.recordBookmark(k, nextSaved);
       renderAll();
     };
   });
 }
 
 function setTab(tab) {
+  if (tab === 'saved' && !(window.TradeEditor && window.TradeEditor.isEnabled())) tab = 'feed';
   activeView = tab;
   document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
   const feed = document.getElementById('feedView');
@@ -1140,6 +1144,17 @@ document.getElementById('closeBanner').onclick = () => {
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
 }
+window.addEventListener('trade-editor-synced', () => {
+  try { bookmarks = new Set(JSON.parse(localStorage.getItem(BM_KEY) || '[]')); } catch (e) { bookmarks = new Set(); }
+  saveBookmarks();
+  if (activeView === 'saved' && !(window.TradeEditor && window.TradeEditor.isEnabled())) setTab('feed');
+  else renderAll();
+});
+window.addEventListener('trade-editor-changed', () => {
+  if (activeView === 'saved' && !(window.TradeEditor && window.TradeEditor.isEnabled())) setTab('feed');
+  else renderAll();
+});
+
 saveBookmarks();
 initDateSelect();
 renderAll();

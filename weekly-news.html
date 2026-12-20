@@ -481,7 +481,11 @@ function itemKey(it) {
 function getCurrentWeekId() {
   return currentEdition ? String(currentEdition.week_id || '') : '';
 }
+function isEditorActive() {
+  return !!(window.TradeEditor && window.TradeEditor.isEnabled());
+}
 function getHiddenSetForCurrentEdition() {
+  if (!isEditorActive()) return new Set();
   const wid = getCurrentWeekId();
   if (!wid || !currentEdition || !Array.isArray(currentEdition.items)) return new Set();
   const rawList = Array.isArray(hiddenByWeek[wid]) ? hiddenByWeek[wid] : [];
@@ -526,6 +530,7 @@ function syncLocalItemsFromCache() {
   document.getElementById('localCountBadge').textContent = String(localItems.length);
 }
 function hidePublishedItem(k) {
+  if (!isEditorActive()) return;
   const wid = getCurrentWeekId();
   if (!wid || !k) return;
   loadHiddenMap();
@@ -534,11 +539,13 @@ function hidePublishedItem(k) {
   set.add(k);
   hiddenByWeek[wid] = [...set];
   saveHiddenMap();
+  if (window.TradeEditor) window.TradeEditor.recordHidden(wid, k, true);
 
   const wasBookmarked = bookmarks.has(k);
   if (wasBookmarked) {
     bookmarks.delete(k);
     saveBookmarks();
+    if (window.TradeEditor) window.TradeEditor.recordBookmark(k, false);
     syncLocalItemsFromCache();
   }
   render();
@@ -547,6 +554,7 @@ function hidePublishedItem(k) {
   });
 }
 function restorePublishedItem(k, restoreBookmark = true) {
+  if (!isEditorActive()) return;
   const wid = getCurrentWeekId();
   if (!wid || !k) return;
   loadHiddenMap();
@@ -555,10 +563,12 @@ function restorePublishedItem(k, restoreBookmark = true) {
   if (list.length) hiddenByWeek[wid] = list;
   else delete hiddenByWeek[wid];
   saveHiddenMap();
+  if (window.TradeEditor) window.TradeEditor.recordHidden(wid, k, false);
 
   if (restoreBookmark) {
     bookmarks.add(k);
     saveBookmarks();
+    if (window.TradeEditor) window.TradeEditor.recordBookmark(k, true);
     syncLocalItemsFromCache();
   }
   if (!getHiddenSetForCurrentEdition().size) {
@@ -568,14 +578,20 @@ function restorePublishedItem(k, restoreBookmark = true) {
   showToast('숨김이 해제되고 북마크가 복구되었습니다.');
 }
 function restoreAllHiddenForCurrentEdition() {
+  if (!isEditorActive()) return;
   const wid = getCurrentWeekId();
   const hiddenSet = getHiddenSetForCurrentEdition();
   if (!wid || !hiddenSet.size) return;
+  const keys = [...hiddenSet];
   loadBookmarks();
-  hiddenSet.forEach(k => bookmarks.add(k));
+  keys.forEach(k => {
+    bookmarks.add(k);
+    if (window.TradeEditor) window.TradeEditor.recordBookmark(k, true);
+  });
   saveBookmarks();
   delete hiddenByWeek[wid];
   saveHiddenMap();
+  if (window.TradeEditor) window.TradeEditor.recordHiddenBatch(wid, keys, false);
   showHiddenPublished = false;
   syncLocalItemsFromCache();
   render();
@@ -812,6 +828,7 @@ function getActiveItems() {
 }
 
 function setMode(mode) {
+  if (mode === 'local' && !isEditorActive()) mode = 'published';
   activeMode = mode;
   selTab = 'ALL';
   document.getElementById('modePublishedBtn').classList.toggle('active', mode === 'published');
@@ -844,7 +861,7 @@ function renderEditionBanner() {
     <div class="edition-meta">수집 기간: ${esc(period)} · 총 ${visibleItems.length}건${esc(hiddenNote)}${esc(pubAt)}</div>
     ${noteHtml}`;
 
-  if (hiddenItems.length > 0) {
+  if (hiddenItems.length > 0 && isEditorActive()) {
     editBox.style.display = 'block';
     document.getElementById('publishedEditTitle').textContent =
       `🧹 숨김(북마크 해제)된 기사 ${hiddenItems.length}건 · 남는 기사 ${visibleItems.length}건`;
@@ -1200,16 +1217,19 @@ function render() {
 
   cardsEl.querySelectorAll('.bm-btn').forEach(btn => {
     btn.onclick = () => {
+      if (!isEditorActive()) return;
       const k = btn.dataset.bm;
       if (activeMode === 'local') {
         bookmarks.delete(k);
         saveBookmarks();
+        if (window.TradeEditor) window.TradeEditor.recordBookmark(k, false);
         localItems = localItems.filter(it => itemKey(it) !== k);
         document.getElementById('localCountBadge').textContent = String(localItems.length);
         render();
         showToast('북마크가 해제되었습니다.', () => {
           bookmarks.add(k);
           saveBookmarks();
+          if (window.TradeEditor) window.TradeEditor.recordBookmark(k, true);
           syncLocalItemsFromCache();
           render();
           showToast('북마크가 복구되었습니다.');
@@ -1377,9 +1397,12 @@ document.getElementById('endDateSel').onchange = e => {
   document.querySelectorAll('#localPanel .pill[data-days]').forEach(b => b.classList.remove('active'));
   loadLocalStarredItems();
 };
-document.getElementById('btnReloadLocal').onclick = () => {
+document.getElementById('btnReloadLocal').onclick = async () => {
+  if (window.TradeEditor && window.TradeEditor.isEnabled()) {
+    await window.TradeEditor.syncNow();
+  }
   dailyCache.clear();
-  loadLocalStarredItems();
+  await loadLocalStarredItems();
   showToast('최신 북마크와 일간 데이터를 새로고침했습니다.');
 };
 document.getElementById('pubTitleInput').addEventListener('input', e => {
@@ -1437,6 +1460,31 @@ document.getElementById('btnCopyShareLink').onclick = async () => {
 document.getElementById('searchInput').addEventListener('input', e => { query = e.target.value; render(); });
 document.getElementById('sortSelect').onchange = e => { sortBy = e.target.value; render(); };
 
+window.addEventListener('trade-editor-synced', async () => {
+  loadBookmarks();
+  loadHiddenMap();
+  if (isEditorActive()) {
+    await loadLocalStarredItems();
+  } else {
+    syncLocalItemsFromCache();
+  }
+  if (!isEditorActive() && activeMode === 'local') {
+    setMode('published');
+  } else {
+    render();
+  }
+});
+window.addEventListener('trade-editor-changed', async () => {
+  loadBookmarks();
+  loadHiddenMap();
+  if (isEditorActive()) {
+    await loadLocalStarredItems();
+    render();
+  } else {
+    setMode('published');
+  }
+});
+
 // Init
 (async function init() {
   loadHiddenMap();
@@ -1444,10 +1492,12 @@ document.getElementById('sortSelect').onchange = e => { sortBy = e.target.value;
     window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
   }
   await Promise.all([loadAvailableDates(), loadPublishedWeeks()]);
-  await loadLocalStarredItems();
-  // 발행된 주간호가 있으면 공유용 탭을 기본으로, 없으면 내 북마크 모음을 기본으로 열기
+  if (isEditorActive()) {
+    await loadLocalStarredItems();
+  }
+  // 일반 접속자는 항상 발행된 주간호(읽기 전용)만 표시, 편집자 모드에서만 북마크 탭 선택 가능
   const hasUrlWeek = new URLSearchParams(location.search).has('week');
-  if (publishedWeeks.length > 0 || hasUrlWeek) {
+  if (!isEditorActive() || publishedWeeks.length > 0 || hasUrlWeek) {
     setMode('published');
   } else {
     setMode('local');

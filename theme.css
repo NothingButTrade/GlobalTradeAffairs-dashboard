@@ -710,3 +710,256 @@ div[style*="background: #fffbeb"] {
 body[data-page="daily-news.html"] .disclaimer-box {
   margin-bottom: 70px;
 }
+
+/* ---------- Strategy 1: Public Read-Only Default vs Owner-Only Editor Mode ---------- */
+/* 기본 Public 접속 시 북마크·편집·로컬 JSON/엑셀 발행 UI 완전 비노출 */
+body[data-page="daily-news.html"]:not(.__editor-mode) .bm-btn,
+body[data-page="daily-news.html"]:not(.__editor-mode) .bottom-nav .nav-btn[data-tab="saved"],
+body[data-page="daily-news.html"]:not(.__editor-mode) label.daily-excel-btn[for="excelFileInput"] {
+  display: none !important;
+}
+body[data-page="daily-news.html"]:not(.__editor-mode) .bottom-nav {
+  grid-template-columns: repeat(3, 1fr) !important;
+}
+
+body[data-page="weekly-news.html"]:not(.__editor-mode) .mode-bar,
+body[data-page="weekly-news.html"]:not(.__editor-mode) #localPanel,
+body[data-page="weekly-news.html"]:not(.__editor-mode) #publishBox,
+body[data-page="weekly-news.html"]:not(.__editor-mode) #publishedEditBox,
+body[data-page="weekly-news.html"]:not(.__editor-mode) label[for="jsonPreviewInput"],
+body[data-page="weekly-news.html"]:not(.__editor-mode) .bm-btn {
+  display: none !important;
+}
+
+/* 편집자 인증 활성 시 상단 글로벌 바 상태 배지 */
+.gnav-editor-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  background: rgba(16, 185, 129, 0.16);
+  color: #d1fae5;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  margin-right: 6px;
+  transition: background 0.15s, border-color 0.15s;
+}
+.gnav-editor-btn:hover {
+  background: rgba(16, 185, 129, 0.28);
+}
+.gnav-editor-btn.st-syncing {
+  border-color: rgba(251, 191, 36, 0.55);
+  background: rgba(251, 191, 36, 0.18);
+  color: #fef3c7;
+}
+.gnav-editor-btn.st-error {
+  border-color: rgba(248, 113, 113, 0.65);
+  background: rgba(220, 38, 38, 0.24);
+  color: #fee2e2;
+}
+@media (max-width: 640px) {
+  .gnav-editor-btn {
+    font-size: 10.5px;
+    padding: 0 7px;
+    margin-right: 4px;
+  }
+}
+
+/* 편집자 인증·동기화 모달 */
+.ed-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(13, 33, 55, 0.58);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.ed-modal-card {
+  width: 100%;
+  max-width: 500px;
+  background: #ffffff;
+  color: #0f172a;
+  border-radius: 16px;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.28);
+  padding: 20px 22px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.ed-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid #e2e8f0;
+}
+.ed-modal-head strong {
+  font-size: 15.5px;
+  color: var(--brand-navy, #163a5f);
+}
+.ed-modal-sub {
+  font-size: 12px;
+  color: #64748b;
+  margin-top: 3px;
+  line-height: 1.45;
+}
+.ed-close-btn {
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #475569;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.ed-close-btn:hover { background: #e2e8f0; color: #0f172a; }
+.ed-tabs {
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.ed-tab {
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #475569;
+  border-radius: 9px;
+  padding: 8px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ed-tab.active {
+  background: var(--brand-navy, #163a5f);
+  border-color: var(--brand-navy, #163a5f);
+  color: #ffffff;
+}
+.ed-form {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.ed-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #334155;
+}
+.ed-form input {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  font-size: 13px;
+  color: #0f172a;
+  background: #ffffff;
+  outline: none;
+}
+.ed-form input:focus {
+  border-color: var(--brand-navy, #163a5f);
+  box-shadow: 0 0 0 3px rgba(22, 58, 95, 0.12);
+}
+.ed-err {
+  margin-top: 10px;
+  padding: 9px 11px;
+  border-radius: 9px;
+  background: #fdf2f5;
+  border: 1px solid #e5b3c2;
+  color: #990f3d;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.ed-help {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  font-size: 11.5px;
+  color: #475569;
+  line-height: 1.55;
+}
+.ed-active-box {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.ed-active-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+}
+.ed-badge-ok {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #e6f4ee;
+  color: #0d6e4e;
+  border: 1px solid #b7e4d1;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+.ed-active-target {
+  padding: 8px 11px;
+  border-radius: 8px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  font-size: 12px;
+  color: #334155;
+  word-break: break-all;
+}
+.ed-sync-msg {
+  font-size: 12px;
+  color: #475569;
+  font-weight: 600;
+}
+.ed-btn-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ed-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 12px;
+  border-radius: 9px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #1e293b;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ed-btn:hover { background: #f1f5f9; }
+.ed-btn-primary {
+  background: var(--brand-navy, #163a5f);
+  border-color: var(--brand-navy, #163a5f);
+  color: #ffffff;
+}
+.ed-btn-primary:hover { background: #102a4c; }
+.ed-btn-danger {
+  background: #fdf2f5;
+  border-color: #e5b3c2;
+  color: #990f3d;
+}
+.ed-btn-danger:hover { background: #f8e1e8; }

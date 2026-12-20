@@ -698,6 +698,8 @@
 
     var right = document.createElement('div');
     right.className = 'gnav-right';
+    var edPill = buildEditorStatusButton();
+    if (edPill) right.appendChild(edPill);
     right.appendChild(buildFontScaleWidget());
 
     inner.appendChild(left);
@@ -782,19 +784,824 @@
       if (next !== currentScale) applyScale(next);
     } else if (e.key === TILE_STORAGE_KEY) {
       applyTileMode(loadTileMode());
+    } else if (e.key === EDITOR_CFG_KEY || e.key === SYNC_STATE_KEY || e.key === BM_LEGACY_KEY || e.key === HIDDEN_LEGACY_KEY) {
+      applyEditorModeClass();
+      dispatchEditorEvent('trade-editor-synced');
     }
   });
+
+  /* ==========================================================================
+     Strategy 1: Owner-Only Editor Mode & Private GitHub Sync (TradeEditor)
+     - Default Public view: 100% read-only (bookmark / publish UI hidden)
+     - Owner unlocks per device via verified GitHub PAT (Private Repo / Secret Gist)
+     - Token & repo/gist ID live ONLY in the owner's localStorage (never in public code)
+     ========================================================================== */
+  var EDITOR_CFG_KEY = 'trade_editor_sync_cfg_v1';
+  var SYNC_STATE_KEY = 'trade_editor_lww_state_v1';
+  var BM_LEGACY_KEY = 'trade_news_bookmarks_v1';
+  var HIDDEN_LEGACY_KEY = 'trade_weekly_hidden_v1';
+
+  var editorSyncTimer = null;
+  var editorSyncInFlight = false;
+  var editorPendingPush = false;
+  var editorLastPullAt = 0;
+  var editorStatusState = 'idle'; // idle | syncing | synced | error
+  var editorStatusDetail = '';
+
+  function safeGetLS(key) {
+    try { return window.localStorage.getItem(key); } catch (_) { return null; }
+  }
+  function safeSetLS(key, val) {
+    try { window.localStorage.setItem(key, val); } catch (_) {}
+  }
+  function safeDelLS(key) {
+    try { window.localStorage.removeItem(key); } catch (_) {}
+  }
+
+  function utf8ToB64(str) {
+    var bytes = new TextEncoder().encode(str);
+    var bin = '';
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+  function b64ToUtf8(b64) {
+    var bin = atob(String(b64 || '').replace(/\s+/g, ''));
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+
+  function loadEditorCfg() {
+    try {
+      var raw = JSON.parse(safeGetLS(EDITOR_CFG_KEY) || 'null');
+      if (!raw || typeof raw !== 'object') return null;
+      return raw;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function isEditorEnabled() {
+    var cfg = loadEditorCfg();
+    if (!cfg || !cfg.verified || !cfg.token || String(cfg.token).length < 10) return false;
+    if (cfg.provider === 'gist') return !!cfg.gistId;
+    return !!(cfg.repo && cfg.repo.indexOf('/') > 0);
+  }
+
+  function emptyLwwState() {
+    return { version: 1, updatedAt: '', bookmarks: {}, hiddenByWeek: {} };
+  }
+
+  function loadLwwState() {
+    var st = emptyLwwState();
+    try {
+      var raw = JSON.parse(safeGetLS(SYNC_STATE_KEY) || 'null');
+      if (raw && typeof raw === 'object') {
+        st.updatedAt = raw.updatedAt || '';
+        if (raw.bookmarks && typeof raw.bookmarks === 'object') st.bookmarks = raw.bookmarks;
+        if (raw.hiddenByWeek && typeof raw.hiddenByWeek === 'object') st.hiddenByWeek = raw.hiddenByWeek;
+      }
+    } catch (_) {}
+    // Seed any legacy localStorage bookmarks that aren't tracked in LWW state yet
+    try {
+      var legBm = JSON.parse(safeGetLS(BM_LEGACY_KEY) || '[]');
+      if (Array.isArray(legBm)) {
+        var seedTs = 1;
+        for (var i = 0; i < legBm.length; i++) {
+          var k = String(legBm[i] || '');
+          if (k && !st.bookmarks[k]) {
+            st.bookmarks[k] = { saved: true, ts: seedTs };
+          }
+        }
+      }
+    } catch (_) {}
+    try {
+      var legHid = JSON.parse(safeGetLS(HIDDEN_LEGACY_KEY) || '{}');
+      if (legHid && typeof legHid === 'object' && !Array.isArray(legHid)) {
+        var wids = Object.keys(legHid);
+        for (var w = 0; w < wids.length; w++) {
+          var wid = wids[w];
+          var arr = legHid[wid];
+          if (!Array.isArray(arr)) continue;
+          if (!st.hiddenByWeek[wid]) st.hiddenByWeek[wid] = {};
+          for (var j = 0; j < arr.length; j++) {
+            var hk = String(arr[j] || '');
+            if (hk && !st.hiddenByWeek[wid][hk]) {
+              st.hiddenByWeek[wid][hk] = { hidden: true, ts: 1 };
+            }
+          }
+        }
+      }
+    } catch (_) {}
+    return st;
+  }
+
+  function mirrorLwwToLegacy(st) {
+    var bmList = [];
+    var bKeys = Object.keys(st.bookmarks || {});
+    for (var i = 0; i < bKeys.length; i++) {
+      var k = bKeys[i];
+      if (st.bookmarks[k] && st.bookmarks[k].saved) bmList.push(k);
+    }
+    safeSetLS(BM_LEGACY_KEY, JSON.stringify(bmList));
+
+    var hidObj = {};
+    var wids = Object.keys(st.hiddenByWeek || {});
+    for (var w = 0; w < wids.length; w++) {
+      var wid = wids[w];
+      var wkMap = st.hiddenByWeek[wid] || {};
+      var arr = [];
+      var hKeys = Object.keys(wkMap);
+      for (var j = 0; j < hKeys.length; j++) {
+        if (wkMap[hKeys[j]] && wkMap[hKeys[j]].hidden) arr.push(hKeys[j]);
+      }
+      if (arr.length) hidObj[wid] = arr;
+    }
+    safeSetLS(HIDDEN_LEGACY_KEY, JSON.stringify(hidObj));
+  }
+
+  function saveLwwState(st) {
+    st.version = 1;
+    st.updatedAt = new Date().toISOString();
+    safeSetLS(SYNC_STATE_KEY, JSON.stringify(st));
+    mirrorLwwToLegacy(st);
+  }
+
+  function mergeLwwStates(localSt, remoteSt) {
+    var merged = emptyLwwState();
+    var lBm = (localSt && localSt.bookmarks) || {};
+    var rBm = (remoteSt && remoteSt.bookmarks) || {};
+    var allBm = {};
+    Object.keys(lBm).forEach(function (k) { allBm[k] = 1; });
+    Object.keys(rBm).forEach(function (k) { allBm[k] = 1; });
+    var needsPush = false;
+    var localChanged = false;
+
+    Object.keys(allBm).forEach(function (k) {
+      var lv = lBm[k];
+      var rv = rBm[k];
+      if (lv && !rv) {
+        merged.bookmarks[k] = lv;
+        needsPush = true;
+      } else if (!lv && rv) {
+        merged.bookmarks[k] = rv;
+        localChanged = true;
+      } else {
+        var lts = Number(lv.ts || 0);
+        var rts = Number(rv.ts || 0);
+        if (rts > lts) {
+          merged.bookmarks[k] = rv;
+          if (!!rv.saved !== !!lv.saved) localChanged = true;
+        } else if (lts > rts) {
+          merged.bookmarks[k] = lv;
+          needsPush = true;
+        } else {
+          merged.bookmarks[k] = rv;
+        }
+      }
+    });
+
+    var lHw = (localSt && localSt.hiddenByWeek) || {};
+    var rHw = (remoteSt && remoteSt.hiddenByWeek) || {};
+    var allWids = {};
+    Object.keys(lHw).forEach(function (w) { allWids[w] = 1; });
+    Object.keys(rHw).forEach(function (w) { allWids[w] = 1; });
+
+    Object.keys(allWids).forEach(function (wid) {
+      var lm = lHw[wid] || {};
+      var rm = rHw[wid] || {};
+      var keys = {};
+      Object.keys(lm).forEach(function (k) { keys[k] = 1; });
+      Object.keys(rm).forEach(function (k) { keys[k] = 1; });
+      merged.hiddenByWeek[wid] = {};
+      Object.keys(keys).forEach(function (k) {
+        var lv = lm[k];
+        var rv = rm[k];
+        if (lv && !rv) {
+          merged.hiddenByWeek[wid][k] = lv;
+          needsPush = true;
+        } else if (!lv && rv) {
+          merged.hiddenByWeek[wid][k] = rv;
+          localChanged = true;
+        } else {
+          var lts = Number(lv.ts || 0);
+          var rts = Number(rv.ts || 0);
+          if (rts > lts) {
+            merged.hiddenByWeek[wid][k] = rv;
+            if (!!rv.hidden !== !!lv.hidden) localChanged = true;
+          } else if (lts > rts) {
+            merged.hiddenByWeek[wid][k] = lv;
+            needsPush = true;
+          } else {
+            merged.hiddenByWeek[wid][k] = rv;
+          }
+        }
+      });
+    });
+
+    merged.updatedAt = new Date().toISOString();
+    return { merged: merged, needsPush: needsPush, localChanged: localChanged };
+  }
+
+  function ghHeaders(token) {
+    return {
+      'Authorization': 'Bearer ' + token,
+      'Accept': 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28',
+      'Content-Type': 'application/json'
+    };
+  }
+
+  function ghPullRemote(cfg) {
+    if (cfg.provider === 'gist') {
+      return fetch('https://api.github.com/gists/' + encodeURIComponent(cfg.gistId) + '?t=' + Date.now(), {
+        headers: ghHeaders(cfg.token),
+        cache: 'no-store'
+      }).then(function (res) {
+        if (!res.ok) throw new Error('Gist 조회 실패 (HTTP ' + res.status + ')');
+        return res.json();
+      }).then(function (data) {
+        var fileObj = data.files && (data.files['trade_bookmarks.json'] || data.files[Object.keys(data.files)[0]]);
+        var parsed = emptyLwwState();
+        if (fileObj && fileObj.content) {
+          try { parsed = JSON.parse(fileObj.content); } catch (_) {}
+        }
+        return { state: parsed, sha: null, isPrivate: data.public === false };
+      });
+    }
+    var path = cfg.path || 'bookmarks.json';
+    var url = 'https://api.github.com/repos/' + cfg.repo + '/contents/' + encodeURIComponent(path).replace(/%2F/g, '/') + '?t=' + Date.now();
+    return fetch(url, {
+      headers: ghHeaders(cfg.token),
+      cache: 'no-store'
+    }).then(function (res) {
+      if (res.status === 404) {
+        return { state: emptyLwwState(), sha: null, missing: true };
+      }
+      if (!res.ok) throw new Error('저장소 조회 실패 (HTTP ' + res.status + ')');
+      return res.json().then(function (data) {
+        var parsed = emptyLwwState();
+        if (data && data.content) {
+          try { parsed = JSON.parse(b64ToUtf8(data.content)); } catch (_) {}
+        }
+        return { state: parsed, sha: data.sha || null, missing: false };
+      });
+    });
+  }
+
+  function ghPushRemote(cfg, stateObj, sha) {
+    var contentStr = JSON.stringify(stateObj, null, 2);
+    if (cfg.provider === 'gist') {
+      var body = { files: { 'trade_bookmarks.json': { content: contentStr } } };
+      return fetch('https://api.github.com/gists/' + encodeURIComponent(cfg.gistId), {
+        method: 'PATCH',
+        headers: ghHeaders(cfg.token),
+        body: JSON.stringify(body)
+      }).then(function (res) {
+        if (!res.ok) throw new Error('Gist 저장 실패 (HTTP ' + res.status + ')');
+        return res.json();
+      });
+    }
+    var path = cfg.path || 'bookmarks.json';
+    var url = 'https://api.github.com/repos/' + cfg.repo + '/contents/' + encodeURIComponent(path).replace(/%2F/g, '/');
+    var payload = {
+      message: 'Sync trade bookmarks ' + new Date().toISOString().slice(0, 16),
+      content: utf8ToB64(contentStr)
+    };
+    if (sha) payload.sha = sha;
+    return fetch(url, {
+      method: 'PUT',
+      headers: ghHeaders(cfg.token),
+      body: JSON.stringify(payload)
+    }).then(function (res) {
+      if (res.status === 409) {
+        var err = new Error('CONFLICT');
+        err.code = 409;
+        throw err;
+      }
+      if (!res.ok) throw new Error('저장소 쓰기 실패 (HTTP ' + res.status + ')');
+      return res.json();
+    });
+  }
+
+  function dispatchEditorEvent(name) {
+    try {
+      window.dispatchEvent(new CustomEvent(name, { detail: { enabled: isEditorEnabled(), status: editorStatusState } }));
+    } catch (_) {}
+  }
+
+  function setEditorStatus(st, detail) {
+    editorStatusState = st;
+    editorStatusDetail = detail || '';
+    var btn = document.getElementById('__editorStatusBtn');
+    if (btn) {
+      var enabled = isEditorEnabled();
+      btn.style.display = enabled ? 'inline-flex' : 'none';
+      if (enabled) {
+        btn.className = 'gnav-editor-btn st-' + st;
+        var lbl = st === 'syncing' ? '🔄 동기화중'
+          : (st === 'error' ? '⚠️ 동기화 오류'
+          : '✏️ 편집 · 동기화됨');
+        btn.textContent = lbl;
+        btn.title = detail || '편집자 모드 설정 및 북마크 동기화';
+      }
+    }
+    var mStatus = document.getElementById('__edModalSyncStatus');
+    if (mStatus) {
+      mStatus.textContent = detail || (st === 'synced' ? '최신 동기화 완료' : (st === 'syncing' ? 'GitHub와 동기화 중...' : ''));
+    }
+  }
+
+  function applyEditorModeClass() {
+    var enabled = isEditorEnabled();
+    if (document.body) {
+      document.body.classList.toggle('__editor-mode', enabled);
+    }
+    setEditorStatus(enabled ? (editorStatusState === 'idle' ? 'synced' : editorStatusState) : 'idle', editorStatusDetail);
+  }
+
+  function syncWithGitHub(forcePush, retryCount) {
+    var cfg = loadEditorCfg();
+    if (!isEditorEnabled()) return Promise.resolve(false);
+    if (editorSyncInFlight) {
+      if (forcePush) editorPendingPush = true;
+      return Promise.resolve(false);
+    }
+    editorSyncInFlight = true;
+    editorLastPullAt = Date.now();
+    setEditorStatus('syncing', 'GitHub 동기화 중...');
+
+    return ghPullRemote(cfg).then(function (remote) {
+      var local = loadLwwState();
+      var res = mergeLwwStates(local, remote.state);
+      saveLwwState(res.merged);
+      if (res.localChanged) {
+        dispatchEditorEvent('trade-editor-synced');
+      }
+      if (forcePush || res.needsPush || remote.missing) {
+        return ghPushRemote(cfg, res.merged, remote.sha).then(function () {
+          var t = new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+          setEditorStatus('synced', '동기화 완료 (' + t + ')');
+          return true;
+        });
+      }
+      var t2 = new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      setEditorStatus('synced', '최신 상태 (' + t2 + ')');
+      return true;
+    }).catch(function (err) {
+      if (err && err.code === 409 && (retryCount || 0) < 2) {
+        editorSyncInFlight = false;
+        return syncWithGitHub(true, (retryCount || 0) + 1);
+      }
+      setEditorStatus('error', err && err.message ? err.message : '동기화 실패');
+      return false;
+    }).finally(function () {
+      editorSyncInFlight = false;
+      if (editorPendingPush) {
+        editorPendingPush = false;
+        scheduleEditorPush();
+      }
+    });
+  }
+
+  function scheduleEditorPush() {
+    if (!isEditorEnabled()) return;
+    if (editorSyncTimer) clearTimeout(editorSyncTimer);
+    editorSyncTimer = setTimeout(function () {
+      editorSyncTimer = null;
+      syncWithGitHub(true, 0);
+    }, 650);
+  }
+
+  function recordBookmark(key, saved) {
+    if (!isEditorEnabled() || !key) return;
+    var st = loadLwwState();
+    st.bookmarks[String(key)] = { saved: !!saved, ts: Date.now() };
+    saveLwwState(st);
+    scheduleEditorPush();
+  }
+
+  function recordHidden(weekId, key, hidden) {
+    if (!isEditorEnabled() || !weekId || !key) return;
+    var st = loadLwwState();
+    if (!st.hiddenByWeek[weekId]) st.hiddenByWeek[weekId] = {};
+    st.hiddenByWeek[weekId][String(key)] = { hidden: !!hidden, ts: Date.now() };
+    saveLwwState(st);
+    scheduleEditorPush();
+  }
+
+  function recordHiddenBatch(weekId, keys, hidden) {
+    if (!isEditorEnabled() || !weekId || !Array.isArray(keys)) return;
+    var st = loadLwwState();
+    if (!st.hiddenByWeek[weekId]) st.hiddenByWeek[weekId] = {};
+    var now = Date.now();
+    for (var i = 0; i < keys.length; i++) {
+      var k = String(keys[i] || '');
+      if (k) st.hiddenByWeek[weekId][k] = { hidden: !!hidden, ts: now };
+    }
+    saveLwwState(st);
+    scheduleEditorPush();
+  }
+
+  function lockEditorMode() {
+    safeDelLS(EDITOR_CFG_KEY);
+    editorStatusState = 'idle';
+    editorStatusDetail = '';
+    applyEditorModeClass();
+    dispatchEditorEvent('trade-editor-changed');
+    dispatchEditorEvent('trade-editor-synced');
+    closeEditorModal();
+  }
+
+  function verifyAndActivateEditor(opts) {
+    var provider = opts.provider === 'gist' ? 'gist' : 'repo';
+    var token = String(opts.token || '').trim();
+    var repo = String(opts.repo || '').trim().replace(/^https?:\/\/github\.com\//i, '').replace(/\.git$/i, '').replace(/^\/+|\/+$/g, '');
+    var path = String(opts.path || 'bookmarks.json').trim().replace(/^\/+/, '') || 'bookmarks.json';
+    var gistId = String(opts.gistId || '').trim().replace(/^https?:\/\/gist\.github\.com\/[^/]+\//i, '').replace(/^\/+|\/+$/g, '');
+
+    if (!token || token.length < 10) {
+      return Promise.reject(new Error('GitHub Personal Access Token을 입력해 주세요.'));
+    }
+
+    if (provider === 'repo') {
+      if (!repo || repo.indexOf('/') === -1) {
+        return Promise.reject(new Error('저장소를 "소유자/저장소명" 형식으로 입력해 주세요. (예: NothingButTrade/my-trade-bookmarks)'));
+      }
+      return fetch('https://api.github.com/repos/' + repo + '?t=' + Date.now(), {
+        headers: ghHeaders(token),
+        cache: 'no-store'
+      }).then(function (res) {
+        if (res.status === 401) throw new Error('토큰 인증에 실패했습니다 (401). 토큰을 다시 확인해 주세요.');
+        if (res.status === 403) throw new Error('저장소 접근 권한이 없습니다 (403). Fine-grained PAT에 해당 저장소 Contents(Read and write) 권한을 부여해 주세요.');
+        if (res.status === 404) throw new Error('저장소를 찾을 수 없습니다 (404). 저장소 이름 또는 토큰 권한을 확인해 주세요.');
+        if (!res.ok) throw new Error('저장소 확인 실패 (HTTP ' + res.status + ')');
+        return res.json();
+      }).then(function (repoInfo) {
+        if (repoInfo.private !== true) {
+          throw new Error('공개(Public) 저장소는 보안상 차단됩니다. 비공개(Private) 저장소로 설정한 뒤 다시 시도해 주세요.');
+        }
+        var cfg = {
+          provider: 'repo',
+          token: token,
+          repo: repoInfo.full_name || repo,
+          path: path,
+          verified: true,
+          activatedAt: new Date().toISOString()
+        };
+        // Pull + merge + push once to verify real write permission
+        return ghPullRemote(cfg).then(function (remote) {
+          var local = loadLwwState();
+          var m = mergeLwwStates(local, remote.state);
+          return ghPushRemote(cfg, m.merged, remote.sha).then(function () {
+            saveLwwState(m.merged);
+            safeSetLS(EDITOR_CFG_KEY, JSON.stringify(cfg));
+            applyEditorModeClass();
+            setEditorStatus('synced', '비공개 저장소 연동 완료 (' + cfg.repo + ')');
+            dispatchEditorEvent('trade-editor-changed');
+            dispatchEditorEvent('trade-editor-synced');
+            return cfg;
+          });
+        });
+      });
+    } else {
+      // Secret Gist provider
+      if (!gistId) {
+        var initSt = loadLwwState();
+        initSt.updatedAt = new Date().toISOString();
+        return fetch('https://api.github.com/gists', {
+          method: 'POST',
+          headers: ghHeaders(token),
+          body: JSON.stringify({
+            description: 'Global Trade Dashboard Private Bookmarks',
+            public: false,
+            files: { 'trade_bookmarks.json': { content: JSON.stringify(initSt, null, 2) } }
+          })
+        }).then(function (res) {
+          if (!res.ok) throw new Error('비공개 Gist 자동 생성 실패 (HTTP ' + res.status + '). 토큰에 Gist 권한이 있는지 확인해 주세요.');
+          return res.json();
+        }).then(function (created) {
+          var cfg = {
+            provider: 'gist',
+            token: token,
+            gistId: created.id,
+            verified: true,
+            activatedAt: new Date().toISOString()
+          };
+          saveLwwState(initSt);
+          safeSetLS(EDITOR_CFG_KEY, JSON.stringify(cfg));
+          applyEditorModeClass();
+          setEditorStatus('synced', '비공개 Gist 생성 및 연동 완료');
+          dispatchEditorEvent('trade-editor-changed');
+          dispatchEditorEvent('trade-editor-synced');
+          return cfg;
+        });
+      }
+      var gCfg = { provider: 'gist', token: token, gistId: gistId, verified: true, activatedAt: new Date().toISOString() };
+      return ghPullRemote(gCfg).then(function (remote) {
+        if (!remote.isPrivate) {
+          throw new Error('공개(Public) Gist는 보안상 차단됩니다. 비공개(Secret) Gist를 사용해 주세요.');
+        }
+        var local = loadLwwState();
+        var m = mergeLwwStates(local, remote.state);
+        return ghPushRemote(gCfg, m.merged, null).then(function () {
+          saveLwwState(m.merged);
+          safeSetLS(EDITOR_CFG_KEY, JSON.stringify(gCfg));
+          applyEditorModeClass();
+          setEditorStatus('synced', '비공개 Gist 연동 완료');
+          dispatchEditorEvent('trade-editor-changed');
+          dispatchEditorEvent('trade-editor-synced');
+          return gCfg;
+        });
+      });
+    }
+  }
+
+  function buildEditorStatusButton() {
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = '__editorStatusBtn';
+    btn.className = 'gnav-editor-btn st-synced';
+    btn.style.display = isEditorEnabled() ? 'inline-flex' : 'none';
+    btn.textContent = '✏️ 편집 · 동기화됨';
+    btn.addEventListener('click', function () {
+      openEditorModal();
+    });
+    return btn;
+  }
+
+  function closeEditorModal() {
+    var ov = document.getElementById('__editorModalOverlay');
+    if (ov) ov.remove();
+  }
+
+  function escEdHtml(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (m) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m];
+    });
+  }
+
+  function openEditorModal() {
+    closeEditorModal();
+    var cfg = loadEditorCfg() || {};
+    var enabled = isEditorEnabled();
+    var provider = cfg.provider === 'gist' ? 'gist' : 'repo';
+
+    var ov = document.createElement('div');
+    ov.id = '__editorModalOverlay';
+    ov.className = 'ed-modal-overlay';
+    ov.addEventListener('click', function (ev) {
+      if (ev.target === ov) closeEditorModal();
+    });
+
+    var card = document.createElement('div');
+    card.className = 'ed-modal-card';
+    card.setAttribute('role', 'dialog');
+    card.setAttribute('aria-modal', 'true');
+    card.setAttribute('aria-label', '편집자 전용 북마크 동기화 설정');
+
+    var bmCount = 0;
+    try {
+      var arr = JSON.parse(safeGetLS(BM_LEGACY_KEY) || '[]');
+      if (Array.isArray(arr)) bmCount = arr.length;
+    } catch (_) {}
+
+    var html = ''
+      + '<div class="ed-modal-head">'
+      + '  <div><strong>🔐 편집자 전용 모드 (본인 인증 · 비공개 동기화)</strong>'
+      + '  <div class="ed-modal-sub">일반 접속자는 읽기 전용이며, 인증된 본인 기기에서만 북마크·주간 발행 UI가 열립니다.</div></div>'
+      + '  <button type="button" class="ed-close-btn" id="__edCloseBtn" aria-label="닫기">✕</button>'
+      + '</div>';
+
+    if (enabled) {
+      var targetLabel = cfg.provider === 'gist'
+        ? ('비공개 Gist ID: <code>' + escEdHtml(cfg.gistId) + '</code>')
+        : ('비공개 저장소: <code>' + escEdHtml(cfg.repo) + '/' + escEdHtml(cfg.path || 'bookmarks.json') + '</code>');
+      html += ''
+        + '<div class="ed-active-box">'
+        + '  <div class="ed-active-row"><span class="ed-badge-ok">● 편집자 인증 활성</span><span>현재 북마크 <b>' + bmCount + '건</b></span></div>'
+        + '  <div class="ed-active-target">' + targetLabel + '</div>'
+        + '  <div class="ed-sync-msg" id="__edModalSyncStatus">' + escEdHtml(editorStatusDetail || '자동 동기화 활성 상태') + '</div>'
+        + '  <div class="ed-btn-row">'
+        + '    <button type="button" class="ed-btn ed-btn-primary" id="__edSyncNowBtn">🔄 지금 동기화</button>'
+        + '    <button type="button" class="ed-btn" id="__edExportBtn">📤 백업 JSON 저장</button>'
+        + '    <label class="ed-btn" style="cursor:pointer;">📥 백업 병합<input type="file" id="__edImportFile" accept=".json" style="display:none;" /></label>'
+        + '  </div>'
+        + '  <div class="ed-btn-row" style="margin-top:8px;padding-top:10px;border-top:1px solid #e2e8f0;justify-content:space-between;">'
+        + '    <span style="font-size:11.5px;color:#64748b;">공용 PC에서는 사용 후 반드시 잠금을 눌러 토큰을 삭제하세요.</span>'
+        + '    <button type="button" class="ed-btn ed-btn-danger" id="__edLockBtn">🔒 편집자 잠금 (토큰 삭제)</button>'
+        + '  </div>'
+        + '</div>';
+    } else {
+      html += ''
+        + '<div class="ed-tabs">'
+        + '  <button type="button" class="ed-tab ' + (provider === 'repo' ? 'active' : '') + '" data-prov="repo">🔒 비공개 저장소 (권장 · 읽기/쓰기 완전차단)</button>'
+        + '  <button type="button" class="ed-tab ' + (provider === 'gist' ? 'active' : '') + '" data-prov="gist">📝 비공개 Gist</button>'
+        + '</div>'
+        + '<div class="ed-form" id="__edFormRepo" style="display:' + (provider === 'repo' ? 'flex' : 'none') + ';">'
+        + '  <label>비공개 GitHub 저장소 (owner/repo)'
+        + '    <input type="text" id="__edRepoInput" placeholder="예: NothingButTrade/my-trade-bookmarks" value="' + escEdHtml(cfg.repo || '') + '" autocomplete="off" />'
+        + '  </label>'
+        + '  <label>저장 파일명'
+        + '    <input type="text" id="__edPathInput" placeholder="bookmarks.json" value="' + escEdHtml(cfg.path || 'bookmarks.json') + '" autocomplete="off" />'
+        + '  </label>'
+        + '</div>'
+        + '<div class="ed-form" id="__edFormGist" style="display:' + (provider === 'gist' ? 'flex' : 'none') + ';">'
+        + '  <label>비공개 Gist ID (최초 설정 시 비워두면 자동 생성)'
+        + '    <input type="text" id="__edGistInput" placeholder="비워두면 Secret Gist 자동 생성" value="' + escEdHtml(cfg.gistId || '') + '" autocomplete="off" />'
+        + '  </label>'
+        + '</div>'
+        + '<div class="ed-form" style="margin-top:8px;">'
+        + '  <label>GitHub Personal Access Token (이 기기 브라우저에만 보관 · 공개 코드 미저장)'
+        + '    <input type="password" id="__edTokenInput" placeholder="github_pat_... 또는 ghp_..." autocomplete="off" />'
+        + '  </label>'
+        + '</div>'
+        + '<div class="ed-err" id="__edErrBox" style="display:none;"></div>'
+        + '<div class="ed-btn-row" style="margin-top:12px;">'
+        + '  <button type="button" class="ed-btn ed-btn-primary" id="__edVerifyBtn" style="flex:1;justify-content:center;">🔐 인증 및 편집자 모드 열기</button>'
+        + '</div>'
+        + '<div class="ed-help">'
+        + '  <b>발급 가이드:</b> GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens → '
+        + '  <b>Only select repositories</b>에서 북마크 전용 <b>Private 저장소 1개</b> 선택 → Repository permissions → <b>Contents: Read and write</b>만 부여 후 생성.'
+        + '</div>';
+    }
+
+    card.innerHTML = html;
+    ov.appendChild(card);
+    document.body.appendChild(ov);
+
+    var closeBtn = document.getElementById('__edCloseBtn');
+    if (closeBtn) closeBtn.onclick = closeEditorModal;
+
+    if (enabled) {
+      var syncBtn = document.getElementById('__edSyncNowBtn');
+      if (syncBtn) {
+        syncBtn.onclick = function () {
+          syncBtn.disabled = true;
+          syncWithGitHub(true, 0).then(function () {
+            syncBtn.disabled = false;
+          });
+        };
+      }
+      var lockBtn = document.getElementById('__edLockBtn');
+      if (lockBtn) lockBtn.onclick = lockEditorMode;
+
+      var expBtn = document.getElementById('__edExportBtn');
+      if (expBtn) {
+        expBtn.onclick = function () {
+          var st = loadLwwState();
+          var blob = new Blob([JSON.stringify(st, null, 2)], { type: 'application/json;charset=utf-8' });
+          var a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'trade_bookmarks_backup_' + new Date().toISOString().slice(0, 10).replace(/-/g, '') + '.json';
+          document.body.appendChild(a);
+          a.click();
+          setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 100);
+        };
+      }
+      var impInput = document.getElementById('__edImportFile');
+      if (impInput) {
+        impInput.onchange = function (e) {
+          var f = e.target.files && e.target.files[0];
+          if (!f) return;
+          f.text().then(function (txt) {
+            var parsed = JSON.parse(txt);
+            var remoteLike = parsed.bookmarks ? parsed : { version: 1, bookmarks: {}, hiddenByWeek: {} };
+            if (Array.isArray(parsed)) {
+              var now = Date.now();
+              parsed.forEach(function (k) { remoteLike.bookmarks[String(k)] = { saved: true, ts: now }; });
+            }
+            var m = mergeLwwStates(loadLwwState(), remoteLike);
+            saveLwwState(m.merged);
+            dispatchEditorEvent('trade-editor-synced');
+            syncWithGitHub(true, 0);
+            openEditorModal();
+          }).catch(function () {
+            var ms = document.getElementById('__edModalSyncStatus');
+            if (ms) ms.textContent = '올바른 북마크 백업 JSON 파일이 아닙니다.';
+          });
+        };
+      }
+    } else {
+      var curProv = provider;
+      var tabs = card.querySelectorAll('.ed-tab');
+      tabs.forEach(function (tb) {
+        tb.onclick = function () {
+          curProv = tb.getAttribute('data-prov');
+          tabs.forEach(function (x) { x.classList.toggle('active', x === tb); });
+          document.getElementById('__edFormRepo').style.display = curProv === 'repo' ? 'flex' : 'none';
+          document.getElementById('__edFormGist').style.display = curProv === 'gist' ? 'flex' : 'none';
+        };
+      });
+      var verBtn = document.getElementById('__edVerifyBtn');
+      var errBox = document.getElementById('__edErrBox');
+      if (verBtn) {
+        verBtn.onclick = function () {
+          errBox.style.display = 'none';
+          verBtn.disabled = true;
+          verBtn.textContent = '⏳ GitHub 인증 및 동기화 중...';
+          verifyAndActivateEditor({
+            provider: curProv,
+            repo: (document.getElementById('__edRepoInput') || {}).value,
+            path: (document.getElementById('__edPathInput') || {}).value,
+            gistId: (document.getElementById('__edGistInput') || {}).value,
+            token: (document.getElementById('__edTokenInput') || {}).value
+          }).then(function () {
+            openEditorModal();
+          }).catch(function (err) {
+            verBtn.disabled = false;
+            verBtn.textContent = '🔐 인증 및 편집자 모드 열기';
+            errBox.textContent = err && err.message ? err.message : '인증에 실패했습니다.';
+            errBox.style.display = 'block';
+          });
+        };
+      }
+    }
+  }
+
+  function initEditorTriggers() {
+    // 1) Keyboard shortcut: Ctrl + Shift + E
+    document.addEventListener('keydown', function (ev) {
+      if (ev.ctrlKey && ev.shiftKey && (ev.key === 'E' || ev.key === 'e')) {
+        ev.preventDefault();
+        openEditorModal();
+      } else if (ev.key === 'Escape') {
+        closeEditorModal();
+      }
+    });
+
+    // 2) Secret 5-tap trigger on page header <h1> (ideal for tablet / mobile)
+    var tapCount = 0;
+    var tapTimer = null;
+    document.addEventListener('click', function (ev) {
+      var h1 = ev.target && ev.target.closest ? ev.target.closest('header h1') : null;
+      if (!h1) return;
+      tapCount++;
+      if (tapTimer) clearTimeout(tapTimer);
+      if (tapCount >= 5) {
+        tapCount = 0;
+        openEditorModal();
+      } else {
+        tapTimer = setTimeout(function () { tapCount = 0; }, 2500);
+      }
+    });
+
+    // 3) URL hash #editor (clears hash cleanly after opening)
+    function checkEditorHash() {
+      if (window.location.hash === '#editor') {
+        try {
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState(null, '', window.location.pathname + window.location.search);
+          }
+        } catch (_) {}
+        openEditorModal();
+      }
+    }
+    window.addEventListener('hashchange', checkEditorHash);
+    setTimeout(checkEditorHash, 80);
+
+    // 4) Auto pull when returning to browser tab (tablet <-> PC seamless sync)
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible' && isEditorEnabled()) {
+        if (Date.now() - editorLastPullAt > 15000) {
+          syncWithGitHub(false, 0);
+        }
+      }
+    });
+  }
+
+  window.TradeEditor = {
+    isEnabled: isEditorEnabled,
+    openModal: openEditorModal,
+    closeModal: closeEditorModal,
+    lock: lockEditorMode,
+    syncNow: function () { return syncWithGitHub(true, 0); },
+    pullNow: function () { return syncWithGitHub(false, 0); },
+    recordBookmark: recordBookmark,
+    recordHidden: recordHidden,
+    recordHiddenBatch: recordHiddenBatch
+  };
+
+  function bootAll() {
+    injectFtTypography();
+    applyEditorModeClass();
+    mountGlobalBar();
+    mountNewsTileToggle();
+    initEditorTriggers();
+    if (isEditorEnabled()) {
+      dispatchEditorEvent('trade-editor-changed');
+      var p = detectCurrentPage();
+      if (p === 'daily-news.html' || p === 'weekly-news.html') {
+        syncWithGitHub(false, 0);
+      }
+    }
+  }
 
   injectFtTypography();
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () {
-      injectFtTypography();
-      mountGlobalBar();
-      mountNewsTileToggle();
-    });
+    document.addEventListener('DOMContentLoaded', bootAll);
   } else {
-    mountGlobalBar();
-    mountNewsTileToggle();
+    bootAll();
   }
 })();
