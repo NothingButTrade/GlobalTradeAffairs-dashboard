@@ -884,6 +884,115 @@ function primaryKeyword(d) {
   const kws = Array.isArray(d.keywords) ? d.keywords.map(k => String(k || '').trim()).filter(Boolean) : [];
   return kws[0] || '기타';
 }
+function canonicalTopicKeyword(d) {
+  const kws = Array.isArray(d.keywords) ? d.keywords.map(k => String(k || '').trim()).filter(Boolean) : [];
+  const kwLower = kws.map(k => k.toLowerCase());
+  const titleL = String(d.title || '').toLowerCase();
+  const origL = String(d.orig_title || '').toLowerCase();
+  const catL = String(d.category || '').toLowerCase();
+  const joinedKw = kwLower.join(' ');
+  const joinedAll = `${joinedKw} ${titleL} ${origL}`;
+
+  if (joinedAll.includes('cbam') || joinedAll.includes('탄소국경')) return 'CBAM';
+  if (['eu ets', 'uk ets', '배출권', 'ets'].some(t => joinedAll.includes(t))) {
+    if (catL.includes('탄소') || joinedKw.includes('ets') || titleL.includes('탄소')) return 'ETS';
+  }
+  if (['section 232', '232조'].some(t => joinedKw.includes(t)) || titleL.includes('232조') || origL.includes('section 232')) return 'Section 232';
+  if (['section 301', '301조'].some(t => joinedKw.includes(t)) || titleL.includes('301조') || origL.includes('section 301')) return 'Section 301';
+  if (['ustr', 'jamieson greer'].some(t => joinedKw.includes(t)) || titleL.includes('ustr') || titleL.includes('그리어')) return 'USTR';
+  if (['posco', '포스코'].some(t => joinedKw.includes(t))) return d.tab === '해외통상뉴스' ? 'POSCO' : '포스코그룹';
+  if (['반덤핑', '상계관세', '세이프가드', '우회덤핑', 'antidumping', 'countervailing'].some(t => joinedKw.includes(t))) return '반덤핑·무역구제';
+  if (['한미전략투자공사', '대미투자', '대미 전략투자'].some(t => joinedAll.includes(t))) return '대미투자';
+  if (['희토류', '영구자석', 'rare earth', 'reelement', '핵심광물'].some(t => joinedKw.includes(t))) return '희토류·핵심광물';
+  if (['forced labor', '강제노동', 'uflpa'].some(t => joinedKw.includes(t))) return '강제노동';
+  if (['철강업계', '철강', 'trq', '저율할당관세'].some(t => joinedKw.includes(t))) return '철강';
+  return kws[0] || '기타';
+}
+
+const TRQ_PRODUCT_RULES = [
+  [8, 'STS 열연', /(?:스테인리스|stainless|\bsts\b).*(?:열연|hot[\s-]*rolled)|(?:열연|hot[\s-]*rolled).*(?:스테인리스|stainless|\bsts\b)/i],
+  [9, 'STS 냉연', /(?:스테인리스|stainless|\bsts\b).*(?:냉연|냉간압연|cold[\s-]*rolled)|(?:냉연|냉간압연|cold[\s-]*rolled).*(?:스테인리스|stainless|\bsts\b)/i],
+  [10, 'STS 후판', /(?:스테인리스|stainless|\bsts\b).*(?:후판|plate)|(?:후판|plate).*(?:스테인리스|stainless|\bsts\b)/i],
+  [14, 'STS 봉형강', /(?:스테인리스|stainless|\bsts\b).*(?:봉형강|봉강|스틸바|\bbar\b|\bbars\b)|(?:봉형강|봉강|스틸바|\bbar\b|\bbars\b).*(?:스테인리스|stainless|\bsts\b)/i],
+  [15, 'STS 선재', /(?:스테인리스|stainless|\bsts\b).*(?:선재|wire\s*rod)|(?:선재|wire\s*rod).*(?:스테인리스|stainless|\bsts\b)/i],
+  [22, 'STS 무계목강관', /(?:스테인리스|stainless|\bsts\b).*(?:무계목|심리스|강관|파이프|seamless|pipe|tube)/i],
+  [1, '열연', /열연|열간압연|hot[\s-]*rolled\s*(?:steel|sheet|strip|coil|flat)/i],
+  [2, '냉연', /냉연|냉간압연|cold[\s-]*rolled\s*(?:steel|sheet|strip|coil|flat)/i],
+  [3, '전기강판', /전기강판|규소강판|electrical\s*(?:sheet|steel)|silicon\s*steel|\bgoes\b/i],
+  [5, '칼라', /칼라강판|컬러강판|도장강판|organic\s*coated|prepainted|color[\s-]*coated|\bppgi\b/i],
+  [6, '석도', /석도|주석도금|크롬도금|tin\s*mill|tinplate|tin[\s-]*free|\btfs\b/i],
+  [4, '도금', /도금|내식성|아연도금|알루미늄도금|corrosion[\s-]*resistant|metallic\s*coated|galvani[sz]ed|aluminized|\bcore\b/i],
+  [7, '후판', /후판|중후판|정척\s*후판|quarto\s*plate|cut[\s-]*to[\s-]*length\s*plate|\bctl\s*plate\b|heavy\s*plate|carbon.*alloy.*steel.*plate/i],
+  [13, '철근', /철근|이형철근|rebar|reinforcing\s*bar/i],
+  [27, '마봉강', /마봉강|cold[\s-]*finished\s*bar|cold[\s-]*drawn\s*bar/i],
+  [12, '봉형강', /봉형강|봉강|스틸바|merchant\s*bar|steel\s*bar/i],
+  [16, '선재', /선재|wire\s*rod/i],
+  [18, '파일', /시트파일|강널말뚝|sheet\s*piling/i],
+  [19, '궤조', /궤조|철도\s*레일|railway\s*material|steel\s*rail/i],
+  [21, '중공 형강', /중공\s*형강|각관|각형|후육\s*각형|hollow\s*section|rectangular.*(?:pipe|tube)|square.*(?:pipe|tube)|structural\s*tubing/i],
+  [17, '형강', /형강|h형강|앵글|채널|angles|shapes\s*and\s*sections|structural\s*beam/i],
+  [25, '대구경 용접강관', /라인파이프|대구경\s*용접|line\s*pipe|large\s*welded/i],
+  [24, '무계목강관·OCTG', /유정용|무계목|심리스|\boctg\b|oil\s*country\s*tubular|seamless.*(?:pipe|tube)/i],
+  [20, '가스관', /가스관|배관용\s*강관|gas\s*pipe|standard\s*pipe/i],
+  [26, '기타 용접강관', /용접\s*강관|용접.*강관|원형\s*용접|welded.*(?:pipe|tube)|circular\s*welded/i],
+  [28, '강선', /강선|pc강선|pc\s*strand|prestressed\s*concrete.*wire|steel\s*wire/i],
+];
+
+function extractRemedyMeasure(d) {
+  const title = String(d.title || '');
+  const m = title.match(/^\[[^\]]*\b(AD|CVD|SG)\b[^\]]*\]/i);
+  if (m) return m[1].toUpperCase();
+  const hay = `${title} ${d.orig_title || ''}`.toLowerCase();
+  const hasAd = hay.includes('antidumping') || hay.includes('반덤핑') || /\bad\b/.test(hay);
+  const hasCvd = hay.includes('countervailing') || hay.includes('상계관세') || /\bcvd\b/.test(hay);
+  if (hasAd && !hasCvd) return 'AD';
+  if (hasCvd && !hasAd) return 'CVD';
+  if (hay.includes('safeguard') || hay.includes('세이프가드')) return 'SG';
+  return '기타';
+}
+function remedyMeasureRank(measure) {
+  return measure === 'AD' ? 0 : (measure === 'CVD' ? 1 : (measure === 'SG' ? 2 : 3));
+}
+function extractRemedyProductName(d) {
+  let body = String(d.title || '').trim();
+  body = body.replace(/^\[[^\]]+\]\s*/, '');
+  body = body.replace(/\s*\(대상\s*:[^)]*\)\s*$/, '');
+  return body.replace(/\s+/g, ' ').trim();
+}
+function extractRemedyTargetCountry(d) {
+  const m = String(d.title || '').match(/\(대상\s*:\s*([^)]+)\)/);
+  return m ? m[1].trim() : '';
+}
+function normProductKey(name) {
+  return String(name || '').toLowerCase().replace(/[\s·•\-_/()\[\],.]+/g, '');
+}
+function trqProductRank(d) {
+  const prod = extractRemedyProductName(d);
+  const hay = `${prod} ${d.title || ''} ${d.orig_title || ''}`;
+  for (const [rank, , pat] of TRQ_PRODUCT_RULES) {
+    if (pat.test(hay)) return rank;
+  }
+  return 99;
+}
+function remedyPairKey(d) {
+  return `${extractAuthorityCountry(d)}\u0000${normProductKey(extractRemedyProductName(d))}\u0000${extractRemedyTargetCountry(d)}`;
+}
+function findAdCvdPairedKeys(items) {
+  const map = new Map();
+  for (const d of items) {
+    if (d.tab !== '조사기관 공고') continue;
+    const pKey = normProductKey(extractRemedyProductName(d));
+    if (!pKey) continue;
+    const pk = remedyPairKey(d);
+    if (!map.has(pk)) map.set(pk, new Set());
+    map.get(pk).add(extractRemedyMeasure(d));
+  }
+  const paired = new Set();
+  for (const [pk, ms] of map.entries()) {
+    if (ms.has('AD') && ms.has('CVD')) paired.add(pk);
+  }
+  return paired;
+}
 function extractAuthorityCountry(d) {
   const outlet = String(d.outlet || '').trim();
   if (outlet) {
@@ -925,10 +1034,11 @@ function formatCountryDividerHtml(country) {
   return `${COUNTRY_FLAG_EMOJI[c] || '🌐'} ${esc(c)}`;
 }
 function getSubgroupLabel(d) {
-  if (d.tab === '해외통상뉴스') {
+  if (d.tab === '국내산업뉴스' || d.tab === '국내통상뉴스' || d.tab === '해외통상뉴스') {
+    const icon = d.tab === '국내산업뉴스' ? '🏭' : (d.tab === '국내통상뉴스' ? '🇰🇷' : '🌐');
     const cat = primaryCategory(d);
-    const kw = primaryKeyword(d);
-    return (kw && kw !== '기타') ? `🌐 ${cat} · #${kw}` : `🌐 ${cat}`;
+    const kw = canonicalTopicKeyword(d);
+    return (kw && kw !== '기타' && kw !== cat) ? `${icon} ${cat} · #${kw}` : `${icon} ${cat}`;
   }
   if (d.tab === '조사기관 공고') {
     return extractAuthorityCountry(d);
@@ -1000,20 +1110,22 @@ function render() {
     return true;
   });
 
-  // 그룹별 우선순위 계산용 집계 (해외통상뉴스 카테고리/키워드, 조사기관 국가, 싱크탱크 기관)
+  // 그룹별 우선순위 계산용 집계 (국내/해외 뉴스 카테고리·유사키워드, 조사기관 국가·AD/CVD 병행, 싱크탱크 기관)
   const catStats = new Map();
   const catKwStats = new Map();
   const countryCnt = new Map();
   const ttStats = new Map();
+  const pairedAdCvdKeys = findAdCvdPairedKeys(matched);
   for (const d of matched) {
     const impVal = IMP_ORDER[normImp(d.importance)] ?? 1;
-    if (d.tab === '해외통상뉴스') {
+    if (d.tab === '국내산업뉴스' || d.tab === '국내통상뉴스' || d.tab === '해외통상뉴스') {
       const cat = primaryCategory(d);
-      const kw = primaryKeyword(d);
-      const cs = catStats.get(cat) || { cnt: 0, minImp: 9 };
+      const kw = canonicalTopicKeyword(d);
+      const tc = `${d.tab}\u0000${cat}`;
+      const cs = catStats.get(tc) || { cnt: 0, minImp: 9 };
       cs.cnt += 1; cs.minImp = Math.min(cs.minImp, impVal);
-      catStats.set(cat, cs);
-      const ck = `${cat}\u0000${kw}`;
+      catStats.set(tc, cs);
+      const ck = `${d.tab}\u0000${cat}\u0000${kw}`;
       const ks = catKwStats.get(ck) || { cnt: 0, minImp: 9 };
       ks.cnt += 1; ks.minImp = Math.min(ks.minImp, impVal);
       catKwStats.set(ck, ks);
@@ -1042,17 +1154,24 @@ function render() {
     const ia = IMP_ORDER[normImp(a.importance)] ?? 1, ib = IMP_ORDER[normImp(b.importance)] ?? 1;
     const dtDiff = String(b.date || b.crawl_date || '').localeCompare(String(a.date || a.crawl_date || ''));
 
-    if (a.tab === '해외통상뉴스') {
+    if (a.tab === '국내산업뉴스' || a.tab === '국내통상뉴스' || a.tab === '해외통상뉴스') {
       const ca = primaryCategory(a), cb = primaryCategory(b);
       if (ca !== cb) {
-        const sa = catStats.get(ca) || { cnt: 0, minImp: 1 }, sb = catStats.get(cb) || { cnt: 0, minImp: 1 };
+        const sa = catStats.get(`${a.tab}\u0000${ca}`) || { cnt: 0, minImp: 1 };
+        const sb = catStats.get(`${b.tab}\u0000${cb}`) || { cnt: 0, minImp: 1 };
         return (sa.minImp - sb.minImp) || (sb.cnt - sa.cnt) || ca.localeCompare(cb, 'ko');
       }
-      const ka = primaryKeyword(a), kb = primaryKeyword(b);
+      const ka = canonicalTopicKeyword(a), kb = canonicalTopicKeyword(b);
       if (ka !== kb) {
-        const sa = catKwStats.get(`${ca}\u0000${ka}`) || { cnt: 0, minImp: 1 };
-        const sb = catKwStats.get(`${cb}\u0000${kb}`) || { cnt: 0, minImp: 1 };
+        const sa = catKwStats.get(`${a.tab}\u0000${ca}\u0000${ka}`) || { cnt: 0, minImp: 1 };
+        const sb = catKwStats.get(`${b.tab}\u0000${cb}\u0000${kb}`) || { cnt: 0, minImp: 1 };
         return (sa.minImp - sb.minImp) || (sb.cnt - sa.cnt) || ka.localeCompare(kb, 'ko');
+      }
+      if (ca === '무역구제' || ka === '반덤핑·무역구제') {
+        const trqDiff = trqProductRank(a) - trqProductRank(b);
+        if (trqDiff !== 0) return trqDiff;
+        const mDiff = remedyMeasureRank(extractRemedyMeasure(a)) - remedyMeasureRank(extractRemedyMeasure(b));
+        if (mDiff !== 0) return mDiff;
       }
       return (ia - ib) || dtDiff;
     }
@@ -1063,6 +1182,19 @@ function render() {
         if (ua !== ub) return ua - ub;
         return ((countryCnt.get(cb) || 0) - (countryCnt.get(ca) || 0)) || ca.localeCompare(cb, 'ko');
       }
+      const trqDiff = trqProductRank(a) - trqProductRank(b);
+      if (trqDiff !== 0) return trqDiff;
+      const pa = normProductKey(extractRemedyProductName(a)), pb = normProductKey(extractRemedyProductName(b));
+      if (pa !== pb) return pa.localeCompare(pb, 'ko');
+      const tca = extractRemedyTargetCountry(a), tcb = extractRemedyTargetCountry(b);
+      if (tca !== tcb) {
+        const ka = (tca === '한국' || tca === '대한민국') ? 0 : 1;
+        const kb = (tcb === '한국' || tcb === '대한민국') ? 0 : 1;
+        if (ka !== kb) return ka - kb;
+        return tca.localeCompare(tcb, 'ko');
+      }
+      const mDiff = remedyMeasureRank(extractRemedyMeasure(a)) - remedyMeasureRank(extractRemedyMeasure(b));
+      if (mDiff !== 0) return mDiff;
       return (ia - ib) || dtDiff;
     }
     if (a.tab === '싱크탱크') {
@@ -1072,6 +1204,10 @@ function render() {
         const sa = ttStats.get(oa) || { cnt: 0, minImp: 1 }, sb = ttStats.get(ob) || { cnt: 0, minImp: 1 };
         return (sb.cnt - sa.cnt) || (sa.minImp - sb.minImp) || oa.localeCompare(ob, 'ko');
       }
+      const ca = primaryCategory(a), cb = primaryCategory(b);
+      if (ca !== cb) return ca.localeCompare(cb, 'ko');
+      const ka = canonicalTopicKeyword(a), kb = canonicalTopicKeyword(b);
+      if (ka !== kb) return ka.localeCompare(kb, 'ko');
       return (ia - ib) || dtDiff;
     }
     return (ia - ib) || dtDiff;
@@ -1192,6 +1328,9 @@ function render() {
     } else if (d.summary) {
       summaryHtml = `<div class="summary">${esc(d.summary)}</div>`;
     }
+    const pairBadge = (d.tab === '조사기관 공고' && pairedAdCvdKeys.has(remedyPairKey(d)))
+      ? `<span class="badge" style="background:#eef2ff;color:#1d4ed8;border:1px solid #bfdbfe;">🔗 AD·CVD 병행</span>`
+      : '';
     return `${dividerHtml}
       <article class="${cardCls}">
         <div class="card-top">
@@ -1199,6 +1338,7 @@ function render() {
           <span class="badge ${impBadgeCls}">${impBadgeLbl}</span>
           <span class="badge ${tabCls}">${esc(d.tab || '뉴스')}</span>
           ${d.category ? `<span class="badge b-cat">${esc(d.category)}</span>` : ''}
+          ${pairBadge}
           ${dayBadge}
           ${kwBadges}
           ${bmBtnHtml}
