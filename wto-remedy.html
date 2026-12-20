@@ -18,15 +18,15 @@
       --text: #0f172a;
       --text-muted: #475569;
       --text-light: #64748b;
-      --primary: #1d4ed8;
-      --primary-hover: #1e40af;
-      --primary-soft: #eff6ff;
-      --ad-inv: #2563eb;
-      --cvd-inv: #7c3aed;
-      --ad-mea: #0d9488;
-      --cvd-mea: #d97706;
-      --danger: #dc2626;
-      --success: #059669;
+      --primary: #163a5f;
+      --primary-hover: #102a4c;
+      --primary-soft: #e8eff6;
+      --ad-mea: #1e4e79;
+      --ad-inv: #5b9bd5;
+      --cvd-mea: #0d7490;
+      --cvd-inv: #4db6cc;
+      --danger: #990f3d;
+      --success: #0d6e4e;
       --radius: 12px;
       --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
       --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
@@ -132,6 +132,21 @@
       margin: 0 auto;
       padding: 20px 24px 48px;
     }
+    @media (max-width: 768px) {
+      .topbar { padding: 12px 14px; }
+      .container { padding: 14px 10px 40px; }
+      .main-tabs { width: 100%; flex-wrap: wrap; }
+      .main-tab-btn { flex: 1; justify-content: center; padding: 8px 10px; font-size: 12.5px; }
+      .card { padding: 14px 12px; }
+    }
+    @media (max-width: 640px) {
+      .filter-grid { grid-template-columns: minmax(0, 1fr); }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .kpi-card { padding: 12px; }
+      .kpi-value { font-size: 20px; }
+      .hier-label { min-width: 0; white-space: normal; }
+      .hier-child { margin-left: 4px; padding-left: 10px; }
+    }
 
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
@@ -194,6 +209,9 @@
       grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: 12px;
       align-items: end;
+    }
+    @media (min-width: 900px) {
+      .field.field-search { grid-column: span 2; min-width: 260px; }
     }
     .field {
       display: flex;
@@ -258,17 +276,21 @@
       border-color: var(--primary);
       color: #fff;
     }
+    .pill-btn.active.t-ad {
+      background: var(--sem-ad, #1e4e79);
+      border-color: var(--sem-ad, #1e4e79);
+    }
     .pill-btn.active.t-cvd {
-      background: var(--cvd-inv);
-      border-color: var(--cvd-inv);
+      background: var(--sem-cvd, #0d7490);
+      border-color: var(--sem-cvd, #0d7490);
     }
     .pill-btn.active.s-mea {
-      background: var(--ad-mea);
-      border-color: var(--ad-mea);
+      background: var(--sem-stage-final, #102a4c);
+      border-color: var(--sem-stage-final, #102a4c);
     }
     .pill-btn.active.s-inv {
-      background: var(--ad-inv);
-      border-color: var(--ad-inv);
+      background: var(--sem-stage-init, #b45309);
+      border-color: var(--sem-stage-init, #b45309);
     }
     .pill-cnt {
       font-size: 11px;
@@ -592,12 +614,12 @@
       height: 100%;
       transition: width 0.25s ease;
     }
-    .seg-ad-inv { background: var(--ad-inv); }
-    .seg-cvd-inv { background: var(--cvd-inv); }
-    .seg-ad-mea { background: var(--ad-mea); }
-    .seg-cvd-mea { background: var(--cvd-mea); }
-    .seg-single { background: linear-gradient(90deg, #2563eb, #3b82f6); }
-    .seg-teal { background: linear-gradient(90deg, #0d9488, #14b8a6); }
+    .seg-ad-inv { background: var(--sem-ad-light, var(--ad-inv)); }
+    .seg-cvd-inv { background: var(--sem-cvd-light, var(--cvd-inv)); }
+    .seg-ad-mea { background: var(--sem-ad, var(--ad-mea)); }
+    .seg-cvd-mea { background: var(--sem-cvd, var(--cvd-mea)); }
+    .seg-single { background: linear-gradient(90deg, #163a5f, #1e4e79); }
+    .seg-teal { background: linear-gradient(90deg, #0d7490, #2a93ae); }
     .bar-count {
       font-size: 12.5px;
       font-weight: 700;
@@ -759,11 +781,13 @@
       font-weight: 700;
       white-space: nowrap;
     }
-    .b-ad-inv { background: #dbeafe; color: #1d4ed8; }
-    .b-cvd-inv { background: #ede9fe; color: #6d28d9; }
-    .b-ad-mea { background: #ccfbf1; color: #0f766e; }
-    .b-cvd-mea { background: #fef3c7; color: #b45309; }
-    .b-active { background: #dcfce7; color: #15803d; }
+    .b-ad-mea { background: #dce8f5; color: #102a4c; }
+    .b-ad-inv { background: var(--sem-ad-light-bg, #edf5fc); color: var(--sem-ad, #1e4e79); border: 1px solid var(--sem-ad-border, #b8d2ec); }
+    .b-cvd-mea { background: #d8f0f6; color: #095266; }
+    .b-cvd-inv { background: var(--sem-cvd-light-bg, #eef9fc); color: var(--sem-cvd, #0d7490); border: 1px solid var(--sem-cvd-border, #a5dbe8); }
+    .b-inforce { background: var(--sem-stage-final-bg, #e2ebf4); color: var(--sem-stage-final, #102a4c); }
+    .b-investigating { background: var(--sem-stage-init-bg, #fef3c7); color: var(--sem-stage-init, #b45309); }
+    .b-active { background: var(--sem-stage-final-bg, #e2ebf4); color: var(--sem-stage-final, #102a4c); }
     .b-ended { background: #f1f5f9; color: #64748b; }
     .b-nil { background: #f1f5f9; color: #94a3b8; font-weight: 600; }
 
@@ -773,9 +797,9 @@
       gap: 5px;
       padding: 4px 10px;
       border-radius: 7px;
-      background: #eff6ff;
-      color: #1d4ed8;
-      border: 1px solid #bfdbfe;
+      background: #e8eff6;
+      color: #163a5f;
+      border: 1px solid #bfd2e6;
       text-decoration: none;
       font-weight: 700;
       font-size: 12px;
@@ -783,9 +807,9 @@
       transition: all 0.15s;
     }
     .wto-link:hover {
-      background: #1d4ed8;
+      background: #163a5f;
       color: #fff;
-      border-color: #1d4ed8;
+      border-color: #163a5f;
     }
 
     .product-cell {
@@ -978,7 +1002,7 @@
             <label for="fYear">년도 (개시/발효)</label>
             <select id="fYear"><option value="">전체 년도</option></select>
           </div>
-          <div class="field">
+          <div class="field field-search">
             <label for="fSearch">제품명 / ID 검색</label>
             <input type="text" id="fSearch" placeholder="예: hot rolled, coil, pipe, stainless..." />
           </div>
@@ -1117,7 +1141,7 @@
             <label for="sPeriod">보고기간 (Report Period)</label>
             <select id="sPeriod"><option value="">전체 기간</option></select>
           </div>
-          <div class="field">
+          <div class="field field-search">
             <label for="sSearch">문서번호 / 국가 검색</label>
             <input type="text" id="sSearch" placeholder="예: G/ADP/N/, Korea, India..." />
           </div>
@@ -2110,7 +2134,7 @@
             const alpha = (0.1 + 0.65 * (v / maxCell)).toFixed(2);
             const textColor = (v / maxCell) > 0.6 ? '#fff' : '#0f172a';
             const active = (portalState.reporting === c && portalState.category === p) ? ' active-cell' : '';
-            html += `<td class="m-cell${active}" style="background:rgba(37,99,235,${alpha}); color:${textColor};" onclick='drillMatrixCell(${JSON.stringify(c)}, ${JSON.stringify(p)})' title="${esc(c)} × ${esc(p)}: ${v}건">${v}</td>`;
+            html += `<td class="m-cell${active}" style="background:rgba(22,58,95,${alpha}); color:${textColor};" onclick='drillMatrixCell(${JSON.stringify(c)}, ${JSON.stringify(p)})' title="${esc(c)} × ${esc(p)}: ${v}건">${v}</td>`;
           }
         });
         html += `<td class="m-total" onclick='drillPortal({reporting: ${JSON.stringify(c)}})'>${countryTotals.get(c)}</td></tr>`;
@@ -2176,7 +2200,7 @@
             r.sheet === 'AD investigations' ? 'b-ad-inv' :
             r.sheet === 'CVD investigations' ? 'b-cvd-inv' :
             r.sheet === 'AD measures' ? 'b-ad-mea' : 'b-cvd-mea';
-          const statusClass = r.status.includes('진행중') || r.status.includes('발효중') ? 'b-active' : 'b-ended';
+          const statusClass = r.status.includes('진행중') ? 'b-investigating' : (r.status.includes('발효중') ? 'b-inforce' : 'b-ended');
           const linkHtml = r.link
             ? `<a class="wto-link" href="${esc(r.link)}" target="_blank" rel="noopener noreferrer">🔗 ${esc(r.idNumber || '링크열기')}</a>`
             : `<span style="color:var(--text-light)">${esc(r.idNumber || '-')}</span>`;
@@ -2328,17 +2352,17 @@
           <div class="kpi-value">${rows.length.toLocaleString()}</div>
           <div class="kpi-sub">현재 필터 기준</div>
         </div>
-        <div class="kpi-card c-ad-inv">
+        <div class="kpi-card c-ad-mea">
           <div class="kpi-label">AD Semiannual</div>
           <div class="kpi-value">${ad.toLocaleString()}</div>
           <div class="kpi-sub">반덤핑 반기보고서</div>
         </div>
-        <div class="kpi-card c-cvd-inv">
+        <div class="kpi-card c-cvd-mea">
           <div class="kpi-label">CVD Semiannual</div>
           <div class="kpi-value">${cvd.toLocaleString()}</div>
           <div class="kpi-sub">상계관세 반기보고서</div>
         </div>
-        <div class="kpi-card c-ad-mea">
+        <div class="kpi-card c-slate">
           <div class="kpi-label">문서 링크 제공</div>
           <div class="kpi-value">${withLink.toLocaleString()}</div>
           <div class="kpi-sub">클릭 가능 문서</div>
@@ -2421,7 +2445,7 @@
         tbody.innerHTML = `<tr><td colspan="5" class="empty-state">조건에 맞는 리포트가 없습니다.</td></tr>`;
       } else {
         tbody.innerHTML = pageRows.map(r => {
-          const badgeClass = r.reportType === 'AD' ? 'b-ad-inv' : 'b-cvd-inv';
+          const badgeClass = r.reportType === 'AD' ? 'b-ad' : 'b-cvd';
           let docHtml = '';
           if (r.link) {
             docHtml = `<a class="wto-link" href="${esc(r.link)}" target="_blank" rel="noopener noreferrer">🔗 ${esc(r.documentSymbol || '문서 열기')}</a>`;

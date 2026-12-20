@@ -18,15 +18,16 @@
       --text: #0f172a;
       --text-muted: #475569;
       --text-light: #64748b;
-      --primary: #1d4ed8;
-      --primary-hover: #1e40af;
-      --primary-soft: #eff6ff;
-      --ad-color: #2563eb;
-      --cvd-color: #7c3aed;
-      --sg-color: #0d9488;
-      --other-color: #d97706;
-      --danger: #dc2626;
-      --success: #059669;
+      --primary: #163a5f;
+      --primary-hover: #102a4c;
+      --primary-soft: #e8eff6;
+      --ad-color: #1e4e79;
+      --cvd-color: #0d7490;
+      --sg-color: #15803d;
+      --other-color: #b45309;
+      --trq-color: #134e4a;
+      --danger: #990f3d;
+      --success: #0d6e4e;
       --radius: 12px;
       --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
       --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
@@ -154,9 +155,17 @@
       padding: 20px 24px 48px;
     }
     @media (max-width: 768px) {
-      .topbar { padding: 14px 16px; }
-      .container { padding: 14px 12px 40px; }
-      .main-tab-btn { padding: 8px 12px; font-size: 13px; }
+      .topbar { padding: 12px 14px; }
+      .container { padding: 14px 10px 40px; }
+      .main-tabs { width: 100%; flex-wrap: wrap; }
+      .main-tab-btn { flex: 1; justify-content: center; padding: 8px 10px; font-size: 12.5px; }
+      .card { padding: 14px 12px; }
+    }
+    @media (max-width: 640px) {
+      .filter-grid { grid-template-columns: minmax(0, 1fr); }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .kpi-card { padding: 12px; }
+      .kpi-value { font-size: 20px; }
     }
 
     .tab-panel { display: none; }
@@ -225,6 +234,9 @@
       gap: 12px;
       align-items: end;
     }
+    @media (min-width: 900px) {
+      .field.field-search { grid-column: span 2; min-width: 260px; }
+    }
     .field {
       display: flex;
       flex-direction: column;
@@ -271,11 +283,11 @@
     }
     .pill-btn:hover { border-color: var(--primary); color: var(--primary); }
     .pill-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
-    .pill-btn.kr-toggle { border-color: #fca5a5; color: #b91c1c; background: #fef2f2; }
-    .pill-btn.kr-toggle.active { background: #dc2626; border-color: #dc2626; color: #fff; }
+    .pill-btn.kr-toggle { border-color: var(--sem-korea-border, #e5b3c2); color: var(--sem-korea, #990f3d); background: var(--sem-korea-bg, #fdf2f5); }
+    .pill-btn.kr-toggle.active { background: var(--sem-korea, #990f3d); border-color: var(--sem-korea, #990f3d); color: #fff; }
     .pill-btn:disabled, .pill-btn.zero { opacity: 0.42; cursor: not-allowed; }
     .pill-btn:disabled:hover, .pill-btn.zero:hover { border-color: var(--border); color: var(--text-sub); }
-    .pill-btn.kr-toggle:disabled:hover, .pill-btn.kr-toggle.zero:hover { border-color: #fca5a5; color: #b91c1c; }
+    .pill-btn.kr-toggle:disabled:hover, .pill-btn.kr-toggle.zero:hover { border-color: var(--sem-korea-border, #e5b3c2); color: var(--sem-korea, #990f3d); }
 
     .btn {
       border: 1px solid var(--border-strong);
@@ -312,11 +324,11 @@
       box-shadow: var(--shadow);
       border-top: 3px solid var(--primary);
     }
-    .kpi-card.c-teal { border-top-color: var(--sg-color); }
-    .kpi-card.c-blue { border-top-color: var(--ad-color); }
-    .kpi-card.c-purple { border-top-color: var(--cvd-color); }
+    .kpi-card.c-teal { border-top-color: var(--sem-stage-final, #102a4c); }
+    .kpi-card.c-blue { border-top-color: var(--sem-stage-init, #b45309); }
+    .kpi-card.c-purple { border-top-color: var(--sem-cvd, #0d7490); }
     .kpi-card.c-amber { border-top-color: var(--other-color); }
-    .kpi-card.c-red { border-top-color: var(--danger); }
+    .kpi-card.c-red { border-top-color: var(--sem-korea, #990f3d); }
     .kpi-card.c-slate { border-top-color: #475569; }
     .kpi-label { font-size: 12px; font-weight: 600; color: var(--text-light); }
     .kpi-value { font-size: 24px; font-weight: 800; margin-top: 4px; color: var(--text); letter-spacing: -0.5px; }
@@ -515,12 +527,12 @@
       display: flex;
     }
     .bar-seg { height: 100%; transition: width 0.25s ease; }
-    .seg-ad { background: var(--ad-color); }
-    .seg-cvd { background: var(--cvd-color); }
-    .seg-sg { background: var(--sg-color); }
-    .seg-other { background: var(--other-color); }
-    .seg-single { background: linear-gradient(90deg, #2563eb, #3b82f6); }
-    .seg-teal { background: linear-gradient(90deg, #0d9488, #14b8a6); }
+    .seg-ad { background: var(--sem-ad, var(--ad-color)); }
+    .seg-cvd { background: var(--sem-cvd, var(--cvd-color)); }
+    .seg-sg { background: var(--sem-sg, var(--sg-color)); }
+    .seg-other { background: var(--sem-ac, var(--other-color)); }
+    .seg-single { background: linear-gradient(90deg, #163a5f, #1e4e79); }
+    .seg-teal { background: linear-gradient(90deg, #0d7490, #2a93ae); }
     .bar-count { font-size: 12.5px; font-weight: 700; text-align: right; color: var(--text-muted); white-space: nowrap; }
     .bar-pct { font-size: 11px; font-weight: 500; color: var(--text-light); margin-left: 3px; }
 
@@ -601,15 +613,15 @@
       font-weight: 700;
       white-space: nowrap;
     }
-    .b-ad { background: #dbeafe; color: #1d4ed8; }
-    .b-cvd { background: #ede9fe; color: #6d28d9; }
-    .b-sg { background: #ccfbf1; color: #0f766e; }
-    .b-ac { background: #fef3c7; color: #b45309; }
-    .b-trq { background: #fce7f3; color: #be185d; }
-    .b-inforce { background: #dcfce7; color: #15803d; }
-    .b-investigating { background: #dbeafe; color: #1d4ed8; }
+    .b-ad { background: var(--sem-ad-bg, #e6f0fa); color: var(--sem-ad, #1e4e79); }
+    .b-cvd { background: var(--sem-cvd-bg, #e6f6fa); color: var(--sem-cvd, #0d7490); }
+    .b-sg { background: var(--sem-sg-bg, #e7f6ec); color: var(--sem-sg, #15803d); }
+    .b-ac { background: var(--sem-ac-bg, #fef3c7); color: var(--sem-ac, #b45309); }
+    .b-trq { background: var(--sem-trq-bg, #e6f2f1); color: var(--sem-trq, #134e4a); }
+    .b-inforce { background: var(--sem-stage-final-bg, #e2ebf4); color: var(--sem-stage-final, #102a4c); }
+    .b-investigating { background: var(--sem-stage-init-bg, #fef3c7); color: var(--sem-stage-init, #b45309); }
     .b-ended { background: #f1f5f9; color: #64748b; }
-    .b-kr { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
+    .b-kr { background: var(--sem-korea-bg, #fdf2f5); color: var(--sem-korea, #990f3d); border: 1px solid var(--sem-korea-border, #e5b3c2); }
 
     .ext-link {
       display: inline-flex;
@@ -617,16 +629,16 @@
       gap: 4px;
       padding: 3px 8px;
       border-radius: 6px;
-      background: #eff6ff;
-      color: #1d4ed8;
-      border: 1px solid #bfdbfe;
+      background: #e8eff6;
+      color: #163a5f;
+      border: 1px solid #bfd2e6;
       text-decoration: none;
       font-weight: 700;
       font-size: 11.5px;
       white-space: nowrap;
       transition: all 0.15s;
     }
-    .ext-link:hover { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+    .ext-link:hover { background: #163a5f; color: #fff; border-color: #163a5f; }
     .ai-link {
       display: inline-flex;
       align-items: center;
@@ -837,7 +849,7 @@
             <label for="cYear">년도 (최신 공고)</label>
             <select id="cYear"><option value="">전체 년도</option></select>
           </div>
-          <div class="field">
+          <div class="field field-search">
             <label for="cSearch">제품명 / Case# / 업체 검색</label>
             <input type="text" id="cSearch" placeholder="예: 열연, OCTG, A-580, POSCO..." />
           </div>
@@ -999,7 +1011,7 @@
             <label for="nYear">년도 (시행/공고)</label>
             <select id="nYear"><option value="">전체 년도</option></select>
           </div>
-          <div class="field">
+          <div class="field field-search">
             <label for="nSearch">공고문 / 제품명 / Case# 검색</label>
             <input type="text" id="nSearch" placeholder="예: 일몰재심, 예비판정, 열연, A-580..." />
           </div>
@@ -2066,7 +2078,7 @@
             const alpha = Math.min(0.82, 0.12 + (v / maxCell) * 0.7);
             const textColor = alpha > 0.48 ? '#ffffff' : '#0f172a';
             const activeCls = (caseState.reporting === c && caseState.category === p) ? ' active-cell' : '';
-            html += `<td class="m-cell${activeCls}" style="background:rgba(13,148,136,${alpha.toFixed(2)});color:${textColor};" onclick='drillMatrixCell(${JSON.stringify(c)}, ${JSON.stringify(p)})'>${v}</td>`;
+            html += `<td class="m-cell${activeCls}" style="background:rgba(22,58,95,${alpha.toFixed(2)});color:${textColor};" onclick='drillMatrixCell(${JSON.stringify(c)}, ${JSON.stringify(p)})'>${v}</td>`;
           }
         });
         html += `<td class="m-total" onclick='drillCase({reporting: ${JSON.stringify(c)}})'>${cTotals.get(c)}</td></tr>`;

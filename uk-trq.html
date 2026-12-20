@@ -17,18 +17,18 @@
       --text: #0f172a;
       --muted: #475569;
       --light: #64748b;
-      --primary: #1d4ed8;
-      --primary-soft: #eff6ff;
+      --primary: #1e4e79;
+      --primary-soft: #e6f0fa;
       --teal: #0f766e;
-      --teal-soft: #f0fdfa;
-      --red: #dc2626;
+      --teal-soft: #e6f2f1;
+      --red: #b91c1c;
       --red-soft: #fef2f2;
-      --orange: #ea580c;
+      --orange: #c2410c;
       --orange-soft: #fff7ed;
-      --amber: #d97706;
-      --amber-soft: #fffbeb;
-      --green: #16a34a;
-      --green-soft: #f0fdf4;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --green: #15803d;
+      --green-soft: #e7f6ec;
       --radius: 14px;
       --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
     }
@@ -165,12 +165,15 @@
     /* KPI Grid */
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 14px;
       margin-bottom: 18px;
     }
-    @media (max-width: 1080px) { .kpi-grid { grid-template-columns: repeat(3, 1fr); } }
-    @media (max-width: 640px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 1080px) { .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 640px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .kpi-grid > .kpi-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    }
 
     .kpi-card {
       background: var(--surface);
@@ -201,11 +204,11 @@
       font-size: 11.5px;
       color: var(--muted);
     }
-    .kpi-red { border-top: 3px solid var(--red); }
-    .kpi-orange { border-top: 3px solid var(--orange); }
-    .kpi-blue { border-top: 3px solid var(--primary); }
-    .kpi-teal { border-top: 3px solid var(--teal); }
-    .kpi-indigo { border-top: 3px solid #4f46e5; }
+    .kpi-red { border-top: 3px solid var(--trq-exhausted, var(--red)); }
+    .kpi-orange { border-top: 3px solid var(--trq-effective, var(--orange)); }
+    .kpi-blue { border-top: 3px solid var(--trq-init, var(--primary)); }
+    .kpi-teal { border-top: 3px solid var(--trq-carry, var(--teal)); }
+    .kpi-indigo { border-top: 3px solid var(--sem-korea, #990f3d); }
 
     /* Tabs */
     .tabs {
@@ -213,6 +216,9 @@
       gap: 8px;
       margin-bottom: 18px;
       overflow-x: auto;
+      max-width: 100%;
+      min-width: 0;
+      -webkit-overflow-scrolling: touch;
       padding-bottom: 4px;
     }
     .tab-btn {
@@ -315,25 +321,45 @@
     .chip.active-red { background: var(--red); color: #fff; border-color: var(--red); }
     .chip.active-orange { background: var(--orange); color: #fff; border-color: var(--orange); }
 
-    /* Table */
+    /* Table (Phase 5: 1280px 압축 최적화 + 좌측 고정열 + 스크롤 힌트) */
+    .table-scroll-hint {
+      display: none;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--light);
+      text-align: right;
+      margin: -6px 2px 6px;
+    }
+    @media (max-width: 1220px) {
+      .table-scroll-hint { display: block; }
+    }
     .table-wrap {
       overflow-x: auto;
+      max-width: 100%;
+      min-width: 0;
+      -webkit-overflow-scrolling: touch;
       border: 1px solid var(--border);
       border-radius: 10px;
+      background: #fff;
     }
     table {
       width: 100%;
-      border-collapse: collapse;
-      font-size: 12.5px;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 12px;
     }
     thead th {
       background: #f8fafc;
       color: #334155;
       font-weight: 800;
-      padding: 10px 10px;
+      font-size: 11.5px;
+      line-height: 1.25;
+      padding: 8px 6px;
       text-align: left;
+      vertical-align: bottom;
       border-bottom: 2px solid var(--border);
-      white-space: nowrap;
+      white-space: normal;
+      word-break: keep-all;
       cursor: pointer;
       user-select: none;
     }
@@ -341,25 +367,59 @@
     thead th.num, tbody td.num { text-align: right; font-variant-numeric: tabular-nums; }
     thead th.center, tbody td.center { text-align: center; }
     tbody td {
-      padding: 9px 10px;
+      padding: 7px 6px;
       border-bottom: 1px solid #eef2f6;
       white-space: nowrap;
+      background: #fff;
     }
-    tbody tr:hover { background: #f8fafc; }
-    tbody tr.row-exhausted {
-      background: var(--red-soft) !important;
-      box-shadow: inset 4px 0 0 var(--red);
+    tbody tr:hover td { background: #f8fafc; }
+    tbody tr.row-exhausted td { background: var(--red-soft) !important; }
+    tbody tr.row-exhausted td:first-child { box-shadow: inset 4px 0 0 var(--red); }
+    tbody tr.row-effective td { background: var(--orange-soft) !important; }
+    tbody tr.row-effective td:first-child { box-shadow: inset 4px 0 0 var(--orange); }
+    tbody tr.row-warning td { background: var(--amber-soft); }
+    tbody tr.row-warning td:first-child { box-shadow: inset 4px 0 0 var(--amber); }
+    tbody tr.row-korea { font-weight: 700; }
+
+    /* Sticky Left Columns */
+    .table-wrap.sticky-2col th:first-child,
+    .table-wrap.sticky-2col td:first-child,
+    .table-wrap.sticky-1col th:first-child,
+    .table-wrap.sticky-1col td:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      width: 106px;
+      min-width: 96px;
+      max-width: 118px;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    tbody tr.row-effective {
-      background: var(--orange-soft) !important;
-      box-shadow: inset 4px 0 0 var(--orange);
+    .table-wrap.sticky-2col thead th:first-child,
+    .table-wrap.sticky-1col thead th:first-child {
+      z-index: 5;
+      background: #f8fafc;
     }
-    tbody tr.row-warning {
-      background: var(--amber-soft);
-      box-shadow: inset 4px 0 0 var(--amber);
+    .table-wrap.sticky-1col th:first-child,
+    .table-wrap.sticky-1col td:first-child {
+      border-right: 1.5px solid #cbd5e1;
+      box-shadow: 3px 0 6px -3px rgba(15, 23, 42, 0.14);
     }
-    tbody tr.row-korea {
-      font-weight: 700;
+    .table-wrap.sticky-2col th:nth-child(2),
+    .table-wrap.sticky-2col td:nth-child(2) {
+      position: sticky;
+      left: 106px;
+      z-index: 3;
+      min-width: 92px;
+      max-width: 132px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      border-right: 1.5px solid #cbd5e1;
+      box-shadow: 3px 0 6px -3px rgba(15, 23, 42, 0.14);
+    }
+    .table-wrap.sticky-2col thead th:nth-child(2) {
+      z-index: 5;
+      background: #f8fafc;
     }
 
     /* Badges */
@@ -367,7 +427,7 @@
       display: inline-block;
       font-size: 11px;
       font-weight: 800;
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 999px;
       white-space: nowrap;
     }
@@ -384,12 +444,13 @@
     .bar-cell {
       display: flex;
       align-items: center;
-      gap: 7px;
-      min-width: 110px;
+      gap: 5px;
+      min-width: 82px;
     }
     .bar-track {
       flex: 1;
-      height: 8px;
+      min-width: 34px;
+      height: 7px;
       background: #e2e8f0;
       border-radius: 999px;
       overflow: hidden;
@@ -400,9 +461,9 @@
       transition: width 0.3s;
     }
     .bar-pct {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
-      min-width: 44px;
+      min-width: 38px;
       text-align: right;
     }
 
@@ -484,19 +545,47 @@
 
     .two-col-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 16px;
       margin-bottom: 18px;
     }
-    @media (max-width: 960px) { .two-col-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 960px) { .two-col-grid { grid-template-columns: minmax(0, 1fr); } }
 
     .lookup-kpi-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 12px;
       margin-bottom: 16px;
     }
-    @media (max-width: 900px) { .lookup-kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 900px) { .lookup-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    @media (max-width: 640px) {
+      .container { padding: 14px 10px 44px; }
+      .hero h1 { font-size: 17px; }
+      .card { padding: 14px 12px; }
+      .kpi-card { padding: 12px; }
+      .kpi-value { font-size: 20px; }
+      .tab-btn { padding: 8px 11px; font-size: 12px; }
+      .filter-bar input[type="text"],
+      .filter-bar select { min-width: 0; width: 100%; flex: 1 1 100%; }
+      .lookup-controls label { width: 100%; flex-direction: column; align-items: stretch; }
+      .lookup-controls select { min-width: 0; width: 100%; }
+      .callout { padding: 12px 14px; font-size: 13px; }
+      .table-wrap.sticky-2col th:first-child,
+      .table-wrap.sticky-2col td:first-child {
+        max-width: 102px;
+        border-right: 1.5px solid #cbd5e1;
+        box-shadow: 3px 0 6px -3px rgba(15, 23, 42, 0.14);
+      }
+      .table-wrap.sticky-2col th:nth-child(2),
+      .table-wrap.sticky-2col td:nth-child(2) {
+        position: static;
+        left: auto;
+        border-right: none;
+        box-shadow: none;
+        max-width: none;
+      }
+    }
 
     .lookup-controls {
       display: flex;
@@ -636,7 +725,7 @@
       </div>
       <div class="kpi-card kpi-indigo clickable" onclick="switchTab('korea')">
         <div class="kpi-label"><span>🇰🇷 한국 최고 소진</span><span>경과 보기 →</span></div>
-        <div class="kpi-value" id="kpiKoreaMax" style="color:var(--primary)">-</div>
+        <div class="kpi-value" id="kpiKoreaMax" style="color:var(--sem-korea, #990f3d)">-</div>
         <div class="kpi-sub" id="kpiKoreaSub">-</div>
       </div>
     </section>
@@ -696,21 +785,22 @@
           <button class="chip" data-st="risk" onclick="setOvStatus('risk', this)">🟠 Critical·임박</button>
           <button class="chip" data-st="korea" onclick="setOvStatus('korea', this)">🇰🇷 한국만</button>
         </div>
-        <div class="table-wrap">
+        <div class="table-scroll-hint">← 좌우로 스크롤하여 전체 열 확인 (품명·국가 고정) →</div>
+        <div class="table-wrap sticky-2col">
           <table>
             <thead>
               <tr>
                 <th onclick="sortOv('product_label')">품명 ↕</th>
                 <th onclick="sortOv('country')">국가 ↕</th>
                 <th class="center" onclick="sortOv('status')">상태 ↕</th>
-                <th class="num" onclick="sortOv('initial')">해당분기 쿼터(MT) ↕</th>
-                <th class="num" onclick="sortOv('carryover')">이월 쿼터(MT) ↕</th>
-                <th class="num" onclick="sortOv('amount')">해당분기+이월(MT) ↕</th>
-                <th class="num" onclick="sortOv('used')">소진(MT) ↕</th>
-                <th class="num" onclick="sortOv('balance')">잔량(MT) ↕</th>
-                <th onclick="sortOv('init_rate')">해당분기 소진율 ↕</th>
-                <th onclick="sortOv('rate')">해당분기+이월 소진율 ↕</th>
-                <th class="num" onclick="sortOv('api_status')">API 상태 ↕</th>
+                <th class="num" onclick="sortOv('initial')">해당분기<br>쿼터(MT) ↕</th>
+                <th class="num" onclick="sortOv('carryover')">이월<br>쿼터(MT) ↕</th>
+                <th class="num" onclick="sortOv('amount')">해당분기+이월<br>(MT) ↕</th>
+                <th class="num" onclick="sortOv('used')">소진<br>(MT) ↕</th>
+                <th class="num" onclick="sortOv('balance')">잔량<br>(MT) ↕</th>
+                <th onclick="sortOv('init_rate')">해당분기<br>소진율 ↕</th>
+                <th onclick="sortOv('rate')">이월포함<br>소진율 ↕</th>
+                <th class="num" onclick="sortOv('api_status')">API<br>상태 ↕</th>
                 <th class="center" onclick="sortOv('exhaustion_date')">소진일 ↕</th>
               </tr>
             </thead>
@@ -801,7 +891,8 @@
             <p class="card-desc" id="lkTableDesc">-</p>
           </div>
         </div>
-        <div class="table-wrap">
+        <div class="table-scroll-hint">← 좌우로 스크롤하여 전체 열 확인 (품명·국가 고정) →</div>
+        <div class="table-wrap sticky-2col">
           <table>
             <thead>
               <tr>
@@ -809,17 +900,17 @@
                 <th>국가</th>
                 <th class="center">오더번호</th>
                 <th class="center">상태</th>
-                <th class="num">해당분기 쿼터(MT)</th>
-                <th class="num">이월 쿼터(MT)</th>
-                <th class="num">해당분기+이월(MT)</th>
-                <th class="num">소진(MT)</th>
-                <th class="num">잔량(MT)</th>
-                <th>해당분기 소진율</th>
-                <th>해당분기+이월 소진율</th>
-                <th class="center">전주 대비</th>
-                <th class="num">API 상태</th>
+                <th class="num">해당분기<br>쿼터(MT)</th>
+                <th class="num">이월<br>쿼터(MT)</th>
+                <th class="num">해당분기+이월<br>(MT)</th>
+                <th class="num">소진<br>(MT)</th>
+                <th class="num">잔량<br>(MT)</th>
+                <th>해당분기<br>소진율</th>
+                <th>이월포함<br>소진율</th>
+                <th class="center">전주<br>대비</th>
+                <th class="num">API<br>상태</th>
                 <th class="center">소진일</th>
-                <th class="center">최종 배정일</th>
+                <th class="center">최종<br>배정일</th>
               </tr>
             </thead>
             <tbody id="lookupTbody"></tbody>
@@ -860,24 +951,25 @@
           <button class="chip" data-ex="warning" onclick="setExFilter('warning', this)">🟡 Critical·임박(≥85%)</button>
           <input type="text" id="exSearch" placeholder="품명 또는 국가 검색..." oninput="renderExhaustedTable()" />
         </div>
-        <div class="table-wrap">
+        <div class="table-scroll-hint">← 좌우로 스크롤하여 전체 열 확인 (품명·국가 고정) →</div>
+        <div class="table-wrap sticky-2col">
           <table>
             <thead>
               <tr>
                 <th>품명</th>
                 <th>국가</th>
                 <th class="center">상태</th>
-                <th class="num">해당분기 쿼터(MT)</th>
-                <th class="num">이월 쿼터(MT)</th>
-                <th class="num">해당분기+이월(MT)</th>
-                <th class="num">소진(MT)</th>
-                <th class="num">잔량(MT)</th>
-                <th class="num">해당분기 소진율</th>
-                <th class="num">해당분기+이월 소진율</th>
-                <th class="num">API 상태</th>
+                <th class="num">해당분기<br>쿼터(MT)</th>
+                <th class="num">이월<br>쿼터(MT)</th>
+                <th class="num">해당분기+이월<br>(MT)</th>
+                <th class="num">소진<br>(MT)</th>
+                <th class="num">잔량<br>(MT)</th>
+                <th class="num">해당분기<br>소진율</th>
+                <th class="num">이월포함<br>소진율</th>
+                <th class="num">API<br>상태</th>
                 <th class="center">소진일</th>
-                <th class="center">소진소요일</th>
-                <th class="center">최종 배정일</th>
+                <th class="center">소진<br>소요일</th>
+                <th class="center">최종<br>배정일</th>
               </tr>
             </thead>
             <tbody id="exhaustedTbody"></tbody>
@@ -913,22 +1005,23 @@
             <p class="card-desc">해당분기 쿼터 기준 소진율, 해당분기+이월 쿼터 기준 소진율, 직전 스냅샷 대비 변화(+%p)를 함께 확인합니다.</p>
           </div>
         </div>
-        <div class="table-wrap">
+        <div class="table-scroll-hint">← 좌우로 스크롤하여 전체 열 확인 (품명 고정) →</div>
+        <div class="table-wrap sticky-1col">
           <table>
             <thead>
               <tr>
                 <th>품명</th>
                 <th class="center">오더번호</th>
                 <th class="center">상태</th>
-                <th class="num">해당분기 쿼터(MT)</th>
-                <th class="num">이월 쿼터(MT)</th>
-                <th class="num">해당분기+이월(MT)</th>
-                <th class="num">소진(MT)</th>
-                <th class="num">잔량(MT)</th>
-                <th>해당분기 소진율</th>
-                <th>해당분기+이월 소진율</th>
-                <th class="center">전주 대비(WoW)</th>
-                <th class="num">API 상태</th>
+                <th class="num">해당분기<br>쿼터(MT)</th>
+                <th class="num">이월<br>쿼터(MT)</th>
+                <th class="num">해당분기+이월<br>(MT)</th>
+                <th class="num">소진<br>(MT)</th>
+                <th class="num">잔량<br>(MT)</th>
+                <th>해당분기<br>소진율</th>
+                <th>이월포함<br>소진율</th>
+                <th class="center">전주 대비<br>(WoW)</th>
+                <th class="num">API<br>상태</th>
                 <th class="center">소진일</th>
               </tr>
             </thead>
@@ -967,24 +1060,25 @@
             <p class="card-desc">매핑 기준은 <code>1.EU_TRQ\uk_posco_subsidiary_map.json</code>에서 언제든 수정 가능합니다.</p>
           </div>
         </div>
-        <div class="table-wrap">
+        <div class="table-scroll-hint">← 좌우로 스크롤하여 전체 열 확인 (해외법인·품목 고정) →</div>
+        <div class="table-wrap sticky-2col">
           <table>
             <thead>
               <tr>
                 <th>해외법인</th>
                 <th>품목</th>
-                <th>UK 적용 쿼터</th>
-                <th class="center">쿼터 유형</th>
+                <th>UK 적용<br>쿼터</th>
+                <th class="center">쿼터<br>유형</th>
                 <th class="center">상태</th>
-                <th class="num">해당분기 쿼터(MT)</th>
-                <th class="num">이월(MT)</th>
-                <th class="num">해당분기+이월(MT)</th>
-                <th class="num">소진(MT)</th>
-                <th class="num">잔량(MT)</th>
-                <th>해당분기 소진율</th>
-                <th>해당분기+이월 소진율</th>
-                <th class="center">전주 대비(WoW)</th>
-                <th class="num">API 상태</th>
+                <th class="num">해당분기<br>쿼터(MT)</th>
+                <th class="num">이월<br>(MT)</th>
+                <th class="num">해당분기+이월<br>(MT)</th>
+                <th class="num">소진<br>(MT)</th>
+                <th class="num">잔량<br>(MT)</th>
+                <th>해당분기<br>소진율</th>
+                <th>이월포함<br>소진율</th>
+                <th class="center">전주 대비<br>(WoW)</th>
+                <th class="num">API<br>상태</th>
                 <th class="center">소진일</th>
               </tr>
             </thead>
@@ -1014,10 +1108,15 @@
     let charts = { overview: null, lookupLine: null, lookupBar: null, exhausted: null, korea: null, posco: null };
     const QUICK_COUNTRIES = ['South Korea', 'European Union', 'India', 'Turkey', 'Vietnam', 'Japan', 'United States of America', 'Residual', 'Residual (Other countries)'];
 
+    const cssVar = (name, fallback) => {
+      const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+      return v || fallback;
+    };
+
     const PALETTE = [
-      '#1d4ed8', '#dc2626', '#0f766e', '#d97706', '#7c3aed',
-      '#db2777', '#0284c7', '#16a34a', '#ea580c', '#4f46e5',
-      '#0d9488', '#be123c'
+      '#163a5f', '#990f3d', '#0f766e', '#b45309', '#0d7490',
+      '#15803d', '#c2410c', '#335c85', '#7c2d12', '#475569',
+      '#2f855a', '#854d0e'
     ];
     const MAJOR_CODES = new Set(['1', '1 (AUTHORISED USE)', '4', '5', '6', '7', '15', '16']);
     const KOREA_CORE = new Set(['1', '4', '5', '6', '7', '15', '17', '25A', '25B']);
@@ -1026,11 +1125,11 @@
     const fmtPct = n => `${Number(n || 0).toFixed(1)}%`;
 
     function barColor(rate, status) {
-      if (status === 'exhausted' || rate >= 100) return '#dc2626';
-      if (status === 'effective') return '#ea580c';
-      if (rate >= 85) return '#d97706';
-      if (rate >= 60) return '#2563eb';
-      return '#0f766e';
+      if (status === 'exhausted' || rate >= 100) return cssVar('--trq-exhausted', '#b91c1c');
+      if (status === 'effective') return cssVar('--trq-effective', '#c2410c');
+      if (rate >= 85) return cssVar('--trq-warning', '#b45309');
+      if (rate >= 60) return cssVar('--trq-init', '#1e4e79');
+      return cssVar('--trq-normal', '#0f766e');
     }
 
     function statusBadge(status) {
@@ -1185,6 +1284,11 @@
 
       if (charts.overview) charts.overview.destroy();
 
+      const trqInitColor = cssVar('--trq-init', '#1e4e79');
+      const trqCarryColor = cssVar('--trq-carry', '#0f766e');
+      const trqLineColor = cssVar('--trq-exhausted', '#b91c1c');
+      const serifFont = cssVar('--ft-font-serif', '"Playfair Display", "Noto Serif KR", Georgia, serif');
+
       const timeLinePlugin = {
         id: 'timeLine',
         afterDatasetsDraw(chart) {
@@ -1194,13 +1298,13 @@
           ctx.save();
           ctx.beginPath();
           ctx.setLineDash([5, 5]);
-          ctx.strokeStyle = '#dc2626';
+          ctx.strokeStyle = trqLineColor;
           ctx.lineWidth = 1.6;
           ctx.moveTo(xPos, top);
           ctx.lineTo(xPos, bottom);
           ctx.stroke();
-          ctx.fillStyle = '#dc2626';
-          ctx.font = 'bold 11px Malgun Gothic, sans-serif';
+          ctx.fillStyle = trqLineColor;
+          ctx.font = `bold 11px ${serifFont}`;
           ctx.fillText(`경과율 ${qMeta.time_pct}%`, Math.min(xPos + 4, chart.chartArea.right - 78), top + 12);
           ctx.restore();
         }
@@ -1211,8 +1315,8 @@
         data: {
           labels,
           datasets: [
-            { label: `해당분기 쿼터 기준 (${selectedQuarter})`, data: initRates, backgroundColor: '#2563eb', borderRadius: 4, barPercentage: 0.8 },
-            { label: `해당분기+이월 기준 (${selectedQuarter})`, data: currRates, backgroundColor: '#0d9488', borderRadius: 4, barPercentage: 0.8 }
+            { label: `해당분기 쿼터 기준 (${selectedQuarter})`, data: initRates, backgroundColor: trqInitColor, borderRadius: 4, barPercentage: 0.8 },
+            { label: `해당분기+이월 기준 (${selectedQuarter})`, data: currRates, backgroundColor: trqCarryColor, borderRadius: 4, barPercentage: 0.8 }
           ]
         },
         options: {
@@ -1467,12 +1571,14 @@
       });
 
       // Bar chart: 해당분기 쿼터 기준 vs 해당분기+이월 쿼터 기준 비교
+      const trqInitColor = cssVar('--trq-init', '#1e4e79');
+      const trqCarryColor = cssVar('--trq-carry', '#0f766e');
       if (charts.lookupBar) charts.lookupBar.destroy();
       if (isSingle) {
         const r0 = rows[0];
         const cmpItems = [
-          { label: `해당분기 쿼터 (${selectedQuarter})`, rate: r0.init_rate, used: r0.used, quota: r0.initial, color: '#2563eb' },
-          { label: `해당분기+이월 (${selectedQuarter})`, rate: r0.rate, used: r0.used, quota: r0.amount, color: '#0d9488' }
+          { label: `해당분기 쿼터 (${selectedQuarter})`, rate: r0.init_rate, used: r0.used, quota: r0.initial, color: trqInitColor },
+          { label: `해당분기+이월 (${selectedQuarter})`, rate: r0.rate, used: r0.used, quota: r0.amount, color: trqCarryColor }
         ];
         const yMax = Math.ceil(Math.max(110, r0.init_rate, r0.rate) / 10) * 10;
 
@@ -1518,8 +1624,8 @@
           data: {
             labels: topBar.map(r => selC && !selP ? r.product_label : (!selC && selP ? r.country : `${r.product_code}·${r.country}`)),
             datasets: [
-              { label: `해당분기 (${selectedQuarter})`, data: topBar.map(r => r.init_rate), backgroundColor: '#2563eb', borderRadius: 4 },
-              { label: `해당분기+이월 (${selectedQuarter})`, data: topBar.map(r => r.rate), backgroundColor: '#0d9488', borderRadius: 4 }
+              { label: `해당분기 (${selectedQuarter})`, data: topBar.map(r => r.init_rate), backgroundColor: trqInitColor, borderRadius: 4 },
+              { label: `해당분기+이월 (${selectedQuarter})`, data: topBar.map(r => r.rate), backgroundColor: trqCarryColor, borderRadius: 4 }
             ]
           },
           options: {
@@ -1584,6 +1690,9 @@
         return;
       }
 
+      const exRed = cssVar('--trq-exhausted', '#b91c1c');
+      const exOrg = cssVar('--trq-effective', '#c2410c');
+      const exAmb = cssVar('--trq-warning', '#b45309');
       charts.exhausted = new Chart(canvas, {
         type: 'bar',
         data: {
@@ -1591,7 +1700,7 @@
           datasets: [{
             label: '소진 소요 일수 (일)',
             data: rows.map(r => r.days_to_exhaust),
-            backgroundColor: rows.map(r => r.days_to_exhaust <= 15 ? '#dc2626' : r.days_to_exhaust <= 40 ? '#ea580c' : '#d97706'),
+            backgroundColor: rows.map(r => r.days_to_exhaust <= 15 ? exRed : r.days_to_exhaust <= 40 ? exOrg : exAmb),
             borderRadius: 5
           }]
         },

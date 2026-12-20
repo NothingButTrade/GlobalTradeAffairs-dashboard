@@ -52,23 +52,23 @@
   }
   .kpi .lbl { font-size:11.5px; color:var(--muted); font-weight:700; }
   .kpi .num { font-size:22px; font-weight:800; margin-top:4px; color:var(--primary); }
-  .kpi.k-steel .num { color:#0369a1; }
-  .kpi.k-init .num { color:#c2410c; }
-  .kpi.k-prov .num { color:#7e22ce; }
-  .kpi.k-final .num { color:#b91c1c; }
-  .kpi.k-kr .num { color:#15803d; }
+  .kpi.k-steel .num { color:var(--sem-cvd, #0d7490); }
+  .kpi.k-init .num { color:var(--sem-stage-init, #b45309); }
+  .kpi.k-prov .num { color:var(--sem-stage-prov, #1e4e79); }
+  .kpi.k-final .num { color:var(--sem-stage-final, #102a4c); }
+  .kpi.k-kr .num { color:var(--sem-korea, #990f3d); }
 
   /* AI Summary Box */
   .summary-box {
     background:linear-gradient(180deg,#f8fbff,#ffffff); border:1px solid #cbd5e1;
-    border-left:4px solid #163a5f; border-radius:12px; padding:14px 16px; margin-bottom:14px;
+    border-left:4px solid var(--brand-navy, #163a5f); border-radius:12px; padding:14px 16px; margin-bottom:14px;
   }
   .summary-head {
     display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;
   }
-  .summary-title { font-size:14.5px; font-weight:800; color:#1e3a8a; }
+  .summary-title { font-size:14.5px; font-weight:800; color:var(--brand-navy, #163a5f); }
   .summary-toggle {
-    background:#eff6ff; border:1px solid #bfdbfe; color:#1d4ed8; border-radius:7px;
+    background:#e8eff6; border:1px solid #bfd2e6; color:var(--brand-navy, #163a5f); border-radius:7px;
     padding:4px 10px; font-size:12px; font-weight:700; cursor:pointer;
   }
   .summary-list.collapsed { display:none; }
@@ -90,17 +90,17 @@
   }
   .pill:hover { background:#e2e8f0; }
   .pill.active { background:var(--primary); border-color:var(--primary); color:#fff; }
-  .pill.kr-toggle { background:#fef2f2; border-color:#fca5a5; color:#b91c1c; }
-  .pill.kr-toggle:hover { background:#fee2e2; }
-  .pill.kr-toggle.active { background:#dc2626; border-color:#dc2626; color:#fff; }
+  .pill.kr-toggle { background:var(--sem-korea-bg, #fdf2f5); border-color:var(--sem-korea-border, #e5b3c2); color:var(--sem-korea, #990f3d); }
+  .pill.kr-toggle:hover { background:#f8e1e8; }
+  .pill.kr-toggle.active { background:var(--sem-korea, #990f3d); border-color:var(--sem-korea, #990f3d); color:#fff; }
   .pill.zero, .pill:disabled { opacity:.45; cursor:not-allowed; }
   .pill.zero:hover, .pill:disabled:hover { background:#f1f5f9; }
-  .pill.kr-toggle.zero:hover, .pill.kr-toggle:disabled:hover { background:#fef2f2; }
+  .pill.kr-toggle.zero:hover, .pill.kr-toggle:disabled:hover { background:var(--sem-korea-bg, #fdf2f5); }
   .search-input {
-    flex:1; min-width:220px; padding:7px 12px; border:1px solid #cbd5e1; border-radius:8px;
+    flex:1 1 180px; min-width:0; padding:7px 12px; border:1px solid #cbd5e1; border-radius:8px;
     font-size:13px; outline:none;
   }
-  .search-input:focus { border-color:#2563eb; }
+  .search-input:focus { border-color:var(--brand-navy, #163a5f); }
 
   /* Cards */
   .result-bar {
@@ -146,17 +146,17 @@
     grid-template-columns:1fr; gap:4px; font-size:12px; padding:8px 10px;
   }
   .cards.tile-view .card-actions { margin-top:auto; padding-top:4px; }
-  .card.card-kr { border-left:4px solid #dc2626; }
+  .card.card-kr { border-left:4px solid var(--sem-korea, #990f3d); }
   .card-top { display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:8px; }
   .badge {
     display:inline-flex; align-items:center; border-radius:6px; padding:3px 8px;
     font-size:11.5px; font-weight:800;
   }
-  .b-init { background:#ffedd5; color:#c2410c; }
-  .b-prov { background:#f3e8ff; color:#7e22ce; }
-  .b-final { background:#fee2e2; color:#b91c1c; }
-  .b-steel { background:#e0f2fe; color:#0369a1; }
-  .b-kr { background:#dcfce7; color:#15803d; border:1px solid #86efac; }
+  .b-init { background:var(--sem-stage-init-bg, #fef3c7); color:var(--sem-stage-init, #b45309); }
+  .b-prov { background:var(--sem-stage-prov-bg, #e6f0fa); color:var(--sem-stage-prov, #1e4e79); }
+  .b-final { background:var(--sem-stage-final-bg, #e2ebf4); color:var(--sem-stage-final, #102a4c); border:1px solid var(--sem-stage-final-border, #b6cbe0); }
+  .b-steel { background:var(--sem-cvd-bg, #e6f6fa); color:var(--sem-cvd, #0d7490); }
+  .b-kr { background:var(--sem-korea-bg, #fdf2f5); color:var(--sem-korea, #990f3d); border:1px solid var(--sem-korea-border, #e5b3c2); }
   .b-country { background:#163a5f; color:#fff; }
   .b-meta { background:#f1f5f9; color:#334155; }
   .card-title { font-size:15px; font-weight:800; color:#0f172a; margin:0 0 6px; line-height:1.42; }
@@ -178,8 +178,8 @@
   }
   .btn-link { background:#f1f5f9; color:#1e293b; border:1px solid #cbd5e1; }
   .btn-link:hover { background:#e2e8f0; }
-  .btn-gemini { background:#eff6ff; color:#1d4ed8; border:1px solid #93c5fd; }
-  .btn-gemini:hover { background:#dbeafe; }
+  .btn-gemini { background:#e8eff6; color:#163a5f; border:1px solid #bfd2e6; }
+  .btn-gemini:hover { background:#d8e6f4; }
 
   /* Country summary table */
   .section-box {
@@ -432,6 +432,8 @@ function render() {
 
   cardsEl.innerHTML = filtered.map(x => {
     const evCls = x.event === '조사개시' ? 'b-init' : (x.event === '잠정조치' ? 'b-prov' : 'b-final');
+    const rtUpper = String(x.reg_type || '').toUpperCase();
+    const rtCls = rtUpper === 'AD' ? 'b-ad' : (rtUpper === 'CVD' ? 'b-cvd' : (rtUpper === 'SG' ? 'b-sg' : (rtUpper === 'AC' ? 'b-ac' : (rtUpper === 'TRQ' ? 'b-trq' : 'b-meta'))));
     const prodTitle = x.product_ko ? `${x.product_ko}${x.product_en ? ' (' + x.product_en + ')' : ''}` : (x.product_en || x.notice);
     const dutyParts = [];
     if (x.duty) dutyParts.push(`대표 관세율: ${x.duty}`);
@@ -444,7 +446,7 @@ function render() {
           <span class="badge b-country">${esc(x.country)}</span>
           ${x.is_steel ? '<span class="badge b-steel">🔩 철강</span>' : ''}
           ${x.is_korea_target ? '<span class="badge b-kr">🇰🇷 한국 피조사</span>' : ''}
-          ${x.reg_type ? `<span class="badge b-meta">${esc(x.reg_type)}</span>` : ''}
+          ${x.reg_type ? `<span class="badge ${rtCls}">${esc(x.reg_type)}</span>` : ''}
           ${x.stage ? `<span class="badge b-meta">${esc(x.stage)}</span>` : ''}
           <span class="badge b-meta">📅 ${esc(x.date)}</span>
         </div>

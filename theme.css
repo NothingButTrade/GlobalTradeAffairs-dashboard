@@ -54,6 +54,65 @@
   --status-neutral: #334155;
   --status-neutral-bg: #e2e8f0;
   --status-neutral-border: #cbd5e1;
+
+  /* 4. Semantic Trade Remedy Palette (AD / CVD / SG / AC / TRQ / Stage / Korea) */
+  --sem-ad: #1e4e79;
+  --sem-ad-bg: #e6f0fa;
+  --sem-ad-border: #b8d2ec;
+  --sem-ad-light: #5b9bd5;
+  --sem-ad-light-bg: #edf5fc;
+
+  --sem-cvd: #0d7490;
+  --sem-cvd-bg: #e6f6fa;
+  --sem-cvd-border: #a5dbe8;
+  --sem-cvd-light: #4db6cc;
+  --sem-cvd-light-bg: #eef9fc;
+
+  --sem-sg: #15803d;
+  --sem-sg-bg: #e7f6ec;
+  --sem-sg-border: #a7dfb9;
+
+  --sem-ac: #b45309;
+  --sem-ac-bg: #fef3c7;
+  --sem-ac-border: #f5d08a;
+
+  --sem-trq: #134e4a;
+  --sem-trq-bg: #e6f2f1;
+  --sem-trq-border: #a7d7d3;
+
+  --sem-stage-init: #b45309;
+  --sem-stage-init-bg: #fef3c7;
+  --sem-stage-init-border: #f5d08a;
+  --sem-stage-prov: #1e4e79;
+  --sem-stage-prov-bg: #e6f0fa;
+  --sem-stage-prov-border: #b8d2ec;
+  --sem-stage-final: #102a4c;
+  --sem-stage-final-bg: #e2ebf4;
+  --sem-stage-final-border: #b6cbe0;
+
+  --sem-korea: #990f3d;
+  --sem-korea-bg: #fdf2f5;
+  --sem-korea-border: #e5b3c2;
+
+  /* 5. TRQ Data-Viz Palette */
+  --trq-init: #1e4e79;
+  --trq-carry: #0f766e;
+  --trq-exhausted: #b91c1c;
+  --trq-effective: #c2410c;
+  --trq-warning: #b45309;
+  --trq-normal: #0f766e;
+
+  /* 6. CBAM Data-Viz Palette */
+  --cbam-ets-line: #1e4e79;
+  --cbam-ets-fill: rgba(30, 78, 121, 0.09);
+  --cbam-confirmed: #0d6e4e;
+  --cbam-confirmed-bg: rgba(230, 244, 238, 0.95);
+  --cbam-confirmed-text: #09523a;
+  --cbam-provisional: #b45309;
+  --cbam-provisional-bg: rgba(254, 243, 199, 0.95);
+  --cbam-provisional-text: #92400e;
+  --cbam-year-line: rgba(22, 58, 95, 0.45);
+  --cbam-year-badge: rgba(22, 58, 95, 0.90);
 }
 
 /* ---------- Typography (현상태 세리프 폰트 유지 + 숫자/한글 가독성 보강) ---------- */
@@ -61,6 +120,12 @@ html,
 body,
 body *:not(code):not(pre):not(kbd):not(samp) {
   font-family: var(--ft-font-serif);
+}
+
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 body {
@@ -82,18 +147,57 @@ h1, h2, h3, h4,
 }
 
 h1, h2, h3, h4,
+.hero p,
+.hero-sub,
+.brand p,
+.brand .sub,
+.card-title,
+.card-desc,
+.card-subtitle,
+.summary-title,
+.tab-summary-title,
 .kpi-label,
+.kpi-sub,
 .kpi .lbl,
 .tab-btn,
 .main-tab-btn,
+.mode-btn,
 .nav-btn,
 .home-btn,
 .nav-switch-btn,
 .nav-link-btn,
 .btn-back,
+.btn,
+.btn-action,
 .pill,
+.pill-btn,
+.chip,
 .badge {
   word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.container,
+.wrap,
+.card,
+.panel,
+.section-box,
+.tab-panel,
+.table-wrap,
+.matrix-wrap {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.card .title,
+.card .orig,
+.card .summary,
+.card .ai-sum-body,
+.card .ai-summary-text,
+.card .card-title,
+.card .card-sub,
+.dup-item-link {
+  overflow-wrap: anywhere;
 }
 
 table,
@@ -253,6 +357,8 @@ header.hero .btn-back:hover {
 .pill-amber { background: var(--status-warn-bg); color: var(--status-warn); }
 .pill-remedy { background: var(--remedy-soft); color: var(--remedy-accent); }
 .badge-region-DE { background: #e2ebf4; color: #102a4c; }
+.b-ind { background: #e2ebf4; color: #163a5f; }
+.b-kw { background: #edf3fa; color: #1e4e79; }
 
 /* ---------- Editorial Summary & AI Boxes (기존 라이트 베이지 톤 보존) ---------- */
 .tab-summary-box,
@@ -388,22 +494,140 @@ div[style*="background: #fffbeb"] {
 
 .controls .pill.kr-toggle,
 .pill-btn.kr-toggle {
-  background: var(--status-danger-bg);
-  border-color: var(--status-danger-border);
-  color: var(--status-danger);
+  background: var(--sem-korea-bg);
+  border-color: var(--sem-korea-border);
+  color: var(--sem-korea);
 }
 
 .controls .pill.kr-toggle.active,
-.pill-btn.kr-toggle.active,
-.pill-btn.active.s-inv,
+.pill-btn.kr-toggle.active {
+  background-color: var(--sem-korea);
+  border-color: var(--sem-korea);
+  color: #ffffff;
+}
+
 .chip.active-red {
-  background-color: var(--status-danger);
-  border-color: var(--status-danger);
+  background-color: var(--trq-exhausted);
+  border-color: var(--trq-exhausted);
+  color: #ffffff;
+}
+
+/* Phase 4: Unified Trade Remedy Filter Pill Active States (AD / CVD / SG / AC / TRQ / Stage) */
+.pill-btn.active.t-ad,
+.pill-btn.active[data-type="AD"] {
+  background-color: var(--sem-ad);
+  border-color: var(--sem-ad);
+  color: #ffffff;
+}
+
+.pill-btn.active.t-cvd,
+.pill-btn.active[data-type="CVD"] {
+  background-color: var(--sem-cvd);
+  border-color: var(--sem-cvd);
+  color: #ffffff;
+}
+
+.pill-btn.active.t-sg,
+.pill-btn.active[data-type="SG"] {
+  background-color: var(--sem-sg);
+  border-color: var(--sem-sg);
+  color: #ffffff;
+}
+
+.pill-btn.active.t-ac,
+.pill-btn.active[data-type="AC"] {
+  background-color: var(--sem-ac);
+  border-color: var(--sem-ac);
+  color: #ffffff;
+}
+
+.pill-btn.active.t-trq,
+.pill-btn.active[data-type="TRQ"] {
+  background-color: var(--sem-trq);
+  border-color: var(--sem-trq);
+  color: #ffffff;
+}
+
+.pill-btn.active.s-inv {
+  background-color: var(--sem-stage-init);
+  border-color: var(--sem-stage-init);
   color: #ffffff;
 }
 
 .pill-btn.active.s-mea {
-  background-color: var(--primary-dark);
-  border-color: var(--primary-dark);
+  background-color: var(--sem-stage-final);
+  border-color: var(--sem-stage-final);
   color: #ffffff;
+}
+
+/* Phase 4: Unified Trade Remedy Semantic Badges */
+.b-ad { background: var(--sem-ad-bg); color: var(--sem-ad); }
+.b-cvd { background: var(--sem-cvd-bg); color: var(--sem-cvd); }
+.b-sg { background: var(--sem-sg-bg); color: var(--sem-sg); }
+.b-ac { background: var(--sem-ac-bg); color: var(--sem-ac); }
+.b-trq { background: var(--sem-trq-bg); color: var(--sem-trq); }
+.b-kr { background: var(--sem-korea-bg); color: var(--sem-korea); border: 1px solid var(--sem-korea-border); }
+
+/* ---------- Phase 5: Global Mobile (390px) Anti-Overflow & Compact Layout ---------- */
+@media (max-width: 640px) {
+  header.topbar .topbar-inner,
+  header.hero {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  /* 일간 통상 뉴스: 5탭 압축 + 검색바 줄바꿈 + 가로 오버플로우 방지 */
+  body[data-page="daily-news.html"] .main-tab-btn {
+    font-size: 11px;
+    padding: 8px 1px 6px;
+    letter-spacing: -0.03em;
+  }
+  body[data-page="daily-news.html"] .toolbar {
+    flex-wrap: wrap;
+  }
+  body[data-page="daily-news.html"] .search,
+  body[data-page="weekly-news.html"] .search,
+  body[data-page="weekly-remedy.html"] .search-input {
+    min-width: 0 !important;
+    width: 100%;
+    flex: 1 1 180px;
+  }
+  body[data-page="daily-news.html"] .cat-strip,
+  body[data-page="daily-news.html"] .source-row,
+  body[data-page="weekly-news.html"] .tab-filter-row {
+    max-width: 100%;
+    -webkit-overflow-scrolling: touch;
+  }
+  body[data-page="daily-news.html"] .daily-picker-bar .date-select,
+  body[data-page="weekly-news.html"] .select-box,
+  body[data-page="weekly-news.html"] .text-input {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  /* 주간 통상 뉴스: 2분할 모드 탭·컨트롤 모바일 맞춤 */
+  body[data-page="weekly-news.html"] .mode-btn {
+    font-size: 12px;
+    padding: 9px 4px;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  body[data-page="weekly-news.html"] .panel-left,
+  body[data-page="weekly-news.html"] .panel-right {
+    width: 100%;
+  }
+  body[data-page="weekly-news.html"] .wrap,
+  body[data-page="daily-news.html"] .wrap {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  /* 허브 & CBAM 모바일 카드 정리 */
+  body[data-page="index.html"] .card-info h3 {
+    flex-wrap: wrap;
+  }
+  body[data-page="eu-cbam.html"] .hero-controls,
+  body[data-page="uk-cbam.html"] .hero-controls {
+    width: 100%;
+  }
 }

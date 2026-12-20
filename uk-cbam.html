@@ -17,14 +17,14 @@
       --text: #0f172a;
       --muted: #475569;
       --light: #64748b;
-      --primary: #2563eb;
-      --primary-soft: #eff6ff;
-      --emerald: #059669;
-      --emerald-soft: #ecfdf5;
-      --amber: #d97706;
-      --amber-soft: #fffbeb;
-      --red: #dc2626;
-      --red-soft: #fef2f2;
+      --primary: #1e4e79;
+      --primary-soft: #e6f0fa;
+      --emerald: #0d6e4e;
+      --emerald-soft: #e6f4ee;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --red: #990f3d;
+      --red-soft: #fdf2f5;
       --radius: 14px;
       --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
     }
@@ -271,13 +271,13 @@
       font-size: 11px;
       font-weight: 700;
     }
-    .badge-confirmed { background: #d1fae5; color: #065f46; }
-    .badge-provisional { background: #fef3c7; color: #92400e; }
+    .badge-confirmed { background: var(--status-ok-bg, #e6f4ee); color: var(--status-ok, #0d6e4e); }
+    .badge-provisional { background: var(--status-warn-bg, #fef3c7); color: var(--status-warn, #92400e); }
     .badge-region { background: #e2e8f0; color: #334155; }
-    .badge-region-UK { background: #dce6f0; color: #102a4c; }
+    .badge-region-UK { background: #e2ebf4; color: #102a4c; }
 
-    .diff-up { color: #dc2626; font-weight: 700; }
-    .diff-down { color: #2563eb; font-weight: 700; }
+    .diff-up { color: var(--status-danger, #990f3d); font-weight: 700; }
+    .diff-down { color: var(--sem-ad, #1e4e79); font-weight: 700; }
     .diff-flat { color: var(--light); font-weight: 600; }
 
     /* Tables */
@@ -507,6 +507,9 @@
         const meta = chart.options.plugins.quarterOverlay;
         if (!meta) return;
         const { ctx, chartArea: { top, bottom, left, right }, scales: { x, y } } = chart;
+        const cs = getComputedStyle(document.documentElement);
+        const cv = (k, fb) => cs.getPropertyValue(k).trim() || fb;
+        const serifFont = cv('--ft-font-serif', '"Playfair Display", "Noto Serif KR", Georgia, serif');
         ctx.save();
 
         // 다년도(전체) 보기 시 연도 경계선 표시
@@ -515,7 +518,7 @@
             const xPos = x.getPixelForValue(b.idx);
             ctx.beginPath();
             ctx.setLineDash([6, 4]);
-            ctx.strokeStyle = 'rgba(30, 58, 138, 0.45)';
+            ctx.strokeStyle = cv('--cbam-year-line', 'rgba(22, 58, 95, 0.45)');
             ctx.lineWidth = 1.5;
             ctx.moveTo(xPos, top);
             ctx.lineTo(xPos, bottom);
@@ -523,10 +526,10 @@
             ctx.setLineDash([]);
 
             const tag = `${b.year}년`;
-            ctx.font = '700 11px "Malgun Gothic", "Segoe UI", sans-serif';
+            ctx.font = `700 11px ${serifFont}`;
             const tw = ctx.measureText(tag).width + 12;
             const bx = Math.max(left + 4, Math.min(xPos + 4, right - tw - 4));
-            ctx.fillStyle = 'rgba(30, 58, 138, 0.88)';
+            ctx.fillStyle = cv('--cbam-year-badge', 'rgba(22, 58, 95, 0.90)');
             ctx.beginPath();
             ctx.roundRect(bx, top + 6, tw, 19, 5);
             ctx.fill();
@@ -557,7 +560,7 @@
             const midX = (xStart + xEnd) / 2;
             const isProv = seg.status === '잠정';
             const text = `${seg.label} £${seg.cbamPrice.toFixed(2)}`;
-            ctx.font = '700 11px "Malgun Gothic", "Segoe UI", sans-serif';
+            ctx.font = `700 11px ${serifFont}`;
             const textW = ctx.measureText(text).width;
             const padX = 7;
             const boxW = textW + padX * 2;
@@ -565,15 +568,15 @@
             const boxX = Math.max(left + 4, Math.min(midX - boxW / 2, right - boxW - 4));
             const boxY = Math.max(top + 4, yVal - boxH - 8);
 
-            ctx.fillStyle = isProv ? 'rgba(254, 243, 199, 0.95)' : 'rgba(209, 250, 229, 0.95)';
-            ctx.strokeStyle = isProv ? '#d97706' : '#059669';
+            ctx.fillStyle = isProv ? cv('--cbam-provisional-bg', 'rgba(254, 243, 199, 0.95)') : cv('--cbam-confirmed-bg', 'rgba(230, 244, 238, 0.95)');
+            ctx.strokeStyle = isProv ? cv('--cbam-provisional', '#b45309') : cv('--cbam-confirmed', '#0d6e4e');
             ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.roundRect(boxX, boxY, boxW, boxH, 6);
             ctx.fill();
             ctx.stroke();
 
-            ctx.fillStyle = isProv ? '#92400e' : '#065f46';
+            ctx.fillStyle = isProv ? cv('--cbam-provisional-text', '#92400e') : cv('--cbam-confirmed-text', '#09523a');
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             ctx.fillText(text, boxX + boxW / 2, boxY + boxH / 2 + 0.5);
@@ -836,18 +839,25 @@
       });
       byQ.forEach(v => segments.push(v));
 
+      const cs = getComputedStyle(document.documentElement);
+      const cv = (k, fb) => cs.getPropertyValue(k).trim() || fb;
+      const etsLine = cv('--cbam-ets-line', '#1e4e79');
+      const etsFill = cv('--cbam-ets-fill', 'rgba(30, 78, 121, 0.09)');
+      const cbamConfirmed = cv('--cbam-confirmed', '#0d6e4e');
+      const cbamProvisional = cv('--cbam-provisional', '#b45309');
+
       const datasets = [
         {
           label: 'UKA Auction Clearing 가격 (£)',
           data: ukaValues,
-          borderColor: '#2563eb',
-          backgroundColor: 'rgba(37, 99, 235, 0.08)',
+          borderColor: etsLine,
+          backgroundColor: etsFill,
           borderWidth: 2,
           fill: true,
           tension: 0.15,
           pointRadius: 3.5,
           pointHoverRadius: 6,
-          pointBackgroundColor: '#2563eb',
+          pointBackgroundColor: etsLine,
           order: 3
         },
         {
@@ -855,7 +865,7 @@
             ? 'UK CBAM 인증서 가격 (전주 산술평균)'
             : (yd.ruleType === 'quarterly' ? 'UK CBAM 인증서 가격 (분기 산술평균·확정)' : 'UK CBAM 인증서 가격 (분기 확정·전주 산술평균)'),
           data: confirmedCbam,
-          borderColor: '#059669',
+          borderColor: cbamConfirmed,
           backgroundColor: 'transparent',
           borderWidth: 3,
           stepped: 'before',
@@ -870,7 +880,7 @@
         datasets.push({
           label: 'UK CBAM 인증서 가격 (마지막 분기 잠정·지난주까지)',
           data: provisionalCbam,
-          borderColor: '#d97706',
+          borderColor: cbamProvisional,
           backgroundColor: 'transparent',
           borderWidth: 3,
           borderDash: [7, 4],

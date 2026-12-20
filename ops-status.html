@@ -169,6 +169,63 @@
       color: #1e3a8a;
     }
     .empty-msg { color: var(--light); font-size: 13px; padding: 12px 0; }
+
+    /* Phase 5: Mobile (<= 768px) Responsive Stacked Cards for 7-col Ops Table */
+    @media (max-width: 768px) {
+      .hero { padding: 16px 12px; }
+      .hero h1 { font-size: 18px; }
+      .container { margin: 14px auto 36px; padding: 0 12px; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .kpi-card { padding: 12px 14px; }
+      .kpi-val { font-size: 20px; }
+      .panel { padding: 14px 12px; border-radius: 12px; }
+      .panel h2 { font-size: 15px; }
+      .table-wrap { overflow-x: visible; }
+      table, thead, tbody, th, td, tr { display: block; width: 100%; }
+      thead { display: none; }
+      tbody tr {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 10px 12px;
+        margin-bottom: 10px;
+        background: #ffffff;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      }
+      tbody tr:last-child { margin-bottom: 0; }
+      tbody td {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 6px 0;
+        border-bottom: 1px dashed #eef2f6;
+        text-align: right;
+        white-space: normal !important;
+      }
+      tbody td:last-child {
+        border-bottom: none;
+        flex-direction: column;
+        align-items: stretch;
+        text-align: left;
+      }
+      tbody td::before {
+        content: attr(data-label);
+        font-size: 11.5px;
+        font-weight: 800;
+        color: var(--light);
+        text-align: left;
+        flex-shrink: 0;
+      }
+      tbody td[data-label="에이전트 / 페이지"] {
+        padding-top: 2px;
+      }
+      tbody td[data-label="에이전트 / 페이지"] > div {
+        text-align: right;
+      }
+      .why-text { max-width: 100%; font-size: 12px; margin-top: 2px; }
+      tbody td.empty-msg { display: block; text-align: center; border-bottom: none; }
+      tbody td.empty-msg::before { display: none; }
+    }
   </style>
   <link rel="stylesheet" href="./theme.css" />
 </head>
@@ -290,16 +347,16 @@
             ? `${st.hit_rate}% (${st.hits}/${st.total_exec})`
             : '축적중';
           return `<tr>
-            <td>
-              <strong>${esc(a.name)}</strong><br/>
-              <a class="page-link" href="./${esc(a.page)}">${esc(a.page)}</a>
+            <td data-label="에이전트 / 페이지">
+              <div><strong>${esc(a.name)}</strong><br/>
+              <a class="page-link" href="./${esc(a.page)}">${esc(a.page)}</a></div>
             </td>
-            <td><span class="badge b-INFO">${esc(modeLabels[a.mode] || a.mode)}</span></td>
-            <td style="white-space:nowrap;">${esc(a.schedule)}</td>
-            <td><span class="badge b-${esc(a.today_status)}">${esc(a.today_status)}</span></td>
-            <td><strong>${Number(a.today_delta || 0)}</strong></td>
-            <td style="white-space:nowrap;">${esc(hr)}</td>
-            <td class="why-text">${esc(a.today_reason || a.rationale)}</td>
+            <td data-label="운영 모드"><span class="badge b-INFO">${esc(modeLabels[a.mode] || a.mode)}</span></td>
+            <td data-label="최적 주기·시각" style="white-space:nowrap;">${esc(a.schedule)}</td>
+            <td data-label="오늘 상태"><span class="badge b-${esc(a.today_status)}">${esc(a.today_status)}</span></td>
+            <td data-label="변경(Δ)"><strong>${Number(a.today_delta || 0)}</strong></td>
+            <td data-label="14일 적중률" style="white-space:nowrap;">${esc(hr)}</td>
+            <td data-label="업데이트 / 스킵 근거" class="why-text">${esc(a.today_reason || a.rationale)}</td>
           </tr>`;
         }).join('');
 
