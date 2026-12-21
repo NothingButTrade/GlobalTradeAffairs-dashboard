@@ -60,8 +60,7 @@
       accent: '#990f3d',
       items: [
         { page: 'authority-remedy.html', label: '조사기관 무역구제 현황', icon: { type: 'emoji', value: '🏛️' } },
-        { page: 'wto-remedy.html', label: 'WTO 무역구제 현황', icon: { type: 'img', file: 'wto-icon.png', lightBgOnDark: true } },
-        { page: 'case-calendar.html', label: '케이스 일정 캘린더', icon: { type: 'emoji', value: '📅' } }
+        { page: 'wto-remedy.html', label: 'WTO 무역구제 현황', icon: { type: 'img', file: 'wto-icon.png', lightBgOnDark: true } }
       ]
     },
     {
@@ -134,12 +133,13 @@
     if (t.indexOf('UK TRQ') !== -1) return 'uk-trq.html';
     if (t.indexOf('EU CBAM') !== -1) return 'eu-cbam.html';
     if (t.indexOf('UK CBAM') !== -1) return 'uk-cbam.html';
+    if (t.indexOf('케이스 캘린더') !== -1) return 'case-calendar.html';
     if (t.indexOf('관제 현황') !== -1) return 'ops-status.html';
     return 'index.html';
   }
 
   function detectCurrentGroup(page) {
-    if (page === 'index.html') return 'hub';
+    if (page === 'index.html' || page === 'case-calendar.html') return 'hub';
     if (page === 'ops-status.html') return 'ops';
     for (var i = 0; i < NAV_GROUPS.length; i++) {
       var items = NAV_GROUPS[i].items;
@@ -365,7 +365,7 @@
         'white-space:nowrap;cursor:pointer;transition:background .15s,border-color .15s,color .15s;' +
       '}' +
       '#' + GLOBAL_BAR_ID + ' .gnav-home{' +
-        'background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.22);color:#ffffff;' +
+        'background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.16);color:#e2e8f0;' +
       '}' +
       '#' + GLOBAL_BAR_ID + ' .gnav-home:hover,' +
       '#' + GLOBAL_BAR_ID + ' .gnav-trigger:hover,' +
@@ -376,7 +376,16 @@
       '#' + GLOBAL_BAR_ID + ' .gnav-home.active,' +
       '#' + GLOBAL_BAR_ID + ' .gnav-direct.active,' +
       '#' + GLOBAL_BAR_ID + ' .gnav-group.is-current > .gnav-trigger{' +
-        'background:rgba(255,255,255,0.18);border-color:rgba(147,197,253,0.55);color:#ffffff;' +
+        'background:rgba(59,130,246,0.28);border-color:rgba(147,197,253,0.68);color:#ffffff;' +
+      '}' +
+      '#' + GLOBAL_BAR_ID + ' .gnav-hub-pair{' +
+        'display:inline-flex;align-items:center;gap:4px;flex-shrink:0;' +
+      '}' +
+      '#' + GLOBAL_BAR_ID + ' .gnav-hub-short{display:none;}' +
+      '@media (max-width:560px){' +
+        '#' + GLOBAL_BAR_ID + ' .gnav-hub-full{display:none;}' +
+        '#' + GLOBAL_BAR_ID + ' .gnav-hub-short{display:inline;}' +
+        '#' + GLOBAL_BAR_ID + ' .gnav-home{padding:0 7px;font-size:12px;}' +
       '}' +
       '#' + GLOBAL_BAR_ID + ' .gnav-divider{' +
         'width:1px;height:18px;background:rgba(255,255,255,0.18);margin:0 2px;flex-shrink:0;' +
@@ -547,13 +556,73 @@
       stTitle.textContent = '글로벌 통상규제 통합 대시보드 · 주간 통상 뉴스';
       left.appendChild(stTitle);
     } else {
-      // 1. 홈 버튼 (통합 대시보드 지구본 아이콘 적용)
-      var homeLink = document.createElement('a');
-      homeLink.className = 'gnav-home' + (currentPage === 'index.html' ? ' active' : '');
-      homeLink.href = prefix + 'index.html';
-      homeLink.title = '글로벌 통상규제 통합 대시보드 초기 화면으로 이동';
-      homeLink.innerHTML = renderNavIcon({ type: 'img', file: 'globe-icon.png' }, prefix, true) + '<span>홈</span>';
-      left.appendChild(homeLink);
+      // 1. 허브 2-탭 직행 버튼 (홈 · 캘린더·보고 / 전체 타일) — 모바일 포함 항상 노출
+      var hubPair = document.createElement('div');
+      hubPair.className = 'gnav-hub-pair';
+
+      var activeHubTab = 'calendar';
+      if (currentPage === 'index.html') {
+        var initHash = window.__VFS_HASH__ || window.location.hash || '';
+        if (initHash === '#modules') activeHubTab = 'modules';
+        else if (initHash === '#calendar') activeHubTab = 'calendar';
+        else if (typeof window.__HUB_ACTIVE_TAB__ === 'string') activeHubTab = window.__HUB_ACTIVE_TAB__;
+        else {
+          try { activeHubTab = sessionStorage.getItem('hub_active_tab') || 'calendar'; } catch (_) {}
+        }
+      }
+
+      var homeCalLink = document.createElement('a');
+      homeCalLink.id = '__gnavHubCalendar';
+      homeCalLink.className = 'gnav-home' + ((currentPage === 'index.html' && activeHubTab !== 'modules') || currentPage === 'case-calendar.html' ? ' active' : '');
+      homeCalLink.href = (currentPage === 'index.html') ? '#calendar' : (prefix + 'index.html#calendar');
+      homeCalLink.title = '홈 (통상규제 캘린더 및 주요 월간 통상보고)';
+      homeCalLink.innerHTML =
+        renderNavIcon({ type: 'img', file: 'globe-icon.png' }, prefix, true) +
+        '<span>홈</span>';
+
+      var homeModLink = document.createElement('a');
+      homeModLink.id = '__gnavHubModules';
+      homeModLink.className = 'gnav-home' + (currentPage === 'index.html' && activeHubTab === 'modules' ? ' active' : '');
+      homeModLink.href = (currentPage === 'index.html') ? '#modules' : (prefix + 'index.html#modules');
+      homeModLink.title = '상세 대시보드 (뉴스 · 무역구제 · 쿼터 · CBAM)';
+      homeModLink.innerHTML =
+        renderNavIcon({ type: 'emoji', value: '🗂️' }, prefix, true) +
+        '<span class="gnav-hub-full">상세 대시보드</span><span class="gnav-hub-short">대시보드</span>';
+
+      function syncHubButtons(tab) {
+        if (currentPage !== 'index.html') return;
+        var isMod = (tab === 'modules');
+        homeCalLink.classList.toggle('active', !isMod);
+        homeModLink.classList.toggle('active', isMod);
+      }
+
+      homeCalLink.addEventListener('click', function (ev) {
+        try { sessionStorage.setItem('hub_active_tab', 'calendar'); } catch (_) {}
+        if (currentPage === 'index.html' && typeof window.switchHubTab === 'function') {
+          ev.preventDefault();
+          window.switchHubTab('calendar');
+          syncHubButtons('calendar');
+          closeAllMenus();
+        }
+      });
+
+      homeModLink.addEventListener('click', function (ev) {
+        try { sessionStorage.setItem('hub_active_tab', 'modules'); } catch (_) {}
+        if (currentPage === 'index.html' && typeof window.switchHubTab === 'function') {
+          ev.preventDefault();
+          window.switchHubTab('modules');
+          syncHubButtons('modules');
+          closeAllMenus();
+        }
+      });
+
+      window.addEventListener('hubtabchange', function (ev) {
+        if (ev && ev.detail) syncHubButtons(ev.detail);
+      });
+
+      hubPair.appendChild(homeCalLink);
+      hubPair.appendChild(homeModLink);
+      left.appendChild(hubPair);
 
       var divider = document.createElement('span');
       divider.className = 'gnav-divider';
