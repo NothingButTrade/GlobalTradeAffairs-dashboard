@@ -556,7 +556,7 @@
       stTitle.textContent = '글로벌 통상규제 통합 대시보드 · 주간 통상 뉴스';
       left.appendChild(stTitle);
     } else {
-      // 1. 허브 2-탭 직행 버튼 (홈 · 캘린더·보고 / 전체 타일) — 모바일 포함 항상 노출
+      // 1. 허브 2-탭 직행 버튼 (홈 / 상세 대시보드) — 모바일 포함 항상 노출
       var hubPair = document.createElement('div');
       hubPair.className = 'gnav-hub-pair';
 
@@ -698,6 +698,54 @@
       mobilePanel.id = '__gnavMobilePanel';
       mobilePanel.className = 'gnav-mobile-panel';
       mobilePanel.hidden = true;
+
+      // 모바일 메인 섹션 (홈 / 상세 대시보드)
+      var mHubSec = document.createElement('div');
+      mHubSec.className = 'gnav-m-sec';
+      var mHubTitle = document.createElement('div');
+      mHubTitle.className = 'gnav-m-title';
+      mHubTitle.innerHTML = renderNavIcon({ type: 'img', file: 'globe-icon.png' }, prefix, true) + '<span>메인</span>';
+      var mHubGrid = document.createElement('div');
+      mHubGrid.className = 'gnav-m-links';
+
+      var mHomeCal = document.createElement('a');
+      mHomeCal.href = (currentPage === 'index.html') ? '#calendar' : (prefix + 'index.html#calendar');
+      mHomeCal.innerHTML = renderNavIcon({ type: 'img', file: 'globe-icon.png' }, prefix, true) + '<span class="gnav-m-lbl">홈 (캘린더·통상보고)</span>';
+      if ((currentPage === 'index.html' && activeHubTab !== 'modules') || currentPage === 'case-calendar.html') mHomeCal.className = 'active';
+      mHomeCal.addEventListener('click', function (ev) {
+        try { sessionStorage.setItem('hub_active_tab', 'calendar'); } catch (_) {}
+        if (currentPage === 'index.html' && typeof window.switchHubTab === 'function') {
+          ev.preventDefault();
+          window.switchHubTab('calendar');
+        }
+        closeAllMenus();
+      });
+
+      var mHomeMod = document.createElement('a');
+      mHomeMod.href = (currentPage === 'index.html') ? '#modules' : (prefix + 'index.html#modules');
+      mHomeMod.innerHTML = renderNavIcon({ type: 'emoji', value: '🗂️' }, prefix, true) + '<span class="gnav-m-lbl">상세 대시보드</span>';
+      if (currentPage === 'index.html' && activeHubTab === 'modules') mHomeMod.className = 'active';
+      mHomeMod.addEventListener('click', function (ev) {
+        try { sessionStorage.setItem('hub_active_tab', 'modules'); } catch (_) {}
+        if (currentPage === 'index.html' && typeof window.switchHubTab === 'function') {
+          ev.preventDefault();
+          window.switchHubTab('modules');
+        }
+        closeAllMenus();
+      });
+
+      window.addEventListener('hubtabchange', function (ev) {
+        if (currentPage !== 'index.html' || !ev || !ev.detail) return;
+        var isMod = (ev.detail === 'modules');
+        mHomeCal.classList.toggle('active', !isMod);
+        mHomeMod.classList.toggle('active', isMod);
+      });
+
+      mHubGrid.appendChild(mHomeCal);
+      mHubGrid.appendChild(mHomeMod);
+      mHubSec.appendChild(mHubTitle);
+      mHubSec.appendChild(mHubGrid);
+      mobilePanel.appendChild(mHubSec);
 
       for (var k = 0; k < NAV_GROUPS.length; k++) {
         var mg = NAV_GROUPS[k];
@@ -1658,6 +1706,13 @@
     mountGlobalBar();
     mountNewsTileToggle();
     initEditorTriggers();
+    if ('serviceWorker' in navigator && !window.__VFS_KEYS__) {
+      try {
+        navigator.serviceWorker.register(detectLinkPrefix() + 'sw.js').then(function (reg) {
+          reg.update().catch(function () {});
+        }).catch(function () {});
+      } catch (_) {}
+    }
     if (isEditorEnabled()) {
       dispatchEditorEvent('trade-editor-changed');
       var p = detectCurrentPage();

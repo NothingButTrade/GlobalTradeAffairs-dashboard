@@ -262,10 +262,10 @@ body.__has-global-bar .cat-strip {
   top: var(--gnav-h, 42px);
 }
 
-/* 글로벌 바에 표준 '🏠 홈'이 있으므로 페이지 헤더 내 중복 홈 버튼 숨김 */
-body.__has-global-bar header.topbar a[href="./index.html"],
-body.__has-global-bar header.topbar a[href="./pwa_app/index.html"],
-body.__has-global-bar header.hero a[href="./index.html"] {
+/* 글로벌 바에 표준 '🌐 홈' 및 '🗂️ 상세 대시보드'가 있으므로 페이지 헤더 내 중복 홈 버튼 숨김 */
+body.__has-global-bar header.topbar a[href^="./index.html"],
+body.__has-global-bar header.topbar a[href^="./pwa_app/index.html"],
+body.__has-global-bar header.hero a[href^="./index.html"] {
   display: none !important;
 }
 
