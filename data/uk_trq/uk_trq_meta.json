@@ -1,17 +1,17 @@
 {
-  "latestDate": "2026-12-19",
+  "latestDate": "2026-12-21",
   "trqYear": "2026-2027",
   "activeQuarter": "26_4Q",
-  "snapshotCount": 9,
+  "snapshotCount": 10,
   "initTotal": 1400523,
   "carryoverTotal": 192422,
   "amountTotal": 1592945,
-  "usedTotal": 830167,
-  "initRate": 59.3,
-  "currRate": 52.1,
+  "usedTotal": 836506,
+  "initRate": 59.7,
+  "currRate": 52.5,
   "exhaustedCount": 13,
-  "warningCount": 18,
-  "koreaMaxProduct": "7_후판",
-  "koreaMaxRate": 96.4,
-  "updatedAt": "2026-12-20 16:14"
+  "warningCount": 19,
+  "koreaMaxProduct": "1_열연",
+  "koreaMaxRate": 99.9,
+  "updatedAt": "2026-12-21 12:09"
 }
