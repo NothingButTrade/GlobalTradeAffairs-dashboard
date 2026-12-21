@@ -13,6 +13,7 @@
   var STORAGE_KEY = 'trade_dashboard_font_scale_v1';
   var LEVELS = [0.85, 0.92, 1.0, 1.1, 1.2, 1.3, 1.4];
   var DEFAULT_SCALE = 1.0;
+  var BASE_FONT_BOOST_PX = 2.67; // 기본 페이지 폰트 크기 +2pt (1pt = 4/3px) 상향
   var WIDGET_STYLE_ID = '__tradeFontScaleStyle';
   var FT_FONT_STYLE_ID = '__tradeFtTypographyStyle';
   var FT_FONT_LINK_ID = '__tradeFtGoogleFonts';
@@ -229,7 +230,17 @@
   }
 
   var baseRuleSizes = new WeakMap();
+  var baseInlineSizes = new WeakMap();
   var currentScale = loadSavedScale();
+
+  function parseFontPx(fs) {
+    if (!fs) return NaN;
+    var val = parseFloat(fs);
+    if (!isFinite(val) || val <= 0) return NaN;
+    if (fs.indexOf('px') !== -1) return val;
+    if (fs.indexOf('pt') !== -1) return val * (4 / 3);
+    return NaN;
+  }
 
   function loadSavedScale() {
     try {
@@ -252,20 +263,41 @@
       var rule = ruleList[i];
       if (rule.type === 1 && rule.style) {
         var fs = rule.style.fontSize;
-        if (fs && fs.indexOf('px') !== -1) {
+        if (fs && (fs.indexOf('px') !== -1 || fs.indexOf('pt') !== -1)) {
           var base = baseRuleSizes.get(rule);
           if (base === undefined) {
-            var parsed = parseFloat(fs);
-            if (!isFinite(parsed) || parsed <= 0) continue;
+            var parsed = parseFontPx(fs);
+            if (!isFinite(parsed)) continue;
             base = parsed;
             baseRuleSizes.set(rule, base);
           }
           var prio = rule.style.getPropertyPriority('font-size');
-          rule.style.setProperty('font-size', (base * scale).toFixed(2) + 'px', prio);
+          rule.style.setProperty('font-size', ((base + BASE_FONT_BOOST_PX) * scale).toFixed(2) + 'px', prio);
         }
       } else if (rule.cssRules) {
         walkRules(rule.cssRules, scale);
       }
+    }
+  }
+
+  function scaleInlineElements(scale) {
+    if (!document.body || !document.body.querySelectorAll) return;
+    var bar = document.getElementById(GLOBAL_BAR_ID);
+    var nodes = document.body.querySelectorAll('[style*="font-size"]');
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (bar && bar.contains(el)) continue;
+      var fs = el.style && el.style.fontSize;
+      if (!fs || (fs.indexOf('px') === -1 && fs.indexOf('pt') === -1)) continue;
+      var base = baseInlineSizes.get(el);
+      if (base === undefined) {
+        var parsed = parseFontPx(fs);
+        if (!isFinite(parsed)) continue;
+        base = parsed;
+        baseInlineSizes.set(el, base);
+      }
+      var prio = el.style.getPropertyPriority('font-size');
+      el.style.setProperty('font-size', ((base + BASE_FONT_BOOST_PX) * scale).toFixed(2) + 'px', prio);
     }
   }
 
@@ -284,8 +316,10 @@
       }
     }
 
+    scaleInlineElements(scale);
+
     if (document.documentElement) {
-      document.documentElement.style.fontSize = (16 * scale).toFixed(2) + 'px';
+      document.documentElement.style.fontSize = ((16 + BASE_FONT_BOOST_PX) * scale).toFixed(2) + 'px';
     }
     updateWidgetUI();
     syncGlobalBarHeight();
@@ -359,9 +393,9 @@
       '#' + GLOBAL_BAR_ID + ' .gnav-direct,' +
       '#' + GLOBAL_BAR_ID + ' .gnav-mobile-btn{' +
         'display:inline-flex;align-items:center;gap:5px;' +
-        'height:30px;padding:0 10px;border-radius:8px;' +
+        'height:32px;padding:0 10px;border-radius:8px;' +
         'border:1px solid transparent;background:transparent;' +
-        'color:#e2e8f0;font-size:12.5px;font-weight:700;text-decoration:none;' +
+        'color:#e2e8f0;font-size:14px;font-weight:700;text-decoration:none;' +
         'white-space:nowrap;cursor:pointer;transition:background .15s,border-color .15s,color .15s;' +
       '}' +
       '#' + GLOBAL_BAR_ID + ' .gnav-home{' +
@@ -409,8 +443,8 @@
       '#' + GLOBAL_BAR_ID + ' .gnav-group.open > .gnav-dropdown{display:flex;flex-direction:column;gap:2px;}' +
       '#' + GLOBAL_BAR_ID + ' .gnav-dropdown a{' +
         'display:flex;align-items:center;justify-content:space-between;gap:8px;' +
-        'padding:8px 11px;border-radius:8px;color:#1e293b;text-decoration:none;' +
-        'font-size:12.5px;font-weight:700;white-space:nowrap;transition:background .12s,color .12s;' +
+        'padding:9px 12px;border-radius:8px;color:#1e293b;text-decoration:none;' +
+        'font-size:14px;font-weight:700;white-space:nowrap;transition:background .12s,color .12s;' +
       '}' +
       '#' + GLOBAL_BAR_ID + ' .gnav-item-main{display:inline-flex;align-items:center;gap:7px;min-width:0;}' +
       '#' + GLOBAL_BAR_ID + ' .gnav-ico-img{' +
@@ -458,9 +492,9 @@
       '}' +
       '#' + GLOBAL_BAR_ID + ' .gnav-m-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;}' +
       '#' + GLOBAL_BAR_ID + ' .gnav-m-links a{' +
-        'display:block;padding:8px 10px;border-radius:8px;' +
+        'display:block;padding:9px 11px;border-radius:8px;' +
         'background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);' +
-        'color:#f1f5f9;text-decoration:none;font-size:12px;font-weight:700;' +
+        'color:#f1f5f9;text-decoration:none;font-size:13.5px;font-weight:700;' +
         'white-space:nowrap;overflow:hidden;text-overflow:ellipsis;' +
       '}' +
       '#' + GLOBAL_BAR_ID + ' .gnav-m-links a.active{' +
@@ -836,11 +870,10 @@
       } catch (_) {}
     }
 
-    if (currentScale !== DEFAULT_SCALE) {
+    applyScale(currentScale);
+    window.addEventListener('load', function () {
       applyScale(currentScale);
-    } else {
-      updateWidgetUI();
-    }
+    });
   }
 
   var TILE_STORAGE_KEY = 'trade_news_tile_mode_v1';
