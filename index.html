@@ -1461,9 +1461,26 @@
       const targetTab = (tabName === 'modules') ? 'modules' : 'calendar';
       const isCal = (targetTab === 'calendar');
       window.__HUB_ACTIVE_TAB__ = targetTab;
+      window.__VFS_HASH__ = isCal ? '#calendar' : '#modules';
       document.getElementById('tabPanelCalendar').classList.toggle('active', isCal);
       document.getElementById('tabPanelModules').classList.toggle('active', !isCal);
       try { sessionStorage.setItem('hub_active_tab', targetTab); } catch (e) {}
+      try {
+        if (window.location && window.location.protocol !== 'about:') {
+          const nextHash = isCal ? '' : '#modules';
+          if (window.location.hash !== nextHash) {
+            try {
+              if (window.history && typeof window.history.replaceState === 'function') {
+                window.history.replaceState(null, '', window.location.pathname + window.location.search + nextHash);
+              } else {
+                window.location.hash = isCal ? '#calendar' : '#modules';
+              }
+            } catch (_) {
+              window.location.hash = isCal ? '#calendar' : '#modules';
+            }
+          }
+        }
+      } catch (e) {}
       try {
         window.dispatchEvent(new CustomEvent('hubtabchange', { detail: targetTab }));
       } catch (e) {}
@@ -1482,7 +1499,7 @@
 
     window.addEventListener('hashchange', function () {
       if (location.hash === '#modules') window.switchHubTab('modules');
-      else if (location.hash === '#calendar') window.switchHubTab('calendar');
+      else if (location.hash === '#calendar' || !location.hash) window.switchHubTab('calendar');
     });
 
     loadPortalSummary();

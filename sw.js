@@ -1,4 +1,4 @@
-const CACHE_NAME = 'trade-news-pwa-v6';
+const CACHE_NAME = 'trade-news-pwa-v4';
 self.addEventListener('install', event => { self.skipWaiting(); });
 self.addEventListener('activate', event => {
   event.waitUntil(
