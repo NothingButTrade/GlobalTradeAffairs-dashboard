@@ -92,9 +92,338 @@
     }
 
     .container {
-      max-width: 1180px;
+      max-width: 1280px;
       margin: 0 auto;
-      padding: 28px 24px 60px;
+      padding: 24px 24px 60px;
+    }
+
+    /* 상단 허브: 좌측(캘린더 + 타임라인) / 우측(주요 월간 통상보고) */
+    .top-hub-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.85fr);
+      gap: 22px;
+      align-items: start;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 980px) {
+      .top-hub-grid { grid-template-columns: 1fr; }
+    }
+
+    .section-box.calendar-box { border-top: 4px solid #990f3d; }
+    .section-box.report-box { border-top: 4px solid #163a5f; }
+    .calendar-box .section-icon { background: #fdf2f5; }
+    .report-box .section-icon { background: #eff6ff; }
+
+    /* 상단 캘린더 위젯 스타일 */
+    .cal-year-tabs {
+      display: inline-flex;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .cal-year-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .cal-year-btn.active { background: #163a5f; color: #fff; }
+    .cal-expand-link {
+      font-size: 12px;
+      font-weight: 700;
+      color: #163a5f;
+      text-decoration: none;
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      white-space: nowrap;
+    }
+    .cal-expand-link:hover { background: #e8eff6; border-color: #163a5f; }
+
+    .hub-next-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 12px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+    .hub-next-bar:hover { border-color: #163a5f; }
+    .hub-next-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .hub-next-badge {
+      font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 5px;
+      background: #fdf2f5; color: #990f3d; border: 1px solid #f5bfd0; flex-shrink: 0;
+    }
+    .hub-next-title { font-size: 13px; font-weight: 800; color: var(--text); }
+    .hub-next-sub { font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+    .hub-kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 560px) { .hub-kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .hub-kpi {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 11px;
+    }
+    .hub-kpi .lbl { font-size: 11.5px; font-weight: 700; color: var(--muted); display: flex; align-items: center; gap: 5px; }
+    .hub-kpi .val { font-size: 19px; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; color: var(--text); }
+    .hub-kpi.k-init .val { color: #1d4ed8; }
+    .hub-kpi.k-prelim .val { color: #b45309; }
+    .hub-kpi.k-final .val { color: #990f3d; }
+
+    .hub-dot { width: 7px; height: 7px; border-radius: 999px; display: inline-block; flex-shrink: 0; }
+    .hub-dot.init { background: #1d4ed8; }
+    .hub-dot.prelim { background: #b45309; }
+    .hub-dot.final { background: #990f3d; }
+
+    .hub-month-strip {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 4px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 640px) { .hub-month-strip { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+    .hub-mchip {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 5px 2px;
+      text-align: center;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.14s;
+    }
+    .hub-mchip:hover { border-color: #163a5f; }
+    .hub-mchip.has-ev { background: #e8eff6; border-color: #bfd2e6; }
+    .hub-mchip.active { background: #163a5f; border-color: #163a5f; color: #fff; }
+    .hub-mchip .mn { display: block; font-size: 11px; font-weight: 800; }
+    .hub-mchip .mc { display: block; font-size: 10.5px; font-weight: 700; color: var(--light); }
+    .hub-mchip.has-ev .mc { color: #163a5f; }
+    .hub-mchip.active .mc { color: rgba(255,255,255,0.9); }
+
+    .hub-cal-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px;
+    }
+    .hub-cal-nav { display: flex; align-items: center; gap: 6px; }
+    .hub-nav-btn {
+      width: 28px; height: 28px; border-radius: 7px; border: 1px solid #cbd5e1;
+      background: #f8fafc; color: var(--text); font-size: 15px; font-weight: 800; cursor: pointer;
+    }
+    .hub-nav-btn:hover { border-color: #163a5f; background: #e8eff6; }
+    .hub-month-lbl { font-size: 15px; font-weight: 800; min-width: 96px; text-align: center; font-variant-numeric: tabular-nums; }
+    .hub-today-btn {
+      border: 1px solid #cbd5e1; background: #f8fafc; color: #163a5f;
+      font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 7px; cursor: pointer; font-family: inherit;
+    }
+    .hub-today-btn:hover { background: #e8eff6; border-color: #163a5f; }
+
+    .hub-mo-bar {
+      display: none; margin-bottom: 8px; padding: 7px 10px; border-radius: 8px;
+      background: #f8fafc; border: 1px dashed #cbd5e1; font-size: 11.5px; flex-wrap: wrap; gap: 5px; align-items: center;
+    }
+    .hub-mo-bar.show { display: flex; }
+
+    .hub-dow {
+      display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));
+      text-align: center; font-size: 11.5px; font-weight: 800; color: var(--light); padding-bottom: 4px;
+    }
+    .hub-dow .sun { color: #dc2626; }
+    .hub-dow .sat { color: #2563eb; }
+
+    .hub-cal-grid {
+      display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px;
+    }
+    .hub-cell {
+      min-height: 62px; border: 1px solid var(--border); border-radius: 8px; background: #f8fafc;
+      padding: 4px 5px; text-align: left; display: flex; flex-direction: column; justify-content: space-between;
+      cursor: pointer; font-family: inherit; overflow: hidden; transition: all 0.12s;
+    }
+    .hub-cell.empty { background: transparent; border-color: transparent; cursor: default; }
+    .hub-cell.has-ev { background: #fff; border-color: #cbd5e1; }
+    .hub-cell:not(.empty):hover { border-color: #163a5f; }
+    .hub-cell.selected { border-color: #163a5f; box-shadow: 0 0 0 2px rgba(22,58,95,0.22); background: #e8eff6; }
+    .hub-cell-top { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+    .hub-dnum { font-size: 11.5px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .hub-dnum.sun { color: #dc2626; }
+    .hub-dnum.sat { color: #2563eb; }
+    .hub-today-tag { font-size: 9.5px; font-weight: 800; padding: 0 4px; border-radius: 3px; background: #163a5f; color: #fff; }
+    .hub-dots { display: flex; flex-wrap: wrap; gap: 3px; margin: 2px 0; }
+    .hub-prev { font-size: 10.5px; font-weight: 700; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; }
+
+    /* 캘린더 아래 타임라인 영역 */
+    .hub-tl-section {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 2px solid var(--border);
+    }
+    .hub-tl-head {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;
+    }
+    .hub-tl-head h3 { margin: 0; font-size: 14.5px; font-weight: 800; }
+    .hub-tl-sub { font-size: 11.5px; color: var(--light); }
+    .hub-filter-bar { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+    .hub-chip-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+    .hub-chip {
+      border: 1px solid #cbd5e1; background: #f8fafc; color: var(--muted);
+      border-radius: 999px; padding: 3px 9px; font-size: 11.5px; font-weight: 700;
+      cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .hub-chip.active { background: #163a5f; border-color: #163a5f; color: #fff; }
+    .hub-stage-pill {
+      display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 800;
+      padding: 2px 7px; border-radius: 5px; border: 1px solid transparent; cursor: pointer; font-family: inherit;
+    }
+    .hub-stage-pill.init { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+    .hub-stage-pill.prelim { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+    .hub-stage-pill.final { background: #fdf2f5; color: #990f3d; border-color: #f5bfd0; }
+    .hub-stage-pill.off { background: #f8fafc; color: #94a3b8; border-color: #e2e8f0; opacity: 0.6; }
+
+    .hub-day-bar {
+      display: none; align-items: center; justify-content: space-between;
+      padding: 6px 10px; border-radius: 8px; background: #e8eff6; color: #163a5f;
+      font-size: 11.5px; font-weight: 700; margin-bottom: 8px;
+    }
+    .hub-day-bar.show { display: flex; }
+
+    .hub-tl-list {
+      max-height: 290px;
+      overflow-y: auto;
+      padding-right: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .hub-tl-item { position: relative; padding-left: 16px; cursor: pointer; }
+    .hub-tl-item::before {
+      content: ''; position: absolute; left: 4px; top: 10px; bottom: -9px; width: 2px; background: var(--border);
+    }
+    .hub-tl-item:last-child::before { display: none; }
+    .hub-tl-node {
+      position: absolute; left: 0; top: 10px; width: 10px; height: 10px;
+      border-radius: 999px; border: 2px solid #fff; box-shadow: 0 0 0 1px #cbd5e1;
+    }
+    .hub-tl-card {
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 9px; padding: 8px 11px; transition: all 0.12s;
+    }
+    .hub-tl-item:hover .hub-tl-card { border-color: #163a5f; background: #fff; }
+    .hub-tl-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 5px; }
+    .hub-tl-badges { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+    .hub-tl-date { font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .hub-ctry { font-size: 10.5px; font-weight: 800; padding: 1px 6px; border-radius: 4px; background: #e2e8f0; color: #0f172a; }
+    .hub-type { font-size: 10.5px; font-weight: 800; padding: 1px 6px; border-radius: 4px; background: #e8eff6; color: #163a5f; }
+    .hub-est { font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 4px; border: 1px dashed #94a3b8; color: #64748b; }
+    .hub-dday { font-size: 11.5px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--light); }
+    .hub-dday.up { color: #990f3d; }
+    .hub-tl-bot { margin-top: 4px; display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-size: 12px; }
+    .hub-tl-case { font-weight: 800; color: var(--text); }
+    .hub-tl-period { font-weight: 600; color: var(--muted); font-size: 11.5px; margin-left: 4px; }
+    .hub-tl-margin { font-size: 11.5px; color: var(--muted); }
+    .hub-tl-link { font-size: 11px; font-weight: 700; color: #1d4ed8; text-decoration: none; margin-left: 5px; }
+    .hub-tl-link:hover { text-decoration: underline; }
+
+    /* 상단 우측: 주요 월간 통상보고 패널 */
+    .report-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 760px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .report-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+      transition: all 0.16s ease;
+    }
+    .report-card.active-link:hover {
+      background: #fff;
+      border-color: #163a5f;
+      transform: translateY(-1px);
+      box-shadow: var(--shadow);
+    }
+    .report-card.pending-link {
+      border-style: dashed;
+      border-color: #cbd5e1;
+      background: #fafafa;
+      cursor: default;
+    }
+    .report-month-badge {
+      width: 54px;
+      height: 46px;
+      border-radius: 10px;
+      background: #163a5f;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      line-height: 1.15;
+    }
+    .report-card.pending-link .report-month-badge {
+      background: #e2e8f0;
+      color: #475569;
+    }
+    .report-month-badge .ry { font-size: 10px; font-weight: 700; opacity: 0.85; }
+    .report-month-badge .rm { font-size: 14px; font-weight: 800; }
+    .report-info { flex: 1; min-width: 0; }
+    .report-info h4 {
+      margin: 0 0 3px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .report-info p {
+      margin: 0;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .report-tags {
+      margin-top: 5px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .report-note {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.5;
     }
 
     .portal-sections {
@@ -322,6 +651,127 @@
   </header>
 
   <main class="container">
+    <!-- 상단 핵심 영역: 좌측(캘린더 + 타임라인) / 우측(주요 월간 통상보고) -->
+    <div class="top-hub-grid">
+      <!-- 상단 좌측: 글로벌 통상규제 케이스 캘린더 + 케이스별 마일스톤 타임라인 -->
+      <section class="section-box calendar-box" aria-label="글로벌 통상규제 케이스 캘린더">
+        <div class="section-header" style="flex-wrap:wrap;">
+          <div class="section-title">
+            <div class="section-icon">📅</div>
+            <div>
+              <h2>글로벌 통상규제 케이스 캘린더</h2>
+              <span>미국 · EU · 아시아 · 호주 조사개시 · 예비/잠정 · 최종판정 (2025–2027)</span>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <div class="cal-year-tabs" id="hubYearTabs">
+              <button class="cal-year-btn" data-year="2025" onclick="hubSetYear(2025)">'25</button>
+              <button class="cal-year-btn" data-year="2026" onclick="hubSetYear(2026)">'26</button>
+              <button class="cal-year-btn" data-year="2027" onclick="hubSetYear(2027)">'27</button>
+            </div>
+            <a class="cal-expand-link" href="./case-calendar.html">전체화면 ↗</a>
+          </div>
+        </div>
+
+        <!-- 다음 예정 일정 -->
+        <div class="hub-next-bar" id="hubNextBar" title="클릭 시 해당 일정으로 이동">
+          <div class="hub-next-left">
+            <span class="hub-next-badge">NEXT</span>
+            <div>
+              <div class="hub-next-title" id="hubNextTitle">다음 예정 일정 확인 중...</div>
+              <div class="hub-next-sub" id="hubNextSub">-</div>
+            </div>
+          </div>
+          <span style="font-size:12px;color:#94a3b8;font-weight:800;">→</span>
+        </div>
+
+        <!-- 연도 KPI 4카드 -->
+        <div class="hub-kpi-row" id="hubKpiRow"></div>
+
+        <!-- 12개월 미니 히트맵 -->
+        <div class="hub-month-strip" id="hubMonthStrip"></div>
+
+        <!-- 월간 캘린더 -->
+        <div class="hub-cal-head">
+          <div class="hub-cal-nav">
+            <button class="hub-nav-btn" onclick="hubShiftMonth(-1)" aria-label="이전 달">‹</button>
+            <div class="hub-month-lbl" id="hubMonthLbl">2026년 12월</div>
+            <button class="hub-nav-btn" onclick="hubShiftMonth(1)" aria-label="다음 달">›</button>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span id="hubCalSummary" style="font-size:11.5px;font-weight:700;color:var(--muted);"></span>
+            <button class="hub-today-btn" id="hubTodayBtn" onclick="hubGoToday()">기준일</button>
+          </div>
+        </div>
+
+        <div class="hub-mo-bar" id="hubMoBar"></div>
+
+        <div class="hub-dow">
+          <div class="sun">일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div class="sat">토</div>
+        </div>
+        <div class="hub-cal-grid" id="hubCalGrid"></div>
+
+        <!-- 캘린더 아래: 케이스별 마일스톤 타임라인 -->
+        <div class="hub-tl-section">
+          <div class="hub-tl-head">
+            <div>
+              <h3>케이스별 마일스톤 타임라인</h3>
+              <div class="hub-tl-sub" id="hubTlSub">일정 불러오는 중...</div>
+            </div>
+            <div class="cal-year-tabs" id="hubScopeTabs">
+              <button class="cal-year-btn" data-scope="month" onclick="hubSetScope('month')">선택 월</button>
+              <button class="cal-year-btn" data-scope="year" onclick="hubSetScope('year')">선택 연도</button>
+              <button class="cal-year-btn" data-scope="all" onclick="hubSetScope('all')">25–27 전체</button>
+            </div>
+          </div>
+
+          <div class="hub-filter-bar">
+            <div class="hub-chip-row" id="hubCountryFilters"></div>
+            <div class="hub-chip-row" style="justify-content:space-between;">
+              <div class="hub-chip-row" id="hubStageFilters"></div>
+              <div class="cal-year-tabs" id="hubTypeFilters">
+                <button class="cal-year-btn" data-type="ALL" onclick="hubSetType('ALL')">전체</button>
+                <button class="cal-year-btn" data-type="AD" onclick="hubSetType('AD')">AD</button>
+                <button class="cal-year-btn" data-type="CVD" onclick="hubSetType('CVD')">CVD</button>
+                <button class="cal-year-btn" data-type="SG" onclick="hubSetType('SG')">SG</button>
+                <button class="cal-year-btn" data-type="AC" onclick="hubSetType('AC')">AC</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="hub-day-bar" id="hubDayBar">
+            <span id="hubDayBarText"></span>
+            <button onclick="hubClearDay()" style="border:0;background:transparent;color:#163a5f;font-size:11.5px;font-weight:800;text-decoration:underline;cursor:pointer;">전체 보기</button>
+          </div>
+
+          <div class="hub-tl-list" id="hubTlList"></div>
+        </div>
+      </section>
+
+      <!-- 상단 우측: 주요 월간 통상보고 링크 아카이브 ('26년 4월~) -->
+      <section class="section-box report-box" aria-label="주요 월간 통상보고">
+        <div class="section-header">
+          <div class="section-title">
+            <div class="section-icon">📑</div>
+            <div>
+              <h2>주요 월간 통상보고</h2>
+              <span>'26년 4월~ 주요 월간 통상 현안 및 규제 동향 보고서</span>
+            </div>
+          </div>
+          <span class="pill pill-blue" id="monthlyReportCount">'26.04~</span>
+        </div>
+
+        <div class="report-list" id="monthlyReportList">
+          <div style="text-align:center;padding:24px 12px;font-size:12.5px;color:var(--light);">월간 통상보고 목록을 불러오는 중...</div>
+        </div>
+
+        <div class="report-note">
+          📌 <strong>보고서 링크 관리:</strong> <code>pwa_app/data/monthly_reports.json</code> 파일에 월별 보고서 URL(SharePoint · 사내 포털 · HTML)을 등록하면 즉시 클릭 가능한 링크로 활성화됩니다.
+        </div>
+      </section>
+    </div>
+
+    <!-- 하단 4대 영역 타일: 통상뉴스, 글로벌 무역구제, 쿼터관리, CBAM 규제 -->
     <div class="portal-sections">
       <!-- 1. 뉴스 대시보드 -->
       <section class="section-box news-box">
@@ -410,6 +860,18 @@
                 <h3>WTO 무역구제 현황 <span class="pill pill-status-ok">사용 가능</span></h3>
                 <p>WTO 포털 데이터(AD/CVD 조사·조치 국가×품목 개요 &amp; 상세 테이블) 및 세미애뉴얼 리포트 링크</p>
                 <div class="card-meta" id="wtoMeta"></div>
+              </div>
+            </div>
+            <span class="card-arrow">→</span>
+          </a>
+
+          <a class="menu-card" href="./case-calendar.html">
+            <div class="card-left">
+              <div class="card-emoji" aria-label="케이스 캘린더 아이콘">📅</div>
+              <div class="card-info">
+                <h3>글로벌 통상규제 케이스 캘린더 <span class="pill pill-status-ok">사용 가능</span></h3>
+                <p>미국 AD·CVD 연례재심 조사개시 · 예비판정 · 최종판정 일정 캘린더 및 케이스별 마일스톤 타임라인 (2025–2027)</p>
+                <div class="card-meta" id="caseCalendarMeta"></div>
               </div>
             </div>
             <span class="card-arrow">→</span>
@@ -607,7 +1069,7 @@
         return res.json();
       };
 
-      const [dRes, wRes, aRes, tRes, uRes, cRes, ukcRes] = await Promise.allSettled([
+      const [dRes, wRes, aRes, tRes, uRes, cRes, ukcRes, calRes] = await Promise.allSettled([
         fetchJson('./data/dates.json'),
         fetchJson('./data/wto_meta.json'),
         fetchJson('./data/authority_meta.json'),
@@ -615,6 +1077,7 @@
         fetchJson('./data/uk_trq/uk_trq_meta.json'),
         fetchJson('./data/cbam/eu_cbam_meta.json'),
         fetchJson('./data/cbam/uk_cbam_meta.json'),
+        fetchJson('./data/case_calendar.json'),
       ]);
 
       const heroParts = [];
@@ -686,8 +1149,298 @@
         }
       }
 
+      if (calRes.status === 'fulfilled' && calRes.value && calRes.value.meta) {
+        const cm = calRes.value.meta;
+        const sc = cm.stageCounts || {};
+        const ctryCount = (cm.countries || []).length;
+        document.getElementById('caseCalendarMeta').innerHTML =
+          `<span class="pill">기준일: ${cm.sourceDate}</span>` +
+          `<span class="pill">${ctryCount}개국 · '25–'27 총 ${cm.totalEvents}건</span>` +
+          `<span class="pill pill-blue">개시 ${sc['조사개시'] || 0} · 예비/잠정 ${sc['예비판정'] || 0} · 최종 ${sc['최종판정'] || 0}</span>`;
+        initHubCalendar(calRes.value);
+      }
+
+      try {
+        const mr = await fetchJson('./data/monthly_reports.json');
+        renderMonthlyReports(mr);
+      } catch (e) {
+        document.getElementById('monthlyReportList').innerHTML =
+          '<div style="text-align:center;padding:20px;font-size:12px;color:#64748b;">월간 통상보고 데이터를 불러오지 못했습니다.</div>';
+      }
+
       document.getElementById('heroMeta').textContent =
         heroParts.length ? heroParts.join('  |  ') : 'GitHub Pages 통합 포털';
+    }
+
+    /* ================= 상단 우측: 주요 월간 통상보고 렌더 ================= */
+    function renderMonthlyReports(data) {
+      const list = (data && Array.isArray(data.reports)) ? data.reports : [];
+      const linkedCnt = list.filter(r => r.url && r.url.trim()).length;
+      document.getElementById('monthlyReportCount').textContent =
+        linkedCnt > 0 ? `총 ${list.length}호 · 연결 ${linkedCnt}건` : `'26.04~ (${list.length}호)`;
+
+      const wrap = document.getElementById('monthlyReportList');
+      if (!list.length) {
+        wrap.innerHTML = '<div style="text-align:center;padding:24px;font-size:12px;color:#64748b;">등록된 월간 통상보고가 없습니다.</div>';
+        return;
+      }
+
+      wrap.innerHTML = list.map(r => {
+        const hasUrl = Boolean(r.url && r.url.trim());
+        const parts = String(r.month || '').split('-');
+        const yrShort = parts[0] ? "'" + parts[0].slice(2) : "'26";
+        const moNum = parts[1] ? Number(parts[1]) + '월' : r.label;
+        const tagsHtml = (r.tags || []).map(t => `<span class="pill">${t}</span>`).join('');
+        const statusPill = hasUrl
+          ? '<span class="pill pill-status-ok">열람 가능</span>'
+          : '<span class="pill pill-status-wip">링크 예정</span>';
+
+        const inner = `
+          <div style="display:flex;align-items:flex-start;gap:11px;flex:1;min-width:0;">
+            <div class="report-month-badge">
+              <span class="ry">${yrShort}</span>
+              <span class="rm">${moNum}</span>
+            </div>
+            <div class="report-info">
+              <h4>${r.title} ${statusPill}</h4>
+              <p>${r.summary || ''}</p>
+              ${tagsHtml ? `<div class="report-tags">${tagsHtml}</div>` : ''}
+            </div>
+          </div>
+          <span class="card-arrow" style="${hasUrl ? '' : 'opacity:0.3;'}">→</span>
+        `;
+
+        if (hasUrl) {
+          const isExt = /^https?:\/\//i.test(r.url);
+          return `<a class="report-card active-link" href="${r.url}" ${isExt ? 'target="_blank" rel="noopener noreferrer"' : ''}>${inner}</a>`;
+        }
+        return `<div class="report-card pending-link" aria-disabled="true">${inner}</div>`;
+      }).join('');
+    }
+
+    /* ================= 상단 좌측: 허브 케이스 캘린더 + 타임라인 ================= */
+    const HUB_STAGES = ['조사개시', '예비판정', '최종판정'];
+    const HUB_STAGE_LBL = { '조사개시': '조사개시', '예비판정': '예비/잠정', '최종판정': '최종판정' };
+    let HUB_CAL_DATA = { meta: null, events: [] };
+    let HUB_BASE = { year: 2026, month: 12, day: 21 };
+    const hubState = {
+      year: 2026,
+      month: 12,
+      selectedDay: null,
+      scope: 'month',
+      country: '전체',
+      type: 'ALL',
+      stages: new Set(HUB_STAGES)
+    };
+
+    function hubPad2(n) { return String(n).padStart(2, '0'); }
+    function hubStageCls(st) { return st === '조사개시' ? 'init' : (st === '예비판정' ? 'prelim' : 'final'); }
+    function hubDDay(ev) {
+      if (!ev.exact || !ev.day) {
+        if (ev.year < HUB_BASE.year || (ev.year === HUB_BASE.year && ev.month < HUB_BASE.month)) {
+          return { text: '완료', up: false, diff: -9999 };
+        }
+        return { text: ev.dateLabel || (ev.month + '월 중'), up: true, diff: 999 };
+      }
+      const t = new Date(ev.year, ev.month - 1, ev.day);
+      const b = new Date(HUB_BASE.year, HUB_BASE.month - 1, HUB_BASE.day);
+      const diff = Math.round((t - b) / 86400000);
+      if (diff === 0) return { text: 'D-Day', up: true, diff: 0 };
+      if (diff > 0) return { text: 'D-' + diff, up: true, diff };
+      return { text: '완료', up: false, diff };
+    }
+    function hubFilter(list) {
+      return list.filter(e =>
+        hubState.stages.has(e.stage) &&
+        (hubState.country === '전체' || e.country === hubState.country) &&
+        (hubState.type === 'ALL' || e.type === hubState.type)
+      );
+    }
+
+    function hubSetYear(yr) {
+      hubState.year = yr; hubState.selectedDay = null;
+      if (!HUB_CAL_DATA.events.some(e => e.year === yr && e.month === hubState.month)) {
+        const f = HUB_CAL_DATA.events.find(e => e.year === yr);
+        hubState.month = f ? f.month : 1;
+      }
+      renderHubCal();
+    }
+    function hubSetMonth(mo) { hubState.month = mo; hubState.selectedDay = null; renderHubCal(); }
+    function hubShiftMonth(d) {
+      let m = hubState.month + d, y = hubState.year;
+      if (m < 1) { m = 12; y--; }
+      if (m > 12) { m = 1; y++; }
+      if (y < 2025 || y > 2027) return;
+      hubState.year = y; hubState.month = m; hubState.selectedDay = null;
+      renderHubCal();
+    }
+    function hubGoToday() { hubState.year = HUB_BASE.year; hubState.month = HUB_BASE.month; hubState.selectedDay = null; renderHubCal(); }
+    function hubSetScope(sc) { hubState.scope = sc; hubState.selectedDay = null; renderHubCal(); }
+    function hubSetCountry(c) { hubState.country = c; renderHubCal(); }
+    function hubSetType(t) { hubState.type = t; renderHubCal(); }
+    function hubToggleStage(st) {
+      if (hubState.stages.has(st)) { if (hubState.stages.size > 1) hubState.stages.delete(st); }
+      else { hubState.stages.add(st); }
+      renderHubCal();
+    }
+    function hubSelectDay(day) {
+      hubState.selectedDay = (hubState.selectedDay === day) ? null : day;
+      if (hubState.selectedDay !== null) hubState.scope = 'month';
+      renderHubCal();
+    }
+    function hubClearDay() { hubState.selectedDay = null; renderHubCal(); }
+    function hubJumpEvent(y, m, d) { hubState.year = y; hubState.month = m; hubState.selectedDay = d || null; renderHubCal(); }
+
+    function initHubCalendar(payload) {
+      HUB_CAL_DATA = payload;
+      const m = payload.meta || {};
+      if (m.sourceDate) {
+        const p = m.sourceDate.split('-').map(Number);
+        if (p.length === 3 && !p.some(isNaN)) HUB_BASE = { year: p[0], month: p[1], day: p[2] };
+      }
+      hubState.year = Math.min(Math.max(HUB_BASE.year, 2025), 2027);
+      hubState.month = HUB_BASE.month;
+      document.getElementById('hubTodayBtn').textContent = `기준일(${String(HUB_BASE.year).slice(2)}.${hubPad2(HUB_BASE.month)})`;
+
+      const upcoming = payload.events
+        .map(ev => ({ ev, dd: hubDDay(ev) }))
+        .filter(x => x.dd.up && x.ev.exact)
+        .sort((a, b) => a.dd.diff - b.dd.diff);
+      const bar = document.getElementById('hubNextBar');
+      if (upcoming.length) {
+        const { ev, dd } = upcoming[0];
+        document.getElementById('hubNextTitle').textContent = `[${ev.country}] ${ev.product} ${ev.type} ${HUB_STAGE_LBL[ev.stage]} (${ev.period})`;
+        document.getElementById('hubNextSub').textContent = `${ev.year}-${hubPad2(ev.month)}-${hubPad2(ev.day)} (${dd.text})${ev.estimated ? ' · 예상' : ''}${ev.prelim ? ' · 마진 ' + ev.prelim : ''}`;
+        bar.onclick = () => hubJumpEvent(ev.year, ev.month, ev.day);
+      } else {
+        document.getElementById('hubNextTitle').textContent = '예정된 다음 일정이 없습니다';
+        document.getElementById('hubNextSub').textContent = '2025–2027 등록 일정 기준';
+      }
+      renderHubCal();
+    }
+
+    function renderHubCal() {
+      document.querySelectorAll('#hubYearTabs .cal-year-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.year) === hubState.year));
+      document.querySelectorAll('#hubScopeTabs .cal-year-btn').forEach(b => b.classList.toggle('active', b.dataset.scope === hubState.scope));
+      document.querySelectorAll('#hubTypeFilters .cal-year-btn').forEach(b => b.classList.toggle('active', b.dataset.type === hubState.type));
+
+      const yrAll = HUB_CAL_DATA.events.filter(e => e.year === hubState.year);
+      const cInit = yrAll.filter(e => e.stage === '조사개시').length;
+      const cPre = yrAll.filter(e => e.stage === '예비판정').length;
+      const cFin = yrAll.filter(e => e.stage === '최종판정').length;
+      document.getElementById('hubKpiRow').innerHTML = `
+        <div class="hub-kpi"><div class="lbl">${hubState.year}년 전체</div><div class="val">${yrAll.length}</div></div>
+        <div class="hub-kpi k-init"><div class="lbl"><span class="hub-dot init"></span>조사개시</div><div class="val">${cInit}</div></div>
+        <div class="hub-kpi k-prelim"><div class="lbl"><span class="hub-dot prelim"></span>예비/잠정</div><div class="val">${cPre}</div></div>
+        <div class="hub-kpi k-final"><div class="lbl"><span class="hub-dot final"></span>최종판정</div><div class="val">${cFin}</div></div>
+      `;
+
+      let strip = '';
+      for (let m = 1; m <= 12; m++) {
+        const cnt = hubFilter(HUB_CAL_DATA.events.filter(e => e.year === hubState.year && e.month === m)).length;
+        const cls = ['hub-mchip', cnt > 0 ? 'has-ev' : '', m === hubState.month ? 'active' : ''].filter(Boolean).join(' ');
+        strip += `<button class="${cls}" onclick="hubSetMonth(${m})"><span class="mn">${m}월</span><span class="mc">${cnt > 0 ? cnt : '-'}</span></button>`;
+      }
+      document.getElementById('hubMonthStrip').innerHTML = strip;
+
+      document.getElementById('hubMonthLbl').textContent = `${hubState.year}년 ${hubState.month}월`;
+      const mEvs = hubFilter(HUB_CAL_DATA.events.filter(e => e.year === hubState.year && e.month === hubState.month));
+      const exEvs = mEvs.filter(e => e.exact && e.day);
+      const moEvs = mEvs.filter(e => !e.exact || !e.day);
+      document.getElementById('hubCalSummary').textContent = `이달 ${mEvs.length}건`;
+
+      const moBar = document.getElementById('hubMoBar');
+      if (moEvs.length) {
+        moBar.classList.add('show');
+        moBar.innerHTML = `<strong>월/분기 예상:</strong>` + moEvs.map(e =>
+          `<span class="hub-stage-pill ${hubStageCls(e.stage)}">[${e.country}] ${e.product} ${e.type} (${e.dateLabel || (e.month + '월 중')})</span>`
+        ).join('');
+      } else {
+        moBar.classList.remove('show');
+      }
+
+      const firstDow = new Date(hubState.year, hubState.month - 1, 1).getDay();
+      const days = new Date(hubState.year, hubState.month, 0).getDate();
+      let gHtml = '';
+      for (let i = 0; i < firstDow; i++) gHtml += '<div class="hub-cell empty"></div>';
+      for (let d = 1; d <= days; d++) {
+        const dEvs = exEvs.filter(e => e.day === d);
+        const isToday = (hubState.year === HUB_BASE.year && hubState.month === HUB_BASE.month && d === HUB_BASE.day);
+        const isSel = (hubState.selectedDay === d);
+        const dow = (firstDow + d - 1) % 7;
+        const dCls = dow === 0 ? 'hub-dnum sun' : (dow === 6 ? 'hub-dnum sat' : 'hub-dnum');
+        const cCls = ['hub-cell', dEvs.length ? 'has-ev' : '', isSel ? 'selected' : ''].filter(Boolean).join(' ');
+        const prev = dEvs.length ? `${dEvs[0].country !== '미국' ? '[' + dEvs[0].country + ']' : ''}${dEvs[0].product}${dEvs.length > 1 ? '+' + (dEvs.length - 1) : ''}` : '';
+        gHtml += `
+          <button class="${cCls}" onclick="hubSelectDay(${d})">
+            <div class="hub-cell-top"><span class="${dCls}">${d}</span>${isToday ? '<span class="hub-today-tag">오늘</span>' : ''}</div>
+            <div class="hub-dots">${dEvs.map(e => `<span class="hub-dot ${hubStageCls(e.stage)}" title="[${e.country}] ${e.product} ${e.type} ${HUB_STAGE_LBL[e.stage]}"></span>`).join('')}</div>
+            <div class="hub-prev" title="${prev}">${prev}</div>
+          </button>`;
+      }
+      document.getElementById('hubCalGrid').innerHTML = gHtml;
+
+      const countries = ['전체'].concat((HUB_CAL_DATA.meta && HUB_CAL_DATA.meta.countries) || ['미국', 'EU', '일본', '대만', '태국', '호주', '인도']);
+      document.getElementById('hubCountryFilters').innerHTML = countries.map(c =>
+        `<button class="hub-chip ${hubState.country === c ? 'active' : ''}" onclick="hubSetCountry('${c}')">${c}</button>`
+      ).join('');
+      document.getElementById('hubStageFilters').innerHTML = HUB_STAGES.map(st => {
+        const on = hubState.stages.has(st);
+        return `<button class="hub-stage-pill ${on ? hubStageCls(st) : 'off'}" onclick="hubToggleStage('${st}')"><span class="hub-dot ${hubStageCls(st)}"></span>${HUB_STAGE_LBL[st]}</button>`;
+      }).join('');
+
+      let list = [];
+      const dayBar = document.getElementById('hubDayBar');
+      if (hubState.selectedDay !== null) {
+        list = exEvs.filter(e => e.day === hubState.selectedDay);
+        document.getElementById('hubTlSub').textContent = `${hubState.year}년 ${hubState.month}월 ${hubState.selectedDay}일 선택 (${list.length}건)`;
+        dayBar.classList.add('show');
+        document.getElementById('hubDayBarText').textContent = `${hubState.year}-${hubPad2(hubState.month)}-${hubPad2(hubState.selectedDay)} 일정만 표시 중`;
+      } else {
+        dayBar.classList.remove('show');
+        if (hubState.scope === 'month') {
+          list = mEvs;
+          document.getElementById('hubTlSub').textContent = `${hubState.year}년 ${hubState.month}월 (${list.length}건)`;
+        } else if (hubState.scope === 'year') {
+          list = hubFilter(HUB_CAL_DATA.events.filter(e => e.year === hubState.year));
+          document.getElementById('hubTlSub').textContent = `${hubState.year}년 전체 (${list.length}건)`;
+        } else {
+          list = hubFilter(HUB_CAL_DATA.events);
+          document.getElementById('hubTlSub').textContent = `2025–2027 전체 (${list.length}건)`;
+        }
+      }
+
+      const tlEl = document.getElementById('hubTlList');
+      if (!list.length) {
+        tlEl.innerHTML = '<div style="text-align:center;padding:20px;font-size:12px;color:#64748b;border:1px dashed #cbd5e1;border-radius:9px;">선택한 조건에 해당하는 일정이 없습니다.</div>';
+      } else {
+        tlEl.innerHTML = list.map(ev => {
+          const dd = hubDDay(ev);
+          const dStr = ev.exact ? `${ev.year}-${hubPad2(ev.month)}-${hubPad2(ev.day)}` : `${ev.year} ${ev.dateLabel || (hubPad2(ev.month) + '월 중')}`;
+          const mInfo = (ev.prelim || ev.final) ? `예비 <strong>${ev.prelim || '-'}</strong>${ev.final ? ` · 최종 <strong>${ev.final}</strong>` : ''}` : '';
+          const link = ev.url ? `<a class="hub-tl-link" href="${ev.url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">공고↗</a>` : '';
+          return `
+            <div class="hub-tl-item" onclick="hubJumpEvent(${ev.year}, ${ev.month}, ${ev.day || 'null'})">
+              <span class="hub-tl-node hub-dot ${hubStageCls(ev.stage)}"></span>
+              <div class="hub-tl-card">
+                <div class="hub-tl-top">
+                  <div class="hub-tl-badges">
+                    <span class="hub-tl-date">${dStr}</span>
+                    <span class="hub-ctry">${ev.country}</span>
+                    <span class="hub-stage-pill ${hubStageCls(ev.stage)}">${HUB_STAGE_LBL[ev.stage]}</span>
+                    <span class="hub-type">${ev.type}</span>
+                    ${ev.estimated ? '<span class="hub-est">예상</span>' : ''}
+                  </div>
+                  <span class="hub-dday ${dd.up ? 'up' : ''}">${dd.text}</span>
+                </div>
+                <div class="hub-tl-bot">
+                  <div><span class="hub-tl-case">${ev.product}</span><span class="hub-tl-period">${ev.period}</span>${link}</div>
+                  <div class="hub-tl-margin">${mInfo}</div>
+                </div>
+              </div>
+            </div>`;
+        }).join('');
+      }
     }
 
     loadPortalSummary();

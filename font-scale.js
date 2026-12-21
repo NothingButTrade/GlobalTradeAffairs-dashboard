@@ -60,7 +60,8 @@
       accent: '#990f3d',
       items: [
         { page: 'authority-remedy.html', label: '조사기관 무역구제 현황', icon: { type: 'emoji', value: '🏛️' } },
-        { page: 'wto-remedy.html', label: 'WTO 무역구제 현황', icon: { type: 'img', file: 'wto-icon.png', lightBgOnDark: true } }
+        { page: 'wto-remedy.html', label: 'WTO 무역구제 현황', icon: { type: 'img', file: 'wto-icon.png', lightBgOnDark: true } },
+        { page: 'case-calendar.html', label: '케이스 일정 캘린더', icon: { type: 'emoji', value: '📅' } }
       ]
     },
     {

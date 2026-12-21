@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>글로벌 통상규제 케이스 캘린더 (2025–2027)</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#163a5f" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --primary: #163a5f;
+      --primary-hover: #102a4c;
+      --primary-soft: #e8eff6;
+      --stage-init: #1d4ed8;
+      --stage-init-bg: #eff6ff;
+      --stage-init-border: #bfdbfe;
+      --stage-prelim: #b45309;
+      --stage-prelim-bg: #fffbeb;
+      --stage-prelim-border: #fde68a;
+      --stage-final: #990f3d;
+      --stage-final-bg: #fdf2f5;
+      --stage-final-border: #f5bfd0;
+      --radius: 14px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 56px;
+    }
+
+    /* 상단 헤더 */
+    .topbar {
+      background: linear-gradient(135deg, #0f172a 0%, #163a5f 55%, #1e3a8a 100%);
+      color: #fff;
+      padding: 18px 24px;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.2);
+    }
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 21px;
+      flex-shrink: 0;
+    }
+    .brand-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      margin-bottom: 3px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.82);
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .meta-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 12px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.94);
+    }
+    .home-btn {
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      border-radius: 9px;
+      padding: 6px 13px;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s;
+    }
+    .home-btn:hover { background: rgba(255, 255, 255, 0.32); }
+
+    /* 메인 컨테이너 */
+    .container {
+      max-width: 1280px;
+      margin: 20px auto 0;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* 상단 요약/관제 카드 */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--stage-final);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .summary-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .next-milestone {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 14px;
+      cursor: pointer;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .next-milestone:hover {
+      border-color: var(--primary);
+      box-shadow: var(--shadow);
+    }
+    .next-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--stage-final-bg);
+      color: var(--stage-final);
+      border: 1px solid var(--stage-final-border);
+      letter-spacing: 0.3px;
+    }
+    .next-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .next-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* 연도 세그먼트 */
+    .year-tabs {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .year-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+    .year-btn:hover { color: var(--text); }
+    .year-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 1px 4px rgba(22, 58, 95, 0.25);
+    }
+
+    /* KPI 4카드 */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 720px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .kpi-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .kpi-val {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+    .kpi-val small {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-light);
+      margin-left: 3px;
+    }
+    .kpi-box.k-init .kpi-val { color: var(--stage-init); }
+    .kpi-box.k-prelim .kpi-val { color: var(--stage-prelim); }
+    .kpi-box.k-final .kpi-val { color: var(--stage-final); }
+
+    /* 12개월 미니 히트맵 */
+    .heatmap-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .heatmap-head strong { color: var(--text); }
+    .month-strip {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 6px;
+    }
+    @media (max-width: 760px) {
+      .month-strip { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    }
+    .month-chip {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      border-radius: 9px;
+      padding: 7px 4px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+    .month-chip:hover { border-color: var(--primary); }
+    .month-chip.has-events {
+      background: var(--primary-soft);
+      border-color: #bfd2e6;
+    }
+    .month-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .month-chip .m-name {
+      font-size: 12px;
+      font-weight: 800;
+      display: block;
+    }
+    .month-chip .m-cnt {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-light);
+      font-variant-numeric: tabular-nums;
+      display: block;
+      margin-top: 1px;
+    }
+    .month-chip.has-events .m-cnt { color: var(--primary); }
+    .month-chip.active .m-cnt { color: rgba(255, 255, 255, 0.9); }
+
+    /* 본문 2컬럼 레이아웃 */
+    .workspace {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 980px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 13px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .panel-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .panel-sub {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--text-light);
+    }
+
+    /* 캘린더 네비게이션 */
+    .cal-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+    .nav-btn:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+    .cal-month-label {
+      font-size: 16.5px;
+      font-weight: 800;
+      min-width: 112px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+    .today-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+    .today-btn:hover { background: var(--primary-soft); border-color: var(--primary); }
+
+    /* 일자 미정 바 */
+    .month-only-bar {
+      display: none;
+      margin-bottom: 12px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px dashed var(--border-strong);
+      font-size: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .month-only-bar.show { display: flex; }
+
+    /* 캘린더 그리드 */
+    .dow-row {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      text-align: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-light);
+      padding-bottom: 6px;
+    }
+    .dow-row .sun { color: #dc2626; }
+    .dow-row .sat { color: #2563eb; }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 5px;
+    }
+    .cal-cell {
+      min-height: 78px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-alt);
+      padding: 6px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: all 0.14s;
+      font-family: inherit;
+      overflow: hidden;
+    }
+    @media (max-width: 560px) {
+      .cal-cell { min-height: 60px; padding: 4px; }
+    }
+    .cal-cell.empty {
+      background: transparent;
+      border-color: transparent;
+      cursor: default;
+    }
+    .cal-cell.has-ev {
+      background: #ffffff;
+      border-color: var(--border-strong);
+    }
+    .cal-cell:not(.empty):hover {
+      border-color: var(--primary);
+      box-shadow: 0 2px 8px rgba(22, 58, 95, 0.1);
+    }
+    .cal-cell.selected {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(22, 58, 95, 0.25);
+      background: var(--primary-soft);
+    }
+    .cell-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+    .day-num {
+      font-size: 12.5px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+    .day-num.sun { color: #dc2626; }
+    .day-num.sat { color: #2563eb; }
+    .today-tag {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--primary);
+      color: #fff;
+    }
+    .cell-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin: 4px 0 2px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .dot-init { background: var(--stage-init); }
+    .dot-prelim { background: var(--stage-prelim); }
+    .dot-final { background: var(--stage-final); }
+
+    .cell-preview {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      width: 100%;
+    }
+
+    /* 범례 */
+    .cal-legend {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .legend-items {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 700;
+    }
+
+    /* 우측 타임라인 컨트롤 */
+    .scope-tabs {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .scope-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .scope-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .filter-block {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .filter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .chip {
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .chip:hover { border-color: var(--primary); color: var(--text); }
+    .chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* 단계 배지 & 필터 */
+    .stage-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+    }
+    .stage-init {
+      background: var(--stage-init-bg);
+      color: var(--stage-init);
+      border-color: var(--stage-init-border);
+    }
+    .stage-prelim {
+      background: var(--stage-prelim-bg);
+      color: var(--stage-prelim);
+      border-color: var(--stage-prelim-border);
+    }
+    .stage-final {
+      background: var(--stage-final-bg);
+      color: var(--stage-final);
+      border-color: var(--stage-final-border);
+    }
+    .stage-toggle {
+      cursor: pointer;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-family: inherit;
+      transition: opacity 0.15s;
+    }
+    .stage-toggle.off {
+      background: var(--surface-alt);
+      color: var(--text-light);
+      border-color: var(--border);
+      opacity: 0.55;
+    }
+
+    .selected-day-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      border-radius: 9px;
+      background: var(--primary-soft);
+      border: 1px solid #bfd2e6;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+    .selected-day-bar.show { display: flex; }
+    .clear-day-btn {
+      border: 0;
+      background: transparent;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 800;
+      text-decoration: underline;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    /* 타임라인 리스트 */
+    .timeline-list {
+      max-height: 540px;
+      overflow-y: auto;
+      padding-right: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .tl-item {
+      position: relative;
+      padding-left: 20px;
+      cursor: pointer;
+    }
+    .tl-item::before {
+      content: '';
+      position: absolute;
+      left: 5px;
+      top: 12px;
+      bottom: -12px;
+      width: 2px;
+      background: var(--border);
+    }
+    .tl-item:last-child::before { display: none; }
+    .tl-node {
+      position: absolute;
+      left: 1px;
+      top: 12px;
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 1px var(--border-strong);
+    }
+    .tl-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 11px 14px;
+      transition: all 0.14s;
+    }
+    .tl-item:hover .tl-card {
+      border-color: var(--primary);
+      background: #ffffff;
+      box-shadow: var(--shadow);
+    }
+    .tl-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tl-badges {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tl-date {
+      font-size: 12.5px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+    .type-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .type-badge.ad { background: #e8eff6; color: #163a5f; }
+    .type-badge.cvd { background: #ecfeff; color: #0e7490; }
+    .type-badge.sg { background: #ecfdf5; color: #15803d; }
+    .type-badge.ac { background: #fef3c7; color: #b45309; }
+    .country-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: #f1f5f9;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+    }
+    .est-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: #f8fafc;
+      color: #64748b;
+      border: 1px dashed #94a3b8;
+    }
+    .ext-link {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #1d4ed8;
+      text-decoration: none;
+      margin-left: 6px;
+    }
+    .ext-link:hover { text-decoration: underline; }
+
+    .dday {
+      font-size: 12px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-light);
+    }
+    .dday.upcoming { color: var(--stage-final); }
+
+    .tl-bottom {
+      margin-top: 6px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tl-case {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .tl-period {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-left: 5px;
+    }
+    .tl-margin {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .tl-margin strong { color: var(--text); }
+
+    .empty-box {
+      border: 1px dashed var(--border-strong);
+      border-radius: 11px;
+      padding: 28px 16px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-light);
+      background: var(--surface-alt);
+    }
+
+    .footnote {
+      font-size: 12px;
+      color: var(--text-light);
+      text-align: center;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">📅</div>
+        <div>
+          <span class="brand-badge">CASE SCHEDULE · 미국 · EU · 아시아 · 호주</span>
+          <h1>글로벌 통상규제 케이스 캘린더</h1>
+          <p>조사개시 · 잠정조치/예비판정 · 최종판정 3단계 마일스톤 통합 추적 (2025–2027)</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span class="meta-pill" id="sourceMetaPill">데이터 불러오는 중...</span>
+        <a class="home-btn" href="./index.html">🏠 포털 홈</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 상단 관제 요약 카드 -->
+    <section class="summary-card">
+      <div class="summary-top">
+        <div class="next-milestone" id="nextMilestoneCard" title="클릭 시 해당 일정으로 이동">
+          <span class="next-badge">NEXT</span>
+          <div>
+            <div class="next-title" id="nextTitle">다음 예정 일정 확인 중...</div>
+            <div class="next-sub" id="nextSub">-</div>
+          </div>
+        </div>
+        <div class="year-tabs" id="yearTabs" role="tablist" aria-label="조회 연도">
+          <button class="year-btn" data-year="2025" onclick="setYear(2025)">2025년</button>
+          <button class="year-btn" data-year="2026" onclick="setYear(2026)">2026년</button>
+          <button class="year-btn" data-year="2027" onclick="setYear(2027)">2027년</button>
+        </div>
+      </div>
+
+      <!-- KPI 4카드 -->
+      <div class="kpi-grid" id="kpiGrid"></div>
+
+      <!-- 연간 12개월 미니 히트맵 스트립 -->
+      <div>
+        <div class="heatmap-head">
+          <span><strong id="heatmapTitle">2026년 월별 일정 분포</strong> (월 클릭 시 캘린더 이동)</span>
+          <span>품목 · 유형 · 단계 필터 연동</span>
+        </div>
+        <div class="month-strip" id="monthStrip"></div>
+      </div>
+    </section>
+
+    <!-- 본문: 좌측 캘린더 + 우측 케이스별 마일스톤 타임라인 -->
+    <section class="workspace">
+      <!-- 좌측: 월간 캘린더 -->
+      <div class="panel">
+        <div class="panel-head">
+          <div class="cal-nav">
+            <button class="nav-btn" onclick="shiftMonth(-1)" aria-label="이전 달">‹</button>
+            <div class="cal-month-label" id="monthLabel">2026년 12월</div>
+            <button class="nav-btn" onclick="shiftMonth(1)" aria-label="다음 달">›</button>
+          </div>
+          <button class="today-btn" id="todayBtn" onclick="goToday()">오늘로 이동</button>
+        </div>
+
+        <div class="month-only-bar" id="monthOnlyBar"></div>
+
+        <div class="dow-row">
+          <div class="sun">일</div>
+          <div>월</div><div>화</div><div>수</div><div>목</div><div>금</div>
+          <div class="sat">토</div>
+        </div>
+        <div class="cal-grid" id="calendarGrid"></div>
+
+        <div class="cal-legend">
+          <div class="legend-items">
+            <span class="legend-item"><span class="dot dot-init"></span>조사개시</span>
+            <span class="legend-item"><span class="dot dot-prelim"></span>예비판정/잠정조치</span>
+            <span class="legend-item"><span class="dot dot-final"></span>최종판정</span>
+          </div>
+          <span id="calMonthSummary"></span>
+        </div>
+      </div>
+
+      <!-- 우측: 케이스별 마일스톤 타임라인 -->
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">케이스별 마일스톤 타임라인</h2>
+            <p class="panel-sub" id="listSubtitle">일정 불러오는 중...</p>
+          </div>
+          <div class="scope-tabs" id="scopeTabs">
+            <button class="scope-btn" data-scope="month" onclick="setScope('month')">선택 월</button>
+            <button class="scope-btn" data-scope="year" onclick="setScope('year')">선택 연도</button>
+            <button class="scope-btn" data-scope="all" onclick="setScope('all')">25–27 전체</button>
+          </div>
+        </div>
+
+        <div class="filter-block">
+          <div class="chip-group" id="countryFilters"></div>
+          <div class="filter-row">
+            <div class="chip-group" id="stageFilters"></div>
+            <div class="scope-tabs" id="typeFilters">
+              <button class="scope-btn" data-type="ALL" onclick="setType('ALL')">전체</button>
+              <button class="scope-btn" data-type="AD" onclick="setType('AD')">AD</button>
+              <button class="scope-btn" data-type="CVD" onclick="setType('CVD')">CVD</button>
+              <button class="scope-btn" data-type="SG" onclick="setType('SG')">SG</button>
+              <button class="scope-btn" data-type="AC" onclick="setType('AC')">AC</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="selected-day-bar" id="selectedDayBar">
+          <span id="selectedDayText"></span>
+          <button class="clear-day-btn" onclick="clearSelectedDay()">전체 보기</button>
+        </div>
+
+        <div class="timeline-list" id="timelineList"></div>
+      </div>
+    </section>
+
+    <div class="footnote" id="footnoteText">
+      출처: Case 진행현황.xlsx (미국 시트) · 조사개시·예비판정·최종판정 일정 기준 (2025–2027)
+    </div>
+  </main>
+
+  <script>
+    const STAGES = ['조사개시', '예비판정', '최종판정'];
+    const STAGE_LABELS = { '조사개시': '조사개시', '예비판정': '예비/잠정', '최종판정': '최종판정' };
+    let DATA = { meta: null, events: [] };
+    let BASE_DATE = new Date();
+    let BASE_YMD = { year: BASE_DATE.getFullYear(), month: BASE_DATE.getMonth() + 1, day: BASE_DATE.getDate() };
+
+    const state = {
+      year: 2026,
+      month: 12,
+      selectedDay: null,
+      scope: 'year',
+      country: '전체',
+      type: 'ALL',
+      stages: new Set(STAGES)
+    };
+
+    function pad2(n) { return String(n).padStart(2, '0'); }
+
+    function stageClass(stage) {
+      if (stage === '조사개시') return 'stage-init';
+      if (stage === '예비판정') return 'stage-prelim';
+      return 'stage-final';
+    }
+
+    function dotClass(stage) {
+      if (stage === '조사개시') return 'dot-init';
+      if (stage === '예비판정') return 'dot-prelim';
+      return 'dot-final';
+    }
+
+    function getDDay(ev) {
+      if (!ev.exact || !ev.day) {
+        if (ev.year < BASE_YMD.year || (ev.year === BASE_YMD.year && ev.month < BASE_YMD.month)) {
+          return { text: '완료', upcoming: false, diff: -9999 };
+        }
+        return { text: `${ev.month}월 중`, upcoming: true, diff: 999 };
+      }
+      const target = new Date(ev.year, ev.month - 1, ev.day);
+      const base = new Date(BASE_YMD.year, BASE_YMD.month - 1, BASE_YMD.day);
+      const diff = Math.round((target - base) / 86400000);
+      if (diff === 0) return { text: 'D-Day', upcoming: true, diff: 0 };
+      if (diff > 0) return { text: `D-${diff}`, upcoming: true, diff };
+      return { text: '완료', upcoming: false, diff };
+    }
+
+    function filterEvents(list) {
+      return list.filter(e =>
+        state.stages.has(e.stage) &&
+        (state.country === '전체' || e.country === state.country) &&
+        (state.type === 'ALL' || e.type === state.type)
+      );
+    }
+
+    function setYear(yr) {
+      state.year = yr;
+      state.selectedDay = null;
+      const hasInMonth = DATA.events.some(e => e.year === yr && e.month === state.month);
+      if (!hasInMonth) {
+        const first = DATA.events.find(e => e.year === yr);
+        state.month = first ? first.month : 1;
+      }
+      render();
+    }
+
+    function setMonth(mo) {
+      state.month = mo;
+      state.selectedDay = null;
+      render();
+    }
+
+    function shiftMonth(delta) {
+      let m = state.month + delta;
+      let y = state.year;
+      if (m < 1) { m = 12; y--; }
+      if (m > 12) { m = 1; y++; }
+      const minY = (DATA.meta && DATA.meta.yearRange) ? DATA.meta.yearRange[0] : 2025;
+      const maxY = (DATA.meta && DATA.meta.yearRange) ? DATA.meta.yearRange[1] : 2027;
+      if (y < minY || y > maxY) return;
+      state.year = y;
+      state.month = m;
+      state.selectedDay = null;
+      render();
+    }
+
+    function goToday() {
+      const minY = (DATA.meta && DATA.meta.yearRange) ? DATA.meta.yearRange[0] : 2025;
+      const maxY = (DATA.meta && DATA.meta.yearRange) ? DATA.meta.yearRange[1] : 2027;
+      state.year = Math.min(Math.max(BASE_YMD.year, minY), maxY);
+      state.month = BASE_YMD.month;
+      state.selectedDay = null;
+      render();
+    }
+
+    function setScope(sc) { state.scope = sc; state.selectedDay = null; render(); }
+    function setCountry(c) { state.country = c; render(); }
+    function setType(t) { state.type = t; render(); }
+
+    function toggleStage(st) {
+      if (state.stages.has(st)) {
+        if (state.stages.size > 1) state.stages.delete(st);
+      } else {
+        state.stages.add(st);
+      }
+      render();
+    }
+
+    function selectDay(day) {
+      state.selectedDay = (state.selectedDay === day) ? null : day;
+      if (state.selectedDay !== null) state.scope = 'month';
+      render();
+    }
+
+    function clearSelectedDay() {
+      state.selectedDay = null;
+      render();
+    }
+
+    function jumpToEvent(yr, mo, da) {
+      state.year = yr;
+      state.month = mo;
+      state.selectedDay = da || null;
+      render();
+    }
+
+    function renderNextMilestone() {
+      const upcoming = DATA.events
+        .map(ev => ({ ev, dd: getDDay(ev) }))
+        .filter(x => x.dd.upcoming && x.ev.exact)
+        .sort((a, b) => a.dd.diff - b.dd.diff);
+
+      const card = document.getElementById('nextMilestoneCard');
+      const titleEl = document.getElementById('nextTitle');
+      const subEl = document.getElementById('nextSub');
+
+      if (upcoming.length > 0) {
+        const { ev, dd } = upcoming[0];
+        titleEl.textContent = `[${ev.country}] ${ev.product} ${ev.type} ${STAGE_LABELS[ev.stage] || ev.stage} (${ev.period})`;
+        subEl.textContent = `${ev.year}-${pad2(ev.month)}-${pad2(ev.day)} (${dd.text})${ev.estimated ? ' · 예상' : ''}${ev.prelim ? ' · 마진 ' + ev.prelim : ''}`;
+        card.onclick = () => jumpToEvent(ev.year, ev.month, ev.day);
+      } else {
+        titleEl.textContent = '예정된 다음 일정이 없습니다';
+        subEl.textContent = '2025–2027 등록 일정 기준';
+        card.onclick = null;
+      }
+    }
+
+    function render() {
+      // 1. 연도 탭
+      document.querySelectorAll('#yearTabs .year-btn').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.year) === state.year);
+      });
+
+      // 2. KPI 4카드 (선택 연도 기준)
+      const yrEvents = DATA.events.filter(e => e.year === state.year);
+      const cntInit = yrEvents.filter(e => e.stage === '조사개시').length;
+      const cntPrelim = yrEvents.filter(e => e.stage === '예비판정').length;
+      const cntFinal = yrEvents.filter(e => e.stage === '최종판정').length;
+
+      document.getElementById('kpiGrid').innerHTML = `
+        <div class="kpi-box">
+          <div class="kpi-label">${state.year}년 전체 일정</div>
+          <div class="kpi-val">${yrEvents.length}<small>건</small></div>
+        </div>
+        <div class="kpi-box k-init">
+          <div class="kpi-label"><span class="dot dot-init"></span>조사개시</div>
+          <div class="kpi-val">${cntInit}<small>건</small></div>
+        </div>
+        <div class="kpi-box k-prelim">
+          <div class="kpi-label"><span class="dot dot-prelim"></span>예비/잠정</div>
+          <div class="kpi-val">${cntPrelim}<small>건</small></div>
+        </div>
+        <div class="kpi-box k-final">
+          <div class="kpi-label"><span class="dot dot-final"></span>최종판정</div>
+          <div class="kpi-val">${cntFinal}<small>건</small></div>
+        </div>
+      `;
+
+      // 3. 12개월 미니 히트맵 스트립
+      document.getElementById('heatmapTitle').textContent = `${state.year}년 월별 일정 분포`;
+      let stripHtml = '';
+      for (let m = 1; m <= 12; m++) {
+        const cnt = filterEvents(DATA.events.filter(e => e.year === state.year && e.month === m)).length;
+        const cls = [
+          'month-chip',
+          cnt > 0 ? 'has-events' : '',
+          m === state.month ? 'active' : ''
+        ].filter(Boolean).join(' ');
+        stripHtml += `
+          <button class="${cls}" onclick="setMonth(${m})">
+            <span class="m-name">${m}월</span>
+            <span class="m-cnt">${cnt > 0 ? cnt + '건' : '-'}</span>
+          </button>`;
+      }
+      document.getElementById('monthStrip').innerHTML = stripHtml;
+
+      // 4. 좌측 월간 캘린더
+      document.getElementById('monthLabel').textContent = `${state.year}년 ${state.month}월`;
+      const monthEvents = filterEvents(DATA.events.filter(e => e.year === state.year && e.month === state.month));
+      const exactEvents = monthEvents.filter(e => e.exact && e.day);
+      const monthOnlyEvents = monthEvents.filter(e => !e.exact || !e.day);
+
+      document.getElementById('calMonthSummary').textContent = `이달 일정 ${monthEvents.length}건`;
+
+      const moBar = document.getElementById('monthOnlyBar');
+      if (monthOnlyEvents.length > 0) {
+        moBar.classList.add('show');
+        moBar.innerHTML = `<strong>일자 미정/예상(${state.month}월 기준):</strong>` +
+          monthOnlyEvents.map(e =>
+            `<span class="stage-pill ${stageClass(e.stage)}">[${e.country}] ${e.product} ${e.type} ${STAGE_LABELS[e.stage]} (${e.dateLabel || (e.month + '월 중')})</span>`
+          ).join('');
+      } else {
+        moBar.classList.remove('show');
+        moBar.innerHTML = '';
+      }
+
+      const firstDow = new Date(state.year, state.month - 1, 1).getDay();
+      const daysInMonth = new Date(state.year, state.month, 0).getDate();
+      let gridHtml = '';
+
+      for (let i = 0; i < firstDow; i++) {
+        gridHtml += `<div class="cal-cell empty" aria-hidden="true"></div>`;
+      }
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dayEvs = exactEvents.filter(e => e.day === d);
+        const isToday = (state.year === BASE_YMD.year && state.month === BASE_YMD.month && d === BASE_YMD.day);
+        const isSelected = (state.selectedDay === d);
+        const dow = (firstDow + d - 1) % 7;
+        const numCls = dow === 0 ? 'day-num sun' : (dow === 6 ? 'day-num sat' : 'day-num');
+        const cellCls = [
+          'cal-cell',
+          dayEvs.length > 0 ? 'has-ev' : '',
+          isSelected ? 'selected' : ''
+        ].filter(Boolean).join(' ');
+
+        const preview = dayEvs.length > 0
+          ? `${dayEvs[0].country !== '미국' ? '[' + dayEvs[0].country + '] ' : ''}${dayEvs[0].product} ${dayEvs[0].type}${dayEvs.length > 1 ? ` 외 ${dayEvs.length - 1}` : ''}`
+          : '';
+
+        gridHtml += `
+          <button class="${cellCls}" onclick="selectDay(${d})">
+            <div class="cell-top">
+              <span class="${numCls}">${d}</span>
+              ${isToday ? '<span class="today-tag">오늘</span>' : ''}
+            </div>
+            <div class="cell-dots">
+              ${dayEvs.map(ev => `<span class="dot ${dotClass(ev.stage)}" title="${ev.product} ${ev.type} ${ev.stage}"></span>`).join('')}
+            </div>
+            <div class="cell-preview" title="${preview}">${preview}</div>
+          </button>`;
+      }
+      document.getElementById('calendarGrid').innerHTML = gridHtml;
+
+      // 5. 우측 필터 UI
+      document.querySelectorAll('#scopeTabs .scope-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.scope === state.scope);
+      });
+      document.querySelectorAll('#typeFilters .scope-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.type === state.type);
+      });
+
+      const countries = ['전체'].concat((DATA.meta && DATA.meta.countries) || ['미국', 'EU', '일본', '대만', '태국', '호주', '인도']);
+      document.getElementById('countryFilters').innerHTML = countries.map(c =>
+        `<button class="chip ${state.country === c ? 'active' : ''}" onclick="setCountry('${c}')">${c}</button>`
+      ).join('');
+
+      document.getElementById('stageFilters').innerHTML = STAGES.map(st => {
+        const active = state.stages.has(st);
+        return `
+          <button class="stage-pill stage-toggle ${active ? stageClass(st) : 'off'}" onclick="toggleStage('${st}')">
+            <span class="dot ${dotClass(st)}"></span>${STAGE_LABELS[st]}
+          </button>`;
+      }).join('');
+
+      // 6. 우측 타임라인 리스트
+      let list = [];
+      const dayBar = document.getElementById('selectedDayBar');
+      if (state.selectedDay !== null) {
+        list = exactEvents.filter(e => e.day === state.selectedDay);
+        document.getElementById('listSubtitle').textContent =
+          `${state.year}년 ${state.month}월 ${state.selectedDay}일 선택 (${list.length}건)`;
+        dayBar.classList.add('show');
+        document.getElementById('selectedDayText').textContent =
+          `${state.year}-${pad2(state.month)}-${pad2(state.selectedDay)} 일정만 표시 중`;
+      } else {
+        dayBar.classList.remove('show');
+        if (state.scope === 'month') {
+          list = monthEvents;
+          document.getElementById('listSubtitle').textContent = `${state.year}년 ${state.month}월 (${list.length}건)`;
+        } else if (state.scope === 'year') {
+          list = filterEvents(DATA.events.filter(e => e.year === state.year));
+          document.getElementById('listSubtitle').textContent = `${state.year}년 전체 (${list.length}건)`;
+        } else {
+          list = filterEvents(DATA.events);
+          document.getElementById('listSubtitle').textContent = `2025–2027 전체 (${list.length}건)`;
+        }
+      }
+
+      const tl = document.getElementById('timelineList');
+      if (list.length === 0) {
+        tl.innerHTML = `<div class="empty-box">선택한 조건에 해당하는 일정이 없습니다.<br/>연도 · 월 또는 품목/단계 필터를 변경해 보세요.</div>`;
+      } else {
+        tl.innerHTML = list.map(ev => {
+          const dd = getDDay(ev);
+          const fullDate = ev.exact
+            ? `${ev.year}-${pad2(ev.month)}-${pad2(ev.day)}`
+            : `${ev.year} ${ev.dateLabel || (pad2(ev.month) + '월 중')}`;
+          const typeCls = (ev.type || '').toLowerCase();
+          const marginHtml = (ev.prelim || ev.final)
+            ? `예비 <strong>${ev.prelim || '-'}</strong>${ev.final ? ` · 최종 <strong>${ev.final}</strong>` : ''}`
+            : '';
+          const linkHtml = ev.url
+            ? `<a class="ext-link" href="${ev.url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">공고↗</a>`
+            : '';
+          return `
+            <div class="tl-item" onclick="jumpToEvent(${ev.year}, ${ev.month}, ${ev.day || 'null'})">
+              <span class="tl-node ${dotClass(ev.stage)}"></span>
+              <div class="tl-card">
+                <div class="tl-top">
+                  <div class="tl-badges">
+                    <span class="tl-date">${fullDate}</span>
+                    <span class="country-badge">${ev.country}</span>
+                    <span class="stage-pill ${stageClass(ev.stage)}">${STAGE_LABELS[ev.stage] || ev.stage}</span>
+                    <span class="type-badge ${typeCls}">${ev.type}</span>
+                    ${ev.estimated ? '<span class="est-badge">예상</span>' : ''}
+                  </div>
+                  <span class="dday ${dd.upcoming ? 'upcoming' : ''}">${dd.text}</span>
+                </div>
+                <div class="tl-bottom">
+                  <div class="tl-case">${ev.product}<span class="tl-period">${ev.period}</span>${linkHtml}</div>
+                  <div class="tl-margin">${marginHtml}</div>
+                </div>
+              </div>
+            </div>`;
+        }).join('');
+      }
+    }
+
+    async function init() {
+      try {
+        const res = await fetch('./data/case_calendar.json?v=' + Date.now());
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        DATA = await res.json();
+
+        const m = DATA.meta || {};
+        if (m.sourceDate) {
+          const parts = m.sourceDate.split('-').map(Number);
+          if (parts.length === 3 && !parts.some(isNaN)) {
+            BASE_YMD = { year: parts[0], month: parts[1], day: parts[2] };
+          }
+        }
+        const minY = (m.yearRange && m.yearRange[0]) || 2025;
+        const maxY = (m.yearRange && m.yearRange[1]) || 2027;
+        state.year = Math.min(Math.max(BASE_YMD.year, minY), maxY);
+        state.month = BASE_YMD.month;
+
+        document.getElementById('sourceMetaPill').textContent =
+          `기준일: ${m.sourceDate || '-'} · 총 ${m.totalEvents || DATA.events.length}건`;
+        document.getElementById('todayBtn').textContent =
+          `기준일(${String(BASE_YMD.year).slice(2)}.${pad2(BASE_YMD.month)})`;
+        document.getElementById('footnoteText').textContent =
+          `출처: ${m.sourceFile || 'Case 진행현황.xlsx'} (${(m.sheets || ['미국', '기타']).join(' · ')} 시트) · 조사개시 ${m.stageCounts ? m.stageCounts['조사개시'] : 0}건 · 예비/잠정 ${m.stageCounts ? m.stageCounts['예비판정'] : 0}건 · 최종판정 ${m.stageCounts ? m.stageCounts['최종판정'] : 0}건`;
+
+        renderNextMilestone();
+        render();
+      } catch (err) {
+        document.getElementById('sourceMetaPill').textContent = '데이터 로드 실패';
+        document.getElementById('timelineList').innerHTML =
+          `<div class="empty-box">일정 데이터를 불러오지 못했습니다. (${err.message})</div>`;
+      }
+    }
+
+    init();
+  </script>
+  <script src="./font-scale.js"></script>
+</body>
+</html>
