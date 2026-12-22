@@ -609,7 +609,7 @@
       homeCalLink.id = '__gnavHubCalendar';
       homeCalLink.className = 'gnav-home' + ((currentPage === 'index.html' && activeHubTab !== 'modules') || currentPage === 'case-calendar.html' ? ' active' : '');
       homeCalLink.href = (currentPage === 'index.html') ? '#calendar' : (prefix + 'index.html#calendar');
-      homeCalLink.title = '홈 (통상규제 캘린더 및 주요 월간 통상보고)';
+      homeCalLink.title = '홈 (통상규제 캘린더 및 월간 통상보고)';
       homeCalLink.innerHTML =
         renderNavIcon({ type: 'img', file: 'globe-icon.png' }, prefix, true) +
         '<span>홈</span>';

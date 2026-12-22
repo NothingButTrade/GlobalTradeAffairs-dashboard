@@ -1,6 +1,6 @@
 {
-  "title": "주요 월간 통상보고",
-  "subtitle": "'26년 4월~ 주요 월간 통상 현안 및 규제 동향 보고서 아카이브",
+  "title": "월간 통상보고",
+  "subtitle": "'26년 4월~ 월간 통상 현안 및 규제 동향 보고서 아카이브",
   "startMonth": "2026-04",
   "reports": [
     {
@@ -8,7 +8,11 @@
       "label": "2026년 12월",
       "title": "2026년 12월 월간 통상보고",
       "summary": "월간 주요 통상현안 및 규제 동향 요약 (링크 연결 예정)",
-      "tags": ["미국", "EU", "TRQ"],
+      "tags": [
+        "미국",
+        "EU",
+        "TRQ"
+      ],
       "url": "",
       "status": "pending"
     },
@@ -16,73 +20,107 @@
       "month": "2026-11",
       "label": "2026년 11월",
       "title": "2026년 11월 월간 통상보고",
-      "summary": "월간 주요 통상현안 및 규제 동향 요약 (링크 연결 예정)",
-      "tags": ["무역구제", "CBAM"],
-      "url": "",
-      "status": "pending"
+      "summary": "261130_철강본부 월간 통상 보고(11월).pptx · 사내 SharePoint",
+      "tags": [
+        "무역구제",
+        "CBAM"
+      ],
+      "url": "https://poscointl1.sharepoint.com/:p:/s/msteams_dcde10/IQBRGfY8lQXFSrd0vmuz4lkVAWpD0MsUL9z0bCPFmYVRT9Q?e=zzaBNi",
+      "status": "published",
+      "fileName": "261130_철강본부 월간 통상 보고(11월).pptx"
     },
     {
       "month": "2026-10",
       "label": "2026년 10월",
       "title": "2026년 10월 월간 통상보고",
-      "summary": "월간 주요 통상현안 및 규제 동향 요약 (링크 연결 예정)",
-      "tags": ["미국", "도금 AD/CVD"],
-      "url": "",
-      "status": "pending"
+      "summary": "261030_철강본부 월간 통상 보고(10월).pptx · 사내 SharePoint",
+      "tags": [
+        "미국",
+        "도금 AD/CVD"
+      ],
+      "url": "https://poscointl1.sharepoint.com/:p:/s/msteams_dcde10/IQC5qXVL9kuwQrP2un4jMiHWAROj3kNV2xfDxrSXuaMaFiw?e=XZRy39",
+      "status": "published",
+      "fileName": "261030_철강본부 월간 통상 보고(10월).pptx"
     },
     {
       "month": "2026-09",
       "label": "2026년 9월",
       "title": "2026년 9월 월간 통상보고",
-      "summary": "월간 주요 통상현안 및 규제 동향 요약 (링크 연결 예정)",
-      "tags": ["EU SG", "CBAM"],
-      "url": "",
-      "status": "pending"
+      "summary": "260930_철강본부 월간 통상 보고(9월).pptx · 사내 SharePoint",
+      "tags": [
+        "EU SG",
+        "CBAM"
+      ],
+      "url": "https://poscointl1.sharepoint.com/:p:/s/msteams_dcde10/IQDhoq6tKdrYT4hBQn5o3XO6AdXDwBGH6jAFgt1mg5dCwwE?e=qUFOhA",
+      "status": "published",
+      "fileName": "260930_철강본부 월간 통상 보고(9월).pptx"
     },
     {
       "month": "2026-08",
       "label": "2026년 8월",
       "title": "2026년 8월 월간 통상보고",
-      "summary": "월간 주요 통상현안 및 규제 동향 요약 (링크 연결 예정)",
-      "tags": ["미국", "후판/선재"],
-      "url": "",
-      "status": "pending"
+      "summary": "260831_철강본부 월간 통상 보고(8월).pptx · 사내 SharePoint",
+      "tags": [
+        "미국",
+        "후판/선재"
+      ],
+      "url": "https://poscointl1.sharepoint.com/:p:/s/msteams_dcde10/IQCcCdyYQiTeS5UvUEXBKAlnARDHch91ufPbTPU8Rwd7qMU?e=2wV7mx",
+      "status": "published",
+      "fileName": "260831_철강본부 월간 통상 보고(8월).pptx"
     },
     {
       "month": "2026-07",
       "label": "2026년 7월",
       "title": "2026년 7월 월간 통상보고",
-      "summary": "월간 주요 통상현안 및 규제 동향 요약 (링크 연결 예정)",
-      "tags": ["TRQ", "무역구제"],
-      "url": "",
-      "status": "pending"
+      "summary": "260730_철강본부 월간 통상 보고(7월).pptx · 사내 SharePoint",
+      "tags": [
+        "TRQ",
+        "무역구제"
+      ],
+      "url": "https://poscointl1.sharepoint.com/:p:/s/msteams_dcde10/IQAh5il5FUGGRJrr0vbGIhDYAbyNqnAGt-7lIbc1axW9RyI?e=eIs0r7",
+      "status": "published",
+      "fileName": "260730_철강본부 월간 통상 보고(7월).pptx"
     },
     {
       "month": "2026-06",
       "label": "2026년 6월",
       "title": "2026년 6월 월간 통상보고",
-      "summary": "월간 주요 통상현안 및 규제 동향 요약 (링크 연결 예정)",
-      "tags": ["일본", "태국", "호주", "인도"],
-      "url": "",
-      "status": "pending"
+      "summary": "260629_철강본부 월간 통상 보고(6월).pptx · 사내 SharePoint",
+      "tags": [
+        "일본",
+        "태국",
+        "호주",
+        "인도"
+      ],
+      "url": "https://poscointl1.sharepoint.com/:p:/s/msteams_dcde10/IQAlEaKyVsLBTY6njIGluRSAAcjgfalEhy1yLb2-wTa2i8M?e=IevqdC",
+      "status": "published",
+      "fileName": "260629_철강본부 월간 통상 보고(6월).pptx"
     },
     {
       "month": "2026-05",
       "label": "2026년 5월",
       "title": "2026년 5월 월간 통상보고",
-      "summary": "월간 주요 통상현안 및 규제 동향 요약 (링크 연결 예정)",
-      "tags": ["미국", "최종판정"],
-      "url": "",
-      "status": "pending"
+      "summary": "260528_철강사업운영그룹_철강본부 월간 통상 보고 (5월).pptx · 사내 SharePoint",
+      "tags": [
+        "미국",
+        "최종판정"
+      ],
+      "url": "https://poscointl1.sharepoint.com/:p:/s/msteams_dcde10/IQAM472OIOn5TKZWaRsyx-PlAeouK7cjOxHpDVxxSvcnoaw?e=5r0E13",
+      "status": "published",
+      "fileName": "260528_철강사업운영그룹_철강본부 월간 통상 보고 (5월).pptx"
     },
     {
       "month": "2026-04",
       "label": "2026년 4월",
       "title": "2026년 4월 월간 통상보고",
-      "summary": "월간 주요 통상현안 및 규제 동향 요약 (링크 연결 예정)",
-      "tags": ["최초 발행", "통상동향"],
-      "url": "",
-      "status": "pending"
+      "summary": "260430_철강본부 월간 통상 보고(4월).pptx · 사내 SharePoint",
+      "tags": [
+        "최초 발행",
+        "통상동향"
+      ],
+      "url": "https://poscointl1.sharepoint.com/:p:/s/msteams_dcde10/IQC2j3OsWYiQRq9kw_paUitTAXMxccNGw6rGHkmljIb5cmE?e=Hktf8Q",
+      "status": "published",
+      "fileName": "260430_철강본부 월간 통상 보고(4월).pptx"
     }
   ]
 }

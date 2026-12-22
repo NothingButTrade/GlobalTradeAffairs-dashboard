@@ -100,7 +100,7 @@
     .hub-tab-panel { display: none; }
     .hub-tab-panel.active { display: block; }
 
-    /* 상단 허브: 좌측(캘린더 + 타임라인) / 우측(주요 월간 통상보고) — 좌우 세로 높이 동일 정렬 */
+    /* 상단 허브: 좌측(캘린더 + 타임라인) / 우측(월간 통상보고) — 좌우 세로 높이 동일 정렬 */
     .top-hub-grid {
       display: grid;
       grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.85fr);
@@ -362,7 +362,7 @@
     .hub-tl-link { font-size: 11px; font-weight: 700; color: #1d4ed8; text-decoration: none; margin-left: 5px; }
     .hub-tl-link:hover { text-decoration: underline; }
 
-    /* 상단 우측: 주요 월간 통상보고 패널 (좌측 캘린더 박스와 동일 높이 유지 + 내부 스크롤) */
+    /* 상단 우측: 월간 통상보고 패널 (좌측 캘린더 박스와 동일 높이 유지 + 내부 스크롤) */
     .report-list {
       flex: 1 1 0;
       min-height: 0;
@@ -778,14 +778,14 @@
         </div>
       </section>
 
-      <!-- 상단 우측: 주요 월간 통상보고 링크 아카이브 ('26년 4월~) -->
-      <section class="section-box report-box" aria-label="주요 월간 통상보고">
+      <!-- 상단 우측: 월간 통상보고 링크 아카이브 ('26년 4월~) -->
+      <section class="section-box report-box" aria-label="월간 통상보고">
         <div class="section-header">
           <div class="section-title">
             <div class="section-icon">📑</div>
             <div>
-              <h2>주요 월간 통상보고</h2>
-              <span>'26년 4월~ 주요 월간 통상 현안 및 규제 동향 보고서</span>
+              <h2>월간 통상보고</h2>
+              <span>'26년 4월~ 월간 통상 현안 및 규제 동향 보고서</span>
             </div>
           </div>
           <span class="pill pill-blue" id="monthlyReportCount">'26.04~</span>
@@ -796,7 +796,7 @@
         </div>
 
         <div class="report-note">
-          📌 <strong>보고서 링크 관리:</strong> <code>pwa_app/data/monthly_reports.json</code> 파일에 월별 보고서 URL(SharePoint · 사내 포털 · HTML)을 등록하면 즉시 클릭 가능한 링크로 활성화됩니다.
+          📌 <strong>사내 열람 안내:</strong> 사내 환경(SharePoint · Teams 로그인 상태)에서 각 보고서를 클릭하면 원본 PPTX 파일이 새 창으로 열립니다.
         </div>
       </section>
     </div>
@@ -1186,7 +1186,7 @@
         heroParts.length ? heroParts.join('  |  ') : 'GitHub Pages 통합 포털';
     }
 
-    /* ================= 상단 우측: 주요 월간 통상보고 렌더 ================= */
+    /* ================= 상단 우측: 월간 통상보고 렌더 ================= */
     function renderMonthlyReports(data) {
       const list = (data && Array.isArray(data.reports)) ? data.reports : [];
       const linkedCnt = list.filter(r => r.url && r.url.trim()).length;
