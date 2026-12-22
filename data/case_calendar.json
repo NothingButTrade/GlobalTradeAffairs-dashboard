@@ -6,21 +6,21 @@
       "기타"
     ],
     "sourceDate": "2026-12-21",
-    "builtAt": "2026-12-22 11:18:21",
+    "builtAt": "2026-12-22 14:26:17",
     "yearRange": [
       2025,
       2027
     ],
-    "totalEvents": 75,
+    "totalEvents": 77,
     "stageCounts": {
-      "조사개시": 26,
-      "예비판정": 23,
+      "조사개시": 27,
+      "예비판정": 24,
       "최종판정": 26
     },
     "yearCounts": {
       "2025": 17,
-      "2026": 46,
-      "2027": 12
+      "2026": 47,
+      "2027": 13
     },
     "countryCounts": {
       "미국": 59,
@@ -29,7 +29,8 @@
       "일본": 4,
       "호주": 2,
       "인도": 2,
-      "대만": 2
+      "대만": 2,
+      "브라질": 2
     },
     "countries": [
       "미국",
@@ -38,7 +39,8 @@
       "일본",
       "호주",
       "인도",
-      "대만"
+      "대만",
+      "브라질"
     ],
     "products": [
       "냉연",
@@ -1426,6 +1428,28 @@
     },
     {
       "sourceSheet": "기타",
+      "country": "브라질",
+      "entity": "POSCO",
+      "year": 2026,
+      "quarter": 4,
+      "quarterLabel": "'26.4Q",
+      "month": 12,
+      "day": 15,
+      "exact": true,
+      "dateLabel": null,
+      "estimated": false,
+      "stage": "조사개시",
+      "product": "냉연",
+      "type": "AD",
+      "period": "신규조사",
+      "prelim": null,
+      "final": null,
+      "url": "https://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?jornal=515&pagina=44&data=15/12/2026",
+      "raw": "조사개시 : '26.12.15",
+      "id": 63
+    },
+    {
+      "sourceSheet": "기타",
       "country": "미국",
       "entity": "태국 P-TCS",
       "year": 2026,
@@ -1444,7 +1468,7 @@
       "final": null,
       "url": "https://www.federalregister.gov/documents/2026/12/18/2026-25746/certain-corrosion-resistant-steel-products-from-the-republic-of-korea-preliminary-affirmative",
       "raw": "예비판정 : 26.12.18",
-      "id": 63
+      "id": 64
     },
     {
       "sourceSheet": "미국",
@@ -1466,7 +1490,7 @@
       "final": null,
       "url": null,
       "raw": "최종 1/25",
-      "id": 64
+      "id": 65
     },
     {
       "sourceSheet": "기타",
@@ -1488,7 +1512,7 @@
       "final": null,
       "url": "https://www.federalregister.gov/documents/2026/12/18/2026-25746/certain-corrosion-resistant-steel-products-from-the-republic-of-korea-preliminary-affirmative",
       "raw": "최종판정 '27.1.27 예상",
-      "id": 65
+      "id": 66
     },
     {
       "sourceSheet": "미국",
@@ -1510,7 +1534,7 @@
       "final": null,
       "url": null,
       "raw": "최종 2/3",
-      "id": 66
+      "id": 67
     },
     {
       "sourceSheet": "미국",
@@ -1532,7 +1556,7 @@
       "final": null,
       "url": null,
       "raw": "최종 2/8",
-      "id": 67
+      "id": 68
     },
     {
       "sourceSheet": "기타",
@@ -1554,7 +1578,7 @@
       "final": null,
       "url": "https://thaitr.dft.go.th/en/search/AD1004",
       "raw": "최종판정 '27.2.8 예상",
-      "id": 68
+      "id": 69
     },
     {
       "sourceSheet": "미국",
@@ -1576,7 +1600,7 @@
       "final": null,
       "url": null,
       "raw": "최종 3/31",
-      "id": 69
+      "id": 70
     },
     {
       "sourceSheet": "기타",
@@ -1598,7 +1622,7 @@
       "final": null,
       "url": "https://www.mof.go.jp/english/policy/customs_tariff/traderemedy/ka20260601-1_e.html",
       "raw": "예비판정 '27.3월 예상",
-      "id": 70
+      "id": 71
     },
     {
       "sourceSheet": "기타",
@@ -1620,7 +1644,7 @@
       "final": null,
       "url": "https://www.mof.go.jp/english/policy/customs_tariff/traderemedy/ka20260601-1_e.html",
       "raw": "예비판정 '27.3월 예상",
-      "id": 71
+      "id": 72
     },
     {
       "sourceSheet": "기타",
@@ -1642,7 +1666,7 @@
       "final": null,
       "url": "https://www.industry.gov.au/anti-dumping-commission/archive-cases-and-electronic-public-record-epr/702",
       "raw": "최종판정 2027.04.19 예상",
-      "id": 72
+      "id": 73
     },
     {
       "sourceSheet": "기타",
@@ -1664,7 +1688,7 @@
       "final": null,
       "url": "https://thaitr.dft.go.th/en/search/AD1005",
       "raw": "최종판정 '27.6.8 예상",
-      "id": 73
+      "id": 74
     },
     {
       "sourceSheet": "기타",
@@ -1686,7 +1710,7 @@
       "final": null,
       "url": null,
       "raw": "최조판정 2027년 6월 21일 예상",
-      "id": 74
+      "id": 75
     },
     {
       "sourceSheet": "기타",
@@ -1708,7 +1732,29 @@
       "final": null,
       "url": "https://traderemedy.trade.gov.tw/web/english/case/wfrmTradeCases.aspx?menu_id=1524",
       "raw": "예비판정 '27.3Q 예상",
-      "id": 75
+      "id": 76
+    },
+    {
+      "sourceSheet": "기타",
+      "country": "브라질",
+      "entity": "POSCO",
+      "year": 2027,
+      "quarter": 3,
+      "quarterLabel": "'27.3Q",
+      "month": 7,
+      "day": null,
+      "exact": false,
+      "dateLabel": "'27.3Q 예상",
+      "estimated": true,
+      "stage": "예비판정",
+      "product": "냉연",
+      "type": "AD",
+      "period": "신규조사",
+      "prelim": null,
+      "final": null,
+      "url": "https://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?jornal=515&pagina=44&data=15/12/2026",
+      "raw": "예비판정 '27.3Q 예상",
+      "id": 77
     }
   ]
 }
