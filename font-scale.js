@@ -134,7 +134,7 @@
     if (t.indexOf('UK TRQ') !== -1) return 'uk-trq.html';
     if (t.indexOf('EU CBAM') !== -1) return 'eu-cbam.html';
     if (t.indexOf('UK CBAM') !== -1) return 'uk-cbam.html';
-    if (t.indexOf('케이스 캘린더') !== -1) return 'case-calendar.html';
+    if (t.indexOf('글로벌 통상규제 캘린더') !== -1 || t.indexOf('케이스 캘린더') !== -1) return 'case-calendar.html';
     if (t.indexOf('관제 현황') !== -1) return 'ops-status.html';
     return 'index.html';
   }
