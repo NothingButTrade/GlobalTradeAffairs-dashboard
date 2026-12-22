@@ -232,8 +232,8 @@
     .hub-mchip:hover { border-color: #163a5f; }
     .hub-mchip.has-ev { background: #e8eff6; border-color: #bfd2e6; }
     .hub-mchip.active { background: #163a5f; border-color: #163a5f; color: #fff; }
-    .hub-mchip .mn { display: block; font-size: 11px; font-weight: 800; }
-    .hub-mchip .mc { display: block; font-size: 10.5px; font-weight: 700; color: var(--light); }
+    .hub-mchip .mn { display: block; font-size: 13px; font-weight: 800; }
+    .hub-mchip .mc { display: block; font-size: 12.5px; font-weight: 700; color: var(--light); }
     .hub-mchip.has-ev .mc { color: #163a5f; }
     .hub-mchip.active .mc { color: rgba(255,255,255,0.9); }
 
@@ -242,26 +242,26 @@
     }
     .hub-cal-nav { display: flex; align-items: center; gap: 6px; }
     .hub-nav-btn {
-      width: 28px; height: 28px; border-radius: 7px; border: 1px solid #cbd5e1;
-      background: #f8fafc; color: var(--text); font-size: 15px; font-weight: 800; cursor: pointer;
+      width: 30px; height: 30px; border-radius: 7px; border: 1px solid #cbd5e1;
+      background: #f8fafc; color: var(--text); font-size: 17px; font-weight: 800; cursor: pointer;
     }
     .hub-nav-btn:hover { border-color: #163a5f; background: #e8eff6; }
-    .hub-month-lbl { font-size: 15px; font-weight: 800; min-width: 96px; text-align: center; font-variant-numeric: tabular-nums; }
+    .hub-month-lbl { font-size: 17px; font-weight: 800; min-width: 112px; text-align: center; font-variant-numeric: tabular-nums; }
     .hub-today-btn {
       border: 1px solid #cbd5e1; background: #f8fafc; color: #163a5f;
-      font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 7px; cursor: pointer; font-family: inherit;
+      font-size: 13.5px; font-weight: 700; padding: 4px 10px; border-radius: 7px; cursor: pointer; font-family: inherit;
     }
     .hub-today-btn:hover { background: #e8eff6; border-color: #163a5f; }
 
     .hub-mo-bar {
       display: none; margin-bottom: 8px; padding: 7px 10px; border-radius: 8px;
-      background: #f8fafc; border: 1px dashed #cbd5e1; font-size: 11.5px; flex-wrap: wrap; gap: 5px; align-items: center;
+      background: #f8fafc; border: 1px dashed #cbd5e1; font-size: 13.5px; flex-wrap: wrap; gap: 5px; align-items: center;
     }
     .hub-mo-bar.show { display: flex; }
 
     .hub-dow {
       display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));
-      text-align: center; font-size: 11.5px; font-weight: 800; color: var(--light); padding-bottom: 4px;
+      text-align: center; font-size: 13.5px; font-weight: 800; color: var(--light); padding-bottom: 4px;
     }
     .hub-dow .sun { color: #dc2626; }
     .hub-dow .sat { color: #2563eb; }
@@ -270,7 +270,7 @@
       display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px;
     }
     .hub-cell {
-      min-height: 68px; border: 1px solid var(--border); border-radius: 8px; background: #f8fafc;
+      min-height: 76px; border: 1px solid var(--border); border-radius: 8px; background: #f8fafc;
       padding: 5px 5px; text-align: left; display: flex; flex-direction: column; justify-content: space-between;
       cursor: pointer; font-family: inherit; overflow: hidden; transition: all 0.12s;
     }
@@ -279,12 +279,12 @@
     .hub-cell:not(.empty):hover { border-color: #163a5f; }
     .hub-cell.selected { border-color: #163a5f; box-shadow: 0 0 0 2px rgba(22,58,95,0.22); background: #e8eff6; }
     .hub-cell-top { display: flex; align-items: center; justify-content: space-between; width: 100%; }
-    .hub-dnum { font-size: 11.5px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .hub-dnum { font-size: 13.5px; font-weight: 800; font-variant-numeric: tabular-nums; }
     .hub-dnum.sun { color: #dc2626; }
     .hub-dnum.sat { color: #2563eb; }
-    .hub-today-tag { font-size: 9.5px; font-weight: 800; padding: 0 4px; border-radius: 3px; background: #163a5f; color: #fff; }
+    .hub-today-tag { font-size: 11.5px; font-weight: 800; padding: 0 4px; border-radius: 3px; background: #163a5f; color: #fff; }
     .hub-dots { display: flex; flex-wrap: wrap; gap: 3px; margin: 2px 0; }
-    .hub-prev { font-size: 10.5px; font-weight: 700; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; }
+    .hub-prev { font-size: 12.5px; font-weight: 700; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; }
 
     /* 캘린더 아래 타임라인 영역 */
     .hub-tl-section {
@@ -1363,7 +1363,7 @@
       if (moEvs.length) {
         moBar.classList.add('show');
         moBar.innerHTML = `<strong>월/분기 예상:</strong>` + moEvs.map(e =>
-          `<span class="hub-stage-pill ${hubStageCls(e.stage)}">[${e.country}] ${e.product} ${e.type} (${e.dateLabel || (e.month + '월 중')})</span>`
+          `<span class="hub-stage-pill ${hubStageCls(e.stage)}">${e.country}_${e.product}_${e.type} (${e.dateLabel || (e.month + '월 중')})</span>`
         ).join('');
       } else {
         moBar.classList.remove('show');
@@ -1380,12 +1380,14 @@
         const dow = (firstDow + d - 1) % 7;
         const dCls = dow === 0 ? 'hub-dnum sun' : (dow === 6 ? 'hub-dnum sat' : 'hub-dnum');
         const cCls = ['hub-cell', dEvs.length ? 'has-ev' : '', isSel ? 'selected' : ''].filter(Boolean).join(' ');
-        const prev = dEvs.length ? `${dEvs[0].country !== '미국' ? '[' + dEvs[0].country + ']' : ''}${dEvs[0].product}${dEvs.length > 1 ? '+' + (dEvs.length - 1) : ''}` : '';
+        const fmtHubCase = e => `${e.country}_${e.product}_${e.type}`;
+        const prev = dEvs.length ? `${fmtHubCase(dEvs[0])}${dEvs.length > 1 ? '+' + (dEvs.length - 1) : ''}` : '';
+        const prevTitle = dEvs.map(e => `${fmtHubCase(e)} (${HUB_STAGE_LBL[e.stage]})`).join('\n');
         gHtml += `
           <button class="${cCls}" onclick="hubSelectDay(${d})">
             <div class="hub-cell-top"><span class="${dCls}">${d}</span>${isToday ? '<span class="hub-today-tag">오늘</span>' : ''}</div>
-            <div class="hub-dots">${dEvs.map(e => `<span class="hub-dot ${hubStageCls(e.stage)}" title="[${e.country}] ${e.product} ${e.type} ${HUB_STAGE_LBL[e.stage]}"></span>`).join('')}</div>
-            <div class="hub-prev" title="${prev}">${prev}</div>
+            <div class="hub-dots">${dEvs.map(e => `<span class="hub-dot ${hubStageCls(e.stage)}" title="${fmtHubCase(e)} (${HUB_STAGE_LBL[e.stage]})"></span>`).join('')}</div>
+            <div class="hub-prev" title="${prevTitle}">${prev}</div>
           </button>`;
       }
       document.getElementById('hubCalGrid').innerHTML = gHtml;
