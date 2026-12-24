@@ -190,11 +190,11 @@
 
     .hub-kpi-row {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 8px;
       margin-bottom: 12px;
     }
-    @media (max-width: 560px) { .hub-kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 640px) { .hub-kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .hub-kpi {
       background: #f8fafc;
       border: 1px solid var(--border);
@@ -205,11 +205,13 @@
     .hub-kpi .val { font-size: 19px; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; color: var(--text); }
     .hub-kpi.k-init .val { color: #1d4ed8; }
     .hub-kpi.k-prelim .val { color: #b45309; }
+    .hub-kpi.k-verif .val { color: #6d28d9; }
     .hub-kpi.k-final .val { color: #990f3d; }
 
     .hub-dot { width: 7px; height: 7px; border-radius: 999px; display: inline-block; flex-shrink: 0; }
     .hub-dot.init { background: #1d4ed8; }
     .hub-dot.prelim { background: #b45309; }
+    .hub-dot.verif { background: #6d28d9; }
     .hub-dot.final { background: #990f3d; }
 
     .hub-month-strip {
@@ -315,6 +317,7 @@
     }
     .hub-stage-pill.init { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
     .hub-stage-pill.prelim { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+    .hub-stage-pill.verif { background: #f5f3ff; color: #6d28d9; border-color: #ddd6fe; }
     .hub-stage-pill.final { background: #fdf2f5; color: #990f3d; border-color: #f5bfd0; }
     .hub-stage-pill.off { background: #f8fafc; color: #94a3b8; border-color: #e2e8f0; opacity: 0.6; }
 
@@ -689,7 +692,7 @@
             <div class="section-icon">📅</div>
             <div>
               <h2>글로벌 통상규제 캘린더</h2>
-              <span>미국 · EU · 아시아 · 호주 조사개시 · 예비/잠정 · 최종판정 (2025–2027)</span>
+              <span>미국 · EU · 아시아 · 호주 조사개시 · 예비/잠정 · 실사 · 최종판정 (2025–2027)</span>
             </div>
           </div>
           <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
@@ -1228,8 +1231,8 @@
     }
 
     /* ================= 상단 좌측: 허브 케이스 캘린더 + 타임라인 ================= */
-    const HUB_STAGES = ['조사개시', '예비판정', '최종판정'];
-    const HUB_STAGE_LBL = { '조사개시': '조사개시', '예비판정': '예비/잠정', '최종판정': '최종판정' };
+    const HUB_STAGES = ['조사개시', '예비판정', '실사', '최종판정'];
+    const HUB_STAGE_LBL = { '조사개시': '조사개시', '예비판정': '예비/잠정', '실사': '실사', '최종판정': '최종판정' };
     let HUB_CAL_DATA = { meta: null, events: [] };
     let HUB_BASE = { year: 2026, month: 12, day: 21 };
     const hubState = {
@@ -1243,7 +1246,7 @@
     };
 
     function hubPad2(n) { return String(n).padStart(2, '0'); }
-    function hubStageCls(st) { return st === '조사개시' ? 'init' : (st === '예비판정' ? 'prelim' : 'final'); }
+    function hubStageCls(st) { return st === '조사개시' ? 'init' : (st === '예비판정' ? 'prelim' : (st === '실사' ? 'verif' : 'final')); }
     function hubDDay(ev) {
       if (!ev.exact || !ev.day) {
         if (ev.year < HUB_BASE.year || (ev.year === HUB_BASE.year && ev.month < HUB_BASE.month)) {
@@ -1336,11 +1339,13 @@
       const yrAll = HUB_CAL_DATA.events.filter(e => e.year === hubState.year);
       const cInit = yrAll.filter(e => e.stage === '조사개시').length;
       const cPre = yrAll.filter(e => e.stage === '예비판정').length;
+      const cVer = yrAll.filter(e => e.stage === '실사').length;
       const cFin = yrAll.filter(e => e.stage === '최종판정').length;
       document.getElementById('hubKpiRow').innerHTML = `
         <div class="hub-kpi"><div class="lbl">${hubState.year}년 전체</div><div class="val">${yrAll.length}</div></div>
         <div class="hub-kpi k-init"><div class="lbl"><span class="hub-dot init"></span>조사개시</div><div class="val">${cInit}</div></div>
         <div class="hub-kpi k-prelim"><div class="lbl"><span class="hub-dot prelim"></span>예비/잠정</div><div class="val">${cPre}</div></div>
+        <div class="hub-kpi k-verif"><div class="lbl"><span class="hub-dot verif"></span>실사</div><div class="val">${cVer}</div></div>
         <div class="hub-kpi k-final"><div class="lbl"><span class="hub-dot final"></span>최종판정</div><div class="val">${cFin}</div></div>
       `;
 

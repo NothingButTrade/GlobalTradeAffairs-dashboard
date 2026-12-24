@@ -28,6 +28,9 @@
       --stage-prelim: #b45309;
       --stage-prelim-bg: #fffbeb;
       --stage-prelim-border: #fde68a;
+      --stage-verif: #6d28d9;
+      --stage-verif-bg: #f5f3ff;
+      --stage-verif-border: #ddd6fe;
       --stage-final: #990f3d;
       --stage-final-bg: #fdf2f5;
       --stage-final-border: #f5bfd0;
@@ -229,7 +232,7 @@
     /* KPI 4카드 */
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 10px;
     }
     @media (max-width: 720px) {
@@ -267,6 +270,7 @@
     }
     .kpi-box.k-init .kpi-val { color: var(--stage-init); }
     .kpi-box.k-prelim .kpi-val { color: var(--stage-prelim); }
+    .kpi-box.k-verif .kpi-val { color: var(--stage-verif); }
     .kpi-box.k-final .kpi-val { color: var(--stage-final); }
 
     /* 12개월 미니 히트맵 */
@@ -513,6 +517,7 @@
     }
     .dot-init { background: var(--stage-init); }
     .dot-prelim { background: var(--stage-prelim); }
+    .dot-verif { background: var(--stage-verif); }
     .dot-final { background: var(--stage-final); }
 
     .cell-preview {
@@ -636,6 +641,11 @@
       background: var(--stage-prelim-bg);
       color: var(--stage-prelim);
       border-color: var(--stage-prelim-border);
+    }
+    .stage-verif {
+      background: var(--stage-verif-bg);
+      color: var(--stage-verif);
+      border-color: var(--stage-verif-border);
     }
     .stage-final {
       background: var(--stage-final-bg);
@@ -844,7 +854,7 @@
         <div>
           <span class="brand-badge">CASE SCHEDULE · 미국 · EU · 아시아 · 호주</span>
           <h1>글로벌 통상규제 캘린더</h1>
-          <p>조사개시 · 잠정조치/예비판정 · 최종판정 3단계 마일스톤 통합 추적 (2025–2027)</p>
+          <p>조사개시 · 잠정조치/예비판정 · 실사 · 최종판정 마일스톤 통합 추적 (2025–2027)</p>
         </div>
       </div>
       <div class="topbar-actions">
@@ -911,6 +921,7 @@
           <div class="legend-items">
             <span class="legend-item"><span class="dot dot-init"></span>조사개시</span>
             <span class="legend-item"><span class="dot dot-prelim"></span>예비판정/잠정조치</span>
+            <span class="legend-item"><span class="dot dot-verif"></span>실사</span>
             <span class="legend-item"><span class="dot dot-final"></span>최종판정</span>
           </div>
           <span id="calMonthSummary"></span>
@@ -960,8 +971,8 @@
   </main>
 
   <script>
-    const STAGES = ['조사개시', '예비판정', '최종판정'];
-    const STAGE_LABELS = { '조사개시': '조사개시', '예비판정': '예비/잠정', '최종판정': '최종판정' };
+    const STAGES = ['조사개시', '예비판정', '실사', '최종판정'];
+    const STAGE_LABELS = { '조사개시': '조사개시', '예비판정': '예비/잠정', '실사': '실사', '최종판정': '최종판정' };
     let DATA = { meta: null, events: [] };
     let BASE_DATE = new Date();
     let BASE_YMD = { year: BASE_DATE.getFullYear(), month: BASE_DATE.getMonth() + 1, day: BASE_DATE.getDate() };
@@ -981,12 +992,14 @@
     function stageClass(stage) {
       if (stage === '조사개시') return 'stage-init';
       if (stage === '예비판정') return 'stage-prelim';
+      if (stage === '실사') return 'stage-verif';
       return 'stage-final';
     }
 
     function dotClass(stage) {
       if (stage === '조사개시') return 'dot-init';
       if (stage === '예비판정') return 'dot-prelim';
+      if (stage === '실사') return 'dot-verif';
       return 'dot-final';
     }
 
@@ -1116,6 +1129,7 @@
       const yrEvents = DATA.events.filter(e => e.year === state.year);
       const cntInit = yrEvents.filter(e => e.stage === '조사개시').length;
       const cntPrelim = yrEvents.filter(e => e.stage === '예비판정').length;
+      const cntVerif = yrEvents.filter(e => e.stage === '실사').length;
       const cntFinal = yrEvents.filter(e => e.stage === '최종판정').length;
 
       document.getElementById('kpiGrid').innerHTML = `
@@ -1130,6 +1144,10 @@
         <div class="kpi-box k-prelim">
           <div class="kpi-label"><span class="dot dot-prelim"></span>예비/잠정</div>
           <div class="kpi-val">${cntPrelim}<small>건</small></div>
+        </div>
+        <div class="kpi-box k-verif">
+          <div class="kpi-label"><span class="dot dot-verif"></span>실사</div>
+          <div class="kpi-val">${cntVerif}<small>건</small></div>
         </div>
         <div class="kpi-box k-final">
           <div class="kpi-label"><span class="dot dot-final"></span>최종판정</div>
@@ -1322,7 +1340,7 @@
         document.getElementById('todayBtn').textContent =
           `기준일(${String(BASE_YMD.year).slice(2)}.${pad2(BASE_YMD.month)})`;
         document.getElementById('footnoteText').textContent =
-          `출처: ${m.sourceFile || 'Case 진행현황.xlsx'} (${(m.sheets || ['미국', '기타']).join(' · ')} 시트) · 조사개시 ${m.stageCounts ? m.stageCounts['조사개시'] : 0}건 · 예비/잠정 ${m.stageCounts ? m.stageCounts['예비판정'] : 0}건 · 최종판정 ${m.stageCounts ? m.stageCounts['최종판정'] : 0}건`;
+          `출처: ${m.sourceFile || 'Case 진행현황.xlsx'} (${(m.sheets || ['미국', '기타']).join(' · ')} 시트) · 조사개시 ${m.stageCounts ? m.stageCounts['조사개시'] : 0}건 · 예비/잠정 ${m.stageCounts ? m.stageCounts['예비판정'] : 0}건 · 실사 ${m.stageCounts ? (m.stageCounts['실사'] || 0) : 0}건 · 최종판정 ${m.stageCounts ? m.stageCounts['최종판정'] : 0}건`;
 
         renderNextMilestone();
         render();

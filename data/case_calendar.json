@@ -6,31 +6,31 @@
       "기타"
     ],
     "sourceDate": "2026-12-21",
-    "builtAt": "2026-12-22 15:10:33",
+    "builtAt": "2026-12-24 15:09:59",
     "yearRange": [
       2025,
       2027
     ],
-    "totalEvents": 77,
+    "totalEvents": 78,
     "stageCounts": {
-      "조사개시": 27,
-      "예비판정": 24,
+      "조사개시": 26,
+      "예비판정": 23,
+      "실사": 3,
       "최종판정": 26
     },
     "yearCounts": {
-      "2025": 17,
-      "2026": 47,
-      "2027": 13
+      "2025": 18,
+      "2026": 48,
+      "2027": 12
     },
     "countryCounts": {
-      "미국": 59,
+      "미국": 62,
       "태국": 4,
       "EU": 2,
       "일본": 4,
       "호주": 2,
       "인도": 2,
-      "대만": 2,
-      "브라질": 2
+      "대만": 2
     },
     "countries": [
       "미국",
@@ -39,8 +39,7 @@
       "일본",
       "호주",
       "인도",
-      "대만",
-      "브라질"
+      "대만"
     ],
     "products": [
       "냉연",
@@ -268,6 +267,28 @@
       "quarter": 3,
       "quarterLabel": "'25.3Q",
       "month": 8,
+      "day": 19,
+      "exact": true,
+      "dateLabel": null,
+      "estimated": false,
+      "stage": "실사",
+      "product": "냉연",
+      "type": "AD",
+      "period": "'23.5~'24.4 (8차)",
+      "prelim": "0.00%",
+      "final": "0.00%",
+      "url": null,
+      "raw": "실사 8/19",
+      "id": 10
+    },
+    {
+      "sourceSheet": "미국",
+      "country": "미국",
+      "entity": "POSCO",
+      "year": 2025,
+      "quarter": 3,
+      "quarterLabel": "'25.3Q",
+      "month": 8,
       "day": 22,
       "exact": true,
       "dateLabel": null,
@@ -280,7 +301,7 @@
       "final": null,
       "url": null,
       "raw": "조사개시 8/22",
-      "id": 10
+      "id": 11
     },
     {
       "sourceSheet": "미국",
@@ -302,7 +323,7 @@
       "final": null,
       "url": null,
       "raw": "조사개시 8/22",
-      "id": 11
+      "id": 12
     },
     {
       "sourceSheet": "미국",
@@ -324,7 +345,7 @@
       "final": "0.00%",
       "url": null,
       "raw": "예비 9/8",
-      "id": 12
+      "id": 13
     },
     {
       "sourceSheet": "미국",
@@ -346,7 +367,7 @@
       "final": "3.70%",
       "url": null,
       "raw": "예비 9/8",
-      "id": 13
+      "id": 14
     },
     {
       "sourceSheet": "미국",
@@ -368,7 +389,7 @@
       "final": "0.85%",
       "url": null,
       "raw": "최종 10/18",
-      "id": 14
+      "id": 15
     },
     {
       "sourceSheet": "미국",
@@ -390,7 +411,7 @@
       "final": "6.88%",
       "url": null,
       "raw": "일몰재심 12/1",
-      "id": 15
+      "id": 16
     },
     {
       "sourceSheet": "미국",
@@ -412,7 +433,7 @@
       "final": null,
       "url": null,
       "raw": "조사개시 12/8",
-      "id": 16
+      "id": 17
     },
     {
       "sourceSheet": "미국",
@@ -434,7 +455,7 @@
       "final": null,
       "url": null,
       "raw": "조사개시 12/8",
-      "id": 17
+      "id": 18
     },
     {
       "sourceSheet": "미국",
@@ -456,7 +477,7 @@
       "final": null,
       "url": null,
       "raw": "조사개시 1/5",
-      "id": 18
+      "id": 19
     },
     {
       "sourceSheet": "미국",
@@ -478,7 +499,7 @@
       "final": null,
       "url": null,
       "raw": "조사개시 1/5",
-      "id": 19
+      "id": 20
     },
     {
       "sourceSheet": "미국",
@@ -500,7 +521,7 @@
       "final": "2.88%",
       "url": null,
       "raw": "예비 1/7",
-      "id": 20
+      "id": 21
     },
     {
       "sourceSheet": "미국",
@@ -522,7 +543,7 @@
       "final": "1.22%",
       "url": null,
       "raw": "예비 1/7",
-      "id": 21
+      "id": 22
     },
     {
       "sourceSheet": "미국",
@@ -544,7 +565,7 @@
       "final": "0.00%",
       "url": null,
       "raw": "예비 1/8",
-      "id": 22
+      "id": 23
     },
     {
       "sourceSheet": "기타",
@@ -566,7 +587,7 @@
       "final": null,
       "url": "https://thaitr.dft.go.th/en/search/AD1004",
       "raw": "일몰재심 조사개시 : '26.2.9",
-      "id": 23
+      "id": 24
     },
     {
       "sourceSheet": "미국",
@@ -588,7 +609,7 @@
       "final": "0.00%",
       "url": null,
       "raw": "예비 3/4",
-      "id": 24
+      "id": 25
     },
     {
       "sourceSheet": "미국",
@@ -610,7 +631,29 @@
       "final": "3.64%",
       "url": null,
       "raw": "예비 3/5",
-      "id": 25
+      "id": 26
+    },
+    {
+      "sourceSheet": "미국",
+      "country": "미국",
+      "entity": "POSCO",
+      "year": 2026,
+      "quarter": 1,
+      "quarterLabel": "'26.1Q",
+      "month": 3,
+      "day": 9,
+      "exact": true,
+      "dateLabel": null,
+      "estimated": false,
+      "stage": "실사",
+      "product": "후판",
+      "type": "CVD",
+      "period": "2023 (7차)",
+      "prelim": "4.31%",
+      "final": "3.70%",
+      "url": null,
+      "raw": "실사 3/9",
+      "id": 27
     },
     {
       "sourceSheet": "기타",
@@ -632,7 +675,7 @@
       "final": null,
       "url": "https://tron.trade.ec.europa.eu/investigations/case-view?caseId=2864",
       "raw": "조사개시 : '26.3.27",
-      "id": 26
+      "id": 28
     },
     {
       "sourceSheet": "기타",
@@ -654,7 +697,7 @@
       "final": null,
       "url": "https://www.federalregister.gov/documents/2026/12/18/2026-25746/certain-corrosion-resistant-steel-products-from-the-republic-of-korea-preliminary-affirmative",
       "raw": "조사개시 : 2026년 3월 30일",
-      "id": 27
+      "id": 29
     },
     {
       "sourceSheet": "기타",
@@ -676,7 +719,7 @@
       "final": null,
       "url": "https://www.federalregister.gov/documents/2020/12/23/2020-28403/non-oriented-electrical-steel-from-peoples-republic-of-china-germany-japan-republic-of-korea-sweden",
       "raw": "2차 연장재심 조사개시 : '26.4.6.~",
-      "id": 28
+      "id": 30
     },
     {
       "sourceSheet": "미국",
@@ -698,7 +741,7 @@
       "final": "0.00%",
       "url": null,
       "raw": "최종 4/7",
-      "id": 29
+      "id": 31
     },
     {
       "sourceSheet": "미국",
@@ -720,7 +763,7 @@
       "final": "3.68%",
       "url": null,
       "raw": "예비 4/10",
-      "id": 30
+      "id": 32
     },
     {
       "sourceSheet": "미국",
@@ -742,7 +785,7 @@
       "final": "0.00%",
       "url": null,
       "raw": "최종 4/16",
-      "id": 31
+      "id": 33
     },
     {
       "sourceSheet": "미국",
@@ -764,7 +807,7 @@
       "final": "1.22%",
       "url": null,
       "raw": "최종 5/12",
-      "id": 32
+      "id": 34
     },
     {
       "sourceSheet": "미국",
@@ -786,7 +829,7 @@
       "final": "3.70%",
       "url": null,
       "raw": "최종 5/12",
-      "id": 33
+      "id": 35
     },
     {
       "sourceSheet": "미국",
@@ -808,7 +851,7 @@
       "final": "6.88%",
       "url": null,
       "raw": "최종 5/13",
-      "id": 34
+      "id": 36
     },
     {
       "sourceSheet": "미국",
@@ -830,7 +873,7 @@
       "final": "0.00%",
       "url": null,
       "raw": "최종 5/14",
-      "id": 35
+      "id": 37
     },
     {
       "sourceSheet": "기타",
@@ -852,7 +895,7 @@
       "final": null,
       "url": "https://www.mof.go.jp/english/policy/customs_tariff/traderemedy/ka20260601-1_e.html",
       "raw": "조사개시 : '26.6.1",
-      "id": 36
+      "id": 38
     },
     {
       "sourceSheet": "기타",
@@ -874,7 +917,7 @@
       "final": null,
       "url": "https://www.mof.go.jp/english/policy/customs_tariff/traderemedy/ka20260601-1_e.html",
       "raw": "조사개시 : '26.6.1",
-      "id": 37
+      "id": 39
     },
     {
       "sourceSheet": "기타",
@@ -896,7 +939,7 @@
       "final": null,
       "url": "https://thaitr.dft.go.th/en/search/AD1005",
       "raw": "일몰재심 조사개시 : '26.6.9",
-      "id": 38
+      "id": 40
     },
     {
       "sourceSheet": "기타",
@@ -918,7 +961,7 @@
       "final": null,
       "url": "https://www.industry.gov.au/anti-dumping-commission/archive-cases-and-electronic-public-record-epr/702",
       "raw": "조사개시: 2026.06.19",
-      "id": 39
+      "id": 41
     },
     {
       "sourceSheet": "기타",
@@ -940,7 +983,7 @@
       "final": null,
       "url": null,
       "raw": "조사개시 : 2026년 6월 22일",
-      "id": 40
+      "id": 42
     },
     {
       "sourceSheet": "미국",
@@ -962,7 +1005,7 @@
       "final": "0.00%",
       "url": null,
       "raw": "최종 7/7",
-      "id": 41
+      "id": 43
     },
     {
       "sourceSheet": "미국",
@@ -984,7 +1027,7 @@
       "final": "2.88%",
       "url": null,
       "raw": "최종 7/7",
-      "id": 42
+      "id": 44
     },
     {
       "sourceSheet": "미국",
@@ -1006,7 +1049,7 @@
       "final": null,
       "url": null,
       "raw": "조사개시 7/9",
-      "id": 43
+      "id": 45
     },
     {
       "sourceSheet": "미국",
@@ -1028,7 +1071,7 @@
       "final": null,
       "url": null,
       "raw": "조사개시 7/9",
-      "id": 44
+      "id": 46
     },
     {
       "sourceSheet": "미국",
@@ -1050,7 +1093,7 @@
       "final": null,
       "url": null,
       "raw": "조사개시 7/9",
-      "id": 45
+      "id": 47
     },
     {
       "sourceSheet": "미국",
@@ -1072,7 +1115,7 @@
       "final": "0.60%",
       "url": null,
       "raw": "예비 8/3",
-      "id": 46
+      "id": 48
     },
     {
       "sourceSheet": "미국",
@@ -1094,7 +1137,7 @@
       "final": null,
       "url": null,
       "raw": "예비 8/3",
-      "id": 47
+      "id": 49
     },
     {
       "sourceSheet": "미국",
@@ -1116,7 +1159,7 @@
       "final": null,
       "url": null,
       "raw": "예비 8/11",
-      "id": 48
+      "id": 50
     },
     {
       "sourceSheet": "미국",
@@ -1138,7 +1181,7 @@
       "final": "3.64%",
       "url": null,
       "raw": "최종 8/26",
-      "id": 49
+      "id": 51
     },
     {
       "sourceSheet": "미국",
@@ -1160,7 +1203,7 @@
       "final": "0.00%",
       "url": null,
       "raw": "재 조사개시 8/28",
-      "id": 50
+      "id": 52
     },
     {
       "sourceSheet": "미국",
@@ -1182,7 +1225,7 @@
       "final": null,
       "url": null,
       "raw": "조사개시 9/4",
-      "id": 51
+      "id": 53
     },
     {
       "sourceSheet": "미국",
@@ -1204,7 +1247,7 @@
       "final": null,
       "url": null,
       "raw": "조사개시 9/4",
-      "id": 52
+      "id": 54
     },
     {
       "sourceSheet": "기타",
@@ -1226,7 +1269,7 @@
       "final": null,
       "url": "https://tron.trade.ec.europa.eu/investigations/case-view?caseId=2864",
       "raw": "예비판정 '26.9.18",
-      "id": 53
+      "id": 55
     },
     {
       "sourceSheet": "미국",
@@ -1248,7 +1291,7 @@
       "final": null,
       "url": null,
       "raw": "예비 10/6",
-      "id": 54
+      "id": 56
     },
     {
       "sourceSheet": "미국",
@@ -1270,7 +1313,7 @@
       "final": null,
       "url": null,
       "raw": "예비 10/6",
-      "id": 55
+      "id": 57
     },
     {
       "sourceSheet": "미국",
@@ -1292,7 +1335,7 @@
       "final": "3.68%",
       "url": null,
       "raw": "최종 10/7",
-      "id": 56
+      "id": 58
     },
     {
       "sourceSheet": "미국",
@@ -1314,7 +1357,7 @@
       "final": null,
       "url": null,
       "raw": "예비 11/23",
-      "id": 57
+      "id": 59
     },
     {
       "sourceSheet": "미국",
@@ -1336,7 +1379,29 @@
       "final": null,
       "url": null,
       "raw": "예비 12/2",
-      "id": 58
+      "id": 60
+    },
+    {
+      "sourceSheet": "미국",
+      "country": "미국",
+      "entity": "POSCO",
+      "year": 2026,
+      "quarter": 4,
+      "quarterLabel": "'26.4Q",
+      "month": 12,
+      "day": 2,
+      "exact": true,
+      "dateLabel": null,
+      "estimated": false,
+      "stage": "실사",
+      "product": "냉연",
+      "type": "CVD",
+      "period": "2024 (9차)",
+      "prelim": "1.10%",
+      "final": null,
+      "url": null,
+      "raw": "실사 12/2",
+      "id": 61
     },
     {
       "sourceSheet": "미국",
@@ -1358,7 +1423,7 @@
       "final": null,
       "url": null,
       "raw": "예비 12/3",
-      "id": 59
+      "id": 62
     },
     {
       "sourceSheet": "기타",
@@ -1380,7 +1445,7 @@
       "final": null,
       "url": "https://traderemedy.trade.gov.tw/web/english/case/wfrmTradeCases.aspx?menu_id=1524",
       "raw": "조사개시 : '26.12.7",
-      "id": 60
+      "id": 63
     },
     {
       "sourceSheet": "미국",
@@ -1402,7 +1467,7 @@
       "final": "0.60%",
       "url": null,
       "raw": "최종 12/7",
-      "id": 61
+      "id": 64
     },
     {
       "sourceSheet": "미국",
@@ -1424,29 +1489,7 @@
       "final": null,
       "url": null,
       "raw": "예비 12/10",
-      "id": 62
-    },
-    {
-      "sourceSheet": "기타",
-      "country": "브라질",
-      "entity": "POSCO",
-      "year": 2026,
-      "quarter": 4,
-      "quarterLabel": "'26.4Q",
-      "month": 12,
-      "day": 15,
-      "exact": true,
-      "dateLabel": null,
-      "estimated": false,
-      "stage": "조사개시",
-      "product": "냉연",
-      "type": "AD",
-      "period": "신규조사",
-      "prelim": null,
-      "final": null,
-      "url": "https://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?jornal=515&pagina=44&data=15/12/2026",
-      "raw": "조사개시 : '26.12.15",
-      "id": 63
+      "id": 65
     },
     {
       "sourceSheet": "기타",
@@ -1468,7 +1511,7 @@
       "final": null,
       "url": "https://www.federalregister.gov/documents/2026/12/18/2026-25746/certain-corrosion-resistant-steel-products-from-the-republic-of-korea-preliminary-affirmative",
       "raw": "예비판정 : 26.12.18",
-      "id": 64
+      "id": 66
     },
     {
       "sourceSheet": "미국",
@@ -1490,7 +1533,7 @@
       "final": null,
       "url": null,
       "raw": "최종 1/25",
-      "id": 65
+      "id": 67
     },
     {
       "sourceSheet": "기타",
@@ -1512,7 +1555,7 @@
       "final": null,
       "url": "https://www.federalregister.gov/documents/2026/12/18/2026-25746/certain-corrosion-resistant-steel-products-from-the-republic-of-korea-preliminary-affirmative",
       "raw": "최종판정 '27.1.27 예상",
-      "id": 66
+      "id": 68
     },
     {
       "sourceSheet": "미국",
@@ -1534,7 +1577,7 @@
       "final": null,
       "url": null,
       "raw": "최종 2/3",
-      "id": 67
+      "id": 69
     },
     {
       "sourceSheet": "미국",
@@ -1556,7 +1599,7 @@
       "final": null,
       "url": null,
       "raw": "최종 2/8",
-      "id": 68
+      "id": 70
     },
     {
       "sourceSheet": "기타",
@@ -1578,7 +1621,7 @@
       "final": null,
       "url": "https://thaitr.dft.go.th/en/search/AD1004",
       "raw": "최종판정 '27.2.8 예상",
-      "id": 69
+      "id": 71
     },
     {
       "sourceSheet": "미국",
@@ -1600,7 +1643,7 @@
       "final": null,
       "url": null,
       "raw": "최종 3/31",
-      "id": 70
+      "id": 72
     },
     {
       "sourceSheet": "기타",
@@ -1622,7 +1665,7 @@
       "final": null,
       "url": "https://www.mof.go.jp/english/policy/customs_tariff/traderemedy/ka20260601-1_e.html",
       "raw": "예비판정 '27.3월 예상",
-      "id": 71
+      "id": 73
     },
     {
       "sourceSheet": "기타",
@@ -1644,7 +1687,7 @@
       "final": null,
       "url": "https://www.mof.go.jp/english/policy/customs_tariff/traderemedy/ka20260601-1_e.html",
       "raw": "예비판정 '27.3월 예상",
-      "id": 72
+      "id": 74
     },
     {
       "sourceSheet": "기타",
@@ -1666,7 +1709,7 @@
       "final": null,
       "url": "https://www.industry.gov.au/anti-dumping-commission/archive-cases-and-electronic-public-record-epr/702",
       "raw": "최종판정 2027.04.19 예상",
-      "id": 73
+      "id": 75
     },
     {
       "sourceSheet": "기타",
@@ -1688,7 +1731,7 @@
       "final": null,
       "url": "https://thaitr.dft.go.th/en/search/AD1005",
       "raw": "최종판정 '27.6.8 예상",
-      "id": 74
+      "id": 76
     },
     {
       "sourceSheet": "기타",
@@ -1710,7 +1753,7 @@
       "final": null,
       "url": null,
       "raw": "최조판정 2027년 6월 21일 예상",
-      "id": 75
+      "id": 77
     },
     {
       "sourceSheet": "기타",
@@ -1732,29 +1775,7 @@
       "final": null,
       "url": "https://traderemedy.trade.gov.tw/web/english/case/wfrmTradeCases.aspx?menu_id=1524",
       "raw": "예비판정 '27.3Q 예상",
-      "id": 76
-    },
-    {
-      "sourceSheet": "기타",
-      "country": "브라질",
-      "entity": "POSCO",
-      "year": 2027,
-      "quarter": 3,
-      "quarterLabel": "'27.3Q",
-      "month": 7,
-      "day": null,
-      "exact": false,
-      "dateLabel": "'27.3Q 예상",
-      "estimated": true,
-      "stage": "예비판정",
-      "product": "냉연",
-      "type": "AD",
-      "period": "신규조사",
-      "prelim": null,
-      "final": null,
-      "url": "https://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?jornal=515&pagina=44&data=15/12/2026",
-      "raw": "예비판정 '27.3Q 예상",
-      "id": 77
+      "id": 78
     }
   ]
 }
