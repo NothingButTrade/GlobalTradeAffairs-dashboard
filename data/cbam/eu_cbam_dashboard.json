@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23 12:36:49",
+  "generatedAt": "2026-12-24 12:36:14",
   "defaultYear": "2026",
   "availableYears": [
     "2026"
@@ -11,7 +11,7 @@
       "ruleLabel": "분기 단위 가중평균 (2026년)",
       "ruleDescription": "2026년 EU CBAM 인증서 가격은 분기별 EUA 경매가격·물량 가중평균으로 산정되며, 진행 중인 마지막 분기는 분기 시작부터 지난주까지의 누적 가중평균으로 표시됩니다.",
       "latestDate": "2026-12-14",
-      "fileDate": "2026-12-23",
+      "fileDate": "2026-12-24",
       "kpi": {
         "latestEuaPrice": 80.86,
         "latestEuaDate": "2026-12-14",
