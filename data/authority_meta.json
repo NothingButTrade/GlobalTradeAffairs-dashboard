@@ -1,23 +1,23 @@
 {
-  "updatedAt": "2026-12-19 15:44",
-  "sourceFile": "Master(21개국_철강)_case_상세_crawling_20261219.xlsx",
-  "fileDate": "2026-12-19",
-  "totalCases": 1177,
-  "totalNotices": 7177,
+  "updatedAt": "2026-12-26 12:50",
+  "sourceFile": "Master(21개국_철강)_case_상세_crawling_20261226.xlsx",
+  "fileDate": "2026-12-26",
+  "totalCases": 1174,
+  "totalNotices": 7186,
   "countryCount": 21,
   "koreaTargetCases": 111,
-  "koreaTargetNotices": 1004,
+  "koreaTargetNotices": 1006,
   "statusCounts": {
+    "규제중": 659,
     "조사중": 159,
-    "규제중": 662,
     "일몰재심 조사중": 14,
     "연례재심 조사중": 11,
     "규제종결": 330,
     "관세미부과": 1
   },
   "typeCounts": {
+    "AD": 997,
     "CVD": 110,
-    "AD": 1000,
     "AC": 20,
     "SG": 43,
     "TRQ": 4
@@ -43,6 +43,6 @@
     "일본": 17,
     "베트남": 11,
     "호주": 10,
-    "페루": 8
+    "페루": 5
   }
 }

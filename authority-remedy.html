@@ -780,7 +780,7 @@
       font-weight: 600;
     }
   </style>
-  <link rel="stylesheet" href="./theme.css?v=20261221-2" />
+  <link rel="stylesheet" href="./theme.css" />
 </head>
 <body data-section="remedy" data-page="authority-remedy.html">
   <header class="topbar">
@@ -1186,7 +1186,7 @@
     function makeGeminiUrl(url, action = '', noticeTitle = '') {
       if (!url || !url.toLowerCase().startsWith('http')) return '';
       const judge = `${action || ''} ${noticeTitle || ''}`;
-      const isDet = /(잠정\s*조치|예비\s*판정|예비\s*결정|잠정\s*관세|잠정\s*덤핑|잠정\s*부과|최종\s*판정|최종\s*판결|최종\s*결정|확정\s*관세|확정\s*조치|관세\s*부과\s*명령|기말재심\s*판정|preliminary|provisional|definitive|duty\s+order|final\s+(?:determination|finding|ruling|decision|results?|report|affirmative|negative))/i.test(judge);
+      const isDet = /(잠정\s*조치|예비\s*판정|예비\s*결정|잠정\s*관세|잠정\s*덤핑|잠정\s*부과|최종\s*판정|최종\s*판결|최종\s*결정|확정\s*관세|확정\s*조치|관세\s*부과\s*명령|기말재심\s*판정|preliminary|provisional|definitive|duty\s+order|final\s+(?:determination|finding|ruling|decision|result|affirmative|negative))/i.test(judge);
       const prompt = isDet
         ? "다음 무역구제 예비/최종 판정문을 한국어로 분석하여 아래 6개 항목별로 개조식 요약해줘 (명시되지 않은 항목은 '명시 없음' 표기): 1) 제소자 2) 제소국가 3) 조사대상제품 4) 조사대상기간 5) 마진율 6) 향후 일정 | " + url
         : "다음 무역구제 조사기관 공고문을 한국어로 분석하여 아래 6개 항목별로 개조식 요약해줘 (명시되지 않은 항목은 '명시 없음' 표기): 1) 제소자 2) 제소국가 3) 조사대상제품 4) 조사대상기간 5) 제소자 주장 마진 6) 향후 일정 | " + url;
@@ -2687,6 +2687,6 @@
     // Start
     initData();
   </script>
-<script src="./font-scale.js?v=20261222-1"></script>
+<script src="./font-scale.js"></script>
 </body>
 </html>
