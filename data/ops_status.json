@@ -1,38 +1,32 @@
 {
-  "report_date": "2026-12-25",
-  "generated_at": "2026-12-25T23:47:11.057079+09:00",
+  "report_date": "2026-12-26",
+  "generated_at": "2026-12-26T18:17:16.780617+09:00",
   "qa_status": "WARN",
-  "qa_summary": "전반적 정합성 양호하나 일간뉴스 노이즈 혼입 및 구제DB·주간뉴스 약 5~6일 시차 점검 필요",
+  "qa_summary": "전반적 데이터는 양호하나 일간뉴스 노이즈와 WTO·주간뉴스의 6일 시차 점검이 필요함",
   "qa_findings": [
     {
       "severity": "WARN",
       "page": "daily_news",
-      "issue": "철강·통상과 직접 관련 없는 노이즈 기사(예: '[새만금 새도약] 피지컬AI', 'AI전쟁 치킨 게임')가 상위 헤드라인에 노출됨",
-      "recommendation": "국내산업뉴스 수집·분류 시 AI·지역개발 키워드 제외 규칙을 추가하고 철강·통상 관련도 필터링을 강화"
-    },
-    {
-      "severity": "INFO",
-      "page": "daily_news",
-      "issue": "동일 사안(포스코인터내셔널-하버에너지 인도네시아 가스전 거래)이 해외통상뉴스 내 2건으로 중복 노출되며 철강 통상 직접성 낮음",
-      "recommendation": "동일 이벤트 클러스터링·중복 제거 로직을 점검하고 계열사 에너지 M&A의 통상뉴스 노출 우선순위 하향 검토"
+      "issue": "철강·통상과 무관한 노이즈 기사 혼입(삼성전기 MLCC 투자, K-방산 수출) 및 '포스코' 키워드 단순 매칭으로 인한 비철강(가스전·LFP 양극재·희토류) 기사 유입",
+      "recommendation": "뉴스 수집 필터를 '기업명+철강/통상' 복합 조건으로 강화하고, 전자·방산 등 비관련 산업 제외 키워드를 추가"
     },
     {
       "severity": "WARN",
       "page": "cross_page",
-      "issue": "일간뉴스(12/25) 대비 authority_remedy(12/19, 6.3일 경과), wto_remedy(12/20, 5.5일 경과), weekly_news(~12/20) 간 5~6일 시차 존재",
-      "recommendation": "주간 크롤링 주기에 맞춰 구제DB 2종과 주간뉴스를 최신화하고, 주간뉴스에 언급된 '미국 CVD 잠정조치(내식성 도금강판)' 반영 여부 대조"
+      "issue": "당국 수입규제(0.2일 경과) 대비 WTO 수입규제(6.3일 경과)가 약 6일 지연되어 시차 불일치가 발생하며, 주간뉴스(12/13~12/20)도 최신 주차(12/20~12/26)가 미반영됨",
+      "recommendation": "wto_remedy 크롤링 및 weekly_news 배치 파이프라인의 스케줄·오류 로그를 점검하고 최신 데이터로 재적재"
     },
     {
       "severity": "INFO",
       "page": "cross_page",
-      "issue": "authority_remedy(AD+CVD 1,110건)와 wto_remedy 포털(AD+CVD 1,245건) 간 135건 차이 존재",
-      "recommendation": "21개국 마스터 범위와 WTO 포털 집계 기준(규제종결 포함 여부·중복 산정 등) 차이를 대시보드 주석으로 명시해 오해 방지"
+      "issue": "authority_remedy(AD 997건·CVD 110건, 21개국·종결 포함)와 wto_remedy(AD 1,180건·CVD 65건) 간 집계 수치 괴리가 존재함",
+      "recommendation": "대상국 범위, 종결 건 포함 여부 및 WTO 보고 시차에 따른 차이임을 대시보드에 명시하고 CVD 집계 누락 여부를 교차 검증"
     },
     {
       "severity": "INFO",
       "page": "cbam",
-      "issue": "타 페이지(eu_trq, uk_trq 등)와 달리 cbam 스냅샷에 파일별 갱신 경과일(age_days) 메타 정보가 누락됨",
-      "recommendation": "eu_cbam/uk_cbam 메타 파일의 최종 갱신일시를 모니터링 스냅샷에 포함해 데이터 신선도 추적 일관성 확보"
+      "issue": "cbam 항목에 파일명만 존재하고 최종 갱신 시점(age_days) 정보가 스냅샷에 누락되어 신선도 자동 점검이 어려움",
+      "recommendation": "eu_cbam_meta.json 및 uk_cbam_meta.json에서 updatedAt/age_days를 추출해 QA 감사 스냅샷에 포함하도록 보완"
     }
   ],
   "agents": [
@@ -45,15 +39,15 @@
       "mode": "auto_crawl",
       "rationale": "매일 오전 07:47 KST 실행 (미실행 시 이후 매 30분마다 자동 Catch-up)",
       "today_status": "RUN",
-      "today_delta": 79,
-      "today_reason": "일간 통상뉴스 크롤링·Gemini 의역 및 대시보드 갱신 완료 (변경 79건)",
+      "today_delta": 58,
+      "today_reason": "일간 통상뉴스 크롤링·Gemini 의역 및 대시보드 갱신 완료 (변경 58건)",
       "hit_stats_14d": {
         "total_exec": 17,
         "hits": 16,
         "fails": 1,
         "hit_rate": 94.1,
-        "avg_sec": 342.1,
-        "total_delta": 2058
+        "avg_sec": 331.4,
+        "total_delta": 2018
       }
     },
     {
@@ -88,12 +82,12 @@
       "today_delta": 1,
       "today_reason": "21개국 주간 조사기관 공고 대시보드 갱신 완료",
       "hit_stats_14d": {
-        "total_exec": 36,
-        "hits": 8,
+        "total_exec": 37,
+        "hits": 9,
         "fails": 28,
-        "hit_rate": 22.2,
-        "avg_sec": 2112.4,
-        "total_delta": 8
+        "hit_rate": 24.3,
+        "avg_sec": 2097.2,
+        "total_delta": 9
       }
     },
     {
@@ -104,16 +98,16 @@
       "schedule": "토 12:50",
       "mode": "auto_build",
       "rationale": "매주 토요일 12:50 KST에 21개국 최신 개별 엑셀을 Master(전체/철강)로 병합한 뒤 authority-remedy.html을 갱신합니다 (미실행 시 매 1시간 Catch-up).",
-      "today_status": "STANDBY",
-      "today_delta": 0,
-      "today_reason": "오늘 예정 시각 대기/미도래 — 매주 토요일 12:50 KST에 21개국 최신 개별 엑셀을 Master(전체/철강)로 병합한 뒤 authority-remedy.html을 갱신합니다 (미실행 시 매 1시간 Catch-up).",
+      "today_status": "RUN",
+      "today_delta": 13,
+      "today_reason": "21개국 Master 병합 및 조사기관 무역구제 대시보드 갱신 완료 (변동 13건)",
       "hit_stats_14d": {
         "total_exec": 3,
         "hits": 3,
         "fails": 0,
         "hit_rate": 100.0,
-        "avg_sec": 9.3,
-        "total_delta": 106
+        "avg_sec": 16.9,
+        "total_delta": 118
       }
     },
     {
@@ -144,16 +138,16 @@
       "schedule": "평일 11:50",
       "mode": "auto_crawl",
       "rationale": "평일 점심시간(11:50~13:00 KST)에 EU TRQ 소진현황을 자동 크롤링·갱신합니다 (미실행 시 매 1시간 Catch-up).",
-      "today_status": "RUN",
-      "today_delta": 2,
-      "today_reason": "EU TRQ 신규 크롤링 및 대시보드 반영 완료 (변동 2건)",
+      "today_status": "STANDBY",
+      "today_delta": 0,
+      "today_reason": "오늘 예정 시각 대기/미도래 — 평일 점심시간(11:50~13:00 KST)에 EU TRQ 소진현황을 자동 크롤링·갱신합니다 (미실행 시 매 1시간 Catch-up).",
       "hit_stats_14d": {
-        "total_exec": 11,
-        "hits": 11,
+        "total_exec": 10,
+        "hits": 10,
         "fails": 0,
         "hit_rate": 100.0,
-        "avg_sec": 1163.3,
-        "total_delta": 22
+        "avg_sec": 1151.3,
+        "total_delta": 20
       }
     },
     {
@@ -164,16 +158,16 @@
       "schedule": "평일 11:50",
       "mode": "auto_crawl",
       "rationale": "평일 점심시간(11:50~13:00 KST)에 UK TRQ 소진현황을 자동 크롤링·갱신합니다 (미실행 시 매 1시간 Catch-up).",
-      "today_status": "RUN",
-      "today_delta": 2,
-      "today_reason": "UK TRQ 신규 크롤링 및 대시보드 반영 완료 (변동 2건)",
+      "today_status": "STANDBY",
+      "today_delta": 0,
+      "today_reason": "오늘 예정 시각 대기/미도래 — 평일 점심시간(11:50~13:00 KST)에 UK TRQ 소진현황을 자동 크롤링·갱신합니다 (미실행 시 매 1시간 Catch-up).",
       "hit_stats_14d": {
-        "total_exec": 11,
-        "hits": 11,
+        "total_exec": 10,
+        "hits": 10,
         "fails": 0,
         "hit_rate": 100.0,
-        "avg_sec": 22.0,
-        "total_delta": 22
+        "avg_sec": 19.3,
+        "total_delta": 20
       }
     },
     {
@@ -192,8 +186,8 @@
         "hits": 9,
         "fails": 25,
         "hit_rate": 26.5,
-        "avg_sec": 14.5,
-        "total_delta": 32
+        "avg_sec": 14.4,
+        "total_delta": 34
       }
     },
     {
@@ -220,10 +214,10 @@
   "schedule_recommendations": [
     "**일간 통상뉴스 (`daily_news`)**: 최근 17회 적중률 94.1%로 매우 양호 → 현재 최적 주기 유지",
     "**주간 조사기관 공고 (`weekly_remedy`)**: 최근 14일 내 28회 실패 발생 → 크롤러/세션 점검 또는 재시도 시각 분산 권장",
-    "**EU TRQ 소진현황 (`eu_trq`)**: 최근 11회 적중률 100.0%로 매우 양호 → 현재 최적 주기 유지",
-    "**UK TRQ 소진현황 (`uk_trq`)**: 최근 11회 적중률 100.0%로 매우 양호 → 현재 최적 주기 유지",
+    "**EU TRQ 소진현황 (`eu_trq`)**: 최근 10회 적중률 100.0%로 매우 양호 → 현재 최적 주기 유지",
+    "**UK TRQ 소진현황 (`uk_trq`)**: 최근 10회 적중률 100.0%로 매우 양호 → 현재 최적 주기 유지",
     "**EU CBAM (EUA 경매) (`eu_cbam`)**: 최근 14일 내 25회 실패 발생 → 크롤러/세션 점검 또는 재시도 시각 분산 권장"
   ],
-  "telegram_html": "🤖 <b>[글로벌 철강통상 대시보드 Daily Report]</b> (2026-12-25)\n🕒 23:47 KST | QA 판정: <b>WARN</b>\n\n<b>1) 에이전트별 실행·스킵 현황</b>\n✅ <b>일간 통상뉴스</b>: RUN (Δ79) — 일간 통상뉴스 크롤링·Gemini 의역 및 대시보드 갱신 완료 (변경 79건)\n⏭️ <b>주간 핵심 뉴스 (북마크)</b>: SKIP (Δ0) — 일간통상뉴스 북마크(★) 기반 수동 발행 전용 페이지로 에이전트 자동 개입을 차단했습니다. (수동: 실행_03_주간뉴\n✅ <b>주간 조사기관 공고</b>: RUN (Δ1) — 21개국 주간 조사기관 공고 대시보드 갱신 완료\n🕒 <b>조사기관 무역구제 현황</b>: STANDBY (Δ0) — 오늘 예정 시각 대기/미도래 — 매주 토요일 12:50 KST에 21개국 최신 개별 엑셀을 Master(전체/철강)로\n🕒 <b>WTO 무역구제 현황</b>: STANDBY (Δ0) — 오늘 예정 시각 대기/미도래 — 매주 일요일 점심시간(11:50~13:00 KST)에 WTO 무역구제 현황을 주간 갱\n✅ <b>EU TRQ 소진현황</b>: RUN (Δ2) — EU TRQ 신규 크롤링 및 대시보드 반영 완료 (변동 2건)\n✅ <b>UK TRQ 소진현황</b>: RUN (Δ2) — UK TRQ 신규 크롤링 및 대시보드 반영 완료 (변동 2건)\n✅ <b>EU CBAM (EUA 경매)</b>: RUN (Δ4) — EU CBAM(EUA) 대시보드 갱신 완료\n⏭️ <b>UK CBAM (UKA 경매)</b>: SKIP (Δ0) — UKA 사이트의 CAPTCHA(이미지 선택)로 인해 완전 수동 전용으로 전환하여 에이전트 개입을 차단했습니다. (수동\n\n<b>2) QA 정확성·모순 점검</b>\n• 전반적 정합성 양호하나 일간뉴스 노이즈 혼입 및 구제DB·주간뉴스 약 5~6일 시차 점검 필요\n  - [WARN] daily_news: 철강·통상과 직접 관련 없는 노이즈 기사(예: '[새만금 새도약] 피지컬AI', 'AI전쟁 치킨 게임')가 상위 헤드라인에 노\n  - [WARN] cross_page: 일간뉴스(12/25) 대비 authority_remedy(12/19, 6.3일 경과), wto_remedy(12/20, 5.5",
-  "report_md_path": "C:\\Users\\kyung.kang\\Documents\\개인업무\\파이선스터디\\0.대시보드\\logs\\daily_ops_report_20261225.md"
+  "telegram_html": "🤖 <b>[글로벌 철강통상 대시보드 Daily Report]</b> (2026-12-26)\n🕒 18:17 KST | QA 판정: <b>WARN</b>\n\n<b>1) 에이전트별 실행·스킵 현황</b>\n✅ <b>일간 통상뉴스</b>: RUN (Δ58) — 일간 통상뉴스 크롤링·Gemini 의역 및 대시보드 갱신 완료 (변경 58건)\n⏭️ <b>주간 핵심 뉴스 (북마크)</b>: SKIP (Δ0) — 일간통상뉴스 북마크(★) 기반 수동 발행 전용 페이지로 에이전트 자동 개입을 차단했습니다. (수동: 실행_03_주간뉴\n✅ <b>주간 조사기관 공고</b>: RUN (Δ1) — 21개국 주간 조사기관 공고 대시보드 갱신 완료\n✅ <b>조사기관 무역구제 현황</b>: RUN (Δ13) — 21개국 Master 병합 및 조사기관 무역구제 대시보드 갱신 완료 (변동 13건)\n🕒 <b>WTO 무역구제 현황</b>: STANDBY (Δ0) — 오늘 예정 시각 대기/미도래 — 매주 일요일 점심시간(11:50~13:00 KST)에 WTO 무역구제 현황을 주간 갱\n🕒 <b>EU TRQ 소진현황</b>: STANDBY (Δ0) — 오늘 예정 시각 대기/미도래 — 평일 점심시간(11:50~13:00 KST)에 EU TRQ 소진현황을 자동 크롤링·갱\n🕒 <b>UK TRQ 소진현황</b>: STANDBY (Δ0) — 오늘 예정 시각 대기/미도래 — 평일 점심시간(11:50~13:00 KST)에 UK TRQ 소진현황을 자동 크롤링·갱\n✅ <b>EU CBAM (EUA 경매)</b>: RUN (Δ4) — EU CBAM(EUA) 대시보드 갱신 완료\n⏭️ <b>UK CBAM (UKA 경매)</b>: SKIP (Δ0) — UKA 사이트의 CAPTCHA(이미지 선택)로 인해 완전 수동 전용으로 전환하여 에이전트 개입을 차단했습니다. (수동\n\n<b>2) QA 정확성·모순 점검</b>\n• 전반적 데이터는 양호하나 일간뉴스 노이즈와 WTO·주간뉴스의 6일 시차 점검이 필요함\n  - [WARN] daily_news: 철강·통상과 무관한 노이즈 기사 혼입(삼성전기 MLCC 투자, K-방산 수출) 및 '포스코' 키워드 단순 매칭으로 인한 비철강\n  - [WARN] cross_page: 당국 수입규제(0.2일 경과) 대비 WTO 수입규제(6.3일 경과)가 약 6일 지연되어 시차 불일치가 발생하며, 주간뉴스(12",
+  "report_md_path": "C:\\Users\\kyung.kang\\Documents\\개인업무\\파이선스터디\\0.대시보드\\logs\\daily_ops_report_20261226.md"
 }
