@@ -3,59 +3,10 @@
   "title": "주간 뉴스 (2026-12-20 ~ 2026-12-27)",
   "start_date": "20261220",
   "end_date": "20261227",
-  "published_at": "2026-12-27 21:11 KST",
+  "published_at": "2026-12-27 21:23 KST",
   "editor_note": "",
-  "count": 34,
+  "count": 27,
   "items": [
-    {
-      "id": 14,
-      "tab": "해외통상뉴스",
-      "source": "구글알림",
-      "category": "탄소",
-      "keywords": [
-        "CBAM"
-      ],
-      "outlet": "EUROMETAL",
-      "date": "2026-12-26 07:06:58",
-      "title": "EU 집행위, 탄소국경조정제도(CBAM) 정의 소급 수정 권한 주장",
-      "orig_title": "Day: 24 December 2026 - EUROMETAL",
-      "summary": "The European Commission claims the right to make amendments to definitions in the Carbon Border Adjustment Mechanism ( CBAM ) with retroactive effect.",
-      "daily_ai_summary": "",
-      "dup_note": "",
-      "dup_articles": [],
-      "importance": "상",
-      "importance_reason": "EU 집행위원회의 CBAM 정의 소급 수정 권한 관련 동향",
-      "url": "https://eurometal.net/2026/12/24/",
-      "gemini_url": "https://www.google.com/search?udm=50&q=%EB%8B%A4%EC%9D%8C%20%EA%B8%B0%EC%82%AC%EB%A5%BC%20%ED%95%9C%EA%B5%AD%EC%96%B4%EB%A1%9C%20%ED%95%B5%EC%8B%AC%203%EC%A4%84%20%EC%9A%94%EC%95%BD%ED%95%98%EA%B3%A0%20%EA%B5%AD%EB%82%B4%20%EA%B8%B0%EC%97%85/%ED%86%B5%EC%83%81%20%EC%8B%9C%EC%82%AC%EC%A0%90%EC%9D%84%20%EC%95%8C%EB%A0%A4%EC%A4%98%3A%20Day%3A%2024%20December%202026%20-%20EUROMETAL%20https%3A//eurometal.net/2026/12/24/",
-      "crawl_date": "20261226",
-      "title_translated_by": "gemini",
-      "ai_summary": "유럽연합 집행위원회는 탄소국경조정제도 운영과 관련하여 핵심 정의를 소급 수정할 수 있는 권한이 있다고 주장했다.\n이번 주장은 향후 탄소국경조정제도 규정 적용 과정에서 법적 해석의 유연성을 확보하려는 조치로 풀이된다.\n유럽연합은 글로벌 탄소 규제를 강화하며 역내 산업 보호와 탄소 배출 저감을 동시에 추진하고 있다.\n수출 기업들은 이러한 규제적 불확실성과 제도 변경 가능성에 대비하여 공급망 배출량 관리 체계를 점검해야 한다.\n전문가들은 집행위원회의 소급 적용 권한 주장이 향후 무역 분쟁의 새로운 뇌관이 될 수 있다고 우려한다.\n📌 한국기업·포스코 그룹 영향: 유럽연합의 탄소국경조정제도 정의 소급 수정 권한 주장은 대유럽 철강 수출 기업들의 규제 대응 비용과 통상 리스크를 높이는 요인으로 작용한다."
-    },
-    {
-      "id": 25,
-      "tab": "해외통상뉴스",
-      "source": "구글알림",
-      "category": "미국",
-      "keywords": [
-        "Section 232",
-        "Jamieson Greer"
-      ],
-      "outlet": "CNBC TV18",
-      "date": "2026-12-26 07:01:11",
-      "title": "트럼프, 무연탄 수입품에 100% 관세 부과 행정서명… 1월 11일 시행",
-      "orig_title": "Trump signs documents imposing 100% tariff on anthracite coal imports; rollout from Jan 11",
-      "summary": "According to the White House proclamation, the decision follows a Department of Commerce investigation under Section 232 of the Trade Expansion Act of ...",
-      "daily_ai_summary": "",
-      "dup_note": "외 1건 (Business Today)",
-      "dup_articles": [],
-      "importance": "상",
-      "importance_reason": "미 상무부 Section 232 조사에 따른 무연탄 100% 관세",
-      "url": "https://www.cnbctv18.com/world/trump-signs-documents-100-pc-tariff-anthracite-coal-imports-rollout-jan-11-20060644.htm",
-      "gemini_url": "https://www.google.com/search?udm=50&q=%EB%8B%A4%EC%9D%8C%20%EA%B8%B0%EC%82%AC%EB%A5%BC%20%ED%95%9C%EA%B5%AD%EC%96%B4%EB%A1%9C%20%ED%95%B5%EC%8B%AC%203%EC%A4%84%20%EC%9A%94%EC%95%BD%ED%95%98%EA%B3%A0%20%EA%B5%AD%EB%82%B4%20%EA%B8%B0%EC%97%85/%ED%86%B5%EC%83%81%20%EC%8B%9C%EC%82%AC%EC%A0%90%EC%9D%84%20%EC%95%8C%EB%A0%A4%EC%A4%98%3A%20Trump%20signs%20documents%20imposing%20100%25%20tariff%20on%20anthracite%20coal%20imports%3B%20rollout%20from%20Jan%2011%20https%3A//www.cnbctv18.com/world/trump-signs-documents-100-pc-tariff-anthracite-coal-imports-rollout-jan-11-20060644.htm",
-      "crawl_date": "20261226",
-      "title_translated_by": "gemini",
-      "ai_summary": "도널드 트럼프 미국 대통령은 무연탄 수입품에 대해 100% 관세를 부과하는 행정명령에 서명했다고 밝혔다.\n이번 조치는 미 상무부가 무역확장법 232조에 근거하여 진행한 철저한 조사 결과를 바탕으로 결정되었다.\n백악관 포고령에 따르면 해당 고율 관세 정책은 오는 1월 11일부터 본격적으로 시행될 예정이다.\n미국 정부는 자국 석탄 산업을 보호하고 수입 의존도를 낮추기 위해 무역 통상 압박을 지속하고 있다.\n관세 부과 대상에 포함된 국가와 관련 기업들은 미국 시장 내 가격 경쟁력 약화에 직면할 전망이다.\n📌 한국기업·포스코 그룹 영향: 미국의 무연탄 100% 관세 부과 시행은 관련 원자재 수급 구조에 변화를 주며 대미 철강 및 에너지 관련 공급망 전반에 원가 상승 압박을 가중시킨다."
-    },
     {
       "id": 33,
       "tab": "해외통상뉴스",
@@ -66,7 +17,7 @@
       ],
       "outlet": "Reuters",
       "date": "2026-12-26 07:06:29",
-      "title": "일본, 태평양 원격 섬 해저 희토류 개발에 23억 달러 투입 계획",
+      "title": "일본, 태평양 원격 섬 지역 희토류 개발에 23억 달러 투입 추진",
       "orig_title": "Japan plans $2.3 billion rare earth push at remote Pacific island | Reuters",
       "summary": "Japan plans to spend 370 billion yen($2.3 billion) over the next five years to develop rare earth -rich mud near a remote Pacific island, ...",
       "daily_ai_summary": "",
@@ -77,57 +28,8 @@
       "url": "https://www.reuters.com/markets/commodities/japan-plans-23-billion-rare-earth-push-remote-pacific-island-2026-12-25/",
       "gemini_url": "https://www.google.com/search?udm=50&q=%EB%8B%A4%EC%9D%8C%20%EA%B8%B0%EC%82%AC%EB%A5%BC%20%ED%95%9C%EA%B5%AD%EC%96%B4%EB%A1%9C%20%ED%95%B5%EC%8B%AC%203%EC%A4%84%20%EC%9A%94%EC%95%BD%ED%95%98%EA%B3%A0%20%EA%B5%AD%EB%82%B4%20%EA%B8%B0%EC%97%85/%ED%86%B5%EC%83%81%20%EC%8B%9C%EC%82%AC%EC%A0%90%EC%9D%84%20%EC%95%8C%EB%A0%A4%EC%A4%98%3A%20Japan%20plans%20%242.3%20billion%20rare%20earth%20push%20at%20remote%20Pacific%20island%20%7C%20Reuters%20https%3A//www.reuters.com/markets/commodities/japan-plans-23-billion-rare-earth-push-remote-pacific-island-2026-12-25/",
       "crawl_date": "20261226",
-      "title_translated_by": "gemini",
-      "ai_summary": "일본 정부는 태평양 원격 섬 인근의 해저에 매장된 희토류 개발을 위해 향후 5년간 3700억 엔을 투입한다.\n이번 프로젝트에 투입되는 총 예산은 약 23억 달러 규모로 대규모 자원이 집중적으로 투입될 계획이다.\n개발 대상 지역은 원격 태평양 섬 주변으로 희토류가 풍부하게 매장된 진흙 형태의 광구이다.\n일본은 특정 국가에 대한 핵심 광물 수입 의존도를 낮추고 독자적인 공급망을 구축하기 위해 속도를 내고 있다.\n이번 투자는 첨단 산업과 이차전지 생산에 필수적인 핵심 원자재의 안정적 확보에 크게 기여할 전망이다.\n📌 한국기업·포스코 그룹 영향: 일본의 대규모 해저 희토류 개발 추진은 글로벌 핵심 광물 공급망 다변화 가속화를 통해 포스코 그룹의 이차전지 소재 원료 수급 전략에도 간접적인 영향을 미칠 것이다."
-    },
-    {
-      "id": 27,
-      "tab": "해외통상뉴스",
-      "source": "구글알림",
-      "category": "회사",
-      "keywords": [
-        "POSCO International",
-        "POSCO"
-      ],
-      "outlet": "Reuters",
-      "date": "2026-12-25 07:03:45",
-      "title": "영국 하버 에너지, 1억 2000만 달러 규모 자산 매각으로 인도네시아 철수",
-      "orig_title": "UK's Harbour Energy to exit Indonesia after $120 million sale - Reuters",
-      "summary": "... 한국의 포스코 인터내셔널 코퍼레이션(Posco International Corp)에 현금 1억 2천만 달러에 대한 해상 라이센스를 취득하여 ⁠인도네시아에서 철수했습니다.",
-      "daily_ai_summary": "",
-      "dup_note": "외 2건 (Offshore Technology, 포스코그룹 뉴스룸 - POSCO)",
-      "dup_articles": [],
-      "importance": "상",
-      "importance_reason": "포스코인터내셔널의 인도네시아 자산 인수에 대한 외신 보도",
-      "url": "https://www.reuters.com/business/energy/uks-harbour-energy-exit-indonesia-after-120-million-sale-2026-12-23/",
-      "gemini_url": "https://www.google.com/search?udm=50&q=%EB%8B%A4%EC%9D%8C%20%EA%B8%B0%EC%82%AC%EB%A5%BC%20%ED%95%9C%EA%B5%AD%EC%96%B4%EB%A1%9C%20%ED%95%B5%EC%8B%AC%203%EC%A4%84%20%EC%9A%94%EC%95%BD%ED%95%98%EA%B3%A0%20%EA%B5%AD%EB%82%B4%20%EA%B8%B0%EC%97%85/%ED%86%B5%EC%83%81%20%EC%8B%9C%EC%82%AC%EC%A0%90%EC%9D%84%20%EC%95%8C%EB%A0%A4%EC%A4%98%3A%20UK%27s%20Harbour%20Energy%20to%20exit%20Indonesia%20after%20%24120%20million%20sale%20-%20Reuters%20https%3A//www.reuters.com/business/energy/uks-harbour-energy-exit-indonesia-after-120-million-sale-2026-12-23/",
-      "crawl_date": "20261225",
-      "title_translated_by": "gemini",
-      "ai_summary": "영국 하버 에너지가 1억 2000만 달러 규모의 자산 매각을 단행하며 인도네시아 시장에서 철수했다.\n이번 자산 매각 과정에서 한국의 포스코인터내셔널 코퍼레이션이 해당 해상 라이센스를 최종 취득했다.\n하버 에너지는 글로벌 포트폴리오 재편 전략의 일환으로 인도네시아 내 자산 정리를 단행한 것으로 전해졌다.\n포스코인터내셔널은 이번 해상 라이센스 인수를 통해 아시아 지역에서의 에너지 및 자원 개발 사업을 확장한다.\n이번 인수는 포스코 그룹의 글로벌 자원 개발 역량을 강화하고 미래 성장 동력을 확보하는 계기가 되었다.\n📌 한국기업·포스코 그룹 영향: 포스코인터내셔널의 인도네시아 해상 라이센스 인수는 그룹의 에너지 및 자원 공급망 영토를 확장하고 해외 자원 개발 수익성을 제고하는 핵심 전환점이 된다."
-    },
-    {
-      "id": 31,
-      "tab": "해외통상뉴스",
-      "source": "구글알림",
-      "category": "탄소",
-      "keywords": [
-        "CBAM"
-      ],
-      "outlet": "ecopolitic.com.ua",
-      "date": "2026-12-25 07:11:45",
-      "title": "콜롬비아, EU식 독자적 탄소국경조정제도(CBAM) 도입 추진",
-      "orig_title": "Colombia to introduce its own version of the EU's carbon border mechanism, CBAM",
-      "summary": "... (CBAM). 이는 카본 헤럴드(Carbon Herald)에 의해 보고되었습니다. 탄소세는 점진적으로 인상되어 2027년에는 CO2 환산량 1톤당 약 12.2달러에 이를 것입니다. 이는 ...",
-      "daily_ai_summary": "",
-      "dup_note": "",
-      "dup_articles": [],
-      "importance": "상",
-      "importance_reason": "콜롬비아의 독자적 탄소 국경 조정 메커니즘(CBAM) 도입 동향",
-      "url": "https://ecopolitic.com.ua/en/news/colombia-to-introduce-its-own-version-of-the-eu-s-carbon-border-mechanism-cbam/",
-      "gemini_url": "https://www.google.com/search?udm=50&q=%EB%8B%A4%EC%9D%8C%20%EA%B8%B0%EC%82%AC%EB%A5%BC%20%ED%95%9C%EA%B5%AD%EC%96%B4%EB%A1%9C%20%ED%95%B5%EC%8B%AC%203%EC%A4%84%20%EC%9A%94%EC%95%BD%ED%95%98%EA%B3%A0%20%EA%B5%AD%EB%82%B4%20%EA%B8%B0%EC%97%85/%ED%86%B5%EC%83%81%20%EC%8B%9C%EC%82%AC%EC%A0%90%EC%9D%84%20%EC%95%8C%EB%A0%A4%EC%A4%98%3A%20Colombia%20to%20introduce%20its%20own%20version%20of%20the%20EU%27s%20carbon%20border%20mechanism%2C%20CBAM%20https%3A//ecopolitic.com.ua/en/news/colombia-to-introduce-its-own-version-of-the-eu-s-carbon-border-mechanism-cbam/",
-      "crawl_date": "20261225",
-      "title_translated_by": "gemini",
-      "ai_summary": "콜롬비아 정부는 유럽연합의 제도를 모델로 삼아 독자적인 탄소국경조정제도 도입을 적극 추진한다.\n카본 헤럴드 등 주요 외신 보도에 따르면 이번 독자적 탄소 규제는 점진적인 방식으로 시행될 예정이다.\n부과되는 탄소세는 단계적으로 인상되어 오는 2027년에는 이산화탄소 환산량 1톤당 약 12.2달러에 이를 전망이다.\n이번 조치는 남미 지역에서도 기후변화 대응과 탄소 국경세 도입이 가속화되고 있음을 보여준다.\n콜롬비아의 독자적 탄소세 도입은 현지에 진출하거나 교역하는 글로벌 기업들에게 새로운 환경 규제 비용을 부과한다.\n📌 한국기업·포스코 그룹 영향: 콜롬비아의 독자적 탄소국경조정제도 도입은 글로벌 친환경 규제 확산 추세를 보여주며 남미 교역 철강 및 에너지 기업들의 추가적인 환경 비용 부담을 예고한다."
+      "ai_summary": "일본 정부는 태평양 원격 섬 인근의 해저에 매장된 희토류 개발을 위해 향후 5년간 3700억 엔을 투입한다.\n이번 프로젝트에 투입되는 총 예산은 약 23억 달러 규모로 대규모 자원이 집중적으로 투입될 계획이다.\n개발 대상 지역은 원격 태평양 섬 주변으로 희토류가 풍부하게 매장된 진흙 형태의 광구이다.\n일본은 특정 국가에 대한 핵심 광물 수입 의존도를 낮추고 독자적인 공급망을 구축하기 위해 속도를 내고 있다.\n이번 투자는 첨단 산업과 이차전지 생산에 필수적인 핵심 원자재의 안정적 확보에 크게 기여할 전망이다.\n📌 한국기업·포스코 그룹 영향: 일본의 대규모 해저 희토류 개발 추진은 글로벌 핵심 광물 공급망 다변화 가속화를 통해 포스코 그룹의 이차전지 소재 원료 수급 전략에도 간접적인 영향을 미칠 것이다.",
+      "title_translated_by": "gemini"
     },
     {
       "id": 40,
@@ -139,7 +41,7 @@
       ],
       "outlet": "GlobeNewswire",
       "date": "2026-12-25 07:09:25",
-      "title": "미 상무부, 무역확장법 232조 파생 품목 14개 제안",
+      "title": "미 상무부, 23조 파생 품목 14개 지정…향후 파장은?",
       "orig_title": "Commerce's 14 Proposed Section 232 Derivative Articles: - GlobeNewswire",
       "summary": "Commerce의 14 제안 섹션 232 파생 기사: 기한 없는 Commerce- USTR ... 미국 무역 대표 . 2026년 12월 5일 기준으로...",
       "daily_ai_summary": "",
@@ -150,8 +52,8 @@
       "url": "https://www.globenewswire.com/news-release/2026/12/23/3426990/28124/en/commerce-s-14-proposed-section-232-derivative-articles-no-deadline-commerce-ustr-decision-same-day-steel-aluminum-and-copper-tariffs-could-reshape-sourcing.html",
       "gemini_url": "https://www.google.com/search?udm=50&q=%EB%8B%A4%EC%9D%8C%20%EA%B8%B0%EC%82%AC%EB%A5%BC%20%ED%95%9C%EA%B5%AD%EC%96%B4%EB%A1%9C%20%ED%95%B5%EC%8B%AC%203%EC%A4%84%20%EC%9A%94%EC%95%BD%ED%95%98%EA%B3%A0%20%EA%B5%AD%EB%82%B4%20%EA%B8%B0%EC%97%85/%ED%86%B5%EC%83%81%20%EC%8B%9C%EC%82%AC%EC%A0%90%EC%9D%84%20%EC%95%8C%EB%A0%A4%EC%A4%98%3A%20Commerce%27s%2014%20Proposed%20Section%20232%20Derivative%20Articles%3A%20-%20GlobeNewswire%20https%3A//www.globenewswire.com/news-release/2026/12/23/3426990/28124/en/commerce-s-14-proposed-section-232-derivative-articles-no-deadline-commerce-ustr-decision-same-day-steel-aluminum-and-copper-tariffs-could-reshape-sourcing.html",
       "crawl_date": "20261225",
-      "title_translated_by": "gemini",
-      "ai_summary": "미국 상무부는 무역확장법 232조에 기반한 새로운 파생 품목 14개를 공식 제안하고 나섰다.\n이번 조치는 USTR 등 관련 무역 기관과의 긴밀한 공조 속에서 정책 검토가 이루어졌다.\n상무부와 무역대표부는 2026년 12월 5일 기준을 바탕으로 철강 및 알루미늄 파생 제품 규제를 강화한다.\n미국 정부는 관세 회피를 차단하고 자국 산업을 보호하기 위해 수입품 파생 품목에 대한 통세를 넓히고 있다.\n확대된 파생 품목 규제는 미국으로 수출하는 글로벌 제조업체들의 통관 및 준법 비용을 증가시킬 것으로 보인다.\n📌 한국기업·포스코 그룹 영향: 미 상무부의 232조 파생 품목 확대 제안은 대미 철강 및 금속 제품 수출 과정에서 규제 대상 범위를 넓혀 관련 기업들의 통상 대응 부담을 가중시킨다."
+      "ai_summary": "미국 상무부는 무역확장법 232조에 기반한 새로운 파생 품목 14개를 공식 제안하고 나섰다.\n이번 조치는 USTR 등 관련 무역 기관과의 긴밀한 공조 속에서 정책 검토가 이루어졌다.\n상무부와 무역대표부는 2026년 12월 5일 기준을 바탕으로 철강 및 알루미늄 파생 제품 규제를 강화한다.\n미국 정부는 관세 회피를 차단하고 자국 산업을 보호하기 위해 수입품 파생 품목에 대한 통세를 넓히고 있다.\n확대된 파생 품목 규제는 미국으로 수출하는 글로벌 제조업체들의 통관 및 준법 비용을 증가시킬 것으로 보인다.\n📌 한국기업·포스코 그룹 영향: 미 상무부의 232조 파생 품목 확대 제안은 대미 철강 및 금속 제품 수출 과정에서 규제 대상 범위를 넓혀 관련 기업들의 통상 대응 부담을 가중시킨다.",
+      "title_translated_by": "gemini"
     },
     {
       "id": 50,
@@ -163,7 +65,7 @@
       ],
       "outlet": "Legal 500",
       "date": "2026-12-25 07:04:41",
-      "title": "USMCA 2026년 검토와 과제: 관세와 원산지 규정이 재편하는 북미 공급망",
+      "title": "2026 USMCA 점검: 관세와 원산지 규정이 북미 공급망을 어떻게 재편하는가",
       "orig_title": "USMCA 2026 Review And Beyond: How Tariffs And Rules Of Origin Are Reshaping North ...",
       "summary": "섹션 232 및 섹션 301 관세로 인해 차량 및 부품의 잠재적 비용이 증가함에 따라 USMCA 자격은 점점 더 중요해지고 있습니다.",
       "daily_ai_summary": "",
@@ -174,8 +76,8 @@
       "url": "https://www.legal500.com/intelligence/global/international-law/usmca-2026-review-and-beyond-how-tariffs-and-rules-of-origin-are-reshaping-north-american-supply-chains",
       "gemini_url": "https://www.google.com/search?udm=50&q=%EB%8B%A4%EC%9D%8C%20%EA%B8%B0%EC%82%AC%EB%A5%BC%20%ED%95%9C%EA%B5%AD%EC%96%B4%EB%A1%9C%20%ED%95%B5%EC%8B%AC%203%EC%A4%84%20%EC%9A%94%EC%95%BD%ED%95%98%EA%B3%A0%20%EA%B5%AD%EB%82%B4%20%EA%B8%B0%EC%97%85/%ED%86%B5%EC%83%81%20%EC%8B%9C%EC%82%AC%EC%A0%90%EC%9D%84%20%EC%95%8C%EB%A0%A4%EC%A4%98%3A%20USMCA%202026%20Review%20And%20Beyond%3A%20How%20Tariffs%20And%20Rules%20Of%20Origin%20Are%20Reshaping%20North%20...%20https%3A//www.legal500.com/intelligence/global/international-law/usmca-2026-review-and-beyond-how-tariffs-and-rules-of-origin-are-reshaping-north-american-supply-chains",
       "crawl_date": "20261225",
-      "title_translated_by": "gemini",
-      "ai_summary": "미국·멕시코·캐나다 협정의 검토 시기를 맞아 북미 지역 공급망 재편과 통상 과제들이 전면에 부각되고 있다.\n미국이 부과한 232조 및 301조 관세 조치로 인해 자동차와 관련 부품의 잠재적 생산 비용이 가파르게 증가했다.\n이에 따라 역내 무역 혜택을 받기 위한 엄격한 원산지 규정 준수와 협정 자격 유지의 중요성이 더욱 커졌다.\n북미 시장에 진출한 글로벌 기업들은 강화된 관세 장벽에 대응하기 위해 현지 부품 조달 비율을 점검하고 있다.\n이번 공급망 재편 흐름은 북미 무역 파트너십 내에서 철강 및 소재 산업의 투자와 경쟁 구도를 재편하고 있다.\n📌 한국기업·포스코 그룹 영향: 북미 협정 검토와 고율 관세에 따른 공급망 재편은 북미 시장에 진출한 한국 철강 및 부품 기업들에게 현지화 전략 재점검과 통상 리스크 관리를 요구한다."
+      "ai_summary": "미국·멕시코·캐나다 협정의 검토 시기를 맞아 북미 지역 공급망 재편과 통상 과제들이 전면에 부각되고 있다.\n미국이 부과한 232조 및 301조 관세 조치로 인해 자동차와 관련 부품의 잠재적 생산 비용이 가파르게 증가했다.\n이에 따라 역내 무역 혜택을 받기 위한 엄격한 원산지 규정 준수와 협정 자격 유지의 중요성이 더욱 커졌다.\n북미 시장에 진출한 글로벌 기업들은 강화된 관세 장벽에 대응하기 위해 현지 부품 조달 비율을 점검하고 있다.\n이번 공급망 재편 흐름은 북미 무역 파트너십 내에서 철강 및 소재 산업의 투자와 경쟁 구도를 재편하고 있다.\n📌 한국기업·포스코 그룹 영향: 북미 협정 검토와 고율 관세에 따른 공급망 재편은 북미 시장에 진출한 한국 철강 및 부품 기업들에게 현지화 전략 재점검과 통상 리스크 관리를 요구한다.",
+      "title_translated_by": "gemini"
     },
     {
       "id": 53,
@@ -188,7 +90,7 @@
       ],
       "outlet": "Reuters",
       "date": "2026-12-24 07:17:30",
-      "title": "미·중, 부산 무역협정 6개월 연장 합의",
+      "title": "미·중, 무역 합의 6개월 연장 전격 합의",
       "orig_title": "US and China agree on 6-month extension of Busan trade pact | Reuters",
       "summary": "... 소셜 미디어의 Jamieson Greer. Trading Day 뉴스레터를 통해 글로벌 시장에 대해 알아보세요. 여기에서 가입하세요. \"우리는 우리 회사와 계속 협력할 것입니다.",
       "daily_ai_summary": "",
@@ -199,31 +101,8 @@
       "url": "https://www.reuters.com/world/china/us-china-agree-6-month-extension-busan-trade-pact-2026-12-23/",
       "gemini_url": "https://www.google.com/search?udm=50&q=%EB%8B%A4%EC%9D%8C%20%EA%B8%B0%EC%82%AC%EB%A5%BC%20%ED%95%9C%EA%B5%AD%EC%96%B4%EB%A1%9C%20%ED%95%B5%EC%8B%AC%203%EC%A4%84%20%EC%9A%94%EC%95%BD%ED%95%98%EA%B3%A0%20%EA%B5%AD%EB%82%B4%20%EA%B8%B0%EC%97%85/%ED%86%B5%EC%83%81%20%EC%8B%9C%EC%82%AC%EC%A0%90%EC%9D%84%20%EC%95%8C%EB%A0%A4%EC%A4%98%3A%20US%20and%20China%20agree%20on%206-month%20extension%20of%20Busan%20trade%20pact%20%7C%20Reuters%20https%3A//www.reuters.com/world/china/us-china-agree-6-month-extension-busan-trade-pact-2026-12-23/",
       "crawl_date": "20261225",
-      "title_translated_by": "gemini",
-      "ai_summary": "미국과 중국 양국 정부는 부산에서 체결된 기존 무역협정의 유효기간을 6개월 연장하기로 최종 합의했다.\n제이미슨 그리어 미국 무역대표부 대표 등 양국 고위 통상 인사들이 협의 과정을 긴밀하게 주도했다.\n그리어 대표는 소셜 미디어를 통해 무역 뉴스레터 구독을 독려하며 협정 연장 배경과 소통을 이어갔다.\n이번 연장 조치로 미중 간 최악의 무역 갈등은 일단 숨 고르기에 들어가며 글로벌 시장의 불확실성을 일부 완화했다.\n양국은 향후 추가적인 실무 협상을 통해 지속 가능한 경제 협력 방안을 모색해 나갈 방침이다.\n📌 한국기업·포스코 그룹 영향: 미·중 무역협정 6개월 연장은 글로벌 통상 환경의 단기적 불확실성을 완화하며 철강 및 원자재 시장의 급격한 가격 변동성을 진정시키는 효과가 있다."
-    },
-    {
-      "id": 56,
-      "tab": "국내통상뉴스",
-      "source": "구글알림",
-      "category": "강제노동",
-      "keywords": [
-        "PFE"
-      ],
-      "outlet": "전자신문",
-      "date": "2026-12-25 07:03:03",
-      "title": "美·EU 배터리 공급망 규제 잇따라…K배터리 대응력 시험대 - 전자신문",
-      "orig_title": "",
-      "summary": "LG에너지솔루션은 북미 비 PFE 리튬인산철(LFP) 양극재 공급처를 4곳 이상으로 확대하고 음극재·전해액 공급망도 강화할 계획이다. 삼성SDI도 국내 주요 소재 ...",
-      "daily_ai_summary": "",
-      "dup_note": "",
-      "dup_articles": [],
-      "importance": "상",
-      "importance_reason": "미국·EU 배터리 공급망 및 PFE 규제 대응에 관한 국내 산업 영향",
-      "url": "https://www.etnews.com/20261223000278",
-      "gemini_url": "https://www.google.com/search?udm=50&q=%EB%8B%A4%EC%9D%8C%20%EA%B8%B0%EC%82%AC%EB%A5%BC%20%ED%95%9C%EA%B5%AD%EC%96%B4%EB%A1%9C%20%ED%95%B5%EC%8B%AC%203%EC%A4%84%20%EC%9A%94%EC%95%BD%ED%95%98%EA%B3%A0%20%EA%B5%AD%EB%82%B4%20%EA%B8%B0%EC%97%85/%ED%86%B5%EC%83%81%20%EC%8B%9C%EC%82%AC%EC%A0%90%EC%9D%84%20%EC%95%8C%EB%A0%A4%EC%A4%98%3A%20%E7%BE%8E%C2%B7EU%20%EB%B0%B0%ED%84%B0%EB%A6%AC%20%EA%B3%B5%EA%B8%89%EB%A7%9D%20%EA%B7%9C%EC%A0%9C%20%EC%9E%87%EB%94%B0%EB%9D%BC%E2%80%A6K%EB%B0%B0%ED%84%B0%EB%A6%AC%20%EB%8C%80%EC%9D%91%EB%A0%A5%20%EC%8B%9C%ED%97%98%EB%8C%80%20-%20%EC%A0%84%EC%9E%90%EC%8B%A0%EB%AC%B8%20https%3A//www.etnews.com/20261223000278",
-      "crawl_date": "20261225",
-      "ai_summary": "LG에너지솔루션은 북미 비 PFE 리튬인산철 양극재 공급처를 4곳 이상으로 확대할 계획이다.\n동사는 이와 함께 음극재와 전해액 등 핵심 배터리 소재 공급망도 한층 강화할 방침이다.\n삼성SDI 역시 국내외 주요 소재 파트너사들과의 협력 체계를 긴밀하게 다지고 있다.\n최근 미국과 유럽연합의 배터리 공급망 규제가 잇따르면서 국내 기업들이 대응 고삐를 죄고 있다.\n이번 규제 강화는 K배터리의 글로벌 공급망 다변화 역량을 평가하는 중요한 시험대가 될 전망이다.\n📌 한국기업·포스코 그룹 영향: 포스코그룹은 북미와 유럽의 까다로운 배터리 공급망 규제에 맞춰 양극재 등 핵심 소재의 현지화 및 다변화 전략을 가속화해야 한다."
+      "ai_summary": "미국과 중국 양국 정부는 부산에서 체결된 기존 무역협정의 유효기간을 6개월 연장하기로 최종 합의했다.\n제이미슨 그리어 미국 무역대표부 대표 등 양국 고위 통상 인사들이 협의 과정을 긴밀하게 주도했다.\n그리어 대표는 소셜 미디어를 통해 무역 뉴스레터 구독을 독려하며 협정 연장 배경과 소통을 이어갔다.\n이번 연장 조치로 미중 간 최악의 무역 갈등은 일단 숨 고르기에 들어가며 글로벌 시장의 불확실성을 일부 완화했다.\n양국은 향후 추가적인 실무 협상을 통해 지속 가능한 경제 협력 방안을 모색해 나갈 방침이다.\n📌 한국기업·포스코 그룹 영향: 미·중 무역협정 6개월 연장은 글로벌 통상 환경의 단기적 불확실성을 완화하며 철강 및 원자재 시장의 급격한 가격 변동성을 진정시키는 효과가 있다.",
+      "title_translated_by": "gemini"
     },
     {
       "id": 52,
@@ -236,7 +115,7 @@
       ],
       "outlet": "SteelOrbis",
       "date": "2026-12-24 07:00:19",
-      "title": "스틸오르비스 연말 결산: 기후 규제 기로에서 길 찾는 EU 철강업계",
+      "title": "스틸오르비스 연말 결산: 기후 규제 속 길 잃은 EU 철강 산업",
       "orig_title": "SteelOrbis year-end review: EU steel sector struggles to find its path between climate ...",
       "summary": "2026년 CBAM 인증서 가격은 EU ETS 경매를 기준으로 분기별로 결정됩니다. 유럽연합 집행위원회는 1차 CO2 가격을 €75.36/mt로 발표했습니다.",
       "daily_ai_summary": "",
@@ -247,8 +126,8 @@
       "url": "https://www.steelorbis.com/steel-news/latest-news/steelorbis-year-end-review-eu-steel-sector-struggles-to-find-its-path-between-climate-policies-and-protectionism-1500145.htm",
       "gemini_url": "https://www.google.com/search?udm=50&q=%EB%8B%A4%EC%9D%8C%20%EA%B8%B0%EC%82%AC%EB%A5%BC%20%ED%95%9C%EA%B5%AD%EC%96%B4%EB%A1%9C%20%ED%95%B5%EC%8B%AC%203%EC%A4%84%20%EC%9A%94%EC%95%BD%ED%95%98%EA%B3%A0%20%EA%B5%AD%EB%82%B4%20%EA%B8%B0%EC%97%85/%ED%86%B5%EC%83%81%20%EC%8B%9C%EC%82%AC%EC%A0%90%EC%9D%84%20%EC%95%8C%EB%A0%A4%EC%A4%98%3A%20SteelOrbis%20year-end%20review%3A%20EU%20steel%20sector%20struggles%20to%20find%20its%20path%20between%20climate%20...%20https%3A//www.steelorbis.com/steel-news/latest-news/steelorbis-year-end-review-eu-steel-sector-struggles-to-find-its-path-between-climate-policies-and-protectionism-1500145.htm",
       "crawl_date": "20261224",
-      "title_translated_by": "gemini",
-      "ai_summary": "유럽연합 철강업계가 기후 규제와 탈탄소화라는 거센 압박 속에서 돌파구를 모색하고 있다.\n올해 탄소국경조정제도 인증서 가격은 유럽연합 배출권거래소 경매를 기준으로 분기별 결정된다.\n유럽연합 집행위원회는 최근 1차 이산화탄소 가격을 톤당 75.36유로로 공식 발표했다.\n강화되는 환경 비용은 유럽 철강사들의 생산 원가 부담을 가중시키는 주요 요인으로 작용한다.\n철강 통상 전문가들은 이러한 기후 규제가 글로벌 철강 시장의 무역 질서 재편을 이끌 것으로 본다.\n📌 한국기업·포스코 그룹 영향: 유럽연합의 탄소국경조정제도 가격 산정과 규제 강화는 대(對)유럽 철강 수출 기업들의 탄소 정보 공개 및 비용 부담 대응 전략 수립을 요구한다."
+      "ai_summary": "유럽연합 철강업계가 기후 규제와 탈탄소화라는 거센 압박 속에서 돌파구를 모색하고 있다.\n올해 탄소국경조정제도 인증서 가격은 유럽연합 배출권거래소 경매를 기준으로 분기별 결정된다.\n유럽연합 집행위원회는 최근 1차 이산화탄소 가격을 톤당 75.36유로로 공식 발표했다.\n강화되는 환경 비용은 유럽 철강사들의 생산 원가 부담을 가중시키는 주요 요인으로 작용한다.\n철강 통상 전문가들은 이러한 기후 규제가 글로벌 철강 시장의 무역 질서 재편을 이끌 것으로 본다.\n📌 한국기업·포스코 그룹 영향: 유럽연합의 탄소국경조정제도 가격 산정과 규제 강화는 대(對)유럽 철강 수출 기업들의 탄소 정보 공개 및 비용 부담 대응 전략 수립을 요구한다.",
+      "title_translated_by": "gemini"
     },
     {
       "id": 69,
@@ -260,7 +139,7 @@
       ],
       "outlet": "JD Supra",
       "date": "2026-12-24 07:28:21",
-      "title": "미 상무부, 배터리 및 에너지저장장치(BESS) 대상 232조 조사 착수",
+      "title": "미 상무부, 배터리 및 에너지저장장치(BESS) 대상 23조 조사 착수",
       "orig_title": "Commerce Launches Section 232 Investigation Into Batteries And Battery Energy Storage Systems",
       "summary": "232조 조치는 일반적으로 국가별 면제 또는 약정이 협상되지 않는 한 출신 국가에 관계없이 적용됩니다. 외국의 ...",
       "daily_ai_summary": "",
@@ -271,8 +150,8 @@
       "url": "https://www.jdsupra.com/legalnews/commerce-launches-section-232-8711073/",
       "gemini_url": "https://www.google.com/search?udm=50&q=%EB%8B%A4%EC%9D%8C%20%EA%B8%B0%EC%82%AC%EB%A5%BC%20%ED%95%9C%EA%B5%AD%EC%96%B4%EB%A1%9C%20%ED%95%B5%EC%8B%AC%203%EC%A4%84%20%EC%9A%94%EC%95%BD%ED%95%98%EA%B3%A0%20%EA%B5%AD%EB%82%B4%20%EA%B8%B0%EC%97%85/%ED%86%B5%EC%83%81%20%EC%8B%9C%EC%82%AC%EC%A0%90%EC%9D%84%20%EC%95%8C%EB%A0%A4%EC%A4%98%3A%20Commerce%20Launches%20Section%20232%20Investigation%20Into%20Batteries%20And%20Battery%20Energy%20Storage%20Systems%20https%3A//www.jdsupra.com/legalnews/commerce-launches-section-232-8711073/",
       "crawl_date": "20261224",
-      "title_translated_by": "gemini",
-      "ai_summary": "미국 상무부가 배터리 및 에너지저장장치를 대상으로 무역확장법 제232조 조사에 전격 착수했다.\n이번 232조 조치는 국가별 면제나 별도의 약정이 협상되지 않는 한 원산지와 무관하게 적용된다.\n미국 정부의 이번 조치는 자국 내 핵심 에너지 인프라와 공급망 보호를 최우선 목표로 삼고 있다.\n외국산 배터리 관련 제품들은 향후 국가 안보 우려에 따른 고강도 수입 규제 리스크에 직면했다.\n글로벌 에너지저장장치 시장의 불확실성이 커지면서 관련 업계의 철저한 사전 대비가 요구된다.\n📌 한국기업·포스코 그룹 영향: 미국의 배터리 및 에너지저장장치 232조 조사 착수는 북미 시장을 겨냥한 이차전지 및 에너지 인프라 수출 기업들의 공급망 리스크 관리 강화를 압박한다."
+      "ai_summary": "미국 상무부가 배터리 및 에너지저장장치를 대상으로 무역확장법 제232조 조사에 전격 착수했다.\n이번 232조 조치는 국가별 면제나 별도의 약정이 협상되지 않는 한 원산지와 무관하게 적용된다.\n미국 정부의 이번 조치는 자국 내 핵심 에너지 인프라와 공급망 보호를 최우선 목표로 삼고 있다.\n외국산 배터리 관련 제품들은 향후 국가 안보 우려에 따른 고강도 수입 규제 리스크에 직면했다.\n글로벌 에너지저장장치 시장의 불확실성이 커지면서 관련 업계의 철저한 사전 대비가 요구된다.\n📌 한국기업·포스코 그룹 영향: 미국의 배터리 및 에너지저장장치 232조 조사 착수는 북미 시장을 겨냥한 이차전지 및 에너지 인프라 수출 기업들의 공급망 리스크 관리 강화를 압박한다.",
+      "title_translated_by": "gemini"
     },
     {
       "id": 78,
@@ -284,7 +163,7 @@
       ],
       "outlet": "El Financiero",
       "date": "2026-12-23 22:13:02",
-      "title": "미 워싱턴, 멕시코를 향한 301조 압박 속 연말 마무리",
+      "title": "미 워싱턴, 멕시코를 향한 압박 속 통상 협상 여지 남겨",
       "orig_title": "Washington cierra el año con la puerta entreabierta para México",
       "summary": "무역대표부(USTR)는 12월 11일 멕시코의 제조 부문 '구조적 과잉 생산' 관행이 불합리하고 미국 무역을 제한하므로 301조에 따라 처벌을 받을 수 있다고 결정했습니다.",
       "daily_ai_summary": "",
@@ -295,8 +174,8 @@
       "url": "https://www.elfinanciero.com.mx/opinion/colaborador-invitado/2026/12/23/washington-cierra-el-ano-con-la-puerta-entreabierta-para-mexico/",
       "gemini_url": "https://www.google.com/search?udm=50&q=%EB%8B%A4%EC%9D%8C%20%EA%B8%B0%EC%82%AC%EB%A5%BC%20%ED%95%9C%EA%B5%AD%EC%96%B4%EB%A1%9C%20%ED%95%B5%EC%8B%AC%203%EC%A4%84%20%EC%9A%94%EC%95%BD%ED%95%98%EA%B3%A0%20%EA%B5%AD%EB%82%B4%20%EA%B8%B0%EC%97%85/%ED%86%B5%EC%83%81%20%EC%8B%9C%EC%82%AC%EC%A0%90%EC%9D%84%20%EC%95%8C%EB%A0%A4%EC%A4%98%3A%20Washington%20cierra%20el%20a%C3%B1o%20con%20la%20puerta%20entreabierta%20para%20M%C3%A9xico%20https%3A//www.elfinanciero.com.mx/opinion/colaborador-invitado/2026/12/23/washington-cierra-el-ano-con-la-puerta-entreabierta-para-mexico/",
       "crawl_date": "20261224",
-      "title_translated_by": "gemini",
-      "ai_summary": "미국 무역대표부가 멕시코의 제조 부문 구조적 과잉 생산 관행에 대해 강력한 메스를 빼 들었다.\n무역대표부는 12월 11일 멕시코의 과잉 생산이 불합리하며 미국 무역을 제한한다고 판정했다.\n이러한 불공정 관행은 미국 무역법 301조에 근거한 공식 처벌 대상에 해당한다고 밝혔다.\n미국의 이번 조치는 연말을 앞두고 북미 자유무역협정 인근 국가를 향한 통상 압박의 연장선이다.\n멕시코를 우회하여 미국으로 향하는 글로벌 제조 공급망 전반에 상당한 긴장감이 고조되고 있다.\n📌 한국기업·포스코 그룹 영향: 미국의 멕시코 대상 301조 압박은 북미 우회 수출 거점을 활용해온 글로벌 제조 기업들에게 현지 생산 및 공급망 재검토를 촉구한다."
+      "ai_summary": "미국 무역대표부가 멕시코의 제조 부문 구조적 과잉 생산 관행에 대해 강력한 메스를 빼 들었다.\n무역대표부는 12월 11일 멕시코의 과잉 생산이 불합리하며 미국 무역을 제한한다고 판정했다.\n이러한 불공정 관행은 미국 무역법 301조에 근거한 공식 처벌 대상에 해당한다고 밝혔다.\n미국의 이번 조치는 연말을 앞두고 북미 자유무역협정 인근 국가를 향한 통상 압박의 연장선이다.\n멕시코를 우회하여 미국으로 향하는 글로벌 제조 공급망 전반에 상당한 긴장감이 고조되고 있다.\n📌 한국기업·포스코 그룹 영향: 미국의 멕시코 대상 301조 압박은 북미 우회 수출 거점을 활용해온 글로벌 제조 기업들에게 현지 생산 및 공급망 재검토를 촉구한다.",
+      "title_translated_by": "gemini"
     },
     {
       "id": 79,
@@ -308,7 +187,7 @@
       ],
       "outlet": "Automotive News Canada",
       "date": "2026-12-23 07:10:57",
-      "title": "시한 임박한 캐나다 자동차 업계, 트럼프의 '50% 관세 위협'에 직면",
+      "title": "트럼프의 '50% 관세 폭탄' 경고에 캐나다 자동차 업계 긴장 고조",
       "orig_title": "Trump's 50% tariff threat hangs over Canada auto sector as deadline nears",
       "summary": "미국 무역대표부 제이미슨 그리어(Jamieson Greer) 대표는 날짜에 관해 질문을 받았을 때 덜 헌신적이었습니다. 트럼프, 지난 플로리다에서 기자회견…",
       "daily_ai_summary": "",
@@ -319,8 +198,8 @@
       "url": "https://canada.autonews.com/canada/anc-trump-jan-1-tariff-threat-looms-over-canadian-auto-1222/",
       "gemini_url": "https://www.google.com/search?udm=50&q=%EB%8B%A4%EC%9D%8C%20%EA%B8%B0%EC%82%AC%EB%A5%BC%20%ED%95%9C%EA%B5%AD%EC%96%B4%EB%A1%9C%20%ED%95%B5%EC%8B%AC%203%EC%A4%84%20%EC%9A%94%EC%95%BD%ED%95%98%EA%B3%A0%20%EA%B5%AD%EB%82%B4%20%EA%B8%B0%EC%97%85/%ED%86%B5%EC%83%81%20%EC%8B%9C%EC%82%AC%EC%A0%90%EC%9D%84%20%EC%95%8C%EB%A0%A4%EC%A4%98%3A%20Trump%27s%2050%25%20tariff%20threat%20hangs%20over%20Canada%20auto%20sector%20as%20deadline%20nears%20https%3A//canada.autonews.com/canada/anc-trump-jan-1-tariff-threat-looms-over-canadian-auto-1222/",
       "crawl_date": "20261224",
-      "title_translated_by": "gemini",
-      "ai_summary": "캐나다 자동차 업계가 도널드 트럼프 대통령 당선인의 50% 관세 위협이라는 거센 폭풍에 직면했다.\n트럼프 대통령은 과거 플로리다 기자회견 등에서 캐나다와 멕시코를 향한 고율 관세 경고를 이어왔다.\n이와 관련해 제이미슨 그리어 미국 무역대표부 대표는 구체적인 시행 날짜에 대해 신중한 태도를 취했다.\n양국 간 무역 협상의 시한이 급박하게 다가오면서 캐나다 경제계의 불안감이 최고조에 달하고 있다.\n강력한 관세 카드를 앞세운 미국의 통상 압박은 북미 자동차 공급망 전반에 큰 파장을 예고한다.\n📌 한국기업·포스코 그룹 영향: 캐나다 자동차 산업을 겨냥한 미국의 고율 관세 위협은 북미 완성차 및 부품 벨트에 연계된 국내 철강·소재 공급사들의 물량 변동성 대응을 필요로 한다."
+      "ai_summary": "캐나다 자동차 업계가 도널드 트럼프 대통령 당선인의 50% 관세 위협이라는 거센 폭풍에 직면했다.\n트럼프 대통령은 과거 플로리다 기자회견 등에서 캐나다와 멕시코를 향한 고율 관세 경고를 이어왔다.\n이와 관련해 제이미슨 그리어 미국 무역대표부 대표는 구체적인 시행 날짜에 대해 신중한 태도를 취했다.\n양국 간 무역 협상의 시한이 급박하게 다가오면서 캐나다 경제계의 불안감이 최고조에 달하고 있다.\n강력한 관세 카드를 앞세운 미국의 통상 압박은 북미 자동차 공급망 전반에 큰 파장을 예고한다.\n📌 한국기업·포스코 그룹 영향: 캐나다 자동차 산업을 겨냥한 미국의 고율 관세 위협은 북미 완성차 및 부품 벨트에 연계된 국내 철강·소재 공급사들의 물량 변동성 대응을 필요로 한다.",
+      "title_translated_by": "gemini"
     },
     {
       "id": 85,
@@ -332,7 +211,7 @@
       ],
       "outlet": "The Hill",
       "date": "2026-12-24 07:04:31",
-      "title": "피터 나바로 \"관세는 트럼프의 가장 위대한 유산이 될 것\"",
+      "title": "피터 나바로 \"관세는 트럼프 행정부의 가장 위대한 유산이 될 것\"",
       "orig_title": "Peter Navarro: Tariffs will be Trump's 'greatest legacy' - The Hill",
       "summary": "1974년 무역법 제301조는 그리어에게 무역에서 차별하기로 결정한 국가에 관세를 부과할 수 있는 권한을 부여합니다. “그들은 모두 망했다 ...",
       "daily_ai_summary": "",
@@ -343,8 +222,8 @@
       "url": "https://thehill.com/homenews/administration/6299597-navarro-trump-tariffs-legacy/",
       "gemini_url": "https://www.google.com/search?udm=50&q=%EB%8B%A4%EC%9D%8C%20%EA%B8%B0%EC%82%AC%EB%A5%BC%20%ED%95%9C%EA%B5%AD%EC%96%B4%EB%A1%9C%20%ED%95%B5%EC%8B%AC%203%EC%A4%84%20%EC%9A%94%EC%95%BD%ED%95%98%EA%B3%A0%20%EA%B5%AD%EB%82%B4%20%EA%B8%B0%EC%97%85/%ED%86%B5%EC%83%81%20%EC%8B%9C%EC%82%AC%EC%A0%90%EC%9D%84%20%EC%95%8C%EB%A0%A4%EC%A4%98%3A%20Peter%20Navarro%3A%20Tariffs%20will%20be%20Trump%27s%20%27greatest%20legacy%27%20-%20The%20Hill%20https%3A//thehill.com/homenews/administration/6299597-navarro-trump-tariffs-legacy/",
       "crawl_date": "20261224",
-      "title_translated_by": "gemini",
-      "ai_summary": "피터 나바로는 관세 정책이 트럼프 행정부의 가장 위대한 정치적 유산이 될 것이라고 평가했다.\n그는 미국 무역법 301조가 제이미슨 그리어 대표에게 차별적 무역국에 관세를 부과할 권한을 준다고 설명했다.\n트럼프 진영은 강력한 관세 조치가 미국 제조업 부흥과 불공정 무역 시정의 핵심 수단이라고 강조한다.\n이러한 보호무역주의 기조는 글로벌 교역 파트너들에게 지속적인 무역 보복과 규제 리스크를 안겨준다.\n전문가들은 미국의 전방위적 관세 공세가 내년에도 세계 경제의 주요 변수로 작용할 것으로 분석했다.\n📌 한국기업·포스코 그룹 영향: 미국의 고강도 301조 관세 정책 기조 유지와 확대는 글로벌 철강 및 제조업계 전반의 수출 채산성 악화와 통상 마찰 가능성을 높인다."
+      "ai_summary": "피터 나바로는 관세 정책이 트럼프 행정부의 가장 위대한 정치적 유산이 될 것이라고 평가했다.\n그는 미국 무역법 301조가 제이미슨 그리어 대표에게 차별적 무역국에 관세를 부과할 권한을 준다고 설명했다.\n트럼프 진영은 강력한 관세 조치가 미국 제조업 부흥과 불공정 무역 시정의 핵심 수단이라고 강조한다.\n이러한 보호무역주의 기조는 글로벌 교역 파트너들에게 지속적인 무역 보복과 규제 리스크를 안겨준다.\n전문가들은 미국의 전방위적 관세 공세가 내년에도 세계 경제의 주요 변수로 작용할 것으로 분석했다.\n📌 한국기업·포스코 그룹 영향: 미국의 고강도 301조 관세 정책 기조 유지와 확대는 글로벌 철강 및 제조업계 전반의 수출 채산성 악화와 통상 마찰 가능성을 높인다.",
+      "title_translated_by": "gemini"
     },
     {
       "id": 89,
@@ -379,7 +258,7 @@
       ],
       "outlet": "Bloomberg.com",
       "date": "2026-12-24 07:03:23",
-      "title": "중국, 미국의 대중 첨단 반도체법 대응해 광범위한 희토류 수출 통제 검토",
+      "title": "중국, 미국의 대중국 반도체법 대응해 희토류 수출 통제 강화 검토",
       "orig_title": "China Mulls Rare Earth Curbs Over US Chip Bill, Reuters Says - Bloomberg",
       "summary": "중국은 첨단 AI 칩에 대한 중국의 접근을 제한하는 미국의 전면적인 법안에 대응하여 광범위한 새로운 희토류 수출 억제를 고려하고 있습니다.",
       "daily_ai_summary": "",
@@ -390,8 +269,8 @@
       "url": "https://www.bloomberg.com/news/articles/2026-12-23/china-weighs-rare-earth-curbs-over-us-chip-bill-reuters-says",
       "gemini_url": "https://www.google.com/search?udm=50&q=%EB%8B%A4%EC%9D%8C%20%EA%B8%B0%EC%82%AC%EB%A5%BC%20%ED%95%9C%EA%B5%AD%EC%96%B4%EB%A1%9C%20%ED%95%B5%EC%8B%AC%203%EC%A4%84%20%EC%9A%94%EC%95%BD%ED%95%98%EA%B3%A0%20%EA%B5%AD%EB%82%B4%20%EA%B8%B0%EC%97%85/%ED%86%B5%EC%83%81%20%EC%8B%9C%EC%82%AC%EC%A0%90%EC%9D%84%20%EC%95%8C%EB%A0%A4%EC%A4%98%3A%20China%20Mulls%20Rare%20Earth%20Curbs%20Over%20US%20Chip%20Bill%2C%20Reuters%20Says%20-%20Bloomberg%20https%3A//www.bloomberg.com/news/articles/2026-12-23/china-weighs-rare-earth-curbs-over-us-chip-bill-reuters-says",
       "crawl_date": "20261224",
-      "title_translated_by": "gemini",
-      "ai_summary": "중국 정부가 미국의 첨단 인공지능 칩 법안에 맞서 광범위한 희토류 수출 통제 카드를 검토하고 있다.\n미국의 전면적인 대중국 반도체 접근 제한 조치가 가시화되자 이에 대한 맞대응 성격으로 풀이된다.\n중국은 핵심 광물 공급망의 우월한 지위를 활용해 대미 압박 수위를 한층 끌어올릴 태세다.\n희토류 수출 제재가 현실화될 경우 글로벌 첨단 산업과 배터리 공급망 전반에 심각한 차질이 우려된다.\n미중 양국 간의 기술 패권 경쟁이 광물과 소재 분야의 자원 무기화 양상으로 급격히 번지는 모양새다.\n📌 한국기업·포스코 그룹 영향: 중점 희토류 및 핵심 광물 수출 통제 검토는 이차전지 및 첨단 소재를 다루는 국내 기업들에게 원자재 공급망 다변화와 대체재 확보의 시급성을 높인다."
+      "ai_summary": "중국 정부가 미국의 첨단 인공지능 칩 법안에 맞서 광범위한 희토류 수출 통제 카드를 검토하고 있다.\n미국의 전면적인 대중국 반도체 접근 제한 조치가 가시화되자 이에 대한 맞대응 성격으로 풀이된다.\n중국은 핵심 광물 공급망의 우월한 지위를 활용해 대미 압박 수위를 한층 끌어올릴 태세다.\n희토류 수출 제재가 현실화될 경우 글로벌 첨단 산업과 배터리 공급망 전반에 심각한 차질이 우려된다.\n미중 양국 간의 기술 패권 경쟁이 광물과 소재 분야의 자원 무기화 양상으로 급격히 번지는 모양새다.\n📌 한국기업·포스코 그룹 영향: 중점 희토류 및 핵심 광물 수출 통제 검토는 이차전지 및 첨단 소재를 다루는 국내 기업들에게 원자재 공급망 다변화와 대체재 확보의 시급성을 높인다.",
+      "title_translated_by": "gemini"
     },
     {
       "id": 22,
@@ -403,7 +282,7 @@
       ],
       "outlet": "S&P Global",
       "date": "2026-12-23 07:00:15",
-      "title": "2027 원자재 시장: 공급과 정사이에서 미묘한 균형 찾는 EU 탄소시장",
+      "title": "2027 원자재 시장: EU 탄소시장, 수급과 정사이의 아슬아슬한 균형",
       "orig_title": "COMMODITIES 2027: EU carbon market faces delicate balance of supply, politics",
       "summary": "그러나 EU 배출권 거래제 개혁이 지연될 전망... 유럽 의회의 연기된 투표도 실질적인 ETS를 추진했습니다...",
       "daily_ai_summary": "",
@@ -414,8 +293,8 @@
       "url": "https://www.spglobal.com/energy/en/news-research/latest-news/energy-transition/122226-commodities-2027-eu-carbon-market-faces-delicate-balance-of-supply-politics",
       "gemini_url": "https://www.google.com/search?udm=50&q=%EB%8B%A4%EC%9D%8C%20%EA%B8%B0%EC%82%AC%EB%A5%BC%20%ED%95%9C%EA%B5%AD%EC%96%B4%EB%A1%9C%20%ED%95%B5%EC%8B%AC%203%EC%A4%84%20%EC%9A%94%EC%95%BD%ED%95%98%EA%B3%A0%20%EA%B5%AD%EB%82%B4%20%EA%B8%B0%EC%97%85/%ED%86%B5%EC%83%81%20%EC%8B%9C%EC%82%AC%EC%A0%90%EC%9D%84%20%EC%95%8C%EB%A0%A4%EC%A4%98%3A%20COMMODITIES%202027%3A%20EU%20carbon%20market%20faces%20delicate%20balance%20of%20supply%2C%20politics%20https%3A//www.spglobal.com/energy/en/news-research/latest-news/energy-transition/122226-commodities-2027-eu-carbon-market-faces-delicate-balance-of-supply-politics",
       "crawl_date": "20261223",
-      "title_translated_by": "gemini",
-      "ai_summary": "유럽연합 탄소시장인 ETS 개혁이 지연될 전망이라는 분석이 제기됐다.\n유럽의회의 연기된 투표는 실질적인 배출권 거래제 추진 과정에 영향을 미치고 있다.\n원자재 시장은 현재 공급과 정치적 요인 사이에서 미묘한 균형을 찾는 중이다.\n이번 상황은 향후 유럽 내 탄소 가격 변동성과 산업계 비용 부담에 직결된다.\n관계자들은 향후 정책 방향에 따라 탄소시장 수급 균형이 재편될 것으로 본다.\n📌 한국기업·포스코 그룹 영향: 유럽의 탄소시장 개혁 지연은 향후 철강 등 수출 기업의 탄소비용 산정 및 친환경 투자 전략에 혼선을 줄 수 있다."
+      "ai_summary": "유럽연합 탄소시장인 ETS 개혁이 지연될 전망이라는 분석이 제기됐다.\n유럽의회의 연기된 투표는 실질적인 배출권 거래제 추진 과정에 영향을 미치고 있다.\n원자재 시장은 현재 공급과 정치적 요인 사이에서 미묘한 균형을 찾는 중이다.\n이번 상황은 향후 유럽 내 탄소 가격 변동성과 산업계 비용 부담에 직결된다.\n관계자들은 향후 정책 방향에 따라 탄소시장 수급 균형이 재편될 것으로 본다.\n📌 한국기업·포스코 그룹 영향: 유럽의 탄소시장 개혁 지연은 향후 철강 등 수출 기업의 탄소비용 산정 및 친환경 투자 전략에 혼선을 줄 수 있다.",
+      "title_translated_by": "gemini"
     },
     {
       "id": 28,
@@ -427,7 +306,7 @@
       ],
       "outlet": "The Washington Post",
       "date": "2026-12-23 07:10:57",
-      "title": "캐나다와 멕시코를 배제한 무역협상의 기술",
+      "title": "캐나다·멕시코를 배제한 트럼프식 무역 협정의 실체",
       "orig_title": "The art of the trade deal, sans Canada and Mexico - The Washington Post",
       "summary": "... 12월 15일 플로리다주 도랄에서 열린 G20 정상회담에서 Jamieson Greer. (Anna Moneymaker/Getty Images). 북한 경제통합…",
       "daily_ai_summary": "",
@@ -438,8 +317,8 @@
       "url": "https://www.washingtonpost.com/opinions/2026/12/22/trumps-trade-wars-with-canada-mexico-remain-unresolved/",
       "gemini_url": "https://www.google.com/search?udm=50&q=%EB%8B%A4%EC%9D%8C%20%EA%B8%B0%EC%82%AC%EB%A5%BC%20%ED%95%9C%EA%B5%AD%EC%96%B4%EB%A1%9C%20%ED%95%B5%EC%8B%AC%203%EC%A4%84%20%EC%9A%94%EC%95%BD%ED%95%98%EA%B3%A0%20%EA%B5%AD%EB%82%B4%20%EA%B8%B0%EC%97%85/%ED%86%B5%EC%83%81%20%EC%8B%9C%EC%82%AC%EC%A0%90%EC%9D%84%20%EC%95%8C%EB%A0%A4%EC%A4%98%3A%20The%20art%20of%20the%20trade%20deal%2C%20sans%20Canada%20and%20Mexico%20-%20The%20Washington%20Post%20https%3A//www.washingtonpost.com/opinions/2026/12/22/trumps-trade-wars-with-canada-mexico-remain-unresolved/",
       "crawl_date": "20261223",
-      "title_translated_by": "gemini",
-      "ai_summary": "미국은 캐나다와 멕시코를 배제한 새로운 무역 협상 방식을 추진하고 있다.\n이번 통상 전략과 관련된 논의는 플로리다주 도랄에서 개최된 G20 정상회담 계기에 다뤄졌다.\n미국 무역대표부의 제이미슨 그리어 대표 등이 관련 협상을 주도하는 것으로 나타났다.\n북미 경제통합의 변화를 시사하는 이번 움직임은 글로벌 공급망 재편을 가속화하고 있다.\n외신들은 이러한 배제 전략이 향후 북미 자유무역협정 체제에 상당한 파장을 불러올 것으로 전망한다.\n📌 한국기업·포스코 그룹 영향: 미국의 배타적 무역 협상 전략은 북미 지역에 진출한 한국 제조 및 부품 기업들의 현지 공급망 대응 전략에 부담으로 작용할 수 있다."
+      "ai_summary": "미국은 캐나다와 멕시코를 배제한 새로운 무역 협상 방식을 추진하고 있다.\n이번 통상 전략과 관련된 논의는 플로리다주 도랄에서 개최된 G20 정상회담 계기에 다뤄졌다.\n미국 무역대표부의 제이미슨 그리어 대표 등이 관련 협상을 주도하는 것으로 나타났다.\n북미 경제통합의 변화를 시사하는 이번 움직임은 글로벌 공급망 재편을 가속화하고 있다.\n외신들은 이러한 배제 전략이 향후 북미 자유무역협정 체제에 상당한 파장을 불러올 것으로 전망한다.\n📌 한국기업·포스코 그룹 영향: 미국의 배타적 무역 협상 전략은 북미 지역에 진출한 한국 제조 및 부품 기업들의 현지 공급망 대응 전략에 부담으로 작용할 수 있다.",
+      "title_translated_by": "gemini"
     },
     {
       "id": 42,
@@ -451,7 +330,7 @@
       ],
       "outlet": "Vietnam Briefing",
       "date": "2026-12-23 07:04:43",
-      "title": "베트남·미국 상호무역협정 공동성명 발표",
+      "title": "베트남-미국 상호무역협정 공동성명 발표…추가 관세 12.5% 부과",
       "orig_title": "Vietnam–US Reciprocal Trade Agreement: Joint Statement",
       "summary": "공동 성명은 베트남 상품에 대한 미국의 수입 관세를 변경하지 않았습니다. 1974년 미국 무역법 301조에 따라 추가로 12.5%의 관세가 부과됩니다.",
       "daily_ai_summary": "",
@@ -462,8 +341,8 @@
       "url": "https://www.vietnam-briefing.com/news/vietnam-us-reciprocal-trade-agreement-joint-statement.html/",
       "gemini_url": "https://www.google.com/search?udm=50&q=%EB%8B%A4%EC%9D%8C%20%EA%B8%B0%EC%82%AC%EB%A5%BC%20%ED%95%9C%EA%B5%AD%EC%96%B4%EB%A1%9C%20%ED%95%B5%EC%8B%AC%203%EC%A4%84%20%EC%9A%94%EC%95%BD%ED%95%98%EA%B3%A0%20%EA%B5%AD%EB%82%B4%20%EA%B8%B0%EC%97%85/%ED%86%B5%EC%83%81%20%EC%8B%9C%EC%82%AC%EC%A0%90%EC%9D%84%20%EC%95%8C%EB%A0%A4%EC%A4%98%3A%20Vietnam%E2%80%93US%20Reciprocal%20Trade%20Agreement%3A%20Joint%20Statement%20https%3A//www.vietnam-briefing.com/news/vietnam-us-reciprocal-trade-agreement-joint-statement.html/",
       "crawl_date": "20261223",
-      "title_translated_by": "gemini",
-      "ai_summary": "베트남과 미국은 최근 상호무역협정과 관련된 공동성명을 공식 발표했다.\n이번 성명에 따르면 베트남 상품에 대한 미국의 기존 수입 관세율은 변경되지 않았다.\n다만 1974년 제정된 미국 무역법 301조에 근거하여 추가로 12.5%의 관세가 부과된다.\n미국 정부의 이러한 조치는 양국 간 통상 마찰 해소와 불공정 무역 관행 시정을 겨냥한다.\n베트남을 거쳐 우회 수출하는 글로벌 기업들은 이번 301조 추가 관세로 인해 타격이 불가피하다.\n📌 한국기업·포스코 그룹 영향: 베트남산 제품에 대한 미국의 301조 추가 관세 부과는 베트남에 생산 거점을 둔 한국 철강 및 제조업체들의 가격 경쟁력을 약화시킬 우려가 있다."
+      "ai_summary": "베트남과 미국은 최근 상호무역협정과 관련된 공동성명을 공식 발표했다.\n이번 성명에 따르면 베트남 상품에 대한 미국의 기존 수입 관세율은 변경되지 않았다.\n다만 1974년 제정된 미국 무역법 301조에 근거하여 추가로 12.5%의 관세가 부과된다.\n미국 정부의 이러한 조치는 양국 간 통상 마찰 해소와 불공정 무역 관행 시정을 겨냥한다.\n베트남을 거쳐 우회 수출하는 글로벌 기업들은 이번 301조 추가 관세로 인해 타격이 불가피하다.\n📌 한국기업·포스코 그룹 영향: 베트남산 제품에 대한 미국의 301조 추가 관세 부과는 베트남에 생산 거점을 둔 한국 철강 및 제조업체들의 가격 경쟁력을 약화시킬 우려가 있다.",
+      "title_translated_by": "gemini"
     },
     {
       "id": 43,
@@ -476,7 +355,7 @@
       ],
       "outlet": "GlobeNewswire",
       "date": "2026-12-23 07:04:16",
-      "title": "미 USTR, 브라질산 설탕 및 항공기 대상 301조 조치 수정안 보고서 발표",
+      "title": "USTR, 브라질산 대상 301조 관세 수정안 검토…설탕·항공기 타깃",
       "orig_title": "USTR's Proposed Brazil Section 301 Modification: Report - GlobeNewswire",
       "summary": "USTR이 제안한 브라질 301조 수정: 보고서는 2019년 10월 20일에 앞서 모든 원산지의 설탕 관세와 완성된 브라질 항공기에 대한 10% 관세를 분석합니다.",
       "daily_ai_summary": "",
@@ -487,8 +366,8 @@
       "url": "https://www.globenewswire.com/news-release/2026/12/22/3426277/28124/en/ustr-s-proposed-brazil-section-301-modification-report-analyzes-all-origin-sugar-tariffs-and-a-10-duty-on-finished-brazilian-aircraft-ahead-of-the-january-2027-hearing.html",
       "gemini_url": "https://www.google.com/search?udm=50&q=%EB%8B%A4%EC%9D%8C%20%EA%B8%B0%EC%82%AC%EB%A5%BC%20%ED%95%9C%EA%B5%AD%EC%96%B4%EB%A1%9C%20%ED%95%B5%EC%8B%AC%203%EC%A4%84%20%EC%9A%94%EC%95%BD%ED%95%98%EA%B3%A0%20%EA%B5%AD%EB%82%B4%20%EA%B8%B0%EC%97%85/%ED%86%B5%EC%83%81%20%EC%8B%9C%EC%82%AC%EC%A0%90%EC%9D%84%20%EC%95%8C%EB%A0%A4%EC%A4%98%3A%20USTR%27s%20Proposed%20Brazil%20Section%20301%20Modification%3A%20Report%20-%20GlobeNewswire%20https%3A//www.globenewswire.com/news-release/2026/12/22/3426277/28124/en/ustr-s-proposed-brazil-section-301-modification-report-analyzes-all-origin-sugar-tariffs-and-a-10-duty-on-finished-brazilian-aircraft-ahead-of-the-january-2027-hearing.html",
       "crawl_date": "20261223",
-      "title_translated_by": "gemini",
-      "ai_summary": "미국 무역대표부는 브라질산 설탕과 항공기를 겨냥한 301조 조치 수정안 보고서를 발표했다.\n이번에 공개된 보고서는 2019년 10월 20일 이전의 모든 원산지 설탕 관세를 분석 대상으로 삼았다.\n또한 완성된 브라질산 항공기에 대해서는 10% 수준의 관세 부과 방안을 검토하고 있다.\n미국 통상당국의 이번 조치는 남미 주요국의 무역 관행을 시정하기 위한 압박 성격이 짙다.\n향후 최종 수정안 확정 여부에 따라 브라질과의 철강 및 항공 등 연관 산업 통상 갈등이 심화할 수 있다.\n📌 한국기업·포스코 그룹 영향: 미국의 대브라질 301조 조치 수정은 남미 지역 자원 및 인프라 시장에서 활동하는 한국 기업들의 불확실성을 높이는 요인이 된다."
+      "ai_summary": "미국 무역대표부는 브라질산 설탕과 항공기를 겨냥한 301조 조치 수정안 보고서를 발표했다.\n이번에 공개된 보고서는 2019년 10월 20일 이전의 모든 원산지 설탕 관세를 분석 대상으로 삼았다.\n또한 완성된 브라질산 항공기에 대해서는 10% 수준의 관세 부과 방안을 검토하고 있다.\n미국 통상당국의 이번 조치는 남미 주요국의 무역 관행을 시정하기 위한 압박 성격이 짙다.\n향후 최종 수정안 확정 여부에 따라 브라질과의 철강 및 항공 등 연관 산업 통상 갈등이 심화할 수 있다.\n📌 한국기업·포스코 그룹 영향: 미국의 대브라질 301조 조치 수정은 남미 지역 자원 및 인프라 시장에서 활동하는 한국 기업들의 불확실성을 높이는 요인이 된다.",
+      "title_translated_by": "gemini"
     },
     {
       "id": 47,
@@ -501,7 +380,7 @@
       ],
       "outlet": "Reuters",
       "date": "2026-12-22 07:32:13",
-      "title": "트럼프, 미국 무연탄 수입에 100% 관세 부과… 루트닉·그리어에 협상 지시",
+      "title": "트럼프, 미국산 무연탄 수입품에 100% 관세 부과 행정명령",
       "orig_title": "Trump imposes 100% tariff on US anthracite coal imports - Reuters",
       "summary": "이 선언문은 또한 하워드 루트닉 상무장관과 제이미슨 그리어 무역대표부에게 무역 협상을 추진하라고 지시합니다.",
       "daily_ai_summary": "",
@@ -512,8 +391,8 @@
       "url": "https://www.reuters.com/world/us/trump-imposes-100-tariff-us-anthracite-coal-imports-2026-12-21/",
       "gemini_url": "https://www.google.com/search?udm=50&q=%EB%8B%A4%EC%9D%8C%20%EA%B8%B0%EC%82%AC%EB%A5%BC%20%ED%95%9C%EA%B5%AD%EC%96%B4%EB%A1%9C%20%ED%95%B5%EC%8B%AC%203%EC%A4%84%20%EC%9A%94%EC%95%BD%ED%95%98%EA%B3%A0%20%EA%B5%AD%EB%82%B4%20%EA%B8%B0%EC%97%85/%ED%86%B5%EC%83%81%20%EC%8B%9C%EC%82%AC%EC%A0%90%EC%9D%84%20%EC%95%8C%EB%A0%A4%EC%A4%98%3A%20Trump%20imposes%20100%25%20tariff%20on%20US%20anthracite%20coal%20imports%20-%20Reuters%20https%3A//www.reuters.com/world/us/trump-imposes-100-tariff-us-anthracite-coal-imports-2026-12-21/",
       "crawl_date": "20261223",
-      "title_translated_by": "gemini",
-      "ai_summary": "도널드 트럼프 미국 대통령은 미국 무연탄 수입품에 대해 100% 관세를 부과한다고 선언했다.\n이번 행정명령은 하워드 루트닉 상무장관과 제이미슨 그리어 무역대표부 대표에게 직접 하달되었다.\n두 통상 수장은 트럼프 대통령의 지시에 따라 즉각 강력한 후속 무역 협상을 추진해야 한다.\n미국의 파격적인 무연탄 고관세 조치는 자국 에너지 산업 보호와 수입 다변화 견제를 노린다.\n글로벌 원자재 시장은 미국의 보호무역주의 강화가 타국 석탄 및 철강 산업에 미칠 파장을 주시하고 있다.\n📌 한국기업·포스코 그룹 영향: 미국의 무연탄 100% 관세 부과는 글로벌 철강 원료 수급 불안을 가중시켜 국내 철강사의 원가 상승 압박으로 이어진다."
+      "ai_summary": "도널드 트럼프 미국 대통령은 미국 무연탄 수입품에 대해 100% 관세를 부과한다고 선언했다.\n이번 행정명령은 하워드 루트닉 상무장관과 제이미슨 그리어 무역대표부 대표에게 직접 하달되었다.\n두 통상 수장은 트럼프 대통령의 지시에 따라 즉각 강력한 후속 무역 협상을 추진해야 한다.\n미국의 파격적인 무연탄 고관세 조치는 자국 에너지 산업 보호와 수입 다변화 견제를 노린다.\n글로벌 원자재 시장은 미국의 보호무역주의 강화가 타국 석탄 및 철강 산업에 미칠 파장을 주시하고 있다.\n📌 한국기업·포스코 그룹 영향: 미국의 무연탄 100% 관세 부과는 글로벌 철강 원료 수급 불안을 가중시켜 국내 철강사의 원가 상승 압박으로 이어진다.",
+      "title_translated_by": "gemini"
     },
     {
       "id": 56,
@@ -571,7 +450,7 @@
       ],
       "outlet": "Nikkei Asia",
       "date": "2026-12-23 16:24:00",
-      "title": "중국, 수출 통제 위반 혐의로 일본 희토류 기업들에 벌금 부과",
+      "title": "중국, 수출 규정 위반 혐의로 일본 희토류 기업들에 벌금 부과",
       "orig_title": "China fines Japanese rare-earth companies over export violations",
       "summary": "도쿄 국방 정책에 대한 긴장이 고조되는 가운데 총 7700만 달러의 벌금이 부과됐다.",
       "daily_ai_summary": "",
@@ -582,32 +461,8 @@
       "url": "https://asia.nikkei.com/politics/international-relations/japan-china-tensions/china-fines-japanese-rare-earth-companies-over-export-violations",
       "gemini_url": "https://www.google.com/search?udm=50&q=%EB%8B%A4%EC%9D%8C%20%EA%B8%B0%EC%82%AC%EB%A5%BC%20%ED%95%9C%EA%B5%AD%EC%96%B4%EB%A1%9C%20%ED%95%B5%EC%8B%AC%203%EC%A4%84%20%EC%9A%94%EC%95%BD%ED%95%98%EA%B3%A0%20%EA%B5%AD%EB%82%B4%20%EA%B8%B0%EC%97%85/%ED%86%B5%EC%83%81%20%EC%8B%9C%EC%82%AC%EC%A0%90%EC%9D%84%20%EC%95%8C%EB%A0%A4%EC%A4%98%3A%20China%20fines%20Japanese%20rare-earth%20companies%20over%20export%20violations%20https%3A//asia.nikkei.com/politics/international-relations/japan-china-tensions/china-fines-japanese-rare-earth-companies-over-export-violations",
       "crawl_date": "20261223",
-      "title_translated_by": "gemini",
-      "ai_summary": "중국 정부는 수출 통제 규정을 위반한 혐의로 일본 희토류 기업들에게 거액의 벌금을 부과했다.\n이번 제재 조치는 도쿄 정부의 국방 정책을 둘러싼 양국 간 긴장이 고조되는 가운데 단행됐다.\n중국 당국이 일본 기업들에 매긴 총벌금 규모는 7,700만 달러에 달하는 것으로 집계됐다.\n베이징의 이번 조치는 핵심 광물과 희토류 공급망을 무기화하려는 전략의 연장선으로 풀이된다.\n일본 기업들에 대한 제재는 글로벌 첨단 산업의 핵심 소재 조달에 상당한 불안 요인으로 작용하고 있다.\n📌 한국기업·포스코 그룹 영향: 중국의 대일본 희토류 제재와 공급망 무기화는 포스코그룹 등 이차전지·소재 기업의 핵심 원료 수급 안정성에 심각한 위협이 된다."
-    },
-    {
-      "id": 28,
-      "tab": "해외통상뉴스",
-      "source": "구글알림",
-      "category": "회사",
-      "keywords": [
-        "POSCO"
-      ],
-      "outlet": "electrive.com",
-      "date": "2026-12-22 07:35:39",
-      "title": "포스코퓨처엠, 약 2억 9500만 유로 규모 배터리 음극재 장기 공급계약 체결",
-      "orig_title": "Posco Future M signs graphite contract worth around €295 million Euros - electrive.com",
-      "summary": "소재화학그룹 포스코퓨처엠이 전기차 배터리용 흑연계 음극재 장기공급계약을 체결했다.",
-      "daily_ai_summary": "",
-      "dup_note": "",
-      "dup_articles": [],
-      "importance": "상",
-      "importance_reason": "포스코퓨처엠 배터리용 흑연 장기공급계약 체결",
-      "url": "https://www.electrive.com/2026/12/21/posco-future-m-signs-graphite-contract-worth-around-e295-million-euros/",
-      "gemini_url": "https://www.google.com/search?udm=50&q=%EB%8B%A4%EC%9D%8C%20%EA%B8%B0%EC%82%AC%EB%A5%BC%20%ED%95%9C%EA%B5%AD%EC%96%B4%EB%A1%9C%20%ED%95%B5%EC%8B%AC%203%EC%A4%84%20%EC%9A%94%EC%95%BD%ED%95%98%EA%B3%A0%20%EA%B5%AD%EB%82%B4%20%EA%B8%B0%EC%97%85/%ED%86%B5%EC%83%81%20%EC%8B%9C%EC%82%AC%EC%A0%90%EC%9D%84%20%EC%95%8C%EB%A0%A4%EC%A4%98%3A%20Posco%20Future%20M%20signs%20graphite%20contract%20worth%20around%20%E2%82%AC295%20million%20Euros%20-%20electrive.com%20https%3A//www.electrive.com/2026/12/21/posco-future-m-signs-graphite-contract-worth-around-e295-million-euros/",
-      "crawl_date": "20261222",
-      "title_translated_by": "gemini",
-      "ai_summary": "소재화학그룹 포스코퓨처엠이 전기차 배터리용 흑연계 음극재 장기공급계약을 체결했다.\n이번 계약 규모는 약 2억 9500만 유로에 달해 글로벌 시장에서의 입지를 더욱 공고히 했다.\n포스코퓨처엠은 친환경 배터리 소재의 안정적인 공급망을 구축하는 데 집중하고 있다.\n전기차 수요 성장세에 발맞추어 고부가가치 음극재 생산 능력을 적극적으로 확대할 방침이다.\n이를 통해 글로벌 배터리 소재 시장에서 장기적인 성장 동력을 확보할 것으로 전망된다.\n📌 한국기업·포스코 그룹 영향: 포스코퓨처엠의 대규모 음극재 공급계약 체결은 글로벌 배터리 소재 시장에서 포스코 그룹의 핵심 경쟁력을 한층 강화하는 계기가 된다."
+      "ai_summary": "중국 정부는 수출 통제 규정을 위반한 혐의로 일본 희토류 기업들에게 거액의 벌금을 부과했다.\n이번 제재 조치는 도쿄 정부의 국방 정책을 둘러싼 양국 간 긴장이 고조되는 가운데 단행됐다.\n중국 당국이 일본 기업들에 매긴 총벌금 규모는 7,700만 달러에 달하는 것으로 집계됐다.\n베이징의 이번 조치는 핵심 광물과 희토류 공급망을 무기화하려는 전략의 연장선으로 풀이된다.\n일본 기업들에 대한 제재는 글로벌 첨단 산업의 핵심 소재 조달에 상당한 불안 요인으로 작용하고 있다.\n📌 한국기업·포스코 그룹 영향: 중국의 대일본 희토류 제재와 공급망 무기화는 포스코그룹 등 이차전지·소재 기업의 핵심 원료 수급 안정성에 심각한 위협이 된다.",
+      "title_translated_by": "gemini"
     },
     {
       "id": 36,
@@ -619,7 +474,7 @@
       ],
       "outlet": "SteelOrbis",
       "date": "2026-12-22 07:32:18",
-      "title": "영국, CBAM 감면 적격 탄소가격제 목록 발표",
+      "title": "영국, CBAM 감면 대상 적격 탄소가격제 목록 발표",
       "orig_title": "UK publishes list of qualifying carbon pricing schemes for CBAM relief - SteelOrbis",
       "summary": "... ( CBAM ), 해외에서 지불한 탄소 비용을 계산하려는 수입업체에게 지침을 제공합니다. 업데이트된 목록에는 유럽 연합 ETS, 중국의 ...",
       "daily_ai_summary": "",
@@ -630,8 +485,8 @@
       "url": "https://www.steelorbis.com/steel-news/latest-news/uk-publishes-list-of-qualifying-carbon-pricing-schemes-for-cbam-relief-1499385.htm",
       "gemini_url": "https://www.google.com/search?udm=50&q=%EB%8B%A4%EC%9D%8C%20%EA%B8%B0%EC%82%AC%EB%A5%BC%20%ED%95%9C%EA%B5%AD%EC%96%B4%EB%A1%9C%20%ED%95%B5%EC%8B%AC%203%EC%A4%84%20%EC%9A%94%EC%95%BD%ED%95%98%EA%B3%A0%20%EA%B5%AD%EB%82%B4%20%EA%B8%B0%EC%97%85/%ED%86%B5%EC%83%81%20%EC%8B%9C%EC%82%AC%EC%A0%90%EC%9D%84%20%EC%95%8C%EB%A0%A4%EC%A4%98%3A%20UK%20publishes%20list%20of%20qualifying%20carbon%20pricing%20schemes%20for%20CBAM%20relief%20-%20SteelOrbis%20https%3A//www.steelorbis.com/steel-news/latest-news/uk-publishes-list-of-qualifying-carbon-pricing-schemes-for-cbam-relief-1499385.htm",
       "crawl_date": "20261222",
-      "title_translated_by": "gemini",
-      "ai_summary": "영국 정부는 탄소국경조정기구(CBAM) 시행을 앞두고 관련 지침을 마련했다.\n해외에서 지불한 탄소 비용을 계산하려는 수입업체를 위해 적격 탄소가격제 목록을 발표했다.\n이번에 업데이트된 공식 목록에는 유럽연합(EU)의 배출권거래제(ETS)와 중국의 제도가 포함됐다.\n이를 통해 영국으로 철강 및 관련 제품을 수출하는 기업들은 규제 대응 기준을 명확히 확인할 수 있다.\n영국 국세관세청(HMRC) 등 관계 기관은 투명한 탄소 비용 산정을 위한 지원을 지속할 계획이다.\n📌 한국기업·포스코 그룹 영향: 영국의 CBAM 적격 탄소가격제 목록 발표는 대영국 철강 수출 기업들에게 엄격한 탄소 배출 비용 산정 기준을 적용하여 사전 대응을 요구한다."
+      "ai_summary": "영국 정부는 탄소국경조정기구(CBAM) 시행을 앞두고 관련 지침을 마련했다.\n해외에서 지불한 탄소 비용을 계산하려는 수입업체를 위해 적격 탄소가격제 목록을 발표했다.\n이번에 업데이트된 공식 목록에는 유럽연합(EU)의 배출권거래제(ETS)와 중국의 제도가 포함됐다.\n이를 통해 영국으로 철강 및 관련 제품을 수출하는 기업들은 규제 대응 기준을 명확히 확인할 수 있다.\n영국 국세관세청(HMRC) 등 관계 기관은 투명한 탄소 비용 산정을 위한 지원을 지속할 계획이다.\n📌 한국기업·포스코 그룹 영향: 영국의 CBAM 적격 탄소가격제 목록 발표는 대영국 철강 수출 기업들에게 엄격한 탄소 배출 비용 산정 기준을 적용하여 사전 대응을 요구한다.",
+      "title_translated_by": "gemini"
     },
     {
       "id": 39,
@@ -643,7 +498,7 @@
       ],
       "outlet": "Carbon Pulse",
       "date": "2026-12-22 07:32:18",
-      "title": "EU CBAM 인증서 가격, 4분기에 전분기 대비 4% 가까이 상승",
+      "title": "EU CBAM 인증서 가격, 4분기에 전년 대비 약 4% 상승",
       "orig_title": "EU CBAM certificate price up nearly 4% in Q4 - Carbon Pulse",
       "summary": "EU의 탄소국경조정기구(CBAM)에서 사용되는 인증서의 4분기 기준 가격은 전년 대비 거의 4% 증가했습니다.",
       "daily_ai_summary": "",
@@ -654,8 +509,8 @@
       "url": "https://carbon-pulse.com/583962/",
       "gemini_url": "https://www.google.com/search?udm=50&q=%EB%8B%A4%EC%9D%8C%20%EA%B8%B0%EC%82%AC%EB%A5%BC%20%ED%95%9C%EA%B5%AD%EC%96%B4%EB%A1%9C%20%ED%95%B5%EC%8B%AC%203%EC%A4%84%20%EC%9A%94%EC%95%BD%ED%95%98%EA%B3%A0%20%EA%B5%AD%EB%82%B4%20%EA%B8%B0%EC%97%85/%ED%86%B5%EC%83%81%20%EC%8B%9C%EC%82%AC%EC%A0%90%EC%9D%84%20%EC%95%8C%EB%A0%A4%EC%A4%98%3A%20EU%20CBAM%20certificate%20price%20up%20nearly%204%25%20in%20Q4%20-%20Carbon%20Pulse%20https%3A//carbon-pulse.com/583962/",
       "crawl_date": "20261222",
-      "title_translated_by": "gemini",
-      "ai_summary": "유럽연합(EU)의 탄소국경조정기구(CBAM) 체제에서 쓰이는 인증서 가격이 변동성을 보였다.\n시장 분석 전문 매체인 카본 펄스에 따르면 4분기 기준 인증서 가격이 전분기 대비 거의 4% 증가했다.\n이러한 가격 상승은 EU가 철강 등 고탄소 수입품에 부과하는 규제 강도를 실질적으로 높이는 요인이다.\n수입업체들은 분기별 보고 의무와 함께 인증서 확보에 따른 재정적 부담을 면밀히 분석하고 있다.\n유럽 지역으로 철강 제품을 수출하는 글로벌 기업들은 탄소 비용 상승에 따른 수익성 저하를 우려하고 있다.\n📌 한국기업·포스코 그룹 영향: EU CBAM 인증서 가격의 상승은 대유럽 철강 수출 기업들의 탄소 비용 부담을 가중시켜 원가 경쟁력 약화 요인으로 작용한다."
+      "ai_summary": "유럽연합(EU)의 탄소국경조정기구(CBAM) 체제에서 쓰이는 인증서 가격이 변동성을 보였다.\n시장 분석 전문 매체인 카본 펄스에 따르면 4분기 기준 인증서 가격이 전분기 대비 거의 4% 증가했다.\n이러한 가격 상승은 EU가 철강 등 고탄소 수입품에 부과하는 규제 강도를 실질적으로 높이는 요인이다.\n수입업체들은 분기별 보고 의무와 함께 인증서 확보에 따른 재정적 부담을 면밀히 분석하고 있다.\n유럽 지역으로 철강 제품을 수출하는 글로벌 기업들은 탄소 비용 상승에 따른 수익성 저하를 우려하고 있다.\n📌 한국기업·포스코 그룹 영향: EU CBAM 인증서 가격의 상승은 대유럽 철강 수출 기업들의 탄소 비용 부담을 가중시켜 원가 경쟁력 약화 요인으로 작용한다.",
+      "title_translated_by": "gemini"
     },
     {
       "id": 51,
@@ -668,7 +523,7 @@
       ],
       "outlet": "The Jakarta Post",
       "date": "2026-12-22 07:20:59",
-      "title": "인도네시아, 미국과의 무역협정 개정을 통해 18% 관세율 타결",
+      "title": "인도네시아, 미국과의 무역협정 수정 통해 18% 관세 타결",
       "orig_title": "Indonesia seals 18 percent tariff in US trade deal amendment - Economy - The Jakarta Post",
       "summary": "... 미국 무역대표부(USTR) 보고서. 자카르타 포스트 - 뉴스레터 아이콘. 전망. 매주 월요일. 독점 인터뷰와 심층취재로…",
       "daily_ai_summary": "",
@@ -679,8 +534,8 @@
       "url": "https://www.thejakartapost.com/business/2026/12/21/indonesia-seals-18-percent-tariff-in-us-trade-deal-amendment",
       "gemini_url": "https://www.google.com/search?udm=50&q=%EB%8B%A4%EC%9D%8C%20%EA%B8%B0%EC%82%AC%EB%A5%BC%20%ED%95%9C%EA%B5%AD%EC%96%B4%EB%A1%9C%20%ED%95%B5%EC%8B%AC%203%EC%A4%84%20%EC%9A%94%EC%95%BD%ED%95%98%EA%B3%A0%20%EA%B5%AD%EB%82%B4%20%EA%B8%B0%EC%97%85/%ED%86%B5%EC%83%81%20%EC%8B%9C%EC%82%AC%EC%A0%90%EC%9D%84%20%EC%95%8C%EB%A0%A4%EC%A4%98%3A%20Indonesia%20seals%2018%20percent%20tariff%20in%20US%20trade%20deal%20amendment%20-%20Economy%20-%20The%20Jakarta%20Post%20https%3A//www.thejakartapost.com/business/2026/12/21/indonesia-seals-18-percent-tariff-in-us-trade-deal-amendment",
       "crawl_date": "20261222",
-      "title_translated_by": "gemini",
-      "ai_summary": "인도네시아 정부가 미국과의 무역협정 개정을 통해 새로운 통상 조건을 타결했다.\n이번 개정 협상을 통해 인도네시아산 제품에 대한 미국 측 관세율이 18% 수준으로 확정됐다.\n미국 무역대표부(USTR)의 최신 보고서에 따르면 양국 간 경제 협력과 공급망 연계가 강화되고 있다.\n자카르타 포스트 등 현지 언론은 이번 타결이 인도네시아의 대미 수출 환경에 긍정적인 영향을 미칠 것으로 보았다.\n양국은 향후 후속 이행 절차를 거쳐 통상 마찰을 줄이고 안정적인 교역 관계를 이어갈 방침이다.\n📌 한국기업·포스코 그룹 영향: 인도네시아의 미국 무역협정 관세 타결은 동남아 생산거점을 둔 글로벌 기업들의 현지 투자 및 수출 전략에 유리한 환경을 조성한다."
+      "ai_summary": "인도네시아 정부가 미국과의 무역협정 개정을 통해 새로운 통상 조건을 타결했다.\n이번 개정 협상을 통해 인도네시아산 제품에 대한 미국 측 관세율이 18% 수준으로 확정됐다.\n미국 무역대표부(USTR)의 최신 보고서에 따르면 양국 간 경제 협력과 공급망 연계가 강화되고 있다.\n자카르타 포스트 등 현지 언론은 이번 타결이 인도네시아의 대미 수출 환경에 긍정적인 영향을 미칠 것으로 보았다.\n양국은 향후 후속 이행 절차를 거쳐 통상 마찰을 줄이고 안정적인 교역 관계를 이어갈 방침이다.\n📌 한국기업·포스코 그룹 영향: 인도네시아의 미국 무역협정 관세 타결은 동남아 생산거점을 둔 글로벌 기업들의 현지 투자 및 수출 전략에 유리한 환경을 조성한다.",
+      "title_translated_by": "gemini"
     },
     {
       "id": 61,
@@ -696,7 +551,7 @@
       ],
       "outlet": "CFR",
       "date": "2026-12-21",
-      "title": "차기 미국 의회가 트럼프 관세 정책에 대응할 수 있는 방안",
+      "title": "미 차기 의회, 트럼프 관세 폭탄에 어떤 대응 내놓을까",
       "orig_title": "What the Next Congress Can Do About Trump’s Tariffs",
       "summary": "The Democratic leaders who will take control of both the House and the Senate in January have already signaled that they plan to vote on legislation next year…",
       "daily_ai_summary": "",
@@ -707,32 +562,8 @@
       "url": "https://www.cfr.org/articles/what-the-next-congress-can-do-about-trumps-tariffs",
       "gemini_url": "https://www.google.com/search?udm=50&q=%EB%8B%A4%EC%9D%8C%20%EA%B8%B0%EC%82%AC%EB%A5%BC%20%ED%95%9C%EA%B5%AD%EC%96%B4%EB%A1%9C%20%ED%95%B5%EC%8B%AC%203%EC%A4%84%20%EC%9A%94%EC%95%BD%ED%95%98%EA%B3%A0%20%EA%B5%AD%EB%82%B4%20%EA%B8%B0%EC%97%85/%ED%86%B5%EC%83%81%20%EC%8B%9C%EC%82%AC%EC%A0%90%EC%9D%84%20%EC%95%8C%EB%A0%A4%EC%A4%98%3A%20What%20the%20Next%20Congress%20Can%20Do%20About%20Trump%E2%80%99s%20Tariffs%20https%3A//www.cfr.org/articles/what-the-next-congress-can-do-about-trumps-tariffs",
       "crawl_date": "20261222",
-      "title_translated_by": "gemini",
-      "ai_summary": "2026년 12월 21일 발표된 CFR 싱크탱크 분석 보고서에 따르면, 오는 1월 양원에서 통제권을 확보하게 된 민주당 지도부는 도널드 트럼프 행정부의 공격적인 관세 정책에 제동을 걸기 위한 입법 조치를 내년에 표결에 부칠 계획임을 이미 공표했다. 이는 행정부가 무역 확장법 232조 및 무역법 301조 등 광범위한 법적 권한을 바탕으로 수입산 철강, 알루미늄 및 주요 전략 물자에 고율 관세를 부과하며 글로벌 공급망을 압박해 온 국면에서, 미국 의회가 행정부의 무역 패권에 제동을 걸고 견제 장치를 본격적으로 가동하겠다는 중대한 정책적 전환점을 시사한다.\n이번 분석 보고서는 행정부 중심의 독자적 관세 부과 관행이 인플레이션 유발과 동맹국과의 통상 갈등 심화로 이어졌다는 문제 제기를 바탕으로, 차기 의회가 입법권을 통해 무역 정책의 주도권을 재탈환해야 한다는 점을 강조했다. 과거 의회는 행정부의 통상 압박에 대해 사후적 비판에 머물렀으나, 이번에는 법안 표결을 통해 관세 면제 요건을 강화하고 초당적 통상 감독 체계를 복원하려는 구체적인 입법 스케줄을 가동 중인 것으로 나타났다. 이러한 의회의 움직임은 트럼프 행정부의 일방주의적 관세 조치에 법적·제도적 방어벽을 구축하려는 시도로 평가받고 있다.\n향후 미국 의회의 입법 추진 과정과 행정부의 거부권 행사 여부는 글로벌 통상 질서의 향방을 가르는 핵심 변수가 될 전망이며, 철강을 비롯한 주요 수출 산업의 비용 부담 완화 여부에도 직결된다. 특히 양원 통제권을 쥔 민주당 주도의 입법 시도가 실효성을 거둘 경우, 미국 무역 정책의 불확실성이 일부 해소되는 동시에 글로벌 공급망 전반에 걸친 보호무역주의 기조가 완화될 가능성이 제기된다. 이에 따라 싱크탱크는 차기 의회의 입법 동향과 행정부의 통상 집행 전략 간의 권력 균형 변화를 면밀히 모니터링해야 한다고 제언했다.\n📌 한국기업·포스코 그룹 영향: 미국 의회의 관세 견제 입법화는 포스코 그룹의 대미 수출 및 글로벌 공급망 불확실성을 완화하는 긍정적 요인으로 작용할 전망이다."
-    },
-    {
-      "id": 62,
-      "tab": "해외통상뉴스",
-      "source": "구글알림",
-      "category": "미국",
-      "keywords": [
-        "Court of international trade"
-      ],
-      "outlet": "SmarTrade | Thompson Hine",
-      "date": "2026-12-22 07:35:48",
-      "title": "미 CIT, 모든 수입업체에 IEEPA 관세 환불 명령…법무부 항소 가시화",
-      "orig_title": "CIT Orders IEEPA Tariff Refunds for All Importers, but DOJ Appeal Appears Likely",
-      "summary": "2026년 12월 18일, 미국 국제 무역 법원(“CIT”)의 Richard Eaton 수석 판사는 다음과 같은 금액의 환불 절차를 감독하고 있습니다.",
-      "daily_ai_summary": "",
-      "dup_note": "외 1건 (Trade Law Daily)",
-      "dup_articles": [],
-      "importance": "중",
-      "importance_reason": "미 국제무역법원 IEEPA 관세 환불 명령 관련 동향",
-      "url": "https://www.thompsonhinesmartrade.com/2026/12/cit-orders-ieepa-tariff-refunds-for-all-importers-but-doj-appeal-appears-likely/",
-      "gemini_url": "https://www.google.com/search?udm=50&q=%EB%8B%A4%EC%9D%8C%20%EA%B8%B0%EC%82%AC%EB%A5%BC%20%ED%95%9C%EA%B5%AD%EC%96%B4%EB%A1%9C%20%ED%95%B5%EC%8B%AC%203%EC%A4%84%20%EC%9A%94%EC%95%BD%ED%95%98%EA%B3%A0%20%EA%B5%AD%EB%82%B4%20%EA%B8%B0%EC%97%85/%ED%86%B5%EC%83%81%20%EC%8B%9C%EC%82%AC%EC%A0%90%EC%9D%84%20%EC%95%8C%EB%A0%A4%EC%A4%98%3A%20CIT%20Orders%20IEEPA%20Tariff%20Refunds%20for%20All%20Importers%2C%20but%20DOJ%20Appeal%20Appears%20Likely%20https%3A//www.thompsonhinesmartrade.com/2026/12/cit-orders-ieepa-tariff-refunds-for-all-importers-but-doj-appeal-appears-likely/",
-      "crawl_date": "20261222",
-      "title_translated_by": "gemini",
-      "ai_summary": "미국 국제무역법원(CIT)이 모든 수입업체를 대상으로 IEEPA 관세 환불을 명령했다.\n2026년 12월 18일 리차드 이턴 수석 판사가 관련 환불 절차 감독을 총괄하고 있다.\n이번 사안은 과거 부과된 관세의 적법성을 두고 법정 공방이 이어지며 발생한 조치이다.\n다만 미국 법무부가 즉각적인 항소 절차를 밟을 것으로 보여 최종 확정까지는 시간이 소요될 전망이다.\n현지 수입업계와 법률 전문가들은 이번 환불 명령이 향후 수입 통상 정책에 미칠 파장을 주시하고 있다.\n📌 한국기업·포스코 그룹 영향: 미 국제무역법원의 관세 환불 명령과 법무부의 항소 움직임은 대미 수출 기업들에게 불확실성을 높여 철저한 리스크 관리를 요구한다."
+      "ai_summary": "2026년 12월 21일 발표된 CFR 싱크탱크 분석 보고서에 따르면, 오는 1월 양원에서 통제권을 확보하게 된 민주당 지도부는 도널드 트럼프 행정부의 공격적인 관세 정책에 제동을 걸기 위한 입법 조치를 내년에 표결에 부칠 계획임을 이미 공표했다. 이는 행정부가 무역 확장법 232조 및 무역법 301조 등 광범위한 법적 권한을 바탕으로 수입산 철강, 알루미늄 및 주요 전략 물자에 고율 관세를 부과하며 글로벌 공급망을 압박해 온 국면에서, 미국 의회가 행정부의 무역 패권에 제동을 걸고 견제 장치를 본격적으로 가동하겠다는 중대한 정책적 전환점을 시사한다.\n이번 분석 보고서는 행정부 중심의 독자적 관세 부과 관행이 인플레이션 유발과 동맹국과의 통상 갈등 심화로 이어졌다는 문제 제기를 바탕으로, 차기 의회가 입법권을 통해 무역 정책의 주도권을 재탈환해야 한다는 점을 강조했다. 과거 의회는 행정부의 통상 압박에 대해 사후적 비판에 머물렀으나, 이번에는 법안 표결을 통해 관세 면제 요건을 강화하고 초당적 통상 감독 체계를 복원하려는 구체적인 입법 스케줄을 가동 중인 것으로 나타났다. 이러한 의회의 움직임은 트럼프 행정부의 일방주의적 관세 조치에 법적·제도적 방어벽을 구축하려는 시도로 평가받고 있다.\n향후 미국 의회의 입법 추진 과정과 행정부의 거부권 행사 여부는 글로벌 통상 질서의 향방을 가르는 핵심 변수가 될 전망이며, 철강을 비롯한 주요 수출 산업의 비용 부담 완화 여부에도 직결된다. 특히 양원 통제권을 쥔 민주당 주도의 입법 시도가 실효성을 거둘 경우, 미국 무역 정책의 불확실성이 일부 해소되는 동시에 글로벌 공급망 전반에 걸친 보호무역주의 기조가 완화될 가능성이 제기된다. 이에 따라 싱크탱크는 차기 의회의 입법 동향과 행정부의 통상 집행 전략 간의 권력 균형 변화를 면밀히 모니터링해야 한다고 제언했다.\n📌 한국기업·포스코 그룹 영향: 미국 의회의 관세 견제 입법화는 포스코 그룹의 대미 수출 및 글로벌 공급망 불확실성을 완화하는 긍정적 요인으로 작용할 전망이다.",
+      "title_translated_by": "gemini"
     },
     {
       "id": 90,
@@ -769,7 +600,7 @@
       ],
       "outlet": "The Washington Post",
       "date": "2026-12-21 07:07:00",
-      "title": "미 상원, 엔비디아 논란 계기로 반도체 수출통제 법안 통과",
+      "title": "미 상원, 엔비디아 논란 계기로 반도체 수출통제 법안 가결",
       "orig_title": "Senate passes chip export control bill in wake of Nvidia controversy - The Washington Post",
       "summary": "... Scott Bessent와 미국 무역대표부 Jamieson Greer. Scott은 은행위원회가 추가 청문회를 계획하고 있으며 Bessent의 의견을 듣고 싶어한다고 말했습니다.",
       "daily_ai_summary": "",
@@ -780,8 +611,8 @@
       "url": "https://www.washingtonpost.com/politics/2026/12/20/senate-passes-chip-export-control-bill-wake-nvidia-controversy/",
       "gemini_url": "https://www.google.com/search?udm=50&q=%EB%8B%A4%EC%9D%8C%20%EA%B8%B0%EC%82%AC%EB%A5%BC%20%ED%95%9C%EA%B5%AD%EC%96%B4%EB%A1%9C%20%ED%95%B5%EC%8B%AC%203%EC%A4%84%20%EC%9A%94%EC%95%BD%ED%95%98%EA%B3%A0%20%EA%B5%AD%EB%82%B4%20%EA%B8%B0%EC%97%85/%ED%86%B5%EC%83%81%20%EC%8B%9C%EC%82%AC%EC%A0%90%EC%9D%84%20%EC%95%8C%EB%A0%A4%EC%A4%98%3A%20Senate%20passes%20chip%20export%20control%20bill%20in%20wake%20of%20Nvidia%20controversy%20-%20The%20Washington%20Post%20https%3A//www.washingtonpost.com/politics/2026/12/20/senate-passes-chip-export-control-bill-wake-nvidia-controversy/",
       "crawl_date": "20261221",
-      "title_translated_by": "gemini",
-      "ai_summary": "미국 상원이 엔비디아 관련 논란을 계기로 새로운 반도체 수출통제 법안을 통과시켰다.\n이번 입법 과정에서 스콧 베센트 재무장관 지명자와 제이미슨 그리어 USTR 대표 등 고위 인사의 입장이 주목받았다.\n상원 은행위원회는 추가 청문회를 열고 첨단 기술 유출 방지를 위한 대책을 집중적으로 점검하고 있다.\n강화된 수출통제 조치는 국가 안보와 첨단 산업 패권을 유지하려는 미국의 의지를 명확히 보여준다.\n글로벌 기술 공급망 전반에 미치는 파장이 큰 만큼 관련 기업들은 규제 동향을 예의주시하고 있다.\n📌 한국기업·포스코 그룹 영향: 미 상원의 반도체 수출통제 법안 통과는 글로벌 첨단 공급망 재편을 가속화하며 한국 IT 및 소재 산업의 대미 전략에 중대한 영향을 미친다."
+      "ai_summary": "미국 상원이 엔비디아 관련 논란을 계기로 새로운 반도체 수출통제 법안을 통과시켰다.\n이번 입법 과정에서 스콧 베센트 재무장관 지명자와 제이미슨 그리어 USTR 대표 등 고위 인사의 입장이 주목받았다.\n상원 은행위원회는 추가 청문회를 열고 첨단 기술 유출 방지를 위한 대책을 집중적으로 점검하고 있다.\n강화된 수출통제 조치는 국가 안보와 첨단 산업 패권을 유지하려는 미국의 의지를 명확히 보여준다.\n글로벌 기술 공급망 전반에 미치는 파장이 큰 만큼 관련 기업들은 규제 동향을 예의주시하고 있다.\n📌 한국기업·포스코 그룹 영향: 미 상원의 반도체 수출통제 법안 통과는 글로벌 첨단 공급망 재편을 가속화하며 한국 IT 및 소재 산업의 대미 전략에 중대한 영향을 미친다.",
+      "title_translated_by": "gemini"
     },
     {
       "id": 51,
