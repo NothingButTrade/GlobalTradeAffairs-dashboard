@@ -1,17 +1,17 @@
 {
-  "latestDate": "2026-12-25",
+  "latestDate": "2026-12-28",
   "trqYear": "2026-2027",
   "activeQuarter": "26_4Q",
-  "snapshotCount": 14,
+  "snapshotCount": 15,
   "initTotal": 1400523,
   "carryoverTotal": 192422,
   "amountTotal": 1592945,
-  "usedTotal": 872126,
-  "initRate": 62.3,
-  "currRate": 54.7,
+  "usedTotal": 876255,
+  "initRate": 62.6,
+  "currRate": 55.0,
   "exhaustedCount": 13,
   "warningCount": 20,
   "koreaMaxProduct": "5_칼라",
   "koreaMaxRate": 100.0,
-  "updatedAt": "2026-12-25 13:11"
+  "updatedAt": "2026-12-28 12:10"
 }
