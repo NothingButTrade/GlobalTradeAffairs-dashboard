@@ -2075,6 +2075,21 @@
           `EU 세이프가드 TRQ 해당분기 · 이월포함 소진현황 및 한국·해외생산법인 추적 (스냅샷 ${DATA.meta.snapshotCount}회)`;
 
         renderAll();
+
+        // 어시스턴트/외부 링크 딥링크 파라미터 적용 (?tab=korea&q=열연)
+        const urlParams = new URLSearchParams(location.search);
+        const paramQ = urlParams.get('q');
+        const paramTab = urlParams.get('tab');
+        if (paramQ) {
+          const ovSearch = document.getElementById('ovSearch');
+          if (ovSearch) {
+            ovSearch.value = paramQ;
+            if (typeof renderOverviewTable === 'function') renderOverviewTable();
+          }
+        }
+        if (paramTab && ['overview', 'lookup', 'exhausted', 'korea', 'posco'].includes(paramTab)) {
+          switchTab(paramTab);
+        }
       } catch (err) {
         document.getElementById('heroSub').textContent = '데이터를 불러오지 못했습니다: ' + err.message;
       }
@@ -2083,5 +2098,6 @@
     init();
   </script>
   <script src="./font-scale.js"></script>
+  <script src="./assistant.js"></script>
 </body>
 </html>

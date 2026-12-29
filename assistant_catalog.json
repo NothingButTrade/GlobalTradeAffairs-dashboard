@@ -1,0 +1,116 @@
+{
+  "version": "1.0",
+  "updatedAt": "2026-12-29",
+  "excludedPages": ["ops-status.html"],
+  "quickPrompts": [
+    "EU TRQ 한국 소진현황은?",
+    "UK TRQ 한국 소진현황은?",
+    "EU TRQ 소진 완료 품목은?",
+    "EU CBAM 현재 가격은?",
+    "조사당국 한국 대상 건수는?",
+    "다가오는 Case 일정은?"
+  ],
+  "pages": [
+    {
+      "id": "eu-trq",
+      "title": "EU TRQ 소진현황",
+      "url": "./eu-trq.html",
+      "tier": "core",
+      "dataUrl": "./data/eu_trq/eu_trq_dashboard.json",
+      "description": "EU 세이프가드 TRQ 해당분기 및 이월 포함 소진현황, 한국/해외생산법인 추적",
+      "keywords": ["eu trq", "eu 쿼터", "유럽 trq", "유럽 쿼터", "eu 세이프가드", "eu 소진"],
+      "tabs": {
+        "overview": { "label": "전체 요약", "keywords": ["전체", "요약", "현황", "개요"] },
+        "korea": { "label": "한국 쿼터 소진 현황", "keywords": ["한국", "국내", "kr", "korea", "국산"] },
+        "posco": { "label": "해외생산법인 국가 쿼터 소진", "keywords": ["해외", "법인", "posco", "포스코", "생산법인"] },
+        "exhausted": { "label": "소진 완료 · 임박 품목", "keywords": ["소진", "소진완료", "완료", "마감", "임박", "위험", "주의", "100%"] },
+        "lookup": { "label": "국가·제품별 소진 조회", "keywords": ["조회", "검색", "품목", "제품", "국가별", "열연", "냉연", "도금", "후판", "선재", "강관", "전기강판", "스테인리스"] }
+      }
+    },
+    {
+      "id": "uk-trq",
+      "title": "UK TRQ 소진현황",
+      "url": "./uk-trq.html",
+      "tier": "core",
+      "dataUrl": "./data/uk_trq/uk_trq_dashboard.json",
+      "description": "영국(UK) 세이프가드 TRQ 해당분기 및 이월 포함 소진현황, 한국/해외생산법인 추적",
+      "keywords": ["uk trq", "uk 쿼터", "영국 trq", "영국 쿼터", "영국 세이프가드", "영국 소진"],
+      "tabs": {
+        "overview": { "label": "전체 요약", "keywords": ["전체", "요약", "현황", "개요"] },
+        "korea": { "label": "한국 쿼터 소진 현황", "keywords": ["한국", "국내", "kr", "korea", "국산"] },
+        "posco": { "label": "해외생산법인 국가 쿼터 소진", "keywords": ["해외", "법인", "posco", "포스코", "생산법인"] },
+        "exhausted": { "label": "소진 완료 · 임박 품목", "keywords": ["소진", "소진완료", "완료", "마감", "임박", "위험", "주의", "100%"] },
+        "lookup": { "label": "국가·제품별 소진 조회", "keywords": ["조회", "검색", "품목", "제품", "국가별", "열연", "냉연", "도금", "후판", "선재", "강관", "전기강판", "스테인리스"] }
+      }
+    },
+    {
+      "id": "eu-cbam",
+      "title": "EU CBAM 가격·규제",
+      "url": "./eu-cbam.html",
+      "tier": "core",
+      "dataUrl": "./data/cbam/eu_cbam_meta.json",
+      "description": "EU 탄소국경조정제도(CBAM) 및 EUA 탄소배출권 가격 현황",
+      "keywords": ["eu cbam", "유럽 cbam", "cbam", "탄소국경", "탄소세", "eua", "배출권"]
+    },
+    {
+      "id": "uk-cbam",
+      "title": "UK CBAM 가격·규제",
+      "url": "./uk-cbam.html",
+      "tier": "core",
+      "dataUrl": "./data/cbam/uk_cbam_meta.json",
+      "description": "영국(UK) 탄소국경조정제도(CBAM) 가격 및 규제 현황",
+      "keywords": ["uk cbam", "영국 cbam", "영국 탄소"]
+    },
+    {
+      "id": "authority-remedy",
+      "title": "조사당국 무역구제 공고",
+      "url": "./authority-remedy.html",
+      "tier": "core",
+      "dataUrl": "./data/authority_meta.json",
+      "description": "각국 조사당국 반덤핑·상계관세·세이프가드 공고 및 한국 대상 사건 현황",
+      "keywords": ["조사당국", "공고", "반덤핑", "상계관세", "무역구제", "덤핑", "피소", "ad", "cvd", "한국 대상"]
+    },
+    {
+      "id": "wto-remedy",
+      "title": "WTO 무역구제 현황",
+      "url": "./wto-remedy.html",
+      "tier": "core",
+      "dataUrl": "./data/wto_meta.json",
+      "description": "WTO Trade Remedies Portal 및 반기 보고서 기반 글로벌 무역구제 통계",
+      "keywords": ["wto", "세계무역기구", "반기보고", "포털"]
+    },
+    {
+      "id": "case-calendar",
+      "title": "Case 진행 캘린더",
+      "url": "./case-calendar.html",
+      "tier": "core",
+      "dataUrl": "./data/case_calendar.json",
+      "description": "진행 중인 무역구제 사건의 주요 일정 및 마감 캘린더",
+      "keywords": ["캘린더", "일정", "스케줄", "마감", "case", "케이스", "타임라인"]
+    },
+    {
+      "id": "daily-news",
+      "title": "일간 통상 뉴스",
+      "url": "./daily-news.html",
+      "tier": "nav",
+      "description": "글로벌 철강·통상 일간 뉴스 브리핑",
+      "keywords": ["일간", "뉴스", "오늘", "데일리", "daily"]
+    },
+    {
+      "id": "weekly-news",
+      "title": "주간 통상 뉴스",
+      "url": "./weekly-news.html",
+      "tier": "nav",
+      "description": "주간 글로벌 통상·규제 뉴스 요약",
+      "keywords": ["주간뉴스", "주간 뉴스", "주간동향", "weekly news"]
+    },
+    {
+      "id": "weekly-remedy",
+      "title": "주간 무역구제 요약",
+      "url": "./weekly-remedy.html",
+      "tier": "nav",
+      "description": "주간 반덤핑·세이프가드 등 무역구제 신규 동향 요약",
+      "keywords": ["주간 무역구제", "주간무역구제", "주간 구제", "weekly remedy"]
+    }
+  ]
+}
