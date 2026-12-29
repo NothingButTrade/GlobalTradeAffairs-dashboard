@@ -2558,8 +2558,118 @@
 
     window.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 
+    // ==================== 어시스턴트 / 딥링크 상태 적용 어댑터 ====================
+    function ensureAsstHlStyle() {
+      if (document.getElementById('asst-hl-style')) return;
+      const st = document.createElement('style');
+      st.id = 'asst-hl-style';
+      st.textContent = `
+        @keyframes asstPulse {
+          0% { box-shadow: 0 0 0 0 rgba(22,58,95,.45); }
+          40% { box-shadow: 0 0 0 6px rgba(22,58,95,.18); }
+          100% { box-shadow: 0 0 0 0 rgba(22,58,95,0); }
+        }
+        .asst-highlight {
+          outline: 2px solid #163a5f !important;
+          outline-offset: 2px;
+          border-radius: 8px;
+          animation: asstPulse 1.4s ease 2;
+        }
+      `;
+      document.head.appendChild(st);
+    }
+
+    function flashAsstEl(el) {
+      if (!el) return;
+      ensureAsstHlStyle();
+      el.classList.remove('asst-highlight');
+      void el.offsetWidth;
+      el.classList.add('asst-highlight');
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(() => el.classList.remove('asst-highlight'), 3200);
+    }
+
+    function matchSelectOption(sel, rawVal) {
+      if (!sel || !rawVal) return '';
+      const v = String(rawVal).trim().toLowerCase();
+      const opts = [...sel.options];
+      const exact = opts.find(o => o.value.toLowerCase() === v || o.text.toLowerCase() === v);
+      if (exact) return exact.value;
+      const partial = opts.find(o => o.value && (o.value.toLowerCase().includes(v) || o.text.toLowerCase().includes(v)));
+      return partial ? partial.value : '';
+    }
+
+    function applyWtoState(state) {
+      if (!state || typeof state !== 'object') return;
+      const tab = state.tab === 'semiannual' ? 'semiannual' : 'portal';
+      if (typeof switchMainTab === 'function') switchMainTab(tab);
+
+      if (tab === 'portal') {
+        const repSel = document.getElementById('fReporting');
+        const expSel = document.getElementById('fExporter');
+        const catSel = document.getElementById('fCategory');
+        const yrSel = document.getElementById('fYear');
+        const qInput = document.getElementById('fSearch');
+
+        portalState.measureType = state.type ? String(state.type).toUpperCase() : 'ALL';
+        portalState.stage = state.stage || 'ALL';
+        portalState.reporting = state.reporting ? matchSelectOption(repSel, state.reporting) : '';
+        portalState.exporter = state.exporter ? matchSelectOption(expSel, state.exporter) : '';
+        portalState.category = state.category ? matchSelectOption(catSel, state.category) : '';
+        portalState.year = state.year ? matchSelectOption(yrSel, state.year) : '';
+        portalState.search = state.q ? String(state.q) : '';
+        portalState.page = 1;
+
+        if (repSel) repSel.value = portalState.reporting;
+        if (expSel) expSel.value = portalState.exporter;
+        if (catSel) catSel.value = portalState.category;
+        if (yrSel) yrSel.value = portalState.year;
+        if (qInput) qInput.value = portalState.search;
+
+        applyPortalFilters();
+        setTimeout(() => {
+          const tb = document.getElementById('portalTableBody');
+          const firstRow = tb && tb.querySelector('tr');
+          flashAsstEl(firstRow || tb?.closest('.card') || document.getElementById('panelPortal'));
+        }, 120);
+      } else {
+        const memSel = document.getElementById('sMember');
+        const perSel = document.getElementById('sPeriod');
+        const qInput = document.getElementById('sSearch');
+
+        semiState.type = state.type ? String(state.type).toUpperCase() : 'ALL';
+        semiState.member = (state.reporting || state.member) ? matchSelectOption(memSel, state.reporting || state.member) : '';
+        semiState.period = state.period ? matchSelectOption(perSel, state.period) : '';
+        semiState.search = state.q ? String(state.q) : '';
+        semiState.page = 1;
+
+        if (memSel) memSel.value = semiState.member;
+        if (perSel) perSel.value = semiState.period;
+        if (qInput) qInput.value = semiState.search;
+        document.querySelectorAll('#semiTypePills .pill-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.type === semiState.type);
+        });
+
+        applySemiFilters();
+        setTimeout(() => {
+          const tb = document.getElementById('semiTableBody');
+          const firstRow = tb && tb.querySelector('tr');
+          flashAsstEl(firstRow || tb?.closest('.card') || document.getElementById('panelSemiannual'));
+        }, 120);
+      }
+    }
+
+    window.__DASHBOARD_APPLY_STATE__ = applyWtoState;
+
     // Start
-    initFiles();
+    initFiles().then(() => {
+      const sp = new URLSearchParams(location.search);
+      const initState = {};
+      for (const k of ['tab', 'reporting', 'exporter', 'type', 'stage', 'category', 'year', 'period', 'q']) {
+        if (sp.has(k)) initState[k] = sp.get(k);
+      }
+      if (Object.keys(initState).length > 0) applyWtoState(initState);
+    });
   </script>
 <script src="./font-scale.js"></script>
 <script src="./assistant.js"></script>

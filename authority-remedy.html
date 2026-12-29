@@ -2684,8 +2684,136 @@
 
     window.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 
+    // ==================== 어시스턴트 / 딥링크 상태 적용 어댑터 ====================
+    function ensureAsstHlStyle() {
+      if (document.getElementById('asst-hl-style')) return;
+      const st = document.createElement('style');
+      st.id = 'asst-hl-style';
+      st.textContent = `
+        @keyframes asstPulse {
+          0% { box-shadow: 0 0 0 0 rgba(22,58,95,.45); }
+          40% { box-shadow: 0 0 0 6px rgba(22,58,95,.18); }
+          100% { box-shadow: 0 0 0 0 rgba(22,58,95,0); }
+        }
+        .asst-highlight {
+          outline: 2px solid #163a5f !important;
+          outline-offset: 2px;
+          border-radius: 8px;
+          animation: asstPulse 1.4s ease 2;
+        }
+      `;
+      document.head.appendChild(st);
+    }
+
+    function flashAsstEl(el) {
+      if (!el) return;
+      ensureAsstHlStyle();
+      el.classList.remove('asst-highlight');
+      void el.offsetWidth;
+      el.classList.add('asst-highlight');
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(() => el.classList.remove('asst-highlight'), 3200);
+    }
+
+    function matchSelectOption(sel, rawVal) {
+      if (!sel || !rawVal) return '';
+      const v = String(rawVal).trim().toLowerCase();
+      const opts = [...sel.options];
+      const exact = opts.find(o => o.value.toLowerCase() === v || o.text.toLowerCase() === v);
+      if (exact) return exact.value;
+      const partial = opts.find(o => o.value && (o.value.toLowerCase().includes(v) || o.text.toLowerCase().includes(v)));
+      return partial ? partial.value : '';
+    }
+
+    async function applyAuthorityState(state) {
+      if (!state || typeof state !== 'object') return;
+      const tab = state.tab === 'notices' ? 'notices' : 'cases';
+      if (tab === 'notices') {
+        await ensureNoticesLoaded();
+      }
+      if (typeof switchMainTab === 'function') switchMainTab(tab);
+
+      if (tab === 'cases') {
+        const repSel = document.getElementById('cReporting');
+        const tgtSel = document.getElementById('cTarget');
+        const stSel = document.getElementById('cStatus');
+        const catSel = document.getElementById('cCategory');
+        const yrSel = document.getElementById('cYear');
+        const qInput = document.getElementById('cSearch');
+
+        caseState.reporting = state.reporting ? matchSelectOption(repSel, state.reporting) : '';
+        caseState.target = state.target ? matchSelectOption(tgtSel, state.target) : '';
+        caseState.status = state.status ? matchSelectOption(stSel, state.status) : '';
+        caseState.category = state.category ? matchSelectOption(catSel, state.category) : '';
+        caseState.year = state.year ? matchSelectOption(yrSel, state.year) : '';
+        caseState.search = state.q ? String(state.q) : '';
+        caseState.regType = state.type ? String(state.type).toUpperCase() : 'ALL';
+        caseState.page = 1;
+
+        if (repSel) repSel.value = caseState.reporting;
+        if (tgtSel) tgtSel.value = caseState.target;
+        if (stSel) stSel.value = caseState.status;
+        if (catSel) catSel.value = caseState.category;
+        if (yrSel) yrSel.value = caseState.year;
+        if (qInput) qInput.value = caseState.search;
+        document.querySelectorAll('#caseTypePills .pill-btn[data-type]').forEach(b => {
+          b.classList.toggle('active', b.dataset.type === caseState.regType);
+        });
+
+        applyCaseFilters();
+        setTimeout(() => {
+          const tb = document.getElementById('caseTableBody');
+          const firstRow = tb && tb.querySelector('tr');
+          flashAsstEl(firstRow || tb?.closest('.card') || document.getElementById('panelCases'));
+        }, 120);
+      } else {
+        const repSel = document.getElementById('nReporting');
+        const tgtSel = document.getElementById('nTarget');
+        const catSel = document.getElementById('nCategory');
+        const yrSel = document.getElementById('nYear');
+        const qInput = document.getElementById('nSearch');
+
+        noticeState.reporting = state.reporting ? matchSelectOption(repSel, state.reporting) : '';
+        noticeState.target = state.target ? matchSelectOption(tgtSel, state.target) : '';
+        noticeState.category = state.category ? matchSelectOption(catSel, state.category) : '';
+        noticeState.year = state.year ? matchSelectOption(yrSel, state.year) : '';
+        noticeState.search = state.q ? String(state.q) : '';
+        noticeState.regType = state.type ? String(state.type).toUpperCase() : 'ALL';
+        noticeState.status = state.status || 'ALL';
+        noticeState.page = 1;
+
+        if (repSel) repSel.value = noticeState.reporting;
+        if (tgtSel) tgtSel.value = noticeState.target;
+        if (catSel) catSel.value = noticeState.category;
+        if (yrSel) yrSel.value = noticeState.year;
+        if (qInput) qInput.value = noticeState.search;
+        document.querySelectorAll('#noticeTypePills .pill-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.type === noticeState.regType);
+        });
+        document.querySelectorAll('#noticeStatusPills .pill-btn[data-status]').forEach(b => {
+          b.classList.toggle('active', b.dataset.status === noticeState.status);
+        });
+
+        applyNoticeFilters();
+        setTimeout(() => {
+          const tb = document.getElementById('noticeTableBody');
+          const firstRow = tb && tb.querySelector('tr');
+          flashAsstEl(firstRow || tb?.closest('.card') || document.getElementById('panelNotices'));
+        }, 120);
+      }
+    }
+
+    window.__DASHBOARD_APPLY_STATE__ = applyAuthorityState;
+
     // Start
-    initData();
+    initData().then(() => {
+      const sp = new URLSearchParams(location.search);
+      const initState = {};
+      for (const k of ['tab', 'reporting', 'target', 'status', 'type', 'category', 'year', 'q']) {
+        if (sp.has(k)) initState[k] = sp.get(k);
+      }
+      if (Object.keys(initState).length > 0) applyAuthorityState(initState);
+    });
   </script>
 <script src="./font-scale.js"></script>
 <script src="./assistant.js"></script>

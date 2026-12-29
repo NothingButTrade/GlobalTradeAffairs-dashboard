@@ -26,7 +26,58 @@
   let isOpen = false;
   let isBusy = false;
 
-  const PRODUCT_HINTS = ['열연', '냉연', '도금', '후판', '선재', '강관', '전기강판', '스테인리스', '형강', '철근', '봉강'];
+  const PRODUCT_HINTS = ['열연', '냉연', '도금', '후판', '선재', '강관', '전기강판', '스테인리스', '형강', '철근', '봉강', 'octg'];
+  const COUNTRY_MAP = [
+    { ko: '미국', en: 'United States', aliases: ['미국', 'usa', 'us ', 'u.s.'] },
+    { ko: '중국', en: 'China', aliases: ['중국', 'china'] },
+    { ko: '일본', en: 'Japan', aliases: ['일본', 'japan'] },
+    { ko: '인도', en: 'India', aliases: ['인도', 'india'] },
+    { ko: '베트남', en: 'Viet Nam', aliases: ['베트남', 'vietnam', 'viet nam'] },
+    { ko: '캐나다', en: 'Canada', aliases: ['캐나다', 'canada'] },
+    { ko: '호주', en: 'Australia', aliases: ['호주', 'australia'] },
+    { ko: '브라질', en: 'Brazil', aliases: ['브라질', 'brazil'] },
+    { ko: '멕시코', en: 'Mexico', aliases: ['멕시코', 'mexico'] },
+    { ko: '대만', en: 'Chinese Taipei', aliases: ['대만', 'taiwan', 'chinese taipei'] },
+    { ko: '인도네시아', en: 'Indonesia', aliases: ['인도네시아', 'indonesia'] },
+    { ko: '태국', en: 'Thailand', aliases: ['태국', 'thailand'] },
+    { ko: '튀르키예', en: 'Türkiye', aliases: ['튀르키예', '터키', 'turkey', 'türkiye'] },
+    { ko: 'EU', en: 'European Union', aliases: ['eu', '유럽연합', '유럽'] }
+  ];
+
+  function extractRemedyHints(rawQuery) {
+    const q = normalize(rawQuery);
+    const padded = ' ' + q + ' ';
+    const product = extractProductHint(q);
+
+    // 사건번호 패턴 (예: A-580-809, C-580-884)
+    const caseNoMatch = String(rawQuery || '').match(/\b([AC]-\d{3}-\d{3}|AD[-/]\d+|CVD[-/]\d+)\b/i);
+    const caseNo = caseNoMatch ? caseNoMatch[1] : '';
+
+    // 규제 유형
+    let regType = '';
+    if (padded.includes(' cvd ') || q.includes('상계관세') || q.includes('상계')) regType = 'CVD';
+    else if (padded.includes(' ad ') || q.includes('반덤핑') || q.includes('덤핑')) regType = 'AD';
+
+    // 상태 / 단계
+    let status = '';
+    if (q.includes('조사중') || q.includes('investigation')) status = '조사중';
+    else if (q.includes('규제중') || q.includes('measure')) status = '규제중';
+
+    const wantNotices = q.includes('공고') || q.includes('이력');
+    const wantSemi = q.includes('반기') || q.includes('세미애뉴얼') || q.includes('semiannual');
+    const wantKoreaTarget = q.includes('한국') || q.includes('국내') || q.includes('korea') || q.includes('kr') || q.includes('posco') || q.includes('포스코');
+
+    // 조사국 후보
+    let country = null;
+    for (const c of COUNTRY_MAP) {
+      if (c.aliases.some(a => a.endsWith(' ') ? padded.includes(' ' + a) : q.includes(a))) {
+        country = c;
+        break;
+      }
+    }
+
+    return { product, caseNo, regType, status, wantNotices, wantSemi, wantKoreaTarget, country };
+  }
 
   function escapeHtml(s) {
     return String(s == null ? '' : s)
@@ -200,13 +251,59 @@
     }
   }
 
-  // 핵심 페이지별 실시간 JSON 요약기
+  function buildUrlFromState(baseUrl, filterState) {
+    const params = new URLSearchParams();
+    if (filterState) {
+      if (filterState.tab && filterState.tab !== 'overview' && filterState.tab !== 'portal' && filterState.tab !== 'cases') {
+        params.set('tab', filterState.tab);
+      }
+      for (const k of ['country', 'product', 'reporting', 'target', 'exporter', 'status', 'type', 'stage', 'q']) {
+        if (filterState[k] !== undefined && filterState[k] !== null && filterState[k] !== '') {
+          params.set(k, filterState[k]);
+        }
+      }
+    }
+    const qs = params.toString();
+    return baseUrl + (qs ? '?' + qs : '');
+  }
+
+  // 핵심 페이지별 실시간 JSON 요약기 (요약 필터 조건 === 링크 filterState 1:1 통일)
   async function summarizeTrq(page, tab, queryHint) {
     const data = await fetchJsonCached(page.dataUrl);
     const meta = data.meta || {};
     const qtr = meta.activeQuarter || '';
     const region = page.id === 'uk-trq' ? 'UK' : 'EU';
     const records = (data.records || []).filter(r => r.quarter === qtr);
+
+    if (queryHint) {
+      const hits = records
+        .filter(r => String(r.product_label || '').toLowerCase().includes(queryHint.toLowerCase()))
+        .sort((a, b) => {
+          const aKr = String(a.country || '').toLowerCase().includes('korea') ? 1 : 0;
+          const bKr = String(b.country || '').toLowerCase().includes('korea') ? 1 : 0;
+          if (aKr !== bKr) return bKr - aKr;
+          return Number(b.rate || 0) - Number(a.rate || 0);
+        });
+      const top = hits.slice(0, 4);
+      const first = top[0] || null;
+      const bullets = top.map(r =>
+        `<li><strong>${escapeHtml(r.product_label)}</strong> (${escapeHtml(r.country)}): ${fmtPct(r.rate)} (잔여 ${fmtNum(r.balance)}t)</li>`
+      ).join('');
+
+      const filterState = {
+        tab: 'lookup',
+        country: first ? (tab === 'korea' ? 'Korea' : first.country) : '',
+        product: first ? first.product_code : '',
+        q: queryHint
+      };
+      return {
+        headline: `${region} TRQ '${queryHint}' 품목 소진현황 (${qtr})`,
+        metaLine: `일치 ${hits.length}건 · 기준일 ${meta.latestDate || '-'}`,
+        bulletsHtml: bullets ? `<ul class="asst-list">${bullets}</ul>` : `<div class="asst-note">해당 키워드로 일치하는 레코드가 없습니다.</div>`,
+        buttonLabel: `${region} TRQ '${queryHint}' 결과 보기`,
+        filterState
+      };
+    }
 
     if (tab === 'korea') {
       const kr = records.filter(r => String(r.country || '').toLowerCase().includes('korea'));
@@ -226,7 +323,8 @@
         headline: `${region} TRQ 한국 쿼터 소진현황 (${qtr}, 기준일 ${meta.latestDate || '-'})`,
         metaLine: `총 ${kr.length}개 품목 · 소진완료 ${exhausted.length}건 · 임박(85%↑) ${warning.length}건 · 최고: ${meta.koreaMaxProduct || '-'} (${fmtPct(meta.koreaMaxRate)})`,
         bulletsHtml: bullets ? `<ul class="asst-list">${bullets}</ul>` : '',
-        buttonLabel: `${region} TRQ 한국 탭 열기`
+        buttonLabel: `${region} TRQ 한국 탭 열기`,
+        filterState: { tab: 'korea', country: 'Korea' }
       };
     }
 
@@ -243,29 +341,8 @@
         headline: `${region} TRQ 소진 완료 품목 (${qtr}, 기준일 ${meta.latestDate || '-'})`,
         metaLine: `소진완료 ${meta.exhaustedCount ?? ex.length}건 · 주의/임박 ${meta.warningCount ?? '-'}건`,
         bulletsHtml: bullets ? `<ul class="asst-list">${bullets}</ul>` : '',
-        buttonLabel: `${region} TRQ 소진완료 탭 열기`
-      };
-    }
-
-    if (queryHint) {
-      const hits = records
-        .filter(r => String(r.product_label || '').toLowerCase().includes(queryHint.toLowerCase()))
-        .sort((a, b) => {
-          const aKr = String(a.country || '').toLowerCase().includes('korea') ? 1 : 0;
-          const bKr = String(b.country || '').toLowerCase().includes('korea') ? 1 : 0;
-          if (aKr !== bKr) return bKr - aKr;
-          return Number(b.rate || 0) - Number(a.rate || 0);
-        });
-      const top = hits.slice(0, 4);
-      const bullets = top.map(r =>
-        `<li><strong>${escapeHtml(r.product_label)}</strong> (${escapeHtml(r.country)}): ${fmtPct(r.rate)} (잔여 ${fmtNum(r.balance)}t)</li>`
-      ).join('');
-
-      return {
-        headline: `${region} TRQ '${queryHint}' 품목 소진현황 (${qtr})`,
-        metaLine: `일치 ${hits.length}건 · 기준일 ${meta.latestDate || '-'}`,
-        bulletsHtml: bullets ? `<ul class="asst-list">${bullets}</ul>` : `<div class="asst-note">해당 키워드로 일치하는 레코드가 없습니다.</div>`,
-        buttonLabel: `${region} TRQ 화면에서 보기`
+        buttonLabel: `${region} TRQ 소진완료 탭 열기`,
+        filterState: { tab: 'exhausted' }
       };
     }
 
@@ -273,7 +350,8 @@
       headline: `${region} TRQ 전체 소진현황 (${qtr}, 기준일 ${meta.latestDate || '-'})`,
       metaLine: `이월포함 소진율 ${fmtPct(meta.currRate)} (당분기 기준 ${fmtPct(meta.initRate)}) · 사용 ${fmtNum(meta.usedTotal)}t / 총 ${fmtNum(meta.amountTotal)}t`,
       bulletsHtml: `<ul class="asst-list"><li>소진완료: <strong>${meta.exhaustedCount ?? '-'}건</strong> · 임박: <strong>${meta.warningCount ?? '-'}건</strong></li><li>한국 최고 소진: <strong>${escapeHtml(meta.koreaMaxProduct || '-')} (${fmtPct(meta.koreaMaxRate)})</strong></li></ul>`,
-      buttonLabel: `${region} TRQ 열기`
+      buttonLabel: `${region} TRQ 열기`,
+      filterState: { tab: tab || 'overview' }
     };
   }
 
@@ -288,23 +366,128 @@
     };
   }
 
-  async function summarizeAuthority(page) {
-    const m = await fetchJsonCached(page.dataUrl);
+  async function summarizeAuthority(page, rawQuery) {
+    const hints = extractRemedyHints(rawQuery);
+    const hasFilter = Boolean(hints.country || hints.wantKoreaTarget || hints.product || hints.caseNo || hints.regType || hints.status || hints.wantNotices);
+
+    if (!hasFilter) {
+      const m = await fetchJsonCached(page.dataUrl);
+      return {
+        headline: `조사당국 무역구제 공고 현황 (기준일 ${m.fileDate || '-'})`,
+        metaLine: `전체 사건 ${fmtNum(m.totalCases)}건 · 공고 ${fmtNum(m.totalNotices)}건 · ${m.countryCount || '-'}개국`,
+        bulletsHtml: `<ul class="asst-list"><li>한국 대상 사건: <strong>${fmtNum(m.koreaTargetCases)}건</strong></li><li>한국 대상 공고: <strong>${fmtNum(m.koreaTargetNotices)}건</strong></li></ul>`,
+        buttonLabel: '조사당국 무역구제 열기',
+        filterState: { tab: 'cases' }
+      };
+    }
+
+    const casesData = await fetchJsonCached('./data/authority_cases.json');
+    const rows = Array.isArray(casesData.records) ? casesData.records : [];
+    const qText = hints.caseNo || hints.product || '';
+
+    const matched = rows.filter(r => {
+      if (hints.country && r.rc !== hints.country.ko && !String(r.rc || '').includes(hints.country.ko)) return false;
+      if (hints.wantKoreaTarget && !(r.kr === 1 || String(r.tc || '').includes('한국'))) return false;
+      if (hints.regType && String(r.rt || '').toUpperCase() !== hints.regType) return false;
+      if (hints.status && !String(r.ps || '').includes(hints.status)) return false;
+      if (qText) {
+        const hay = `${r.cn || ''} ${r.pk || ''} ${r.pe || ''} ${r.pc || ''} ${r.nt || ''} ${r.cs || ''}`.toLowerCase();
+        if (!hay.includes(qText.toLowerCase())) return false;
+      }
+      return true;
+    }).sort((a, b) => String(b.ld || '').localeCompare(String(a.ld || '')));
+
+    const titleParts = [
+      hints.country ? hints.country.ko : '',
+      hints.wantKoreaTarget ? '한국 대상' : '',
+      hints.regType || '',
+      qText || '',
+      hints.status || ''
+    ].filter(Boolean);
+
+    const top = matched.slice(0, 4);
+    const bullets = top.map(r =>
+      `<li><strong>${escapeHtml(r.rc)} · ${escapeHtml(r.cn || '-')}</strong> (${escapeHtml(r.rt || '-')}/${escapeHtml(r.ps || '-')}) — ${escapeHtml(r.pk || r.pc || r.pe || '-')}</li>`
+    ).join('');
+
+    const filterState = {
+      tab: hints.wantNotices ? 'notices' : 'cases',
+      reporting: hints.country ? hints.country.ko : '',
+      target: hints.wantKoreaTarget ? '한국' : '',
+      type: hints.regType || '',
+      status: hints.status || '',
+      q: qText
+    };
+
     return {
-      headline: `조사당국 무역구제 공고 현황 (기준일 ${m.fileDate || '-'})`,
-      metaLine: `전체 사건 ${fmtNum(m.totalCases)}건 · 공고 ${fmtNum(m.totalNotices)}건 · ${m.countryCount || '-'}개국`,
-      bulletsHtml: `<ul class="asst-list"><li>한국 대상 사건: <strong>${fmtNum(m.koreaTargetCases)}건</strong></li><li>한국 대상 공고: <strong>${fmtNum(m.koreaTargetNotices)}건</strong></li></ul>`,
-      buttonLabel: '조사당국 무역구제 열기'
+      headline: `조사당국 Case 조회: ${titleParts.join(' ')}`,
+      metaLine: `일치 ${fmtNum(matched.length)}건 (기준일 ${casesData.fileDate || '-'})`,
+      bulletsHtml: bullets ? `<ul class="asst-list">${bullets}</ul>` : `<div class="asst-note">해당 조건과 일치하는 사건이 없습니다.</div>`,
+      buttonLabel: `조사당국 화면에서 ${fmtNum(matched.length)}건 보기`,
+      filterState
     };
   }
 
-  async function summarizeWto(page) {
-    const m = await fetchJsonCached(page.dataUrl);
+  async function summarizeWto(page, rawQuery) {
+    const hints = extractRemedyHints(rawQuery);
+    const hasFilter = Boolean(hints.country || hints.wantKoreaTarget || hints.product || hints.caseNo || hints.regType || hints.status || hints.wantSemi);
+
+    if (!hasFilter) {
+      const m = await fetchJsonCached(page.dataUrl);
+      return {
+        headline: `WTO 무역구제 포털 통계`,
+        metaLine: `포털 기준 ${m.portalDate || '-'} · 반기보고 기준 ${m.semiannualDate || '-'}`,
+        bulletsHtml: `<ul class="asst-list"><li>포털 누적: <strong>${fmtNum(m.portalTotal)}건</strong></li><li>반기보고: <strong>${fmtNum(m.semiannualTotal)}건</strong></li></ul>`,
+        buttonLabel: 'WTO 무역구제 열기',
+        filterState: { tab: 'portal' }
+      };
+    }
+
+    const portalData = await fetchJsonCached('./data/wto_portal.json');
+    const rows = Array.isArray(portalData.records) ? portalData.records : [];
+    const qText = hints.caseNo || hints.product || '';
+    const wtoStage = hints.status === '조사중' ? 'Investigation' : (hints.status === '규제중' ? 'Measure' : '');
+
+    const matched = rows.filter(r => {
+      if (hints.country && !String(r.reportingMember || '').toLowerCase().includes(hints.country.en.toLowerCase())) return false;
+      if (hints.wantKoreaTarget && !String(r.exporter || '').toLowerCase().includes('korea')) return false;
+      if (hints.regType && String(r.measureType || '').toUpperCase() !== hints.regType) return false;
+      if (wtoStage && String(r.stage || '').toLowerCase() !== wtoStage.toLowerCase()) return false;
+      if (qText) {
+        const hay = `${r.idNumber || ''} ${r.productCategory || ''} ${r.subjectProduct || ''}`.toLowerCase();
+        if (!hay.includes(qText.toLowerCase())) return false;
+      }
+      return true;
+    }).sort((a, b) => String(b.primaryDate || '').localeCompare(String(a.primaryDate || '')));
+
+    const titleParts = [
+      hints.country ? hints.country.ko : '',
+      hints.wantKoreaTarget ? '한국 대상' : '',
+      hints.regType || '',
+      qText || '',
+      hints.status || ''
+    ].filter(Boolean);
+
+    const top = matched.slice(0, 4);
+    const bullets = top.map(r =>
+      `<li><strong>${escapeHtml(r.reportingMember || '-')} · ${escapeHtml(r.idNumber || '-')}</strong> (${escapeHtml(r.measureType || '-')}) — ${escapeHtml(r.productCategory || r.subjectProduct || '-')}</li>`
+    ).join('');
+
+    const filterState = {
+      tab: hints.wantSemi ? 'semiannual' : 'portal',
+      reporting: hints.country ? hints.country.en : '',
+      exporter: hints.wantKoreaTarget ? 'Korea' : '',
+      type: hints.regType || '',
+      stage: wtoStage,
+      q: qText
+    };
+
     return {
-      headline: `WTO 무역구제 포털 통계`,
-      metaLine: `포털 기준 ${m.portalDate || '-'} · 반기보고 기준 ${m.semiannualDate || '-'}`,
-      bulletsHtml: `<ul class="asst-list"><li>포털 누적: <strong>${fmtNum(m.portalTotal)}건</strong></li><li>반기보고: <strong>${fmtNum(m.semiannualTotal)}건</strong></li></ul>`,
-      buttonLabel: 'WTO 무역구제 열기'
+      headline: `WTO 무역구제 조회: ${titleParts.join(' ')}`,
+      metaLine: `일치 ${fmtNum(matched.length)}건 (기준일 ${portalData.fileDate || '-'})`,
+      bulletsHtml: bullets ? `<ul class="asst-list">${bullets}</ul>` : `<div class="asst-note">해당 조건과 일치하는 WTO 건이 없습니다.</div>`,
+      buttonLabel: `WTO 화면에서 ${fmtNum(matched.length)}건 보기`,
+      filterState
     };
   }
 
@@ -340,7 +523,7 @@
     };
   }
 
-  async function buildSummary(route) {
+  async function buildSummary(route, rawQuery) {
     if (route.customSummary) {
       return {
         headline: route.page.title,
@@ -352,8 +535,8 @@
     const id = route.page.id;
     if (id === 'eu-trq' || id === 'uk-trq') return summarizeTrq(route.page, route.tab, route.queryHint);
     if (id === 'eu-cbam' || id === 'uk-cbam') return summarizeCbam(route.page);
-    if (id === 'authority-remedy') return summarizeAuthority(route.page);
-    if (id === 'wto-remedy') return summarizeWto(route.page);
+    if (id === 'authority-remedy') return summarizeAuthority(route.page, rawQuery);
+    if (id === 'wto-remedy') return summarizeWto(route.page, rawQuery);
     if (id === 'case-calendar') return summarizeCalendar(route.page);
     return {
       headline: route.page.title,
@@ -570,12 +753,20 @@
         return;
       }
 
-      const summary = await buildSummary(route);
+      const summary = await buildSummary(route, query);
+      const finalUrl = summary.filterState
+        ? buildUrlFromState(route.page.url, summary.filterState)
+        : route.targetUrl;
+      const pageFile = (route.page.url.split('/').pop() || '').toLowerCase();
+      const stateAttr = summary.filterState
+        ? ` data-page-file="${escapeHtml(pageFile)}" data-state="${escapeHtml(JSON.stringify(summary.filterState))}"`
+        : '';
+
       loadingEl.innerHTML =
         `<div class="asst-card-title">${escapeHtml(summary.headline)}</div>` +
         (summary.metaLine ? `<div class="asst-card-meta">${summary.metaLine}</div>` : '') +
         (summary.bulletsHtml || '') +
-        `<a class="asst-open-btn" href="${escapeHtml(route.targetUrl)}">${escapeHtml(summary.buttonLabel)} ↗</a>`;
+        `<a class="asst-open-btn" href="${escapeHtml(finalUrl)}"${stateAttr}>${escapeHtml(summary.buttonLabel)} ↗</a>`;
     } catch (err) {
       loadingEl.innerHTML = `<div class="asst-note">데이터를 조회하는 중 오류가 발생했습니다: ${escapeHtml(err.message)}</div>`;
     } finally {
@@ -642,6 +833,21 @@
       const chip = e.target.closest('.asst-chip');
       if (chip && chip.dataset.q) {
         handleQuery(chip.dataset.q, bodyEl, inputEl, sendBtn);
+        return;
+      }
+      const openBtn = e.target.closest('.asst-open-btn');
+      if (openBtn && openBtn.dataset.state && openBtn.dataset.pageFile === CURRENT_FILE && typeof window.__DASHBOARD_APPLY_STATE__ === 'function') {
+        e.preventDefault();
+        try {
+          const st = JSON.parse(openBtn.dataset.state);
+          window.__DASHBOARD_APPLY_STATE__(st);
+          if (history && history.replaceState) {
+            history.replaceState(null, '', openBtn.getAttribute('href'));
+          }
+          setOpen(false);
+        } catch (_err) {
+          location.href = openBtn.getAttribute('href');
+        }
       }
     });
 
