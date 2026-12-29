@@ -297,9 +297,10 @@
         `<li><strong>${escapeHtml(r.product_label)}</strong> (${escapeHtml(r.country)}): ${fmtPct(r.rate)} (잔여 ${fmtNum(r.balance)}t)</li>`
       ).join('');
 
+      const krFirst = hits.find(r => String(r.country || '').toLowerCase().includes('korea'));
       const filterState = {
         tab: 'lookup',
-        country: first ? (tab === 'korea' ? 'Korea' : first.country) : '',
+        country: first ? (tab === 'korea' && krFirst ? krFirst.country : first.country) : '',
         product: first ? first.product_code : '',
         q: queryHint
       };
@@ -326,12 +327,13 @@
         return `<li><strong>${label}</strong>: ${rate} 소진 (잔여 ${bal}t)</li>`;
       }).join('');
 
+      const krCountry = (kr[0] && kr[0].country) ? kr[0].country : (region === 'UK' ? 'South Korea' : 'Korea');
       return {
         headline: `${region} TRQ 한국 쿼터 소진현황 (${qtr}, 기준일 ${meta.latestDate || '-'})`,
         metaLine: `총 ${kr.length}개 품목 · 소진완료 ${exhausted.length}건 · 임박(85%↑) ${warning.length}건 · 최고: ${meta.koreaMaxProduct || '-'} (${fmtPct(meta.koreaMaxRate)})`,
         bulletsHtml: bullets ? `<ul class="asst-list">${bullets}</ul>` : '',
         buttonLabel: `${region} TRQ 한국 탭 열기`,
-        filterState: { tab: 'korea', country: 'Korea' }
+        filterState: { tab: 'korea', country: krCountry }
       };
     }
 
