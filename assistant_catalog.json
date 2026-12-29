@@ -11,6 +11,14 @@
   ],
   "pages": [
     {
+      "id": "home",
+      "title": "통합 대시보드 홈",
+      "url": "./index.html",
+      "tier": "nav",
+      "description": "글로벌 통상규제 통합 대시보드 메인 허브 화면",
+      "keywords": ["홈", "메인", "첫화면", "첫 화면", "처음", "허브", "통합 대시보드", "통합대시보드", "home", "main", "index"]
+    },
+    {
       "id": "eu-trq",
       "title": "EU TRQ 소진현황",
       "url": "./eu-trq.html",

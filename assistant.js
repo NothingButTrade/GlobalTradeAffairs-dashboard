@@ -121,6 +121,13 @@
     return String(text || '').toLowerCase().replace(/\s+/g, ' ').trim();
   }
 
+  function isNavigationRequest(rawQuery) {
+    const q = normalize(rawQuery);
+    if (!q) return false;
+    if (['홈', '메인', '첫화면', '처음', 'home', 'main', 'index'].includes(q)) return true;
+    return /(이동|열어|열기|열어줘|열어주|가줘|가기|가자|들어가|돌아가|복귀|바로가기|홈으로|페이지로|대시보드로|화면으로|화면\s*열|페이지\s*열)/.test(q);
+  }
+
   function extractProductHint(qNorm) {
     for (const p of PRODUCT_HINTS) {
       if (qNorm.includes(p)) return p;
@@ -720,6 +727,7 @@
         return;
       }
 
+      const navRequested = isNavigationRequest(query);
       const summary = await buildSummary(route, query);
       const finalUrl = summary.filterState
         ? buildUrlFromState(route.page.url, summary.filterState)
@@ -729,11 +737,30 @@
         ? ` data-page-file="${escapeHtml(pageFile)}" data-state="${escapeHtml(JSON.stringify(summary.filterState))}"`
         : '';
 
+      const navNotice = navRequested
+        ? `<div class="asst-card-meta" style="color:#163a5f;font-weight:700">→ ${escapeHtml(route.page.title)} 화면으로 이동합니다...</div>`
+        : '';
+
       loadingEl.innerHTML =
         `<div class="asst-card-title">${escapeHtml(summary.headline)}</div>` +
+        navNotice +
         (summary.metaLine ? `<div class="asst-card-meta">${summary.metaLine}</div>` : '') +
         (summary.bulletsHtml || '') +
         `<a class="asst-open-btn" href="${escapeHtml(finalUrl)}"${stateAttr}>${escapeHtml(summary.buttonLabel)} ↗</a>`;
+
+      if (navRequested) {
+        setTimeout(() => {
+          if (summary.filterState && pageFile === CURRENT_FILE && typeof window.__DASHBOARD_APPLY_STATE__ === 'function') {
+            window.__DASHBOARD_APPLY_STATE__(summary.filterState);
+            if (history && history.replaceState) history.replaceState(null, '', finalUrl);
+            const panel = document.getElementById('dash-asst-panel');
+            if (panel) panel.classList.remove('open');
+            isOpen = false;
+          } else {
+            location.href = finalUrl;
+          }
+        }, 350);
+      }
     } catch (err) {
       loadingEl.innerHTML = `<div class="asst-note">데이터를 조회하는 중 오류가 발생했습니다: ${escapeHtml(err.message)}</div>`;
     } finally {
