@@ -170,6 +170,15 @@
           score += 6;
         }
       }
+      // 보너스: "주간" 키워드가 함께 있으면 주간 페이지 우선 매칭
+      if (q.includes('주간') || q.includes('weekly')) {
+        if (page.id === 'weekly-remedy' && (q.includes('조사기관') || q.includes('조사당국') || q.includes('공고') || q.includes('21개국') || q.includes('무역구제') || q.includes('구제'))) {
+          score += 15;
+        }
+        if (page.id === 'weekly-news' && q.includes('뉴스')) {
+          score += 10;
+        }
+      }
       if (score > bestScore) {
         bestScore = score;
         bestPage = page;
