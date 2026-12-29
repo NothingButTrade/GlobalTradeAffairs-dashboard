@@ -13,10 +13,18 @@
     {
       "id": "home",
       "title": "통합 대시보드 홈",
-      "url": "./index.html",
+      "url": "./index.html#calendar",
       "tier": "nav",
       "description": "글로벌 통상규제 통합 대시보드 메인 허브 화면",
-      "keywords": ["홈", "메인", "첫화면", "첫 화면", "처음", "허브", "통합 대시보드", "통합대시보드", "home", "main", "index"]
+      "keywords": ["홈", "홈페이지", "메인", "첫화면", "첫 화면", "처음", "허브", "통합 대시보드", "통합대시보드", "home", "main", "index"]
+    },
+    {
+      "id": "detailed-dashboard",
+      "title": "상세 대시보드",
+      "url": "./index.html#modules",
+      "tier": "nav",
+      "description": "4대 영역(뉴스·무역구제·TRQ·CBAM) 상세 대시보드 메뉴",
+      "keywords": ["상세 대시보드", "상세대시보드", "상세 화면", "상세화면", "상세 메뉴", "상세메뉴", "대시보드 목록", "전체 메뉴", "전체메뉴", "모듈", "타일", "4대 영역", "modules"]
     },
     {
       "id": "eu-trq",

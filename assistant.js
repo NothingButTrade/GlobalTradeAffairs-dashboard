@@ -523,6 +523,26 @@
     if (id === 'eu-cbam' || id === 'uk-cbam') return summarizeCbam(route.page);
     if (id === 'authority-remedy') return summarizeAuthority(route.page, rawQuery);
     if (id === 'wto-remedy') return summarizeWto(route.page, rawQuery);
+    if (id === 'home') {
+      return {
+        headline: route.page.title,
+        metaLine: route.page.description || '',
+        bulletsHtml: '',
+        buttonLabel: '홈 화면 열기',
+        filterState: { tab: 'calendar' },
+        directUrl: './index.html#calendar'
+      };
+    }
+    if (id === 'detailed-dashboard') {
+      return {
+        headline: route.page.title,
+        metaLine: route.page.description || '',
+        bulletsHtml: '',
+        buttonLabel: '상세 대시보드 열기',
+        filterState: { tab: 'modules' },
+        directUrl: './index.html#modules'
+      };
+    }
     return {
       headline: route.page.title,
       metaLine: route.page.description || '',
@@ -740,10 +760,12 @@
 
       const navRequested = isNavigationRequest(query);
       const summary = await buildSummary(route, query);
-      const finalUrl = summary.filterState
-        ? buildUrlFromState(route.page.url, summary.filterState)
-        : route.targetUrl;
-      const pageFile = (route.page.url.split('/').pop() || '').toLowerCase();
+      const finalUrl = summary.directUrl
+        ? summary.directUrl
+        : (summary.filterState
+            ? buildUrlFromState(route.page.url, summary.filterState)
+            : route.targetUrl);
+      const pageFile = (route.page.url.split('#')[0].split('/').pop() || '').toLowerCase();
       const stateAttr = summary.filterState
         ? ` data-page-file="${escapeHtml(pageFile)}" data-state="${escapeHtml(JSON.stringify(summary.filterState))}"`
         : '';

@@ -1504,6 +1504,12 @@
       else if (location.hash === '#calendar' || !location.hash) window.switchHubTab('calendar');
     });
 
+    window.__DASHBOARD_APPLY_STATE__ = function (state) {
+      const targetTab = (state && state.tab === 'modules') ? 'modules' : 'calendar';
+      window.switchHubTab(targetTab);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
     loadPortalSummary();
   </script>
 <script src="./font-scale.js?v=20261222-1"></script>
