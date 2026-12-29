@@ -1159,6 +1159,47 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 saveBookmarks();
 initDateSelect();
 renderAll();
+
+// 어시스턴트/외부 링크 상태 적용 어댑터 (?tab=국내산업뉴스|국내통상뉴스|해외통상뉴스|조사기관 공고|싱크탱크)
+function applyDailyNewsState(state) {
+  if (!state || typeof state !== 'object') return;
+  const rawTab = String(state.tab || '').trim();
+  const q = String(state.q || '').trim();
+  const aliasMap = {
+    '국내산업': '국내산업뉴스',
+    '국내산업뉴스': '국내산업뉴스',
+    '국내통상': '국내통상뉴스',
+    '국내통상뉴스': '국내통상뉴스',
+    '해외통상': '해외통상뉴스',
+    '해외통상뉴스': '해외통상뉴스',
+    '조사기관공고': '조사기관 공고',
+    '조사기관 공고': '조사기관 공고',
+    '싱크탱크': '싱크탱크',
+    'thinktank': '싱크탱크'
+  };
+  const compact = rawTab.replace(/\s+/g, '').toLowerCase();
+  const matchedTab = aliasMap[rawTab] || aliasMap[compact] || (MAIN_TABS.includes(rawTab) ? rawTab : '');
+  if (matchedTab) {
+    selMainTab = matchedTab;
+    selKw = 'ALL';
+  }
+  if (state.q !== undefined) {
+    query = q;
+    const sEl = document.getElementById('searchInput');
+    if (sEl) sEl.value = q;
+  }
+  if (activeView !== 'feed') setTab('feed');
+  else renderAll();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+window.__DASHBOARD_APPLY_STATE__ = applyDailyNewsState;
+(function initDailyNewsDeepLink() {
+  const sp = new URLSearchParams(location.search);
+  const st = {};
+  if (sp.has('tab')) st.tab = sp.get('tab');
+  if (sp.has('q')) st.q = sp.get('q');
+  if (Object.keys(st).length > 0) applyDailyNewsState(st);
+})();
 </script>
 <script src="./font-scale.js"></script>
 <script src="./assistant.js"></script>

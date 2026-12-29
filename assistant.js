@@ -178,6 +178,12 @@
         if (page.id === 'weekly-news' && q.includes('뉴스')) {
           score += 10;
         }
+      } else if (page.id === 'daily-news') {
+        if (q.includes('국내산업') || q.includes('국내 산업') || q.includes('국내통상') || q.includes('국내 통상') || q.includes('해외통상') || q.includes('해외 통상') || q.includes('싱크탱크') || q.includes('싱크 탱크')) {
+          score += 14;
+        } else if ((q.includes('조사기관공고') || q.includes('조사기관 공고')) && !q.includes('21개국') && !q.includes('무역구제')) {
+          score += 10;
+        }
       }
       if (score > bestScore) {
         bestScore = score;
@@ -523,6 +529,15 @@
     if (id === 'eu-cbam' || id === 'uk-cbam') return summarizeCbam(route.page);
     if (id === 'authority-remedy') return summarizeAuthority(route.page, rawQuery);
     if (id === 'wto-remedy') return summarizeWto(route.page, rawQuery);
+    if (id === 'daily-news' && route.tab && route.tab !== 'overview') {
+      return {
+        headline: `일간 통상 뉴스 · ${route.tab}`,
+        metaLine: route.page.description || '',
+        bulletsHtml: '',
+        buttonLabel: `${route.tab} 열기`,
+        filterState: { tab: route.tab }
+      };
+    }
     if (id === 'home') {
       return {
         headline: route.page.title,
