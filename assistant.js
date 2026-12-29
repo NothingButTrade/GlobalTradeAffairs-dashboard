@@ -491,38 +491,6 @@
     };
   }
 
-  async function summarizeCalendar(page) {
-    const data = await fetchJsonCached(page.dataUrl);
-    const today = new Date().toISOString().slice(0, 10);
-    const events = Array.isArray(data.events) ? data.events : [];
-    const withDate = events.map(e => {
-      let d = e.date || e.event_date || e.start || '';
-      if (!d && e.year && e.month) {
-        const mm = String(e.month).padStart(2, '0');
-        const dd = String(e.day || 1).padStart(2, '0');
-        d = `${e.year}-${mm}-${dd}`;
-      }
-      const label = [e.country, e.product, e.type, e.stage].filter(Boolean).join(' · ') || e.title || e.raw || '일정';
-      return { dateStr: d, exact: Boolean(e.day), dateLabel: e.dateLabel || '', label };
-    });
-    const upcoming = withDate
-      .filter(e => e.dateStr && e.dateStr >= today)
-      .sort((a, b) => a.dateStr.localeCompare(b.dateStr))
-      .slice(0, 4);
-
-    const bullets = upcoming.map(e => {
-      const dispDate = escapeHtml(e.dateLabel || (e.exact ? e.dateStr : e.dateStr.slice(0, 7)));
-      return `<li><strong>${dispDate}</strong> · ${escapeHtml(e.label)}</li>`;
-    }).join('');
-
-    return {
-      headline: `다가오는 Case 주요 일정 (${today} 이후)`,
-      metaLine: `전체 등록 일정 ${events.length}건 중 다가오는 ${upcoming.length}건 표시`,
-      bulletsHtml: bullets ? `<ul class="asst-list">${bullets}</ul>` : `<div class="asst-note">오늘 이후 등록된 일정이 없습니다.</div>`,
-      buttonLabel: 'Case 캘린더 열기'
-    };
-  }
-
   async function buildSummary(route, rawQuery) {
     if (route.customSummary) {
       return {
@@ -537,7 +505,6 @@
     if (id === 'eu-cbam' || id === 'uk-cbam') return summarizeCbam(route.page);
     if (id === 'authority-remedy') return summarizeAuthority(route.page, rawQuery);
     if (id === 'wto-remedy') return summarizeWto(route.page, rawQuery);
-    if (id === 'case-calendar') return summarizeCalendar(route.page);
     return {
       headline: route.page.title,
       metaLine: route.page.description || '',

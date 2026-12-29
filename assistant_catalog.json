@@ -1,14 +1,13 @@
 {
   "version": "1.0",
   "updatedAt": "2026-12-29",
-  "excludedPages": ["ops-status.html"],
+  "excludedPages": ["ops-status.html", "case-calendar.html"],
   "quickPrompts": [
     "EU TRQ 한국 소진현황은?",
     "UK TRQ 한국 소진현황은?",
     "EU TRQ 소진 완료 품목은?",
     "EU CBAM 현재 가격은?",
-    "조사당국 한국 대상 건수는?",
-    "다가오는 Case 일정은?"
+    "조사당국 한국 대상 건수는?"
   ],
   "pages": [
     {
@@ -78,15 +77,6 @@
       "dataUrl": "./data/wto_meta.json",
       "description": "WTO Trade Remedies Portal 및 반기 보고서 기반 글로벌 무역구제 통계",
       "keywords": ["wto", "세계무역기구", "반기보고", "포털"]
-    },
-    {
-      "id": "case-calendar",
-      "title": "Case 진행 캘린더",
-      "url": "./case-calendar.html",
-      "tier": "core",
-      "dataUrl": "./data/case_calendar.json",
-      "description": "진행 중인 무역구제 사건의 주요 일정 및 마감 캘린더",
-      "keywords": ["캘린더", "일정", "스케줄", "마감", "case", "케이스", "타임라인"]
     },
     {
       "id": "daily-news",
