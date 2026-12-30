@@ -208,7 +208,7 @@
   <div class="topbar-inner">
     <div>
       <h1 style="display:flex;align-items:center;gap:8px;"><img src="./scroll-icon.png" alt="공고" width="26" height="26" style="display:block;object-fit:contain;flex-shrink:0;" /><span>주간 조사기관 공고 : 21개국</span></h1>
-      <div class="sub">조사개시 · 잠정조치 · 최종판정 전용 | 수정 : 2026-12-30 12:26 KST</div>
+      <div class="sub">조사개시 · 잠정조치 · 최종판정 전용 | 수정 : 2026-12-30 14:58 KST</div>
     </div>
     <div class="topbar-right">
       <a class="nav-switch-btn" href="./index.html">🏠 홈</a>
@@ -219,7 +219,7 @@
 </header>
 
 <main class="wrap">
-  <section class="period-bar">📅 <span>수집 기간: 2026-12-27 ~ 2026-12-30</span></section>
+  <section class="period-bar">📅 <span>수집 기간: 2026-12-27 ~ 2026-12-30 (공고일: 2026-12-22 ~ 2026-12-29)</span></section>
   <section class="kpi-grid" id="kpiGrid"></section>
   <section class="summary-box" id="summaryBox"></section>
 
@@ -261,9 +261,9 @@
 </main>
 
 <script>
-const ITEMS = [];
+const ITEMS = [{"id": 1, "event": "최종판정", "country": "미국", "respondent_ko": "멕시코", "respondent_en": "Mexico", "case_no": "A-201-844", "product_ko": "철근", "product_en": "Steel Concrete Reinforcing Bar", "reg_type": "AD", "reg_detail": "AD_Interim Review", "date": "2026-12-29", "stage": "연례재심 (Administrative review)", "status": "규제중", "action": "최종판정 의결", "notice": "Steel Concrete Reinforcing Bar From Mexico: Amended Final Results of Antidumping Duty Administrative Review; 2023-2024", "url": "https://www.federalregister.gov/documents/2026/12/29/2026-26372/steel-concrete-reinforcing-bar-from-mexico-amended-final-results-of-antidumping-duty-administrative", "duty": "11.23%", "company_duties": ["Deacero S.A.P.I. de C.V.; I.N.G.E.T.E.K.N.O.S. Estructurales S.A.; Aceros Turia S.A. de C.V. *: 11.23%"], "is_steel": true, "is_korea_target": false, "gemini_url": "https://www.google.com/search?udm=50&q=%EB%8B%A4%EC%9D%8C%20%EB%AC%B4%EC%97%AD%EA%B5%AC%EC%A0%9C%20%EC%98%88%EB%B9%84/%EC%B5%9C%EC%A2%85%20%ED%8C%90%EC%A0%95%EB%AC%B8%EC%9D%84%20%ED%95%9C%EA%B5%AD%EC%96%B4%EB%A1%9C%20%EB%B6%84%EC%84%9D%ED%95%98%EC%97%AC%20%EC%95%84%EB%9E%98%206%EA%B0%9C%20%ED%95%AD%EB%AA%A9%EB%B3%84%EB%A1%9C%20%EA%B0%9C%EC%A1%B0%EC%8B%9D%20%EC%9A%94%EC%95%BD%ED%95%B4%EC%A4%98%20%28%EB%AA%85%EC%8B%9C%EB%90%98%EC%A7%80%20%EC%95%8A%EC%9D%80%20%ED%95%AD%EB%AA%A9%EC%9D%80%20%27%EB%AA%85%EC%8B%9C%20%EC%97%86%EC%9D%8C%27%20%ED%91%9C%EA%B8%B0%29%3A%201%29%20%EC%A0%9C%EC%86%8C%EC%9E%90%202%29%20%EC%A0%9C%EC%86%8C%EA%B5%AD%EA%B0%80%203%29%20%EC%A1%B0%EC%82%AC%EB%8C%80%EC%83%81%EC%A0%9C%ED%92%88%204%29%20%EC%A1%B0%EC%82%AC%EB%8C%80%EC%83%81%EA%B8%B0%EA%B0%84%205%29%20%EB%A7%88%EC%A7%84%EC%9C%A8%206%29%20%ED%96%A5%ED%9B%84%20%EC%9D%BC%EC%A0%95%20%7C%20%EA%B3%B5%EA%B3%A0%3A%20Steel%20Concrete%20Reinforcing%20Bar%20From%20Mexico%3A%20Amended%20Final%20Results%20of%20Antidumping%20Duty%20Administrative%20Review%3B%202023-2024%20https%3A//www.federalregister.gov/documents/2026/12/29/2026-26372/steel-concrete-reinforcing-bar-from-mexico-amended-final-results-of-antidumping-duty-administrative"}, {"id": 2, "event": "최종판정", "country": "인도네시아", "respondent_ko": "중국", "respondent_en": "China", "case_no": "91", "product_ko": "열간압연코일(HRC)", "product_en": "Hot Rolled Coil (HRC)", "reg_type": "AD", "reg_detail": "AD_Original Investigation", "date": "2026-12-22", "stage": "원심", "status": "규제중", "action": "관세부과명령", "notice": "PMK No. 90 of 2026 (Antidumping Import Duties)", "url": "https://kadi.kemendag.go.id/pengenaan-bmad/hrc-wuhan", "duty": "4.87%", "company_duties": ["Wuhan Iron and Steel, Co., Ltd.: 4.87%"], "is_steel": true, "is_korea_target": false, "gemini_url": "https://www.google.com/search?udm=50&q=%EB%8B%A4%EC%9D%8C%20%EB%AC%B4%EC%97%AD%EA%B5%AC%EC%A0%9C%20%EC%98%88%EB%B9%84/%EC%B5%9C%EC%A2%85%20%ED%8C%90%EC%A0%95%EB%AC%B8%EC%9D%84%20%ED%95%9C%EA%B5%AD%EC%96%B4%EB%A1%9C%20%EB%B6%84%EC%84%9D%ED%95%98%EC%97%AC%20%EC%95%84%EB%9E%98%206%EA%B0%9C%20%ED%95%AD%EB%AA%A9%EB%B3%84%EB%A1%9C%20%EA%B0%9C%EC%A1%B0%EC%8B%9D%20%EC%9A%94%EC%95%BD%ED%95%B4%EC%A4%98%20%28%EB%AA%85%EC%8B%9C%EB%90%98%EC%A7%80%20%EC%95%8A%EC%9D%80%20%ED%95%AD%EB%AA%A9%EC%9D%80%20%27%EB%AA%85%EC%8B%9C%20%EC%97%86%EC%9D%8C%27%20%ED%91%9C%EA%B8%B0%29%3A%201%29%20%EC%A0%9C%EC%86%8C%EC%9E%90%202%29%20%EC%A0%9C%EC%86%8C%EA%B5%AD%EA%B0%80%203%29%20%EC%A1%B0%EC%82%AC%EB%8C%80%EC%83%81%EC%A0%9C%ED%92%88%204%29%20%EC%A1%B0%EC%82%AC%EB%8C%80%EC%83%81%EA%B8%B0%EA%B0%84%205%29%20%EB%A7%88%EC%A7%84%EC%9C%A8%206%29%20%ED%96%A5%ED%9B%84%20%EC%9D%BC%EC%A0%95%20%7C%20%EA%B3%B5%EA%B3%A0%3A%20PMK%20No.%2090%20of%202026%20%28Antidumping%20Import%20Duties%29%20https%3A//kadi.kemendag.go.id/pengenaan-bmad/hrc-wuhan"}];
 const COUNTRY_SUMMARY = [];
-const AI_SUMMARY = [];
+const AI_SUMMARY = [{"title": "전체 주간 동향", "body": "2026년 12월 마지막 주간 글로벌 무역구제 시장은 미 상무부와 인도네시아 무역위원회를 중심으로 철강재에 대한 반덤핑(AD) 최종판정이 연이어 발표되며 철강 통상 규제가 지속되는 양상을 보였다. 미국은 멕시코산 철근에 대한 연례재심 최종판정을 완료하였으며, 인도네시아는 중국산 열연코일에 원심 최종 반덤핑 관세를 부과하며 자국 철강 시장 보호를 강화했다."}, {"title": "철강·한국 피조사 핵심 이슈", "body": "금주 발표된 2건의 공고 모두 철강 품목을 대상으로 하였으며, 미 상무부는 멕시코산 철근(Steel Concrete Reinforcing Bar)에 대한 반덤핑 연례재심에서 11.23%의 수정 최종덤핑방지관세율을 확정했다. 인도네시아는 중국산 열연코일(HRC) 원심 최종판정에서 4.87%의 반덤핑 관세를 부과하기로 결정하여 아시아 역내 철강재 수입에 대한 가격 통제를 본격화했다."}, {"title": "대응 시사점", "body": "미국의 연례재심 결과 확정 및 신흥국의 철강재 반덤핑 관세 부과 기조는 글로벌 철강 교역의 보호무역주의가 여전함을 방증한다. 포스코 등 철강·무역 통상전략팀은 미국 및 신흥국의 주요 수입 규제 움직임을 면밀히 모니터링하고, 향후 잠재적인 피조사 리스크에 선제적으로 대비해야 한다."}];
 
 let selScope = 'ALL';
 let krOnly = false;
