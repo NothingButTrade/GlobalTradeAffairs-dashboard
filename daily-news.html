@@ -194,8 +194,13 @@
   .kw-panel {
     display:none; background:var(--card); border:1px solid var(--border);
     border-radius:12px; padding:12px; margin-bottom:12px;
+    transition:box-shadow .25s ease, border-color .25s ease;
   }
   .kw-panel.show { display:block; }
+  .kw-panel.focus-flash {
+    border-color:var(--accent);
+    box-shadow:0 0 0 3px rgba(26,115,232,.22);
+  }
   .kw-groups { display:flex; flex-direction:column; gap:8px; }
   .kw-group-row {
     display:flex; flex-wrap:wrap; gap:6px; align-items:center;
@@ -773,6 +778,10 @@ function buildGroupedKwPills(kwMap, totalTabCount) {
     if (window.innerWidth < 768) {
       document.getElementById('kwPanel').classList.remove('show');
       document.getElementById('kwToggleBtn').classList.remove('open');
+      if (activeView === 'kw') {
+        activeView = 'feed';
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === 'feed'));
+      }
     }
     renderAll();
   });
@@ -1093,6 +1102,21 @@ function renderAll() {
   });
 }
 
+function scrollToElementWithHeaderOffset(el) {
+  if (!el) {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+  const gbar = document.getElementById('globalNavBar') || document.querySelector('.gnav-bar');
+  const topbar = document.querySelector('header.topbar');
+  const offset = (gbar ? gbar.getBoundingClientRect().height : 0)
+    + (topbar ? topbar.getBoundingClientRect().height : 0)
+    + 12;
+  const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - offset);
+  window.scrollTo({ top, behavior: 'smooth' });
+}
+
+let _kwFlashTimer = null;
 function setTab(tab) {
   if (tab === 'saved' && !(window.TradeEditor && window.TradeEditor.isEnabled())) tab = 'feed';
   activeView = tab;
@@ -1101,19 +1125,39 @@ function setTab(tab) {
   const sum = document.getElementById('summaryView');
   const kwPanel = document.getElementById('kwPanel');
   const kwBtn = document.getElementById('kwToggleBtn');
+  const toolbar = document.querySelector('#feedView .toolbar');
   if (tab === 'summary') {
     feed.style.display = 'none';
     sum.classList.add('show');
-  } else {
-    feed.style.display = 'block';
-    sum.classList.remove('show');
-    if (tab === 'kw') {
-      kwPanel.classList.add('show');
-      kwBtn.classList.add('open');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+    renderAll();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+  feed.style.display = 'block';
+  sum.classList.remove('show');
+  if (tab === 'kw') {
+    kwPanel.classList.add('show');
+    kwBtn.classList.add('open');
+    renderAll();
+    requestAnimationFrame(() => {
+      scrollToElementWithHeaderOffset(toolbar || kwPanel);
+      kwPanel.classList.remove('focus-flash');
+      void kwPanel.offsetWidth;
+      kwPanel.classList.add('focus-flash');
+      clearTimeout(_kwFlashTimer);
+      _kwFlashTimer = setTimeout(() => kwPanel.classList.remove('focus-flash'), 1200);
+    });
+    return;
+  }
+  if (tab === 'feed') {
+    kwPanel.classList.remove('show');
+    kwBtn.classList.remove('open');
+    renderAll();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
   }
   renderAll();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 document.getElementById('searchInput').addEventListener('input', e => { query = e.target.value; renderAll(); });
