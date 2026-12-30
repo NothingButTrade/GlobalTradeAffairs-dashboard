@@ -779,6 +779,36 @@
       color: var(--text-muted);
       font-weight: 600;
     }
+    /* Bottom Quick-Jump Navigation Bar (same pattern as daily-news) */
+    .bottom-nav {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+      background: #fff; border-top: 1px solid var(--border, #e2e8f0);
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+      box-shadow: 0 -2px 10px rgba(15, 23, 42, .06);
+    }
+    .bottom-nav .nav-btn {
+      background: none; border: none; display: flex; flex-direction: column; align-items: center;
+      gap: 2px; font-size: 11px; font-weight: 700; color: #64748b; cursor: pointer; padding: 4px 2px;
+      font-family: inherit; transition: color .15s;
+    }
+    .bottom-nav .nav-btn:hover { color: var(--primary, #1f4e78); }
+    .bottom-nav .nav-btn .ico { font-size: 18px; line-height: 1.1; }
+    .bottom-nav .nav-btn.active { color: var(--primary, #1f4e78); }
+    .card.jump-flash {
+      border-color: var(--accent, #1a73e8) !important;
+      box-shadow: 0 0 0 3px rgba(26, 115, 232, .2) !important;
+      transition: box-shadow .25s ease, border-color .25s ease;
+    }
+    .disclaimer-box {
+      margin-bottom: calc(74px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+    .asst-fab {
+      bottom: calc(68px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+    .asst-panel {
+      bottom: calc(124px + env(safe-area-inset-bottom, 0px)) !important;
+    }
   </style>
   <link rel="stylesheet" href="./theme.css" />
 </head>
@@ -811,7 +841,7 @@
   <main class="container">
     <!-- ==================== TAB 1: 사건별 현황 (Case 단위) ==================== -->
     <section id="panelCases" class="tab-panel active">
-      <div class="card">
+      <div class="card" id="caseFilterCard">
         <div class="filter-top-row">
           <div class="file-picker">
             <span class="file-badge" id="sourceFileBadge">📁 데이터 로딩 중...</span>
@@ -863,7 +893,7 @@
       <div class="kpi-grid" id="caseKpis"></div>
 
       <!-- World Choropleth Map -->
-      <div class="card">
+      <div class="card" id="caseMapCard">
         <div class="card-header">
           <div>
             <h2 class="card-title">🌍 국가별 구제 현황</h2>
@@ -888,7 +918,7 @@
       </div>
 
       <!-- Product Category Bar Chart -->
-      <div class="card">
+      <div class="card" id="caseProductCard">
         <div class="card-header">
           <div>
             <h2 class="card-title">📦 품목별 구제 현황 (WTO 품목 체계)</h2>
@@ -905,7 +935,7 @@
       </div>
 
       <!-- Country x Product Matrix -->
-      <div class="card">
+      <div class="card" id="caseMatrixCard">
         <div class="card-header">
           <div>
             <h2 class="card-title">🔎 조사국 × 품목별 구제 개요 매트릭스 (Top 12 조사국)</h2>
@@ -2687,6 +2717,73 @@
     // Start
     initData();
   </script>
+<nav class="bottom-nav" aria-label="섹션 바로가기">
+  <button type="button" class="nav-btn active" data-jump="filter"><span class="ico">🎛️</span><span>필터</span></button>
+  <button type="button" class="nav-btn" data-jump="map"><span class="ico">🌍</span><span>국가별(지도)</span></button>
+  <button type="button" class="nav-btn" data-jump="product"><span class="ico">📦</span><span>품목별</span></button>
+  <button type="button" class="nav-btn" data-jump="matrix"><span class="ico">🔎</span><span>매트릭스</span></button>
+</nav>
+<script>
+(function initBottomNavShortcuts() {
+  const MAP = {
+    filter: 'caseFilterCard',
+    map: 'caseMapCard',
+    product: 'caseProductCard',
+    matrix: 'caseMatrixCard'
+  };
+  let flashTimer = null;
+  function getHeaderOffset() {
+    const gbar = document.getElementById('globalNavBar') || document.querySelector('.gnav-bar');
+    const topbar = document.querySelector('header.topbar');
+    return (gbar ? gbar.getBoundingClientRect().height : 0)
+      + (topbar ? topbar.getBoundingClientRect().height : 0)
+      + 12;
+  }
+  function setActive(key) {
+    document.querySelectorAll('.bottom-nav .nav-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.jump === key);
+    });
+  }
+  function jumpTo(key) {
+    const panel = document.getElementById('panelCases');
+    if (panel && !panel.classList.contains('active') && typeof switchMainTab === 'function') {
+      switchMainTab('cases');
+    }
+    setActive(key);
+    requestAnimationFrame(() => {
+      const el = document.getElementById(MAP[key]);
+      if (!el) return;
+      const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - getHeaderOffset());
+      window.scrollTo({ top, behavior: 'smooth' });
+      el.classList.remove('jump-flash');
+      void el.offsetWidth;
+      el.classList.add('jump-flash');
+      clearTimeout(flashTimer);
+      flashTimer = setTimeout(() => el.classList.remove('jump-flash'), 1200);
+    });
+  }
+  document.querySelectorAll('.bottom-nav .nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => jumpTo(btn.dataset.jump));
+  });
+  let scrollTick = false;
+  window.addEventListener('scroll', () => {
+    if (scrollTick) return;
+    scrollTick = true;
+    requestAnimationFrame(() => {
+      scrollTick = false;
+      const panel = document.getElementById('panelCases');
+      if (!panel || !panel.classList.contains('active')) return;
+      const offset = getHeaderOffset() + 40;
+      let current = 'filter';
+      for (const [k, id] of Object.entries(MAP)) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= offset) current = k;
+      }
+      setActive(current);
+    });
+  }, { passive: true });
+})();
+</script>
 <script src="./font-scale.js"></script>
 </body>
 </html>
