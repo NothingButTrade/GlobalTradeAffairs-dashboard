@@ -1,44 +1,38 @@
 {
-  "report_date": "2026-12-29",
-  "generated_at": "2026-12-29T20:10:00.209840+09:00",
+  "report_date": "2026-12-30",
+  "generated_at": "2026-12-30T18:31:20.385871+09:00",
   "qa_status": "WARN",
-  "qa_summary": "전체 수치 정합성은 양호하나, 뉴스 노이즈·오분류와 WTO/수동데이터 시차 점검이 필요합니다.",
+  "qa_summary": "전반적 무결성 양호하나, 무역구제 페이지 간 10일 시차 및 뉴스 내 비철강 노이즈 필터링 보완 필요",
   "qa_findings": [
     {
       "severity": "WARN",
       "page": "cross_page",
-      "issue": "경쟁당국 구제조치 원본 기준일(2026-12-26)과 WTO 구제조치 원본 기준일(2026-12-20) 간 6일 시차가 존재함. WTO 페이지의 updatedAt(2026-12-27)만 보면 최신 데이터로 오인할 수 있음.",
-      "recommendation": "UI에 updatedAt 외 원본 기준일(portalDate/semiannualDate)을 병기하고, WTO 원본 파일(2026-12-20) 최신 크롤링 여부를 점검할 것."
+      "issue": "authority_remedy(기준일 2026-12-30, 0.2일)와 wto_remedy(원천파일 2026-12-20, 갱신 2026-12-27) 간 최대 10일의 원천 데이터 시차가 존재하여 최신 규제 건수 비교 시 불일치 오인 우려가 있음.",
+      "recommendation": "wto_remedy 최신 스크래핑을 재수행하거나 대시보드 상단에 각 페이지 기준일 차이를 명시 안내할 것."
     },
     {
-      "severity": "INFO",
-      "page": "cross_page",
-      "issue": "AD+CVD 건수가 경쟁당국(1,107건)과 WTO 포털(1,245건), 반기보고서(927건) 간 차이를 보임(내부 합계는 모두 일치).",
-      "recommendation": "국가 범위(21개국 vs WTO 전체), 조치 상태(규제종결 포함 여부) 등 집계 기준 차이를 두 페이지 상단 툴팁/각주로 명시할 것."
+      "severity": "WARN",
+      "page": "authority_remedy",
+      "issue": "원천 파일명은 'Master(21개국_철강)'이나 실제 메타데이터 내 countryCount는 13개국으로 8개국 차이가 확인됨(0건 국가 제외 또는 수집 누락 가능성).",
+      "recommendation": "나머지 8개국의 실제 케이스 부재 여부 또는 크롤링 누락 여부를 원천 엑셀에서 대조 검증할 것."
     },
     {
       "severity": "WARN",
       "page": "daily_news",
-      "issue": "일반 경영/비철강 노이즈(올해의 CEO 기획, 한화오션 사망사고, 포스코 리튬 채용 동결)가 포함됨. 또한 포스코 광양제철소 전기로 준공 기사가 [해외통상뉴스]로 오분류되었고, 인니 가스전 인수 기사가 3건 중복 노출됨.",
-      "recommendation": "철강·통상 직접 관련성 필터 및 키워드 중복 제거(클러스터링) 규칙을 강화하고, 국내/해외 분류 로직(국내 사업장 키워드 예외 처리)을 보정할 것."
+      "issue": "철강·통상과 직접 관련성이 낮은 비철강 노이즈 및 모호한 제목이 혼재됨(예: '美 반도체통제법 맞설 중국의 보복 카드는', 포스코인터내셔널 천연가스·LNG 계약 2건, 제목만으로 맥락 파악 불가 기사 등).",
+      "recommendation": "기업명(포스코 등) 단순 매칭으로 유입되는 에너지·반도체 기사를 제외하도록 키워드/분류 필터를 고도화할 것."
     },
     {
       "severity": "INFO",
       "page": "weekly_news",
-      "issue": "일본 희토류 개발, 미국 배터리/BESS 232조 조사 등 철강 본업 외 광물·이차전지 기사가 일부 혼재함.",
-      "recommendation": "핵심 철강 통상 이슈와 공급망/연관 산업 참고 이슈를 태그로 분리 노출할 것."
-    },
-    {
-      "severity": "WARN",
-      "page": "uk_cbam_manual",
-      "issue": "수동 업로드 파일(2026_UKA_Auction_20261226.xlsx)의 경과일이 3.8일로 주요 데이터 중 가장 오래되었고, cbam 자동 메타파일(eu/uk_cbam_meta.json)의 age_days 정보가 스냅샷에 누락됨.",
-      "recommendation": "최신 UKA 경매 결과 반영 여부를 확인하고, 품질 점검 스냅샷에 eu_cbam/uk_cbam의 updatedAt 및 age_days 항목을 추가할 것."
+      "issue": "샘플 기사 중 희토류 개발, 배터리(BESS) 232조 조사 등 철강 외 핵심광물·에너지 통상 기사가 일부 포함됨.",
+      "recommendation": "광역 통상 동향 목적이라면 서브 카테고리 태그를 분리하고, 철강 전용 뷰에서는 제외 옵션을 검토할 것."
     },
     {
       "severity": "INFO",
-      "page": "authority_remedy",
-      "issue": "statusCounts, typeCounts, countryCounts의 각 합계가 totalCases(1,174건)와 정확히 일치하며 age_days는 3.3일 수준임.",
-      "recommendation": "주간 단위 갱신 주기에 부합하는지 확인하고 현행 정합성 검증 로직을 유지할 것."
+      "page": "uk_cbam_manual",
+      "issue": "수동 파일(2026_UKA_Auction_20261226.xlsx)이 4.8일 경과했으며, cbam 요약 스냅샷에는 eu/uk_cbam_dashboard.json의 최신 갱신일(age_days) 정보가 누락되어 있음.",
+      "recommendation": "연말 UKA 경매 일정에 따른 정상 지연인지 확인하고, cbam JSON 파일의 age_days 지표를 QA 스냅샷 수집 항목에 추가할 것."
     }
   ],
   "agents": [
@@ -51,15 +45,15 @@
       "mode": "auto_crawl",
       "rationale": "매일 오전 07:47 KST 실행 (미실행 시 이후 매 30분마다 자동 Catch-up)",
       "today_status": "RUN",
-      "today_delta": 107,
-      "today_reason": "일간 통상뉴스 크롤링·Gemini 의역 및 대시보드 갱신 완료 (변경 107건)",
+      "today_delta": 82,
+      "today_reason": "일간 통상뉴스 크롤링·Gemini 의역 및 대시보드 갱신 완료 (변경 82건)",
       "hit_stats_14d": {
         "total_exec": 17,
         "hits": 16,
         "fails": 1,
         "hit_rate": 94.1,
-        "avg_sec": 336.4,
-        "total_delta": 1709
+        "avg_sec": 339.8,
+        "total_delta": 1573
       }
     },
     {
@@ -94,11 +88,11 @@
       "today_delta": 1,
       "today_reason": "21개국 주간 조사기관 공고 대시보드 갱신 완료",
       "hit_stats_14d": {
-        "total_exec": 28,
+        "total_exec": 24,
         "hits": 11,
-        "fails": 17,
-        "hit_rate": 39.3,
-        "avg_sec": 2051.2,
+        "fails": 13,
+        "hit_rate": 45.8,
+        "avg_sec": 2049.5,
         "total_delta": 11
       }
     },
@@ -114,12 +108,12 @@
       "today_delta": 0,
       "today_reason": "오늘 예정 시각 대기/미도래 — 매주 토요일 12:50 KST에 21개국 최신 개별 엑셀을 Master(전체/철강)로 병합한 뒤 authority-remedy.html을 갱신합니다 (미실행 시 매 1시간 Catch-up).",
       "hit_stats_14d": {
-        "total_exec": 2,
-        "hits": 2,
+        "total_exec": 1,
+        "hits": 1,
         "fails": 0,
         "hit_rate": 100.0,
-        "avg_sec": 23.1,
-        "total_delta": 14
+        "avg_sec": 41.8,
+        "total_delta": 13
       }
     },
     {
@@ -154,11 +148,11 @@
       "today_delta": 2,
       "today_reason": "EU TRQ 신규 크롤링 및 대시보드 반영 완료 (변동 2건)",
       "hit_stats_14d": {
-        "total_exec": 11,
+        "total_exec": 13,
         "hits": 11,
-        "fails": 0,
-        "hit_rate": 100.0,
-        "avg_sec": 1151.4,
+        "fails": 2,
+        "hit_rate": 84.6,
+        "avg_sec": 1256.7,
         "total_delta": 22
       }
     },
@@ -174,11 +168,11 @@
       "today_delta": 2,
       "today_reason": "UK TRQ 신규 크롤링 및 대시보드 반영 완료 (변동 2건)",
       "hit_stats_14d": {
-        "total_exec": 11,
+        "total_exec": 12,
         "hits": 11,
-        "fails": 0,
-        "hit_rate": 100.0,
-        "avg_sec": 19.5,
+        "fails": 1,
+        "hit_rate": 91.7,
+        "avg_sec": 46.3,
         "total_delta": 22
       }
     },
@@ -194,12 +188,12 @@
       "today_delta": 4,
       "today_reason": "EU CBAM(EUA) 대시보드 갱신 완료",
       "hit_stats_14d": {
-        "total_exec": 34,
-        "hits": 9,
-        "fails": 25,
-        "hit_rate": 26.5,
-        "avg_sec": 14.5,
-        "total_delta": 36
+        "total_exec": 23,
+        "hits": 10,
+        "fails": 13,
+        "hit_rate": 43.5,
+        "avg_sec": 15.2,
+        "total_delta": 40
       }
     },
     {
@@ -225,11 +219,11 @@
   ],
   "schedule_recommendations": [
     "**일간 통상뉴스 (`daily_news`)**: 최근 17회 적중률 94.1%로 매우 양호 → 현재 최적 주기 유지",
-    "**주간 조사기관 공고 (`weekly_remedy`)**: 최근 14일 내 17회 실패 발생 → 크롤러/세션 점검 또는 재시도 시각 분산 권장",
-    "**EU TRQ 소진현황 (`eu_trq`)**: 최근 11회 적중률 100.0%로 매우 양호 → 현재 최적 주기 유지",
-    "**UK TRQ 소진현황 (`uk_trq`)**: 최근 11회 적중률 100.0%로 매우 양호 → 현재 최적 주기 유지",
-    "**EU CBAM (EUA 경매) (`eu_cbam`)**: 최근 14일 내 25회 실패 발생 → 크롤러/세션 점검 또는 재시도 시각 분산 권장"
+    "**주간 조사기관 공고 (`weekly_remedy`)**: 최근 14일 내 13회 실패 발생 → 크롤러/세션 점검 또는 재시도 시각 분산 권장",
+    "**EU TRQ 소진현황 (`eu_trq`)**: 최근 14일 내 2회 실패 발생 → 크롤러/세션 점검 또는 재시도 시각 분산 권장",
+    "**UK TRQ 소진현황 (`uk_trq`)**: 최근 12회 적중률 91.7%로 매우 양호 → 현재 최적 주기 유지",
+    "**EU CBAM (EUA 경매) (`eu_cbam`)**: 최근 14일 내 13회 실패 발생 → 크롤러/세션 점검 또는 재시도 시각 분산 권장"
   ],
-  "telegram_html": "🤖 <b>[글로벌 철강통상 대시보드 Daily Report]</b> (2026-12-29)\n🕒 20:10 KST | QA 판정: <b>WARN</b>\n\n<b>1) 에이전트별 실행·스킵 현황</b>\n✅ <b>일간 통상뉴스</b>: RUN (Δ107) — 일간 통상뉴스 크롤링·Gemini 의역 및 대시보드 갱신 완료 (변경 107건)\n⏭️ <b>주간 핵심 뉴스 (북마크)</b>: SKIP (Δ0) — 일간통상뉴스 북마크(★) 기반 수동 발행 전용 페이지로 에이전트 자동 개입을 차단했습니다. (수동: 실행_03_주간뉴\n✅ <b>주간 조사기관 공고</b>: RUN (Δ1) — 21개국 주간 조사기관 공고 대시보드 갱신 완료\n🕒 <b>조사기관 무역구제 현황</b>: STANDBY (Δ0) — 오늘 예정 시각 대기/미도래 — 매주 토요일 12:50 KST에 21개국 최신 개별 엑셀을 Master(전체/철강)로\n🕒 <b>WTO 무역구제 현황</b>: STANDBY (Δ0) — 오늘 예정 시각 대기/미도래 — 매주 일요일 점심시간(11:50~13:00 KST)에 WTO 무역구제 현황을 주간 갱\n✅ <b>EU TRQ 소진현황</b>: RUN (Δ2) — EU TRQ 신규 크롤링 및 대시보드 반영 완료 (변동 2건)\n✅ <b>UK TRQ 소진현황</b>: RUN (Δ2) — UK TRQ 신규 크롤링 및 대시보드 반영 완료 (변동 2건)\n✅ <b>EU CBAM (EUA 경매)</b>: RUN (Δ4) — EU CBAM(EUA) 대시보드 갱신 완료\n⏭️ <b>UK CBAM (UKA 경매)</b>: SKIP (Δ0) — UKA 사이트의 CAPTCHA(이미지 선택)로 인해 완전 수동 전용으로 전환하여 에이전트 개입을 차단했습니다. (수동\n\n<b>2) QA 정확성·모순 점검</b>\n• 전체 수치 정합성은 양호하나, 뉴스 노이즈·오분류와 WTO/수동데이터 시차 점검이 필요합니다.\n  - [WARN] cross_page: 경쟁당국 구제조치 원본 기준일(2026-12-26)과 WTO 구제조치 원본 기준일(2026-12-20) 간 6일 시차가 존재함\n  - [WARN] daily_news: 일반 경영/비철강 노이즈(올해의 CEO 기획, 한화오션 사망사고, 포스코 리튬 채용 동결)가 포함됨. 또한 포스코 광양제철소 \n  - [WARN] uk_cbam_manual: 수동 업로드 파일(2026_UKA_Auction_20261226.xlsx)의 경과일이 3.8일로 주요 데이터 중 가장 오래되었",
-  "report_md_path": "C:\\Users\\kyung.kang\\Documents\\개인업무\\파이선스터디\\0.대시보드\\logs\\daily_ops_report_20261229.md"
+  "telegram_html": "🤖 <b>[글로벌 철강통상 대시보드 Daily Report]</b> (2026-12-30)\n🕒 18:31 KST | QA 판정: <b>WARN</b>\n\n<b>1) 에이전트별 실행·스킵 현황</b>\n✅ <b>일간 통상뉴스</b>: RUN (Δ82) — 일간 통상뉴스 크롤링·Gemini 의역 및 대시보드 갱신 완료 (변경 82건)\n⏭️ <b>주간 핵심 뉴스 (북마크)</b>: SKIP (Δ0) — 일간통상뉴스 북마크(★) 기반 수동 발행 전용 페이지로 에이전트 자동 개입을 차단했습니다. (수동: 실행_03_주간뉴\n✅ <b>주간 조사기관 공고</b>: RUN (Δ1) — 21개국 주간 조사기관 공고 대시보드 갱신 완료\n🕒 <b>조사기관 무역구제 현황</b>: STANDBY (Δ0) — 오늘 예정 시각 대기/미도래 — 매주 토요일 12:50 KST에 21개국 최신 개별 엑셀을 Master(전체/철강)로\n🕒 <b>WTO 무역구제 현황</b>: STANDBY (Δ0) — 오늘 예정 시각 대기/미도래 — 매주 일요일 점심시간(11:50~13:00 KST)에 WTO 무역구제 현황을 주간 갱\n✅ <b>EU TRQ 소진현황</b>: RUN (Δ2) — EU TRQ 신규 크롤링 및 대시보드 반영 완료 (변동 2건)\n✅ <b>UK TRQ 소진현황</b>: RUN (Δ2) — UK TRQ 신규 크롤링 및 대시보드 반영 완료 (변동 2건)\n✅ <b>EU CBAM (EUA 경매)</b>: RUN (Δ4) — EU CBAM(EUA) 대시보드 갱신 완료\n⏭️ <b>UK CBAM (UKA 경매)</b>: SKIP (Δ0) — UKA 사이트의 CAPTCHA(이미지 선택)로 인해 완전 수동 전용으로 전환하여 에이전트 개입을 차단했습니다. (수동\n\n<b>2) QA 정확성·모순 점검</b>\n• 전반적 무결성 양호하나, 무역구제 페이지 간 10일 시차 및 뉴스 내 비철강 노이즈 필터링 보완 필요\n  - [WARN] cross_page: authority_remedy(기준일 2026-12-30, 0.2일)와 wto_remedy(원천파일 2026-12-20, 갱신\n  - [WARN] authority_remedy: 원천 파일명은 'Master(21개국_철강)'이나 실제 메타데이터 내 countryCount는 13개국으로 8개국 차이가 확인\n  - [WARN] daily_news: 철강·통상과 직접 관련성이 낮은 비철강 노이즈 및 모호한 제목이 혼재됨(예: '美 반도체통제법 맞설 중국의 보복 카드는', 포",
+  "report_md_path": "C:\\Users\\kyung.kang\\Documents\\개인업무\\파이선스터디\\0.대시보드\\logs\\daily_ops_report_20261230.md"
 }
