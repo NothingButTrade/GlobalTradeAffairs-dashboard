@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31 12:38:20",
+  "generatedAt": "2026-12-31 13:12:49",
   "defaultYear": "2026",
   "availableYears": [
     "2026"
@@ -18,8 +18,8 @@
         "latestUkaRegion": "UK",
         "latestUkaDiff": -1.76,
         "currentCbamPrice": 61.97,
-        "currentCbamLabel": "4Q (잠정)",
-        "currentCbamStatus": "잠정",
+        "currentCbamLabel": "4Q",
+        "currentCbamStatus": "확정",
         "currentCbamRange": "2026-10-07 ~ 2026-12-16",
         "currentCbamDiff": 3.82,
         "currentCbamDiffPct": 6.57,
@@ -83,7 +83,7 @@
         },
         {
           "key": "2026-Q4",
-          "label": "4Q (잠정)",
+          "label": "4Q",
           "quarter": 4,
           "periodRange": "2026-10-07 ~ 2026-12-16",
           "startDate": "2026-10-07",
@@ -93,8 +93,8 @@
           "prevDiffPct": 6.57,
           "minPrice": 58.33,
           "maxPrice": 67.69,
-          "status": "잠정",
-          "note": "분기 시작(10/01)~지난주(12/16) 누적 산술평균"
+          "status": "확정",
+          "note": "분기 전체 경매 산술평균 확정"
         }
       ],
       "series": [
@@ -316,7 +316,7 @@
           "ukaPrice": 59.64,
           "cbamPrice": 61.97,
           "spread": -2.33,
-          "cbamStatus": "잠정"
+          "cbamStatus": "확정"
         },
         {
           "date": "2026-10-21",
@@ -327,7 +327,7 @@
           "ukaPrice": 64.02,
           "cbamPrice": 61.97,
           "spread": 2.05,
-          "cbamStatus": "잠정"
+          "cbamStatus": "확정"
         },
         {
           "date": "2026-11-04",
@@ -338,7 +338,7 @@
           "ukaPrice": 67.69,
           "cbamPrice": 61.97,
           "spread": 5.72,
-          "cbamStatus": "잠정"
+          "cbamStatus": "확정"
         },
         {
           "date": "2026-11-18",
@@ -349,7 +349,7 @@
           "ukaPrice": 58.33,
           "cbamPrice": 61.97,
           "spread": -3.64,
-          "cbamStatus": "잠정"
+          "cbamStatus": "확정"
         },
         {
           "date": "2026-12-02",
@@ -360,7 +360,7 @@
           "ukaPrice": 61.95,
           "cbamPrice": 61.97,
           "spread": -0.02,
-          "cbamStatus": "잠정"
+          "cbamStatus": "확정"
         },
         {
           "date": "2026-12-16",
@@ -371,7 +371,7 @@
           "ukaPrice": 60.19,
           "cbamPrice": 61.97,
           "spread": -1.78,
-          "cbamStatus": "잠정"
+          "cbamStatus": "확정"
         }
       ]
     }
