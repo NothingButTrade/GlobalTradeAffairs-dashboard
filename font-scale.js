@@ -13,7 +13,7 @@
   var STORAGE_KEY = 'trade_dashboard_font_scale_v1';
   var LEVELS = [0.85, 0.92, 1.0, 1.1, 1.2, 1.3, 1.4];
   var DEFAULT_SCALE = 1.0;
-  var BASE_FONT_BOOST_PX = 2.67; // 기본 페이지 폰트 크기 +2pt (1pt = 4/3px) 상향
+  var BASE_FONT_BOOST_PX = 0; // 기본 페이지 폰트 크기 원복 (기존 +2pt 상향 제거)
   var WIDGET_STYLE_ID = '__tradeFontScaleStyle';
   var FT_FONT_STYLE_ID = '__tradeFtTypographyStyle';
   var FT_FONT_LINK_ID = '__tradeFtGoogleFonts';
