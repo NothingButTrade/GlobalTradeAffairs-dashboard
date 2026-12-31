@@ -523,7 +523,7 @@
         const { ctx, chartArea: { top, bottom, left, right }, scales: { x, y } } = chart;
         const cs = getComputedStyle(document.documentElement);
         const cv = (k, fb) => cs.getPropertyValue(k).trim() || fb;
-        const serifFont = cv('--ft-font-serif', '"Playfair Display", "Noto Serif KR", Georgia, serif');
+        const serifFont = cv('--ft-font-serif', '"Malgun Gothic", "Apple SD Gothic Neo", "Segoe UI", sans-serif');
         ctx.save();
 
         // 다년도(전체) 보기 시 연도 경계선 표시

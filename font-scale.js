@@ -154,31 +154,12 @@
   function injectFtTypography() {
     if (!document.head) return;
 
-    if (!document.getElementById(FT_FONT_LINK_ID)) {
-      var pc1 = document.createElement('link');
-      pc1.rel = 'preconnect';
-      pc1.href = 'https://fonts.googleapis.com';
-      document.head.appendChild(pc1);
-
-      var pc2 = document.createElement('link');
-      pc2.rel = 'preconnect';
-      pc2.href = 'https://fonts.gstatic.com';
-      pc2.crossOrigin = 'anonymous';
-      document.head.appendChild(pc2);
-
-      var fontLink = document.createElement('link');
-      fontLink.id = FT_FONT_LINK_ID;
-      fontLink.rel = 'stylesheet';
-      fontLink.href = 'https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700;900&family=Playfair+Display:wght@400;600;700;800&display=swap';
-      document.head.appendChild(fontLink);
-    }
-
     if (!document.getElementById(FT_FONT_STYLE_ID)) {
       var ftStyle = document.createElement('style');
       ftStyle.id = FT_FONT_STYLE_ID;
       ftStyle.textContent =
         /* 기본 타이포그래피 폴백 및 뉴스 타일 보기 토글 스타일 (공통 색상/헤더는 theme.css에서 관리) */
-        ':root{--ft-font-serif:"Playfair Display","Noto Serif KR",Georgia,"Batang",serif;}' +
+        ':root{--ft-font-serif:"Malgun Gothic","Apple SD Gothic Neo","Segoe UI",-apple-system,BlinkMacSystemFont,sans-serif;}' +
         'html,body,body *:not(code):not(pre):not(kbd):not(samp){' +
           'font-family:var(--ft-font-serif);' +
         '}' +
@@ -225,7 +206,7 @@
     }
 
     if (window.Chart && window.Chart.defaults && window.Chart.defaults.font) {
-      window.Chart.defaults.font.family = '"Playfair Display","Noto Serif KR",Georgia,"Batang",serif';
+      window.Chart.defaults.font.family = '"Malgun Gothic","Apple SD Gothic Neo","Segoe UI",-apple-system,BlinkMacSystemFont,sans-serif';
     }
   }
 

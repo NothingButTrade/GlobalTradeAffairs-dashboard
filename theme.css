@@ -1,13 +1,13 @@
 /* ==========================================================================
    글로벌 통상규제 통합 대시보드 - 공통 디자인 시스템 (theme.css)
    - 전 페이지 단일 딥 네이비 헤더 + 도메인 포인트 라인
-   - 현상태 타이포그래피(Playfair Display + Noto Serif KR) 유지 + 숫자 정렬 보강
+   - 기본 타이포그래피(Malgun Gothic / 맑은 고딕) 통일 + 숫자 정렬 보강
    - 도메인(섹션) 색상과 시맨틱(상태) 색상 분리
    ========================================================================== */
 
 :root {
   /* 1. Brand & Base */
-  --ft-font-serif: "Playfair Display", "Noto Serif KR", Georgia, "Batang", serif;
+  --ft-font-serif: "Malgun Gothic", "Apple SD Gothic Neo", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
   --brand-navy-deep: #0d2137;
   --brand-navy: #163a5f;
   --brand-navy-mid: #1e4a73;
@@ -116,7 +116,7 @@
   --cbam-year-badge: rgba(22, 58, 95, 0.90);
 }
 
-/* ---------- Typography (현상태 세리프 폰트 유지 + 숫자/한글 가독성 보강) ---------- */
+/* ---------- Typography (Malgun Gothic / 맑은 고딕 + 숫자/한글 가독성 보강) ---------- */
 html,
 body,
 body *:not(code):not(pre):not(kbd):not(samp) {
