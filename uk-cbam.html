@@ -119,34 +119,6 @@
       padding: 20px 18px 60px;
     }
 
-    /* Rule Banner */
-    .rule-banner {
-      background: var(--emerald-soft);
-      border: 1px solid #a7f3d0;
-      border-left: 4px solid var(--emerald);
-      border-radius: 12px;
-      padding: 12px 16px;
-      margin-bottom: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 13px;
-      color: #065f46;
-    }
-    .rule-banner strong { font-weight: 800; }
-    .rule-badge {
-      display: inline-block;
-      background: #059669;
-      color: #fff;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      margin-right: 6px;
-    }
-
     /* KPI Grid */
     .kpi-grid {
       display: grid;
@@ -154,8 +126,8 @@
       gap: 14px;
       margin-bottom: 18px;
     }
-    @media (max-width: 960px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 520px) { .kpi-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 1040px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .kpi-grid { grid-template-columns: 1fr; } }
 
     .kpi-card {
       background: var(--surface);
@@ -163,10 +135,14 @@
       border-radius: var(--radius);
       padding: 16px 18px;
       box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
     .kpi-card.accent-blue { border-top: 3px solid var(--primary); }
     .kpi-card.accent-emerald { border-top: 3px solid var(--emerald); }
     .kpi-card.accent-amber { border-top: 3px solid var(--amber); }
+    .kpi-card.accent-red { border-top: 3px solid var(--red); }
     .kpi-card.accent-slate { border-top: 3px solid #475569; }
     .kpi-label {
       font-size: 12px;
@@ -184,14 +160,21 @@
       letter-spacing: -0.5px;
       color: var(--text);
     }
+    .kpi-value .unit {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--light);
+      margin-left: 3px;
+    }
     .kpi-sub {
-      font-size: 12px;
+      font-size: 11.8px;
       color: var(--muted);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 6px;
       flex-wrap: wrap;
+      line-height: 1.4;
     }
 
     /* Cards */
@@ -222,6 +205,152 @@
       margin: 2px 0 0;
       font-size: 12px;
       color: var(--light);
+    }
+
+    /* Allocation Ratio Bar */
+    .ratio-hero {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+    .ratio-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .ratio-header-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .ratio-header-meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .stacked-bar {
+      display: flex;
+      width: 100%;
+      height: 36px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+    .bar-free {
+      background: linear-gradient(90deg, #0d6e4e 0%, #059669 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      overflow: hidden;
+      padding: 0 10px;
+      transition: width 0.3s ease;
+    }
+    .bar-paid {
+      background: linear-gradient(90deg, #b45309 0%, #d97706 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      overflow: hidden;
+      padding: 0 10px;
+      transition: width 0.3s ease;
+    }
+    .ratio-legend {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .legend-items {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      margin-right: 6px;
+      vertical-align: -1px;
+    }
+    .dot-free { background: #059669; }
+    .dot-paid { background: #d97706; }
+
+    /* Mini stacked bar inside table */
+    .mini-bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 150px;
+    }
+    .mini-bar {
+      display: flex;
+      flex: 1;
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: #e2e8f0;
+    }
+    .mini-bar-free { background: #059669; }
+    .mini-bar-paid { background: #d97706; }
+
+    /* Formula steps */
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 900px) { .formula-grid { grid-template-columns: 1fr; } }
+    .formula-card {
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .formula-step {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--emerald);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      margin-bottom: 4px;
+    }
+    .formula-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+    .formula-eq {
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 12px;
+      color: #0f172a;
+      background: #f1f5f9;
+      border-radius: 6px;
+      padding: 6px 8px;
+      margin-bottom: 5px;
+      word-break: break-word;
+    }
+    .formula-desc {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.4;
     }
 
     /* Filter pills */
@@ -261,6 +390,20 @@
     @media (max-width: 640px) {
       .chart-wrap { height: 310px; }
     }
+    .chart-empty {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 10px;
+      color: var(--muted);
+      font-size: 13.5px;
+      text-align: center;
+      padding: 20px;
+      line-height: 1.6;
+    }
 
     /* Badges & diffs */
     .badge {
@@ -273,6 +416,8 @@
     }
     .badge-confirmed { background: var(--status-ok-bg, #e6f4ee); color: var(--status-ok, #0d6e4e); }
     .badge-provisional { background: var(--status-warn-bg, #fef3c7); color: var(--status-warn, #92400e); }
+    .badge-paid { background: #fef3c7; color: #b45309; }
+    .badge-wait { background: #e2e8f0; color: #475569; }
     .badge-region { background: #e2e8f0; color: #334155; }
     .badge-region-UK { background: #e2ebf4; color: #102a4c; }
 
@@ -317,9 +462,12 @@
     tbody tr:hover { background: #f8fafc; }
     tbody tr.clickable-row { cursor: pointer; }
     tbody tr.selected-row { background: #ecfdf5; }
+    tbody tr.current-year-row { background: #ecfdf5; }
+    tbody tr.current-year-row:hover { background: #d1fae5; }
     .num { text-align: right; font-variant-numeric: tabular-nums; }
     .price-strong { font-weight: 800; color: var(--text); }
     .cbam-strong { font-weight: 800; color: #047857; }
+    .cbam-paid { font-weight: 800; color: #b45309; }
     .cbam-prov { font-weight: 800; color: #b45309; }
 
     .table-controls {
@@ -338,12 +486,6 @@
       font-weight: 600;
     }
 
-    .footer-note {
-      text-align: center;
-      margin-top: 20px;
-      font-size: 12px;
-      color: var(--light);
-    }
     .error-box {
       background: var(--red-soft);
       border: 1px solid #fecaca;
@@ -397,19 +539,50 @@
   </header>
 
   <main class="container" id="mainContainer">
-    <!-- KPI Cards -->
+    <!-- Top KPI Cards -->
     <section class="kpi-grid" id="kpiGrid"></section>
+
+    <!-- Allocation Ratio & Reverse Calculation Panel -->
+    <section class="panel" id="allocationPanel">
+      <div class="panel-header">
+        <div class="panel-title">
+          <h2 id="allocTitle">⚖️ 무상할당 · 유상 부담 비율 및 철강 기준 역산 모델</h2>
+          <p id="allocSub">2026년 4분기 UKA 산술평균과 HMRC 공지 2027년 1분기 철강 확정 Rate(£10.33/tCO₂e)로 기준 무상할당 비율(Bₛ)을 역산합니다.</p>
+        </div>
+        <span class="badge badge-confirmed" id="allocYearBadge">철강 (Iron &amp; Steel)</span>
+      </div>
+
+      <div id="ratioHeroWrap"></div>
+      <div class="formula-grid" id="formulaGrid"></div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>적용 연도</th>
+              <th class="num">단계적 축소 계수 (Fᵧ)</th>
+              <th class="num">기준 무상할당 (Bₛ)</th>
+              <th class="num">조정 무상할당 (Aₛ,ᵧ)</th>
+              <th class="num">유상 부담 비율 (1-Aₛ,ᵧ)</th>
+              <th>무상 / 유상 비율</th>
+              <th class="num">예시 Rate (P_ETS 기준)</th>
+            </tr>
+          </thead>
+          <tbody id="scheduleTableBody"></tbody>
+        </table>
+      </div>
+    </section>
 
     <!-- Main Chart -->
     <section class="panel">
       <div class="panel-header">
         <div class="panel-title">
-          <h2 id="chartTitle">📈 UKA Auction Clearing 가격 및 UK CBAM 인증서 가격 추이</h2>
-          <p id="chartSub">단위: GBP (£) / tCO₂ · 분기 버튼을 선택해 특정 기간을 확대할 수 있습니다.</p>
+          <h2 id="chartTitle">📈 UKA 경매 가격 트랜드 및 분기별 산술평균 가격</h2>
+          <p id="chartSub">단위: GBP (£) / tCO₂ · 과거부터 현재까지의 UKA Auction Clearing 가격 추이와 분기별 산술평균을 표시합니다.</p>
         </div>
         <div class="filter-group" id="quarterFilterGroup"></div>
       </div>
-      <div class="chart-wrap">
+      <div class="chart-wrap" id="chartWrap">
         <canvas id="cbamChart"></canvas>
       </div>
     </section>
@@ -418,8 +591,8 @@
     <section class="panel">
       <div class="panel-header">
         <div class="panel-title">
-          <h2 id="periodTableTitle">📊 분기별 UK CBAM 인증서 가격 요약</h2>
-          <p id="periodTableSub">분기별 UKA 경매가격 산술평균 결과입니다. 행을 클릭하면 해당 분기로 필터링됩니다.</p>
+          <h2 id="periodTableTitle">📊 분기별 UKA 산술평균 및 UK CBAM Rate 요약</h2>
+          <p id="periodTableSub">분기별 UKA 경매가격 산술평균과 이를 기반으로 산출된 다음 분기 예상/확정 UK CBAM Rate입니다.</p>
         </div>
       </div>
       <div class="table-wrap">
@@ -427,12 +600,13 @@
           <thead>
             <tr>
               <th>구분</th>
-              <th>적용 기간</th>
-              <th class="num">UK CBAM 인증서 가격</th>
-              <th class="num">직전 대비</th>
-              <th class="num">UKA 최저가</th>
-              <th class="num">UKA 최고가</th>
-              <th>상태 · 산정 기준</th>
+              <th>기간</th>
+              <th class="num">경매 횟수</th>
+              <th class="num">분기 UKA 산술평균</th>
+              <th class="num">UKA 최저 ~ 최고</th>
+              <th class="num">적용 CBAM Rate (당분기)</th>
+              <th class="num">다음 분기 예상/확정 Rate</th>
+              <th>상태 · 비고</th>
             </tr>
           </thead>
           <tbody id="periodTableBody"></tbody>
@@ -445,7 +619,7 @@
       <div class="panel-header">
         <div class="panel-title">
           <h2>📋 UKA Auction Clearing 가격 이력</h2>
-          <p id="detailCountText">경매일별 UKA 경매가격과 적용 UK CBAM 인증서 가격 비교</p>
+          <p id="detailCountText">경매일별 UKA 경매가격과 해당 분기 산술평균 비교</p>
         </div>
         <div class="table-controls">
           <select class="table-select" id="sortOrder">
@@ -462,8 +636,8 @@
               <th>구분</th>
               <th>지역</th>
               <th class="num">UKA Auction Clearing 가격</th>
-              <th class="num">UK CBAM 인증서 가격</th>
-              <th class="num">차이 (UKA - CBAM)</th>
+              <th class="num">분기 UKA 산술평균</th>
+              <th class="num">차이 (UKA - 분기평균)</th>
             </tr>
           </thead>
           <tbody id="detailTableBody"></tbody>
@@ -473,10 +647,10 @@
 
     <footer class="disclaimer-box">
       <div class="disclaimer-source">
-        <strong>📌 데이터 출처 (Data Source):</strong> ICE (Intercontinental Exchange) — UK ETS Auction Report (UKA) · UK CBAM 인증서 가격은 2026년 분기별·2027년~ 전주(월~일) 산술평균 기준으로 자동 산출됩니다.
+        <strong>📌 데이터 출처 (Data Source):</strong> ICE (Intercontinental Exchange) — UK ETS Auction Report (UKA) · HMRC 공지 2027 1Q 철강 확정 UK CBAM Rate (£10.33/tCO₂e) · 2027~2030년 무상할당 단계적 축소 계수(Fᵧ: 97.5% / 95.0% / 90.0% / 77.5%).
       </div>
       <div class="disclaimer-text">
-        <strong>※ 이용 안내:</strong> 본 대시보드는 업무 참고 및 현황 파악을 돕기 위해 공개 자료를 가공하여 구성되었습니다. 수집 시점이나 원문 반영 일정에 따라 일부 차이가 있을 수 있으므로, 주요 사안은 공식 공지를 통해 재확인해 주시면 감사하겠습니다.
+        <strong>※ 이용 안내:</strong> 본 대시보드는 업무 참고 및 현황 파악을 돕기 위해 공개 자료를 가공하여 구성되었습니다. 수집 시점이나 원문 반영 일정에 따라 일부 차이가 있을 수 있으므로, 주요 사안은 HMRC 공식 공지를 통해 재확인해 주시기 바랍니다.
       </div>
     </footer>
   </main>
@@ -489,14 +663,7 @@
     let chartInstance = null;
 
     const fmtGbp = v => (v === null || v === undefined ? '-' : `£${Number(v).toFixed(2)}`);
-
-    function fmtDiff(diff, pct) {
-      if (diff === null || diff === undefined) return '<span class="diff-flat">-</span>';
-      const sign = diff > 0 ? '+' : '';
-      const cls = diff > 0 ? 'diff-up' : (diff < 0 ? 'diff-down' : 'diff-flat');
-      const pctStr = (pct !== null && pct !== undefined) ? ` (${sign}${pct.toFixed(2)}%)` : '';
-      return `<span class="${cls}">${sign}£${diff.toFixed(2)}${pctStr}</span>`;
-    }
+    const fmtPct = v => (v === null || v === undefined ? '-' : `${Number(v).toFixed(2)}%`);
 
     function fmtSpread(val) {
       if (val === null || val === undefined) return '<span class="diff-flat">-</span>';
@@ -505,7 +672,7 @@
       return `<span class="${cls}">${sign}£${val.toFixed(2)}</span>`;
     }
 
-    // 차트 내 분기 구분선, 연도 경계선 및 분기 CBAM 가격 라벨 플러그인
+    // 차트 내 분기 구분선, 연도 경계선 및 분기 산술평균 라벨 플러그인
     const quarterOverlayPlugin = {
       id: 'quarterOverlay',
       afterDatasetsDraw(chart) {
@@ -517,7 +684,6 @@
         const serifFont = cv('--ft-font-serif', '"Malgun Gothic", "Apple SD Gothic Neo", "Segoe UI", sans-serif');
         ctx.save();
 
-        // 다년도(전체) 보기 시 연도 경계선 표시
         if (meta.yearBoundaries && meta.yearBoundaries.length) {
           meta.yearBoundaries.forEach(b => {
             const xPos = x.getPixelForValue(b.idx);
@@ -603,8 +769,8 @@
           ...yd,
           isAll: false,
           displayYearLabel: `${yd.year}년`,
-          periods: yd.periods.map(p => ({ ...p, year: yd.year, ruleType: yd.ruleType })),
-          series: yd.series.map(s => ({ ...s, year: yd.year, ruleType: yd.ruleType }))
+          periods: yd.periods.map(p => ({ ...p, year: yd.year, displayLabel: `${yd.year} ${p.label}` })),
+          series: yd.series.map(s => ({ ...s, year: yd.year }))
         };
       }
       const ascYears = getSortedAscYears();
@@ -620,8 +786,7 @@
       ascYears.forEach(y => {
         const yd = rawData.years[y];
         yd.series.forEach(s => {
-          const item = { ...s, year: yd.year, ruleType: yd.ruleType };
-          combinedSeries.push(item);
+          combinedSeries.push({ ...s, year: yd.year });
           sumPrice += Number(s.ukaPrice || 0);
           if (!minRow || s.ukaPrice < minRow.ukaPrice) minRow = s;
           if (!maxRow || s.ukaPrice > maxRow.ukaPrice) maxRow = s;
@@ -630,51 +795,27 @@
           combinedPeriods.push({
             ...p,
             year: yd.year,
-            ruleType: yd.ruleType,
-            label: ascYears.length > 1 ? `${yd.year} ${p.label}` : p.label
+            displayLabel: `${yd.year} ${p.label}`
           });
         });
       });
 
-      const validPeriods = combinedPeriods.filter(p => p.cbamPrice !== null && p.cbamPrice !== undefined);
-      const currP = validPeriods[validPeriods.length - 1] || combinedPeriods[combinedPeriods.length - 1];
-      const prevP = validPeriods.length >= 2 ? validPeriods[validPeriods.length - 2] : null;
       const latestS = combinedSeries[combinedSeries.length - 1];
-      const prevS = combinedSeries.length >= 2 ? combinedSeries[combinedSeries.length - 2] : null;
-      const avgVal = ascYears.length === 1
-        ? latestYd.kpi.annualArithmeticAvg
-        : (combinedSeries.length ? Number((sumPrice / combinedSeries.length).toFixed(2)) : null);
+      const avgVal = combinedSeries.length ? Number((sumPrice / combinedSeries.length).toFixed(2)) : null;
 
       return {
         isAll: true,
         year: `${firstYear}~현재`,
         displayYearLabel: `${firstYear}년~현재`,
-        ruleType: ascYears.length === 1 ? latestYd.ruleType : 'mixed',
-        ruleLabel: ascYears.length === 1
-          ? latestYd.ruleLabel
-          : '2026년 분기 산술평균 · 2027년~ 전주 산술평균',
-        ruleDescription: '전체 기간(2026년~현재) 추이를 연속으로 표시합니다. 2026년은 분기별 UKA 산술평균, 2027년부터는 전주(월~일) UKA 산술평균(경매 휴장 시 직전 경매주 이월) 기준이 적용됩니다.',
+        ruleType: 'quarterly',
+        ruleLabel: '분기별 UKA 산술평균 × 유상 부담 비율',
         latestDate: latestS ? latestS.date : latestYd.latestDate,
         fileDate: latestYd.fileDate,
         kpi: {
           latestUkaPrice: latestS ? latestS.ukaPrice : latestYd.kpi.latestUkaPrice,
           latestUkaDate: latestS ? latestS.date : latestYd.kpi.latestUkaDate,
           latestUkaRegion: latestS ? latestS.region : latestYd.kpi.latestUkaRegion,
-          latestUkaDiff: (latestS && prevS) ? Number((latestS.ukaPrice - prevS.ukaPrice).toFixed(2)) : null,
-          currentCbamPrice: currP ? currP.cbamPrice : latestYd.kpi.currentCbamPrice,
-          currentCbamLabel: currP ? currP.label : latestYd.kpi.currentCbamLabel,
-          currentCbamStatus: currP ? currP.status : latestYd.kpi.currentCbamStatus,
-          currentCbamRange: currP ? currP.periodRange : latestYd.kpi.currentCbamRange,
-          currentCbamDiff: currP ? currP.prevDiff : latestYd.kpi.currentCbamDiff,
-          currentCbamDiffPct: currP ? currP.prevDiffPct : latestYd.kpi.currentCbamDiffPct,
-          prevCbamPrice: prevP ? prevP.cbamPrice : null,
-          prevCbamLabel: prevP ? prevP.label : null,
-          prevCbamStatus: prevP ? prevP.status : null,
-          prevCbamRange: prevP ? prevP.periodRange : null,
-          prevCbamDiff: prevP ? prevP.prevDiff : null,
-          prevCbamDiffPct: prevP ? prevP.prevDiffPct : null,
           annualArithmeticAvg: avgVal,
-          avgLabel: ascYears.length === 1 ? `${latestYear}년 연간 산술평균` : `${firstYear}~현재 기간 평균`,
           yearMinPrice: minRow ? minRow.ukaPrice : latestYd.kpi.yearMinPrice,
           yearMinDate: minRow ? minRow.date : latestYd.kpi.yearMinDate,
           yearMaxPrice: maxRow ? maxRow.ukaPrice : latestYd.kpi.yearMaxPrice,
@@ -683,10 +824,6 @@
         periods: combinedPeriods,
         series: combinedSeries
       };
-    }
-
-    function getYearData() {
-      return getViewData();
     }
 
     function renderYearSelect() {
@@ -698,8 +835,152 @@
       sel.innerHTML = opts.join('');
     }
 
+    function renderHeaderAndKpi() {
+      const yd = getViewData();
+      const k = yd.kpi;
+      const model = rawData.cbamModel;
+      const rs = rawData.cbamRateSummary;
+
+      document.getElementById('heroSub').textContent =
+        `철강(Iron & Steel) · 분기별 UKA 산술평균 × 유상 부담 비율 · 최신 UKA 경매일 ${yd.latestDate} (파일 ${yd.fileDate})`;
+
+      const hasNextQRate = rs && rs.nextQuarterExpectedRate !== null && rs.nextQuarterExpectedRate !== undefined;
+      const nextQValueHtml = hasNextQRate
+        ? `${fmtGbp(rs.nextQuarterExpectedRate)}<span class="unit">/ tCO₂e</span>`
+        : `<span style="font-size:21px;color:#64748b;">경매 대기 중</span>`;
+      const nextQSubHtml = hasNextQRate
+        ? `<span>${rs.activeQuarterLabel} 누적 ${rs.currentQuarterAuctionCount}회 평균 ${fmtGbp(rs.currentQuarterUkaAvg)} × 유상 ${fmtPct(rs.nextQuarterPaidPct)}</span>`
+        : `<span>${rs.activeQuarterLabel} UKA 경매 누적 시 산술평균 × 유상 ${fmtPct(rs.nextQuarterPaidPct)} 자동 산출</span>`;
+
+      document.getElementById('kpiGrid').innerHTML = `
+        <div class="kpi-card accent-emerald">
+          <div class="kpi-label">
+            <span>${rs.activeQuarterLabel} 확정 UK CBAM Rate (철강)</span>
+            <span class="badge badge-confirmed">${rs.currentAppliedStatus || '확정'}</span>
+          </div>
+          <div class="kpi-value">${fmtGbp(rs.currentAppliedRate)}<span class="unit">/ tCO₂e</span></div>
+          <div class="kpi-sub">
+            <span>전분기(${rs.prevQuarterLabel}) 평균 ${fmtGbp(rs.prevQuarterUkaAvg)} × 유상 ${fmtPct(rs.currentYearPaidPct)}</span>
+          </div>
+        </div>
+
+        <div class="kpi-card ${hasNextQRate ? 'accent-amber' : 'accent-slate'}">
+          <div class="kpi-label">
+            <span>${rs.nextQuarterLabel} 예상 UK CBAM Rate (철강)</span>
+            <span class="badge ${hasNextQRate ? 'badge-provisional' : 'badge-wait'}">${hasNextQRate ? '누적 예상' : '대기'}</span>
+          </div>
+          <div class="kpi-value">${nextQValueHtml}</div>
+          <div class="kpi-sub">${nextQSubHtml}</div>
+        </div>
+
+        <div class="kpi-card accent-blue">
+          <div class="kpi-label">
+            <span>철강 기준 무상할당 비율 (Bₛ 역산)</span>
+            <span class="badge badge-confirmed">F${rs.activeYear}=${rs.currentYearFactorPct}%</span>
+          </div>
+          <div class="kpi-value">${fmtPct(model.baseFreeAllocPct)}</div>
+          <div class="kpi-sub">
+            <span>조정 무상 Aₛ,${rs.activeYear} <strong>${fmtPct(rs.currentYearAdjFreePct)}</strong> · 유상 <strong>${fmtPct(rs.currentYearPaidPct)}</strong></span>
+          </div>
+        </div>
+
+        <div class="kpi-card accent-slate">
+          <div class="kpi-label">
+            <span>최신 UKA Auction Clearing</span>
+            <span class="badge badge-region-UK">UK</span>
+          </div>
+          <div class="kpi-value">${fmtGbp(k.latestUkaPrice)}<span class="unit">/ tCO₂</span></div>
+          <div class="kpi-sub">
+            <span>${k.latestUkaDate} · 범위 ${fmtGbp(k.yearMinPrice)} ~ ${fmtGbp(k.yearMaxPrice)}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAllocationPanel() {
+      const model = rawData.cbamModel;
+      const rs = rawData.cbamRateSummary;
+      if (!model || !rs) return;
+
+      document.getElementById('allocTitle').textContent =
+        `⚖️ ${rs.activeYear}년 무상할당 · 유상 부담 비율 및 철강 기준 역산 모델`;
+      document.getElementById('allocSub').textContent =
+        `${model.baseQuarterLabel} UKA 산술평균(${fmtGbp(model.baseP_ets)})과 HMRC 공지 ${model.confirmedQuarterLabel} 철강 확정 Rate(${fmtGbp(model.confirmedRate)}/tCO₂e)로 기준 무상할당 비율(Bₛ)을 역산합니다.`;
+      document.getElementById('allocYearBadge').textContent = `${model.sector} · ${rs.activeYear}년 적용`;
+
+      const freePct = rs.currentYearAdjFreePct;
+      const paidPct = rs.currentYearPaidPct;
+
+      document.getElementById('ratioHeroWrap').innerHTML = `
+        <div class="ratio-hero">
+          <div class="ratio-header">
+            <span class="ratio-header-title">${rs.activeYear}년 유상 부담 비율 vs 조정 무상할당 비율 (철강 기준)</span>
+            <span class="ratio-header-meta">단계적 축소 계수 F<sub>${rs.activeYear}</sub> = <strong>${rs.currentYearFactorPct.toFixed(1)}%</strong> (${rs.currentYearFactor.toFixed(3)})</span>
+          </div>
+          <div class="stacked-bar" role="img" aria-label="조정 무상할당 비율 ${freePct}% 대비 유상 부담 비율 ${paidPct}%">
+            <div class="bar-free" style="width:${freePct}%;">조정 무상할당 (Aₛ,${rs.activeYear}) ${freePct.toFixed(2)}%</div>
+            <div class="bar-paid" style="width:${paidPct}%;">유상 ${paidPct.toFixed(2)}%</div>
+          </div>
+          <div class="ratio-legend">
+            <div class="legend-items">
+              <span><span class="legend-dot dot-free"></span><strong>조정 무상할당 (A<sub>s,${rs.activeYear}</sub>): ${freePct.toFixed(2)}%</strong> (B<sub>s</sub> ${model.baseFreeAllocPct.toFixed(2)}% × F<sub>${rs.activeYear}</sub> ${rs.currentYearFactorPct.toFixed(1)}%)</span>
+              <span><span class="legend-dot dot-paid"></span><strong>유상 부담 비율 (1 − A<sub>s,${rs.activeYear}</sub>): ${paidPct.toFixed(2)}%</strong></span>
+            </div>
+            <span>합계: <strong>100.00%</strong></span>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('formulaGrid').innerHTML = `
+        <div class="formula-card">
+          <div class="formula-step">Step 1 · 역산</div>
+          <div class="formula-title">기준 무상할당 비율 (Bₛ)</div>
+          <div class="formula-eq">Bₛ = (1 − £${model.confirmedRate.toFixed(2)} / £${model.baseP_ets.toFixed(2)}) ÷ ${model.f2027} = <strong>${model.baseFreeAllocPct.toFixed(2)}%</strong></div>
+          <div class="formula-desc">${model.baseQuarterLabel} 평균(${fmtGbp(model.baseP_ets)})과 ${model.confirmedQuarterLabel} 확정 Rate(${fmtGbp(model.confirmedRate)})로부터 역산</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-step">Step 2 · 축소 계수 반영</div>
+          <div class="formula-title">조정 무상할당 비율 (Aₛ,ᵧ)</div>
+          <div class="formula-eq">Aₛ,${rs.activeYear} = ${model.baseFreeAllocPct.toFixed(2)}% × ${rs.currentYearFactor.toFixed(3)} = <strong>${freePct.toFixed(2)}%</strong></div>
+          <div class="formula-desc">2027~2030년 단계적 축소 계수(Fᵧ): 97.5% → 95.0% → 90.0% → 77.5%</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-step">Step 3 · CBAM Rate 산출</div>
+          <div class="formula-title">전분기 평균 × 유상 부담 비율</div>
+          <div class="formula-eq">Rₛ,ₜ = P_ETS × (1 − Aₛ,${rs.activeYear}) = £${model.baseP_ets.toFixed(2)} × ${paidPct.toFixed(2)}% = <strong>£${model.confirmedRate.toFixed(2)}</strong></div>
+          <div class="formula-desc">페니 단위(소수 둘째 자리) 반올림 · 다음 분기 경매가 누적되면 자동 갱신</div>
+        </div>
+      `;
+
+      const tbody = document.getElementById('scheduleTableBody');
+      tbody.innerHTML = model.phaseOutSchedule.map(row => {
+        const isCurrent = row.year === rs.activeYear;
+        return `
+          <tr class="${isCurrent ? 'current-year-row' : ''}">
+            <td>
+              <strong>${row.year}년</strong>
+              ${isCurrent ? '<span class="badge badge-confirmed" style="margin-left:6px;">현재년도</span>' : ''}
+            </td>
+            <td class="num">${row.freeAllocFactorPct.toFixed(1)}% (${row.freeAllocFactor.toFixed(3)})</td>
+            <td class="num">${row.baseFreeAllocPct.toFixed(2)}%</td>
+            <td class="num cbam-strong">${row.adjFreeAllocPct.toFixed(2)}%</td>
+            <td class="num cbam-paid">${row.paidSharePct.toFixed(2)}%</td>
+            <td>
+              <div class="mini-bar-wrap">
+                <div class="mini-bar">
+                  <div class="mini-bar-free" style="width:${row.adjFreeAllocPct}%;"></div>
+                  <div class="mini-bar-paid" style="width:${row.paidSharePct}%;"></div>
+                </div>
+              </div>
+            </td>
+            <td class="num price-strong">${fmtGbp(row.sampleRateAtBaseP_ets)}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
     function renderQuarterButtons() {
-      const yd = getYearData();
+      const yd = getViewData();
       const grp = document.getElementById('quarterFilterGroup');
       if (yd.isAll) {
         const ascYears = getSortedAscYears();
@@ -721,6 +1002,10 @@
         return;
       }
       const quartersPresent = [...new Set(yd.series.map(s => s.quarter))].sort((a, b) => a - b);
+      if (!quartersPresent.length) {
+        grp.innerHTML = `<span class="badge badge-wait">${yd.year}년 경매 대기</span>`;
+        return;
+      }
       const items = [{ val: 'ALL', label: `전체 (${yd.year})` }]
         .concat(quartersPresent.map(q => ({ val: String(q), label: `${q}Q` })));
 
@@ -739,83 +1024,36 @@
       });
     }
 
-    function renderHeaderAndKpi() {
-      const yd = getYearData();
-      const k = yd.kpi;
-
-      document.getElementById('heroSub').textContent =
-        `${yd.ruleLabel} · 최신 경매일 ${yd.latestDate} (파일 기준 ${yd.fileDate})`;
-
-      const isProv = k.currentCbamStatus === '잠정';
-      const prevTitle = yd.ruleType === 'weekly' ? '이전 주 UK CBAM 인증서 가격' : (yd.ruleType === 'quarterly' ? '이전 분기 UK CBAM 인증서 가격' : '직전 기간 UK CBAM 인증서 가격');
-      const rangeTitle = `${yd.displayYearLabel} UKA 최저 ~ 최고`;
-      const avgTitle = k.avgLabel || `${yd.displayYearLabel} 연간 산술평균`;
-      const hasPrev = k.prevCbamPrice !== null && k.prevCbamPrice !== undefined;
-
-      document.getElementById('kpiGrid').innerHTML = `
-        <div class="kpi-card ${isProv ? 'accent-amber' : 'accent-emerald'}">
-          <div class="kpi-label">
-            <span>현재 UK CBAM 인증서 가격</span>
-            <span class="badge ${isProv ? 'badge-provisional' : 'badge-confirmed'}">${k.currentCbamLabel}</span>
-          </div>
-          <div class="kpi-value">${fmtGbp(k.currentCbamPrice)}</div>
-          <div class="kpi-sub">
-            <span>${k.currentCbamRange}</span>
-            <span>직전 대비 ${fmtDiff(k.currentCbamDiff, null)}</span>
-          </div>
-        </div>
-
-        <div class="kpi-card accent-blue">
-          <div class="kpi-label">
-            <span>${prevTitle}</span>
-            <span class="badge badge-confirmed">${hasPrev ? k.prevCbamLabel : '-'}</span>
-          </div>
-          <div class="kpi-value">${fmtGbp(k.prevCbamPrice)}</div>
-          <div class="kpi-sub">
-            <span>${hasPrev ? k.prevCbamRange : '이전 기간 데이터 없음'}</span>
-            ${hasPrev ? `<span>직전 대비 ${fmtDiff(k.prevCbamDiff, null)}</span>` : ''}
-          </div>
-        </div>
-
-        <div class="kpi-card accent-slate">
-          <div class="kpi-label">
-            <span>${rangeTitle}</span>
-            <span class="badge badge-region">Range</span>
-          </div>
-          <div class="kpi-value" style="font-size:22px;">${fmtGbp(k.yearMinPrice)} ~ ${fmtGbp(k.yearMaxPrice)}</div>
-          <div class="kpi-sub">
-            <span>최저 ${k.yearMinDate.slice(5)} · 최고 ${k.yearMaxDate.slice(5)}</span>
-          </div>
-        </div>
-
-        <div class="kpi-card accent-emerald">
-          <div class="kpi-label">
-            <span>${avgTitle}</span>
-            <span class="badge badge-confirmed">누적</span>
-          </div>
-          <div class="kpi-value">${fmtGbp(k.annualArithmeticAvg)}</div>
-          <div class="kpi-sub">
-            <span>최신 UKA ${fmtGbp(k.latestUkaPrice)} (${k.latestUkaDate.slice(5)})</span>
-          </div>
-        </div>
-      `;
-    }
-
     function getFilteredSeries() {
-      const yd = getYearData();
+      const yd = getViewData();
       if (activeQuarter === 'ALL') return yd.series;
       return yd.series.filter(s => String(s.quarter) === activeQuarter);
     }
 
     function renderChart() {
-      const yd = getYearData();
+      const yd = getViewData();
       const series = getFilteredSeries();
+      const wrap = document.getElementById('chartWrap');
+
+      if (chartInstance) {
+        chartInstance.destroy();
+        chartInstance = null;
+      }
+
+      if (!series.length) {
+        wrap.innerHTML = `<div class="chart-empty">📅 ${yd.displayYearLabel} UKA 경매 데이터가 아직 집계되지 않았습니다.<br/>상단 년도 필터에서 <strong>전체</strong> 또는 <strong>2026년</strong>을 선택하면 과거 경매 트랜드와 분기별 산술평균을 확인할 수 있습니다.</div>`;
+        return;
+      }
+
+      if (!document.getElementById('cbamChart')) {
+        wrap.innerHTML = '<canvas id="cbamChart"></canvas>';
+      }
+
       const labels = series.map(s => s.date);
       const ukaValues = series.map(s => s.ukaPrice);
-
-      const confirmedCbam = series.map(s => (s.cbamStatus === '잠정' ? null : s.cbamPrice));
-      const provisionalCbam = series.map(s => (s.cbamStatus === '잠정' ? s.cbamPrice : null));
-      const hasProvisional = provisionalCbam.some(v => v !== null);
+      const confirmedAvg = series.map(s => (s.cbamStatus === '잠정' ? null : s.cbamPrice));
+      const provisionalAvg = series.map(s => (s.cbamStatus === '잠정' ? s.cbamPrice : null));
+      const hasProvisional = provisionalAvg.some(v => v !== null);
 
       const segments = [];
       const yearBoundaries = [];
@@ -826,20 +1064,20 @@
           yearBoundaries.push({ idx, year: s.year });
         }
         prevY = s.year;
-        if (s.ruleType === 'quarterly') {
-          const qKey = `${s.year}-Q${s.quarter}`;
-          if (!byQ.has(qKey)) {
-            byQ.set(qKey, {
-              quarter: s.quarter,
-              label: s.cbamStatus === '잠정' ? `${s.quarter}Q 잠정` : `${s.quarter}Q`,
-              cbamPrice: s.cbamPrice,
-              status: s.cbamStatus,
-              startIdx: idx,
-              endIdx: idx
-            });
-          } else {
-            byQ.get(qKey).endIdx = idx;
-          }
+        const qKey = `${s.year}-Q${s.quarter}`;
+        if (!byQ.has(qKey)) {
+          byQ.set(qKey, {
+            quarter: s.quarter,
+            label: yd.isAll
+              ? `${s.year} ${s.quarter}Q${s.cbamStatus === '잠정' ? ' 잠정' : ''}`
+              : (s.cbamStatus === '잠정' ? `${s.quarter}Q 잠정` : `${s.quarter}Q`),
+            cbamPrice: s.cbamPrice,
+            status: s.cbamStatus,
+            startIdx: idx,
+            endIdx: idx
+          });
+        } else {
+          byQ.get(qKey).endIdx = idx;
         }
       });
       byQ.forEach(v => segments.push(v));
@@ -866,10 +1104,8 @@
           order: 3
         },
         {
-          label: yd.ruleType === 'weekly'
-            ? 'UK CBAM 인증서 가격 (전주 산술평균)'
-            : (yd.ruleType === 'quarterly' ? 'UK CBAM 인증서 가격 (분기 산술평균·확정)' : 'UK CBAM 인증서 가격 (분기 확정·전주 산술평균)'),
-          data: confirmedCbam,
+          label: '분기별 UKA 산술평균 (확정)',
+          data: confirmedAvg,
           borderColor: cbamConfirmed,
           backgroundColor: 'transparent',
           borderWidth: 3,
@@ -883,8 +1119,8 @@
 
       if (hasProvisional) {
         datasets.push({
-          label: 'UK CBAM 인증서 가격 (마지막 분기 잠정·지난주까지)',
-          data: provisionalCbam,
+          label: '분기별 UKA 산술평균 (진행 중·누적)',
+          data: provisionalAvg,
           borderColor: cbamProvisional,
           backgroundColor: 'transparent',
           borderWidth: 3,
@@ -898,8 +1134,6 @@
       }
 
       const ctx = document.getElementById('cbamChart').getContext('2d');
-      if (chartInstance) chartInstance.destroy();
-
       chartInstance = new Chart(ctx, {
         type: 'line',
         data: { labels, datasets },
@@ -929,7 +1163,7 @@
                 title(items) {
                   const idx = items[0].dataIndex;
                   const row = series[idx];
-                  return `${row.date} (${row.periodLabel} · ${row.region})`;
+                  return `${row.date} (${row.year} ${row.periodLabel} · ${row.region})`;
                 },
                 label(item) {
                   if (item.raw === null || item.raw === undefined) return null;
@@ -940,7 +1174,7 @@
                   const row = series[idx];
                   if (row.spread === null || row.spread === undefined) return '';
                   const sign = row.spread > 0 ? '+' : '';
-                  return `\n 차이 (UKA - CBAM): ${sign}£${row.spread.toFixed(2)}`;
+                  return `\n 차이 (UKA - 분기평균): ${sign}£${row.spread.toFixed(2)}`;
                 }
               }
             }
@@ -965,7 +1199,7 @@
                 font: { size: 11.5 },
                 callback: v => `£${v}`
               },
-              grace: '10%'
+              grace: '12%'
             }
           }
         }
@@ -973,39 +1207,46 @@
     }
 
     function renderPeriodTable() {
-      const yd = getYearData();
-      const isQ = yd.ruleType === 'quarterly';
+      const yd = getViewData();
       document.getElementById('periodTableTitle').textContent = yd.isAll
-        ? `📊 ${yd.displayYearLabel} UK CBAM 인증서 가격 요약`
-        : (isQ ? `📊 ${yd.year}년 분기별 UK CBAM 인증서 가격 요약` : `📊 ${yd.year}년 주차별 UK CBAM 인증서 가격 요약`);
-      document.getElementById('periodTableSub').textContent = yd.isAll
-        ? '2026년은 분기별 산술평균, 2027년부터는 전주(월~일) 산술평균이 적용됩니다.'
-        : (isQ
-          ? '분기별 UKA 경매가격 산술평균 결과입니다. 행을 클릭하면 해당 분기로 필터링됩니다.'
-          : '전주(월~일) UKA 경매 산술평균이 금주 UK CBAM 인증서 가격으로 적용됩니다. (휴장 시 직전 경매주 이월)');
+        ? `📊 ${yd.displayYearLabel} 분기별 UKA 산술평균 및 UK CBAM Rate 요약`
+        : `📊 ${yd.year}년 분기별 UKA 산술평균 및 UK CBAM Rate 요약`;
 
-      const rows = isQ ? yd.periods : [...yd.periods].reverse();
       const tbody = document.getElementById('periodTableBody');
-      tbody.innerHTML = rows.map(p => {
+      tbody.innerHTML = yd.periods.map(p => {
         const isProv = p.status === '잠정';
-        const isSelected = isQ && activeQuarter === String(p.quarter);
+        const isWait = p.status === '경매 대기';
+        const badgeCls = isWait ? 'badge-wait' : (isProv ? 'badge-provisional' : 'badge-confirmed');
+        const rangeStr = (p.minPrice !== null && p.minPrice !== undefined)
+          ? `${fmtGbp(p.minPrice)} ~ ${fmtGbp(p.maxPrice)}`
+          : '-';
+        const appliedRateHtml = (p.appliedCbamRate !== null && p.appliedCbamRate !== undefined)
+          ? `<span class="cbam-strong">${fmtGbp(p.appliedCbamRate)}</span> <span class="badge ${p.appliedCbamRateStatus === '확정' ? 'badge-confirmed' : 'badge-provisional'}" style="margin-left:4px;">${p.appliedCbamRateStatus || ''}</span>`
+          : '<span class="diff-flat">-</span>';
+        const nextQHtml = (p.nextQExpectedRate !== null && p.nextQExpectedRate !== undefined)
+          ? `<span class="cbam-paid">${fmtGbp(p.nextQExpectedRate)}</span> <span style="font-size:11px;color:var(--light);">(${p.nextQLabel})</span>`
+          : (p.nextQLabel ? `<span class="diff-flat">${p.nextQLabel} 대기</span>` : '<span class="diff-flat">-</span>');
+        const canClick = !yd.isAll && !isWait;
+        const isSelected = canClick && activeQuarter === String(p.quarter);
+
         return `
-          <tr class="${isQ ? 'clickable-row' : ''} ${isSelected ? 'selected-row' : ''}" data-q="${p.quarter}">
-            <td><strong>${p.label}</strong></td>
+          <tr class="${canClick ? 'clickable-row' : ''} ${isSelected ? 'selected-row' : ''}" data-q="${p.quarter}">
+            <td><strong>${p.displayLabel}</strong></td>
             <td>${p.periodRange}</td>
-            <td class="num ${isProv ? 'cbam-prov' : 'cbam-strong'}">${fmtGbp(p.cbamPrice)}</td>
-            <td class="num">${fmtDiff(p.prevDiff, p.prevDiffPct)}</td>
-            <td class="num">${fmtGbp(p.minPrice)}</td>
-            <td class="num">${fmtGbp(p.maxPrice)}</td>
+            <td class="num">${p.auctionCount ? `${p.auctionCount}회` : '0회'}</td>
+            <td class="num ${isProv ? 'cbam-prov' : (isWait ? 'diff-flat' : 'price-strong')}">${fmtGbp(p.ukaAvgPrice ?? p.cbamPrice)}</td>
+            <td class="num">${rangeStr}</td>
+            <td class="num">${appliedRateHtml}</td>
+            <td class="num">${nextQHtml}</td>
             <td>
-              <span class="badge ${isProv ? 'badge-provisional' : 'badge-confirmed'}">${p.status}</span>
+              <span class="badge ${badgeCls}">${p.status}</span>
               <span style="color:var(--muted); font-size:12px; margin-left:6px;">${p.note}</span>
             </td>
           </tr>
         `;
       }).join('');
 
-      if (isQ) {
+      if (!yd.isAll) {
         tbody.querySelectorAll('tr.clickable-row').forEach(tr => {
           tr.addEventListener('click', () => {
             const q = tr.dataset.q;
@@ -1024,15 +1265,19 @@
       const sorted = sortOrder === 'desc' ? [...rows].reverse() : [...rows];
 
       document.getElementById('detailCountText').textContent =
-        `조회 건수: ${sorted.length}건 · 경매일별 UKA 경매가격과 적용 UK CBAM 인증서 가격 비교`;
+        `조회 건수: ${sorted.length}건 · 경매일별 UKA 경매가격과 해당 분기 산술평균 비교`;
 
       const tbody = document.getElementById('detailTableBody');
+      if (!sorted.length) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--light);padding:24px;">선택한 기간의 UKA 경매 이력이 없습니다.</td></tr>';
+        return;
+      }
       tbody.innerHTML = sorted.map(r => {
         const isProv = r.cbamStatus === '잠정';
         return `
           <tr>
             <td><strong>${r.date}</strong></td>
-            <td>${r.periodLabel}${isProv ? ' <span class="badge badge-provisional">잠정</span>' : ''}</td>
+            <td>${r.year} ${r.periodLabel}${isProv ? ' <span class="badge badge-provisional">잠정</span>' : ''}</td>
             <td><span class="badge badge-region-UK">${r.region}</span></td>
             <td class="num price-strong">${fmtGbp(r.ukaPrice)}</td>
             <td class="num ${isProv ? 'cbam-prov' : 'cbam-strong'}">${fmtGbp(r.cbamPrice)}</td>
@@ -1045,6 +1290,7 @@
     function renderAll() {
       renderYearSelect();
       renderHeaderAndKpi();
+      renderAllocationPanel();
       renderQuarterButtons();
       renderChart();
       renderPeriodTable();

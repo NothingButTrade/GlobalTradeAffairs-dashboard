@@ -4,9 +4,12 @@
   "latestDate": "2026-12-16",
   "fileDate": "2026-12-26",
   "latestUkaPrice": 60.19,
-  "currentCbamPrice": 60.19,
-  "currentCbamLabel": "53주차",
-  "currentCbamStatus": "전주 기준",
-  "ruleType": "weekly",
-  "generatedAt": "2027-01-02 17:17:17"
+  "currentCbamPrice": 10.33,
+  "currentCbamLabel": "2027 1Q",
+  "currentCbamStatus": "확정",
+  "baseFreeAllocPct": 85.47,
+  "currentYearPaidPct": 16.67,
+  "nextQuarterExpectedRate": null,
+  "ruleType": "quarterly",
+  "generatedAt": "2027-01-02 19:40:38"
 }
