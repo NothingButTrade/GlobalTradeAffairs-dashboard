@@ -1,38 +1,44 @@
 {
-  "updatedAt": "2026-12-31 09:46",
-  "sourceFile": "Master(21개국_철강)_case_상세_crawling_20261230.xlsx",
-  "fileDate": "2026-12-30",
-  "totalCases": 787,
-  "totalNotices": 4642,
-  "countryCount": 13,
-  "koreaTargetCases": 77,
-  "koreaTargetNotices": 721,
+  "updatedAt": "2027-01-02 12:50",
+  "sourceFile": "Master(21개국_철강)_case_상세_crawling_20270102.xlsx",
+  "fileDate": "2027-01-02",
+  "totalCases": 970,
+  "totalNotices": 5135,
+  "countryCount": 17,
+  "koreaTargetCases": 86,
+  "koreaTargetNotices": 754,
   "statusCounts": {
-    "규제중": 506,
-    "조사중": 108,
+    "규제중": 624,
+    "조사중": 110,
     "연례재심 조사중": 11,
     "일몰재심 조사중": 5,
-    "규제종결": 157
+    "규제종결": 219,
+    "관세미부과": 1
   },
   "typeCounts": {
-    "AD": 652,
-    "CVD": 100,
-    "SG": 24,
-    "AC": 11
+    "AD": 793,
+    "CVD": 109,
+    "SG": 45,
+    "TRQ": 9,
+    "AC": 14
   },
   "countryCounts": {
     "미국": 218,
+    "캐나다": 116,
     "남아공": 103,
-    "캐나다": 97,
     "멕시코": 70,
     "대만": 70,
-    "인도네시아": 52,
+    "인도네시아": 57,
     "EU": 48,
+    "영국": 45,
+    "브라질": 44,
+    "콜롬비아": 39,
     "터키": 35,
     "파키스탄": 34,
+    "중국": 25,
     "말련": 22,
     "일본": 17,
-    "베트남": 11,
-    "호주": 10
+    "호주": 16,
+    "베트남": 11
   }
 }
