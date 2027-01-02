@@ -282,6 +282,109 @@
     .diff-down { color: var(--sem-ad, #1e4e79); font-weight: 700; }
     .diff-flat { color: var(--light); font-weight: 600; }
 
+    /* Allocation Ratio Bar (EU CBAM Phase-Out 2026~2034) */
+    .ratio-hero {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+    .ratio-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .ratio-header-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .ratio-header-meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .stacked-bar {
+      display: flex;
+      width: 100%;
+      height: 36px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+    .bar-free {
+      background: linear-gradient(90deg, #0d6e4e 0%, #059669 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      overflow: hidden;
+      padding: 0 10px;
+      transition: width 0.3s ease;
+    }
+    .bar-paid {
+      background: linear-gradient(90deg, #b45309 0%, #d97706 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      overflow: hidden;
+      padding: 0 10px;
+      transition: width 0.3s ease;
+    }
+    .ratio-legend {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .legend-items {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      margin-right: 6px;
+      vertical-align: -1px;
+    }
+    .dot-free { background: #059669; }
+    .dot-paid { background: #d97706; }
+    .mini-bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 150px;
+    }
+    .mini-bar {
+      display: flex;
+      flex: 1;
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: #e2e8f0;
+    }
+    .mini-bar-free { background: #059669; }
+    .mini-bar-paid { background: #d97706; }
+    .cbam-paid { font-weight: 800; color: #b45309; }
+    tbody tr.current-year-row { background: #ecfdf5; }
+    tbody tr.current-year-row:hover { background: #d1fae5; }
+
     /* Tables */
     .table-wrap {
       overflow-x: auto;
@@ -401,6 +504,32 @@
   <main class="container" id="mainContainer">
     <!-- KPI Cards -->
     <section class="kpi-grid" id="kpiGrid"></section>
+
+    <!-- EU CBAM Phase-Out Schedule (2026~2034) -->
+    <section class="panel" id="phaseOutPanel">
+      <div class="panel-header">
+        <div class="panel-title">
+          <h2 id="phaseOutTitle">⚖️ EU CBAM 무상할당 축소 · 유상 전환 스케줄 (2026~2034)</h2>
+          <p>EU CBAM은 사업장별 실측 내재배출량(SEE)과 품목별 벤치마크(BM)에 따라 부담액이 달라지므로, 확정된 연도별 무상할당 축소 계수(CBAM Factor)를 기준으로 표시합니다.</p>
+        </div>
+        <span class="badge badge-confirmed" id="phaseOutYearBadge">2027년 적용</span>
+      </div>
+      <div id="euRatioHeroWrap"></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>적용 연도</th>
+              <th class="num">무상할당 유지 비율 (Fᵧ)</th>
+              <th class="num">유상 전환 비율 (1−Fᵧ)</th>
+              <th>무상 / 유상 비율</th>
+              <th>비고</th>
+            </tr>
+          </thead>
+          <tbody id="euPhaseOutTableBody"></tbody>
+        </table>
+      </div>
+    </section>
 
     <!-- Main Chart -->
     <section class="panel">
@@ -1058,9 +1187,85 @@
       }).join('');
     }
 
+    const EU_PHASE_OUT_SCHEDULE = [
+      { year: 2026, freePct: 97.5, paidPct: 2.5, note: 'EU CBAM 본제도 시행 · 무상할당 축소 시작' },
+      { year: 2027, freePct: 95.0, paidPct: 5.0, note: '2027년 적용 계수 (인증서 구매·제출 의무화)' },
+      { year: 2028, freePct: 90.0, paidPct: 10.0, note: '단계적 축소' },
+      { year: 2029, freePct: 77.5, paidPct: 22.5, note: '축소 폭 확대' },
+      { year: 2030, freePct: 51.5, paidPct: 48.5, note: '유상 전환 본격화' },
+      { year: 2031, freePct: 39.0, paidPct: 61.0, note: '유상 비율 과반 초과' },
+      { year: 2032, freePct: 26.5, paidPct: 73.5, note: '단계적 축소' },
+      { year: 2033, freePct: 14.0, paidPct: 86.0, note: '단계적 축소' },
+      { year: 2034, freePct: 0.0, paidPct: 100.0, note: 'EU ETS 무상할당 완전 폐지 (100% 유상)' },
+    ];
+
+    function getActiveEuScheduleYear() {
+      if (activeYear && activeYear !== 'ALL') {
+        const parsed = Number(activeYear);
+        if (parsed >= 2026 && parsed <= 2034) return parsed;
+      }
+      const nowY = new Date().getFullYear();
+      return Math.min(2034, Math.max(2026, nowY));
+    }
+
+    function renderPhaseOutPanel() {
+      const targetYear = getActiveEuScheduleYear();
+      const curr = EU_PHASE_OUT_SCHEDULE.find(r => r.year === targetYear) || EU_PHASE_OUT_SCHEDULE[1];
+      document.getElementById('phaseOutTitle').textContent =
+        `⚖️ ${curr.year}년 EU CBAM 무상할당 유지 · 유상 전환 비율 (2026~2034)`;
+      document.getElementById('phaseOutYearBadge').textContent = `${curr.year}년 적용`;
+
+      const freeBarLabel = curr.freePct >= 14 ? `무상할당 유지 (F${curr.year}) ${curr.freePct.toFixed(1)}%` : (curr.freePct > 0 ? `${curr.freePct.toFixed(1)}%` : '');
+      const paidBarLabel = curr.paidPct >= 10 ? `유상 ${curr.paidPct.toFixed(1)}%` : (curr.paidPct > 0 ? `${curr.paidPct.toFixed(1)}%` : '');
+
+      document.getElementById('euRatioHeroWrap').innerHTML = `
+        <div class="ratio-hero">
+          <div class="ratio-header">
+            <span class="ratio-header-title">${curr.year}년 벤치마크(BM) 기준 무상할당 유지 비율 vs 유상 전환 비율</span>
+            <span class="ratio-header-meta">산식 참고: 부담액(€/t) = (SEE − BM × F<sub>${curr.year}</sub>) × EUA 인증서 단가 − 기지불 탄소가격</span>
+          </div>
+          <div class="stacked-bar" role="img" aria-label="무상할당 유지 ${curr.freePct}% 대비 유상 전환 ${curr.paidPct}%">
+            ${curr.freePct > 0 ? `<div class="bar-free" style="width:${curr.freePct}%;">${freeBarLabel}</div>` : ''}
+            ${curr.paidPct > 0 ? `<div class="bar-paid" style="width:${curr.paidPct}%;">${paidBarLabel}</div>` : ''}
+          </div>
+          <div class="ratio-legend">
+            <div class="legend-items">
+              <span><span class="legend-dot dot-free"></span><strong>무상할당 유지 비율 (F<sub>${curr.year}</sub>): ${curr.freePct.toFixed(1)}%</strong></span>
+              <span><span class="legend-dot dot-paid"></span><strong>유상 전환 비율 (CBAM Factor): ${curr.paidPct.toFixed(1)}%</strong></span>
+            </div>
+            <span>합계: <strong>100.0%</strong></span>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('euPhaseOutTableBody').innerHTML = EU_PHASE_OUT_SCHEDULE.map(row => {
+        const isCurrent = row.year === curr.year;
+        return `
+          <tr class="${isCurrent ? 'current-year-row' : ''}">
+            <td>
+              <strong>${row.year}년</strong>
+              ${isCurrent ? '<span class="badge badge-confirmed" style="margin-left:6px;">현재 기준</span>' : ''}
+            </td>
+            <td class="num cbam-strong">${row.freePct.toFixed(1)}% (${(row.freePct / 100).toFixed(3)})</td>
+            <td class="num cbam-paid">${row.paidPct.toFixed(1)}% (${(row.paidPct / 100).toFixed(3)})</td>
+            <td>
+              <div class="mini-bar-wrap">
+                <div class="mini-bar">
+                  <div class="mini-bar-free" style="width:${row.freePct}%;"></div>
+                  <div class="mini-bar-paid" style="width:${row.paidPct}%;"></div>
+                </div>
+              </div>
+            </td>
+            <td style="color:var(--muted); font-size:12px;">${row.note}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
     function renderAll() {
       renderYearSelect();
       renderHeaderAndKpi();
+      renderPhaseOutPanel();
       renderQuarterButtons();
       renderChart();
       renderPeriodTable();
