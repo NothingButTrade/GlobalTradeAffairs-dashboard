@@ -2,6 +2,12 @@
   "latestDate": "2027-01-02",
   "trqYear": "2026-2027",
   "activeQuarter": "27_1Q",
+  "availableQuarters": [
+    "26_3Q",
+    "26_4Q",
+    "27_1Q",
+    "27_2Q"
+  ],
   "snapshotCount": 48,
   "initTotal": 4586490,
   "carryoverTotal": -779,
@@ -14,5 +20,5 @@
   "warningCount": 0,
   "koreaMaxProduct": "1A_열연 A",
   "koreaMaxRate": 0.0,
-  "updatedAt": "2027-01-02 12:02"
+  "updatedAt": "2027-01-02 20:30"
 }

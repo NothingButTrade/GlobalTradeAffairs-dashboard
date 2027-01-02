@@ -135,6 +135,167 @@
     @media (max-width: 640px) {
       .trq-meta-div { display: none; }
     }
+    /* Quarter Archive Timeline Bar (2026~2027) */
+    .q-timeline-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .q-timeline-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .q-timeline-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .q-timeline-hint {
+      font-size: 11.5px;
+      color: var(--light);
+    }
+    .q-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+    }
+    .q-pill {
+      position: relative;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      border-radius: 11px;
+      padding: 9px 11px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .q-pill:hover {
+      border-color: #64748b;
+      background: #fff;
+      transform: translateY(-1px);
+    }
+    .q-pill.active {
+      border-color: #163a5f;
+      background: #eff6ff;
+      box-shadow: 0 3px 10px rgba(22, 58, 95, 0.16);
+    }
+    .q-pill.is-upcoming {
+      border-style: dashed;
+      background: #fbfdff;
+    }
+    .q-pill-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .q-pill-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+    }
+    .q-pill-badge {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .qb-closed { background: #e2e8f0; color: #334155; }
+    .qb-active { background: #dcfce7; color: #15803d; }
+    .qb-upcoming { background: #fef3c7; color: #92400e; }
+    .q-pill.active .qb-active { background: #163a5f; color: #fff; }
+    .q-pill-mid {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .q-pill-rate {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .q-pill-sub {
+      font-size: 10.5px;
+      color: var(--light);
+      white-space: nowrap;
+    }
+    .q-pill-bar {
+      width: 100%;
+      height: 4px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .q-pill-bar > i {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+      background: var(--primary);
+    }
+    .q-pill.is-closed .q-pill-bar > i { background: #64748b; }
+    .q-pill.active .q-pill-bar > i { background: #163a5f; }
+    .q-archive-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      border-radius: 11px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+    }
+    .q-archive-banner.show { display: flex; }
+    .q-archive-banner.warn {
+      background: #fffbeb;
+      border-color: #fde68a;
+      color: #92400e;
+    }
+    .q-archive-banner.upcoming {
+      background: #f0f9ff;
+      border-color: #bae6fd;
+      color: #0c4a6e;
+    }
+    .q-archive-banner strong { font-weight: 800; }
+    .q-jump-btn {
+      border: 1px solid currentColor;
+      background: rgba(255,255,255,0.75);
+      color: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .q-jump-btn:hover { background: #fff; }
+    @media (max-width: 640px) {
+      .q-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .q-pill-rate { font-size: 14px; }
+    }
     .ctrl-pill {
       display: flex;
       align-items: center;
@@ -683,6 +844,21 @@
   </header>
 
   <main class="container">
+    <!-- TRQ 1년 주기 분기 타임라인 선택 바 (26_3Q 시행 이후 전분기 스냅샷 보존) -->
+    <section class="q-timeline-wrap" aria-label="TRQ 1년 주기 분기 선택">
+      <div class="q-timeline-head">
+        <div class="q-timeline-title" id="qTimelineTitle">🗂️ TRQ 1년 주기 분기별 저장본 조회 <span style="font-weight:600;color:var(--light);font-size:11.5px">(이월 오염 전 스냅샷 고정 보존)</span></div>
+        <div class="q-timeline-hint" id="qTimelineHint">분기 종료 후 첫 주까지 크롤링된 최종 스냅샷을 기준으로 지난 분기를 지속 표시합니다.</div>
+      </div>
+      <div class="q-strip" id="quarterStrip"></div>
+    </section>
+
+    <!-- 전분기/예정분기 안내 배너 -->
+    <div class="q-archive-banner" id="qArchiveBanner" role="status">
+      <div id="qArchiveBannerText"></div>
+      <button type="button" class="q-jump-btn" onclick="selectQuarter(DATA.meta.activeQuarter)">현재 분기로 이동 →</button>
+    </div>
+
     <!-- TRQ 기준 정보 바 -->
     <section class="trq-meta-bar" aria-label="TRQ 기준 정보">
       <div class="trq-meta-item">
@@ -691,12 +867,18 @@
       </div>
       <div class="trq-meta-div"></div>
       <div class="trq-meta-item">
-        <span>해당 분기</span>
-        <strong id="activeQuarterLabel">-</strong>
+        <span>선택 분기</span>
+        <select id="quarterSelect" aria-label="분기 선택" onchange="selectQuarter(this.value)"></select>
+        <strong id="activeQuarterLabel" style="font-size:12px;color:var(--muted)">-</strong>
       </div>
       <div class="trq-meta-div"></div>
       <div class="trq-meta-item">
-        <span>기준일</span>
+        <span>적용 스냅샷</span>
+        <strong id="snapshotDateLabel">-</strong>
+      </div>
+      <div class="trq-meta-div"></div>
+      <div class="trq-meta-item">
+        <span>최신 수집일</span>
         <strong id="latestDateLabel">-</strong>
       </div>
     </section>
@@ -1174,7 +1356,94 @@
       return DATA.quarters.find(x => x.quarter === q) || DATA.quarters[DATA.quarters.length - 1];
     }
 
-    // 해당분기(activeQuarter) 레코드만 사용 — 해당분기 쿼터(initial) vs 해당분기+이월 쿼터(amount)
+    function qStatusLabel(st) {
+      if (st === 'closed') return '보관·종료';
+      if (st === 'upcoming') return '예정';
+      return '진행중';
+    }
+
+    function shortMd(dateStr) {
+      if (!dateStr || dateStr.length < 10) return dateStr || '-';
+      return `${dateStr.slice(5, 7)}/${dateStr.slice(8, 10)}`;
+    }
+
+    function renderQuarterStrip() {
+      const strip = document.getElementById('quarterStrip');
+      const sel = document.getElementById('quarterSelect');
+      if (!strip || !DATA || !DATA.quarters) return;
+
+      strip.innerHTML = DATA.quarters.map(qm => {
+        const isActive = qm.quarter === selectedQuarter;
+        const stCls = qm.q_status === 'upcoming' ? 'is-upcoming' : (qm.q_status === 'closed' ? 'is-closed' : 'is-active');
+        const badgeCls = qm.q_status === 'closed' ? 'qb-closed' : (qm.q_status === 'upcoming' ? 'qb-upcoming' : 'qb-active');
+        const rate = Number(qm.curr_rate ?? 0);
+        const barW = Math.min(100, Math.max(0, rate));
+        const snapDisp = qm.snapshot_date ? shortMd(qm.snapshot_date) : '-';
+        const trqShort = qm.trq_year ? qm.trq_year.replace(/^20(\d\d)-20(\d\d)$/, '$1-$2') : '';
+        return `<button type="button" class="q-pill ${stCls} ${isActive ? 'active' : ''}" onclick="selectQuarter('${qm.quarter}')" title="${qm.quarter} (${qm.start_date} ~ ${qm.end_date}) · 스냅샷 ${qm.snapshot_date || '-'} (${qm.snapshot_count || 1}회)">
+          <div class="q-pill-top">
+            <span class="q-pill-name">${qm.quarter}</span>
+            <span class="q-pill-badge ${badgeCls}">${qStatusLabel(qm.q_status)}</span>
+          </div>
+          <div class="q-pill-mid">
+            <span class="q-pill-rate">${fmtPct(rate)}</span>
+            <span class="q-pill-sub">${trqShort ? trqShort + ' · ' : ''}${snapDisp} 기준</span>
+          </div>
+          <div class="q-pill-bar"><i style="width:${barW}%"></i></div>
+        </button>`;
+      }).join('');
+
+      if (sel) {
+        sel.innerHTML = DATA.quarters.map(qm =>
+          `<option value="${qm.quarter}" ${qm.quarter === selectedQuarter ? 'selected' : ''}>${qm.quarter} [${qStatusLabel(qm.q_status)}] (${fmtPct(qm.curr_rate)})</option>`
+        ).join('');
+      }
+    }
+
+    function updateMetaAndBanner(qMeta) {
+      document.getElementById('trqYearLabel').textContent = qMeta.trq_year || DATA.meta.trqYear;
+      document.getElementById('activeQuarterLabel').textContent = `${qMeta.start_date} ~ ${qMeta.end_date}`;
+      const snapEl = document.getElementById('snapshotDateLabel');
+      if (snapEl) {
+        snapEl.textContent = qMeta.snapshot_date
+          ? `${qMeta.snapshot_date} (${qMeta.snapshot_count || 1}회)`
+          : DATA.meta.latestDate;
+      }
+      document.getElementById('latestDateLabel').textContent = DATA.meta.latestDate;
+
+      const banner = document.getElementById('qArchiveBanner');
+      const bannerTxt = document.getElementById('qArchiveBannerText');
+      if (!banner || !bannerTxt) return;
+
+      banner.className = 'q-archive-banner';
+      const titleEl = document.getElementById('qTimelineTitle');
+      if (titleEl) {
+        titleEl.innerHTML = `🗂️ ${DATA.meta.trqYear} TRQ 1년 주기 분기별 현황 <span style="font-weight:600;color:var(--light);font-size:11.5px">(26_3Q 시행 이후 · 이월 오염 전 스냅샷 고정)</span>`;
+      }
+
+      if (qMeta.q_status === 'closed') {
+        banner.classList.add('show');
+        const lockText = qMeta.lock_limit_date ? `종료 후 첫 주(${qMeta.lock_limit_date} 이내)` : '이월정산 직전';
+        if (qMeta.rollover_filtered || qMeta.locked_by_window) {
+          banner.classList.add('warn');
+          bannerTxt.innerHTML = `📦 <strong>지난 분기 고정 스냅샷 (${qMeta.quarter})</strong> · 기준일: <strong>${qMeta.snapshot_date}</strong> — 이월정산 오염을 방지하기 위해 ${lockText} 크롤링 값으로 지속 표시합니다.`;
+        } else {
+          bannerTxt.innerHTML = `📦 <strong>지난 분기 저장 스냅샷 (${qMeta.quarter})</strong> · 기준일: <strong>${qMeta.snapshot_date}</strong> (${qMeta.snapshot_count || 1}회 수집, ${lockText} 확정 대기 중).`;
+        }
+      } else if (qMeta.q_status === 'upcoming') {
+        banner.classList.add('show', 'upcoming');
+        bannerTxt.innerHTML = `🕒 <strong>개시 예정 분기 (${qMeta.quarter})</strong> · 오픈일: <strong>${qMeta.start_date}</strong> — 현재 저장된 사전 배정 쿼터(${fmtNum(qMeta.record_count || 0)}건) 기준 현황입니다.`;
+      }
+    }
+
+    function selectQuarter(q) {
+      if (!DATA || !DATA.quarters.some(x => x.quarter === q)) return;
+      selectedQuarter = q;
+      koreaSelectedProds.clear();
+      renderAll();
+    }
+
+    // 선택된 분기 레코드 사용 — 해당분기 쿼터(initial) vs 해당분기+이월 쿼터(amount)
     function getActiveQuarterRecords(q) {
       return DATA.records
         .filter(r => r.quarter === q)
@@ -1189,6 +1458,8 @@
     function renderAll() {
       const qMeta = getQuarterMeta(selectedQuarter);
       const rows = getActiveQuarterRecords(selectedQuarter);
+      renderQuarterStrip();
+      updateMetaAndBanner(qMeta);
 
       // KPIs (해당분기 쿼터 vs 해당분기+이월 쿼터)
       const totInit = rows.reduce((s, r) => s + r.initial, 0);
@@ -2063,15 +2334,13 @@
         DATA = await res.json();
 
         selectedQuarter = DATA.meta.activeQuarter;
-        const qMeta = getQuarterMeta(selectedQuarter);
-
-        document.getElementById('trqYearLabel').textContent = `${DATA.meta.trqYear}`;
-        document.getElementById('activeQuarterLabel').textContent = qMeta
-          ? `${qMeta.quarter} (${qMeta.start_date} ~ ${qMeta.end_date})`
-          : selectedQuarter;
-        document.getElementById('latestDateLabel').textContent = DATA.meta.latestDate;
+        const urlParamsInit = new URLSearchParams(location.search);
+        const reqQ = urlParamsInit.get('quarter');
+        if (reqQ && DATA.quarters.some(x => x.quarter === reqQ)) {
+          selectedQuarter = reqQ;
+        }
         document.getElementById('heroSub').textContent =
-          `EU 세이프가드 TRQ 해당분기 · 이월포함 소진현황 및 한국·해외생산법인 추적 (스냅샷 ${DATA.meta.snapshotCount}회)`;
+          `EU 세이프가드 TRQ ${DATA.meta.trqYear} (1년 주기 · ${DATA.quarters.length}개 분기 보존 · 누적 스냅샷 ${DATA.meta.snapshotCount}회)`;
 
         renderAll();
 
@@ -2108,6 +2377,11 @@
 
         function applyDashboardState(state) {
           if (!state || typeof state !== 'object') return;
+          if (state.quarter && DATA.quarters.some(x => x.quarter === state.quarter) && state.quarter !== selectedQuarter) {
+            selectedQuarter = state.quarter;
+            koreaSelectedProds.clear();
+            renderAll();
+          }
           const tab = state.tab && ['overview', 'lookup', 'exhausted', 'korea', 'posco'].includes(state.tab)
             ? state.tab
             : (state.product || state.country ? 'lookup' : '');
@@ -2164,6 +2438,7 @@
 
         const urlParams = new URLSearchParams(location.search);
         const initState = {};
+        if (urlParams.has('quarter')) initState.quarter = urlParams.get('quarter');
         if (urlParams.has('tab')) initState.tab = urlParams.get('tab');
         if (urlParams.has('q')) initState.q = urlParams.get('q');
         if (urlParams.has('country')) initState.country = urlParams.get('country');
