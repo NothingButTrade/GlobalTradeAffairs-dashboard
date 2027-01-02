@@ -1,8 +1,8 @@
 {
-  "latestDate": "2027-01-01",
+  "latestDate": "2027-01-02",
   "trqYear": "2026-2027",
   "activeQuarter": "27_1Q",
-  "snapshotCount": 19,
+  "snapshotCount": 20,
   "initTotal": 1387566,
   "carryoverTotal": 0,
   "amountTotal": 1387566,
@@ -13,5 +13,5 @@
   "warningCount": 0,
   "koreaMaxProduct": "1_열연",
   "koreaMaxRate": 0.0,
-  "updatedAt": "2027-01-01 22:41"
+  "updatedAt": "2027-01-02 13:38"
 }
