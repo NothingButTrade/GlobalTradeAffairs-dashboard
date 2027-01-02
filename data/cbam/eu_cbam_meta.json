@@ -1,11 +1,11 @@
 {
-  "latestYear": 2026,
+  "latestYear": 2027,
   "latestDate": "2026-12-14",
   "fileDate": "2026-12-31",
   "latestEuaPrice": 80.86,
-  "currentCbamPrice": 85.55,
-  "currentCbamLabel": "4Q",
-  "currentCbamStatus": "확정",
-  "ruleType": "quarterly",
-  "generatedAt": "2027-01-01 23:09:36"
+  "currentCbamPrice": 80.86,
+  "currentCbamLabel": "53주차",
+  "currentCbamStatus": "전주 기준",
+  "ruleType": "weekly",
+  "generatedAt": "2027-01-02 13:52:07"
 }

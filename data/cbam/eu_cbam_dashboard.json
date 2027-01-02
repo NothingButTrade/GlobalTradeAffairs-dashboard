@@ -1,7 +1,8 @@
 {
-  "generatedAt": "2027-01-01 23:09:36",
-  "defaultYear": "2026",
+  "generatedAt": "2027-01-02 13:52:07",
+  "defaultYear": "2027",
   "availableYears": [
+    "2027",
     "2026"
   ],
   "years": {
@@ -2431,6 +2432,55 @@
           "cbamStatus": "확정"
         }
       ]
+    },
+    "2027": {
+      "year": 2027,
+      "ruleType": "weekly",
+      "ruleLabel": "전주 단위 가중평균 (2027년~)",
+      "ruleDescription": "2027년부터 EU CBAM 인증서 가격은 전주(월~일) EUA 경매가격·물량 가중평균으로 매주 산정되며, 전주 경매가 없으면 직전 경매주 평균이 이월됩니다.",
+      "latestDate": "2026-12-14",
+      "fileDate": "2026-12-31",
+      "kpi": {
+        "latestEuaPrice": 80.86,
+        "latestEuaDate": "2026-12-14",
+        "latestEuaRegion": "EU",
+        "latestEuaDiff": -0.18,
+        "currentCbamPrice": 80.86,
+        "currentCbamLabel": "53주차",
+        "currentCbamStatus": "전주 기준",
+        "currentCbamRange": "2026-12-28 ~ 2027-01-03",
+        "currentCbamDiff": null,
+        "currentCbamDiffPct": null,
+        "prevCbamPrice": null,
+        "prevCbamLabel": null,
+        "prevCbamStatus": null,
+        "prevCbamRange": null,
+        "prevCbamDiff": null,
+        "prevCbamDiffPct": null,
+        "annualWeightedAvg": 80.86,
+        "yearMinPrice": 62.19,
+        "yearMinDate": "2026-03-19",
+        "yearMaxPrice": 91.34,
+        "yearMaxDate": "2026-01-16"
+      },
+      "periods": [
+        {
+          "key": "2026-W53",
+          "label": "53주차",
+          "quarter": 1,
+          "periodRange": "2026-12-28 ~ 2027-01-03",
+          "startDate": "2026-12-28",
+          "endDate": "2027-01-03",
+          "cbamPrice": 80.86,
+          "prevDiff": null,
+          "prevDiffPct": null,
+          "minPrice": 80.86,
+          "maxPrice": 80.86,
+          "status": "전주 기준",
+          "note": "전주 경매 없음 → 직전 경매주(2026-12-14 ~ 2026-12-14) 가중평균 이월"
+        }
+      ],
+      "series": []
     }
   }
 }
